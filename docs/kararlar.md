@@ -291,3 +291,12 @@ lisansla seçilir, `belirsiz` ve NC/ND/Standard/GrabCAD kullanılmaz. Model yoks
 alanlar kurallı tahminle doldurulup `tahmini_alanlar`a yazılır. İnsan kararı `karar_noktalari` ile yapısal döner:
 `engel` (hexa/octo, dingil yok) kataloğa yazdırmaz, `soru` bloklamaz. Mevcut `veri/saseler` kaydı ezilmez, taslak
 `veri/katalog/taslaklar/`a yazılır. Ayrıntı: `docs/plan/katalog.md`.
+
+## K32 – Hexa ve octo düzenleri (2026-12-12)
+**Durum:** Kabul (sercan: "devam et"; F550, Tarot 680PRO/690 işlenebilsin)
+**Karar:** `frame_duzeni` artık quad_x, quad_plus, hexa_x, hexa_plus, octo_x, octo_plus. Motor sırası ve dönüş yönleri
+ArduPilot AP_MotorsMatrix tablosundan (`sabitler.DUZENLER`, açı burundan saat yönünde); motor sırası kontrolü ±15°
+açı toleransıyla bu tabloya bakar. PX4 tarafında CA_ROTOR_COUNT/CA_ROTORn konumdan üretildiği için ek ayar yok,
+airframe `@type` Hexarotor/Octorotor olur; ArduPilot için FRAME_CLASS 1/2/3, FRAME_TYPE X=1, +=0. Keşifte 6/8 motorlu
+ürün varsayılan olarak X düzeniyle alınır ve `frame_duzeni` tahmini işaretlenir (+ düzen sayfada açıkça yazmıyorsa).
+Desteklenmeyen motor sayısı (3, 12 vb.) yine engeldir.

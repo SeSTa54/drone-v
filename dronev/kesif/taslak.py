@@ -6,6 +6,7 @@ kayıtlarına (DJI F450, Readytosky ZD680, PX4 x500) göre ayarlandı; docs/plan
 
 import math
 
+from ..sabitler import duzen_hardpointleri
 from ..sema import Sase
 from .modeller import ModelAday
 from .olcu import Birlesik, addan_dingil
@@ -30,9 +31,12 @@ def taslak_uret(sase_id: str, ad: str, olculer: dict[str, Birlesik], kaynaklar: 
     engeller: list[str] = []
     tahmini: list[str] = []
     n = _d(olculer, "motor_sayisi") or 4
-    if n != 4:
-        engeller.append(f"{n} motorlu şase: çekirdek yalnız quad_x destekliyor (hexa/octo düzeni için şema + fizik + "
-                        "SDF şablonu genişletilmeli, plan: docs/plan/katalog.md §9)")
+    duzen = {4: "quad_x", 6: "hexa_x", 8: "octo_x"}.get(n)  # K32: X düzeni varsayılan (piyasadaki çoğunluk)
+    if duzen is None:
+        engeller.append(f"{n} motorlu şase: desteklenen düzenler 4/6/8 motor (quad/hexa/octo)")
+        duzen, n = "quad_x", 4
+    elif n != 4:
+        tahmini.append("frame_duzeni")
 
     dingil_mm = _d(olculer, "dingil_mm")
     if dingil_mm is None:
@@ -83,18 +87,18 @@ def taslak_uret(sase_id: str, ad: str, olculer: dict[str, Birlesik], kaynaklar: 
     plaka = round(max(0.08, 0.25 * D), 3)
     a = round(r / math.sqrt(2), 4)
     z = 0.03
-    hp = [{"motor_no": 1, "xyz_m": [a, -a, z], "yon": "CCW"}, {"motor_no": 2, "xyz_m": [-a, a, z], "yon": "CCW"},
-          {"motor_no": 3, "xyz_m": [a, a, z], "yon": "CW"}, {"motor_no": 4, "xyz_m": [-a, -a, z], "yon": "CW"}]
+    hp = duzen_hardpointleri(duzen, r, z)
     tahmini += ["kol_kutle_orani", "govde_kutu_m", "govde_yaricap_m", "hardpointler.z", "otopilot_montaj",
                 "batarya_montaj"]
     kol_kutle = 0.6 if malzeme == "plastik" else 0.45
 
     sase = {
-        "sema_surumu": "1.0", "id": sase_id, "ad": ad, "kategori": "multirotor", "frame_duzeni": "quad_x",
+        "sema_surumu": "1.0", "id": sase_id, "ad": ad, "kategori": "multirotor", "frame_duzeni": duzen,
         "bos_kutle_kg": bos, "kol_kutle_orani": kol_kutle,
         "govde_kutu_m": [plaka, plaka, round(min(0.08, 0.3 * yukseklik), 3)],
         "govde_yaricap_m": round(plaka / 2 * math.sqrt(2) * 0.6, 3),
-        "carpisma_kutusu_m": [round(2 * a + 0.02, 3), round(2 * a + 0.02, 3), round(yukseklik, 3)],
+        "carpisma_kutusu_m": [round(2 * (a if n == 4 else r * 0.8) + 0.02, 3),
+                              round(2 * (a if n == 4 else r * 0.8) + 0.02, 3), round(yukseklik, 3)],
         "mesh_yolu": None, "mesh": None,
         "max_pervane_inc": max_p, "motor_vida_araligi_mm": [float(v) for v in vida], "mtow_kg": mtow,
         "hardpointler": hp,

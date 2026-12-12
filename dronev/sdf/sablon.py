@@ -8,7 +8,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from .. import __version__
 from ..fizik.atalet import paralel_eksen, silindir_ataleti
-from ..sabitler import INC_M
+from ..sabitler import AP_FRAME, INC_M
 from ..sema import CozulmusBuild, FizikSonucu
 from .motor_modeli import LiftDragStratejisi, strateji_sec
 
@@ -79,6 +79,10 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
         "m": {
             "ad": cb.build.model_adi, "sase_ad": sase.ad, "itki_id": cb.itki.id, "batarya_id": cb.batarya.id,
             "motor_modeli": cb.build.etkin_motor_modeli.value,
+            "duzen": sase.frame_duzeni.value,
+            "px4_tip": AP_FRAME[sase.frame_duzeni.value.split("_")[0]][1],
+            "ap_frame_class": AP_FRAME[sase.frame_duzeni.value.split("_")[0]][0],
+            "ap_frame_type": 1 if sase.frame_duzeni.value.endswith("_x") else 0,
             "otopilot": cb.build.otopilot.value,
             "airframe_id": airframe_id(cb.build),
             "kalkis_z": sase.carpisma_kutusu_m[2] / 2 + 0.01,

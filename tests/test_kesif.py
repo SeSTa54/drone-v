@@ -135,12 +135,14 @@ def test_kesfet_yeni_sase_kataloga_girer(veri):
     assert s.motor_vida_araligi_mm and "kaynak" not in s.tahmini_alanlar
 
 
-def test_kesfet_hexa_engellenir(veri):
+def test_kesfet_hexa_kabul_edilir(veri):
+    """K32: 6 motorlu şase hexa_x düzeniyle kataloğa girer (ArduPilot motor sırası)."""
     url, t, _ = _metin("f550_getfpv.txt")
     r = kesfet("DJI F550", veri=veri, metinler=[(url, t)], getirici=SahteGetirici({}), model_kaynaklari=set())
-    assert r.durum == "engellendi"
-    assert any(k.kod == "motor_duzeni" and k.ciddiyet == "engel" for k in r.karar_noktalari)
-    assert not (veri / "saseler" / "dji_f550.json").exists()
+    assert r.durum == "hazir"
+    assert not any(k.kod == "motor_duzeni" for k in r.karar_noktalari)
+    s = Katalog.yukle(veri).sase("dji_f550")
+    assert s.frame_duzeni.value == "hexa_x" and len(s.hardpointler) == 6
 
 
 def test_kesfet_x500_hazir_mesh_referanstan(veri):
@@ -187,15 +189,15 @@ def test_toplu_kesfet_kuyrukla_devam_eder(veri, monkeypatch):
     monkeypatch.setattr("dronev.kesif.hat._getirici", lambda *a, **k: g)
     raporlar = toplu_kesfet(veri=veri, model_kaynaklari=set(), ilerleme=lambda *_: None)
     durum = {r.sase_id: r.durum for r in raporlar}
-    assert durum == {"holybro_s500_v2": "hazir", "tarot_680pro": "engellendi"}
+    assert durum == {"holybro_s500_v2": "hazir", "tarot_680pro": "hazir"}  # K32: hexa artık destekleniyor
     s = Katalog.yukle(veri).sase("holybro_s500_v2")
     assert s.bos_kutle_kg == 0.56 and s.motor_vida_araligi_mm == [16.0, 19.0]
     kuyruk = {u["hedef"]: u for u in json.loads((veri / "kuyruk.json").read_text())["urunler"]}
-    assert len(kuyruk) == 2 and kuyruk["Tarot 680PRO Hexacopter Frame"]["durum"] == "atlandi"
-    assert "insan incelemesi" in kuyruk["Tarot 680PRO Hexacopter Frame"]["not"]
+    assert len(kuyruk) == 2 and kuyruk["Tarot 680PRO Hexacopter Frame"]["durum"] == "kesfedildi"
+    assert Katalog.yukle(veri).sase("tarot_680pro").frame_duzeni.value == "hexa_x"
     assert toplu_kesfet(veri=veri, model_kaynaklari=set(), ilerleme=lambda *_: None) == []  # kaldığı yerden: iş yok
     tablo = tablo_yaz(veri, veri.parent / "katalog.md").read_text()
-    assert "holybro_s500_v2" in tablo and "motor_duzeni" in tablo
+    assert "holybro_s500_v2" in tablo and "tarot_680pro" in tablo
 
 
 def test_cli_kesfet_json(veri, capsys):

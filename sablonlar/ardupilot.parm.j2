@@ -1,7 +1,7 @@
 # dronev {{ surum }} – {{ m.ad }} için ArduCopter SITL başlangıç parametreleri.
 # Kullanım: sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --add-param-file=ardupilot.parm
-FRAME_CLASS 1
-FRAME_TYPE 1
+FRAME_CLASS {{ m.ap_frame_class }}
+FRAME_TYPE {{ m.ap_frame_type }}
 # Fizik ajanının tahmini (rotor hızı oranı, K4). ArduPilot hover sırasında öğrenir.
 MOT_THST_HOVER {{ m.hover_gazi|f }}
 MOT_HOVER_LEARN 2

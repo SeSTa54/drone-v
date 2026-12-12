@@ -2,7 +2,12 @@
   "$defs": {
     "FrameDuzeni": {
       "enum": [
-        "quad_x"
+        "quad_x",
+        "quad_plus",
+        "hexa_x",
+        "hexa_plus",
+        "octo_x",
+        "octo_plus"
       ],
       "title": "FrameDuzeni",
       "type": "string"

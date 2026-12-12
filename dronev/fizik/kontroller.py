@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from ..sabitler import ATALET_MIN, INC_M, QUAD_X, UCGEN_TOLERANS
+from ..sabitler import ATALET_MIN, DUZENLER, INC_M, UCGEN_TOLERANS
 from ..sema import ItkiCifti, KontrolSonucu, Sase
 
 
@@ -34,13 +34,16 @@ def tork_dengesi_kontrol(sase: Sase, itki: ItkiCifti) -> KontrolSonucu:
 
 
 def motor_sirasi_kontrol(sase: Sase) -> KontrolSonucu:
+    duzen = sase.frame_duzeni.value
     hatalar = []
     for h in sase.hardpointler:
-        sx, sy, yon = QUAD_X[h.motor_no]
+        aci, yon = DUZENLER[duzen][h.motor_no]
         x, y, _ = h.xyz_m
-        if math.copysign(1, x) != sx or math.copysign(1, y) != sy or h.yon.value != yon:
-            hatalar.append(f"M{h.motor_no} ({x:+.3f},{y:+.3f},{h.yon.value}) beklenen ({sx:+d},{sy:+d},{yon})")
-    return KontrolSonucu(ad="motor_sirasi", gecti=not hatalar, deger=None, sinir="ArduPilot Quad-X (ENU)",
+        gercek = math.degrees(math.atan2(-y, x))  # burundan saat yönünde
+        fark = abs((gercek - aci + 180) % 360 - 180)
+        if fark > 15 or h.yon.value != yon:
+            hatalar.append(f"M{h.motor_no} ({gercek:+.0f}°,{h.yon.value}) beklenen ({aci:+.1f}°,{yon})")
+    return KontrolSonucu(ad="motor_sirasi", gecti=not hatalar, deger=None, sinir=f"ArduPilot {duzen} (ENU, ±15°)",
                          mesaj="uygun" if not hatalar else "; ".join(hatalar))
 
 

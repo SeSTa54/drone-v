@@ -50,6 +50,11 @@ class Kategori(str, Enum):
 
 class FrameDuzeni(str, Enum):
     QUAD_X = "quad_x"
+    QUAD_PLUS = "quad_plus"
+    HEXA_X = "hexa_x"
+    HEXA_PLUS = "hexa_plus"
+    OCTO_X = "octo_x"
+    OCTO_PLUS = "octo_plus"
 
 
 class Otopilot(str, Enum):

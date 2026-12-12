@@ -85,8 +85,11 @@ class Sase(BaseModel):
 
     @model_validator(mode="after")
     def _motor_sayisi(self):
-        if self.frame_duzeni == FrameDuzeni.QUAD_X and len(self.hardpointler) != 4:
-            raise ValueError(f"quad_x 4 hardpoint ister, gelen {len(self.hardpointler)}")
+        from ..sabitler import duzen_motor_sayisi
+
+        n = duzen_motor_sayisi(self.frame_duzeni.value)
+        if len(self.hardpointler) != n:
+            raise ValueError(f"{self.frame_duzeni.value} {n} hardpoint ister, gelen {len(self.hardpointler)}")
         return self
 
 
