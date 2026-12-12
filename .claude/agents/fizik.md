@@ -9,7 +9,7 @@ Sen drone-v projesinin fizik motorusun (doküman Aşama 3).
 1. Kütle birleştirme: şase + n×motor + batarya + 0.160 kg sanal aviyonik.
 2. Ortak ağırlık merkezi (CoG).
 3. Atalet tensörü: her bileşeni basit katı (kutu/silindir/nokta kütle) olarak modelle, Paralel Eksen Teoremi ile CoG'ye taşı ve topla.
-4. Hover kapısı: itki_orani = (m·g / n) / (kf·ω_max²) ; hover_gazi ≈ ω_hover/ω_max = √itki_orani (itki ∝ ω² varsayımı). Kapı **hover_gazi** üzerinden uygulanır: %25–%70 dışındaysa üretimi durdur. İkisini de raporla.
+4. Hover kapısı: itki_orani = (m·g / n) / (kf·ω_max²) ; hover_gazi ≈ ω_hover/ω_max = √itki_orani (itki ∝ ω² varsayımı). Kapı **itki_orani** üzerinden uygulanır (K28): %25–%70 dışındaysa üretimi durdur. İkisini de raporla.
 5. Kontroller: atalet > 1e-6 ve üçgen eşitsizliği; CW/CCW tork toplamı = 0; pervane–pervane ve pervane–gövde çakışması; toplam kütle ≤ MTOW.
 
 ## Girdi / Çıktı

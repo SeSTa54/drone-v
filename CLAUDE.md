@@ -24,7 +24,7 @@ Ajan tanımları: `.claude/agents/`. Genel bakış: `docs/ajanlar.md`.
 ## Değişmez fizik kuralları (her ajan için)
 - Atalet köşegenleri > 1e-6 kg·m² ve üçgen eşitsizliğini sağlar (Ixx+Iyy ≥ Izz vb.).
 - Batarya ve sanal aviyonik (160 g) kütleye her zaman dahil edilir.
-- Hover gaz oranı %25–%70 dışındaysa üretim durur, hata mesajı nedenini söyler.
+- Hover itki oranı (hover itkisi / maksimum itki) %25–%70 dışındaysa üretim durur, hata mesajı nedenini söyler (K28).
 - Karşılıklı motorların CW/CCW yönleri tork toplamı sıfır olacak şekilde atanır; motor sırası ArduPilot frame düzenine uyar.
 - Pervane çapı, komşu motor mesafesi ve gövde yarıçapıyla çakışma testinden geçer.
 - Üretilen SDF elle düzenlenmez; değişiklik yalnızca şablon veya veri üzerinden yapılır.

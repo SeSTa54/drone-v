@@ -5,8 +5,9 @@ G = 9.80665  # m/s²
 AVIYONIK_KUTLE_KG = 0.160
 AVIYONIK_BOYUT_M = (0.06, 0.06, 0.03)
 
-HOVER_GAZ_MIN = 0.25
-HOVER_GAZ_MAX = 0.70
+# K28: hover kapısı itki oranına (hover itkisi / maksimum itki) uygulanır
+HOVER_ITKI_MIN = 0.25
+HOVER_ITKI_MAX = 0.70
 
 ATALET_MIN = 1e-6  # kg·m²
 UCGEN_TOLERANS = 1e-9  # göreli (K3)

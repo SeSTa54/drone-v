@@ -51,9 +51,19 @@ def test_aviyonik_ve_batarya_her_zaman_dahil(f450):
     assert {"aviyonik", "batarya"} <= adlar
 
 
-@pytest.mark.parametrize("gaz,gecti", [(0.24, False), (0.25, True), (0.70, True), (0.71, False)])
-def test_hover_kapisi_sinirlari(gaz, gecti):
-    assert hover_kapisi(gaz).gecti is gecti
+@pytest.mark.parametrize("oran,gecti", [(0.24, False), (0.25, True), (0.70, True), (0.71, False)])
+def test_hover_kapisi_sinirlari(oran, gecti):
+    assert hover_kapisi(oran).gecti is gecti
+
+
+def test_px4_x500_referansi_kapidan_gecer(f450):
+    """K28: PX4 x500 sabitleri (kf 8.54858e-06, ω_max 1000, ≈2.06 kg) kapıdan geçmeli."""
+    itki = f450.itki.model_copy(update={"kf": 8.54858e-06, "omega_max_rad_s": 1000.0})
+    agir = f450.batarya.model_copy(update={"kutle_kg": 1.065})  # toplam ≈ 2.06 kg
+    s = fizik_hesapla(f450.model_copy(update={"itki": itki, "batarya": agir}), kati=False)
+    assert s.toplam_kutle_kg == pytest.approx(2.06, abs=0.01)
+    assert s.itki_orani == pytest.approx(0.59, abs=0.01)
+    assert next(k for k in s.kontroller if k.ad == "hover_kapisi").gecti
 
 
 def test_agir_batarya_kapida_durur(f450):

@@ -26,7 +26,7 @@ def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
         motor_sirasi_kontrol(cb.sase),
         *pervane_cakisma_kontrol(cb.sase, cb.itki),
         mtow_kontrol(m, cb.sase),
-        hover_kapisi(h["hover_gazi"], h["itki_orani"]),
+        hover_kapisi(h["itki_orani"], h["hover_gazi"]),
     ]
     uyarilar = []
     if cb.itki.tahmini:

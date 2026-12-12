@@ -41,7 +41,7 @@ edilecek). Uyuşmazlık süreç dışı bir köprü gerektirirse (lockstep riski
 **Sonuç:** Gazebo'ya bağımlılık yok, el hesabıyla doğrulanabilir (F450 referans testi, tolerans %1).
 
 ## K4 – Hover kapısı hover_gazi = √itki_orani üzerinden (2026-12-12)
-**Durum:** Kabul
+**Durum:** Değiştirildi (yerine K28)
 **Bağlam:** Doküman "itki oranı"nı tanımlıyor, CLAUDE.md "hover gaz oranı %25–%70" diyor; itki ∝ ω² olduğundan ikisi farklı.
 **Karar:** itki_orani = (m·g/n) / (kf·ω_max²); hover_gazi = ω_hover/ω_max = √itki_orani. Kapı hover_gazi'ne uygulanır:
 0.25 ≤ hover_gazi ≤ 0.70 değilse `FizikKapisiHatasi`, mesaj iki değeri ve sınırı sayıyla yazar. İkisi de FizikSonucu'nda raporlanır.
@@ -258,7 +258,13 @@ düzlemi) → ileri yön (belirtilmezse 0/90/180/270° içinden hardpoint'lere e
 PyMeshLab (GPL) kullanılmaz.
 
 ## K27 – Hover kapısı PX4 x500 referansını reddediyor (2026-12-12)
-**Durum:** Açık soru (sercan'a soruldu)
+**Durum:** Kapandı (K28)
 **Bağlam:** PX4 x500 sabitleriyle (kf 8.54858e-06, ω_max 1000 rad/s, ≈2.06 kg) itki_orani ≈ 0.59, hover_gazi = √0.59 ≈ 0.77.
 K4 kapısı (hover_gazi ≤ 0.70) PX4'ün kendi referans modelini reddeder; itki_orani'na uygulansaydı geçerdi.
 **Seçenekler:** (a) K4 aynen kalsın (x500 sınırda sayılır); (b) kapı itki_orani'na uygulansın (doküman ifadesine daha yakın).
+
+## K28 – Hover kapısı itki oranına uygulanır (2026-12-12)
+**Durum:** Kabul (K4'ü değiştirir; sercan teknik kararları Claude'a bıraktı, K27'deki önerilen seçenek)
+**Karar:** Kapı `itki_orani = (m·g/n) / (kf·ω_max²)` üzerinden: 0.25 ≤ itki_orani ≤ 0.70. `hover_gazi = √itki_orani`
+(rotor hızı oranı) raporlanmaya ve PX4 MPC_THR_HOVER tahmininde kullanılmaya devam eder. Gerekçe: doküman "itki oranı"
+diyor ve PX4'ün test edilmiş x500 modeli (itki_orani ≈ 0.59) geçmeli; testle sabitlendi. F450 3S: 0.294, geçer.
