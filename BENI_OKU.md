@@ -40,6 +40,7 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 - `docs/ajanlar.md`: ajanların genel bakışı, veri akışı, fazlar, hedef ortam.
 - `docs/plan/faz-1.md`, `docs/plan/faz-2.md`: mimar ajanının faz planları.
 - `docs/kararlar.md`: mimari kararlar K1–K25.
+- `docs/arastirma/veri-setleri.md`: Araştırma 1, açık lisanslı 3D model ve motor/pervane/batarya veri kaynakları.
 - `dronev/sema/`: Pydantic sözleşme modelleri (otopilot px4/ardupilot), katalog, JSON Schema dışa aktarımı.
 - `dronev/fizik/`: kütle, CoG, atalet (paralel eksen), hover kapısı, güvenlik kontrolleri.
 - `dronev/sdf/`: Jinja2 bağlamı, motor stratejileri (PX4: MulticopterMotorModel, ArduPilot: LiftDrag), paket yazıcı, doğrulama.
@@ -72,3 +73,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-12: K13: ArduPilotPlugin COMMAND (gz.msgs.Double) ile MulticopterMotorModel (gz.msgs.Actuators) uyumsuz olduğu kaynak koddan doğrulandı; varsayılan motor modeli lift_drag yapıldı, kanat alanı kf'ye kalibre ediliyor.
 - 2026-12-12: Mimar ajanı Faz 2 planını yazdı (`docs/plan/faz-2.md`, F2-01..F2-29) ve K14–K22 kararlarını ekledi: her hücre için ayrı itki kaydı (ölçekleme yok), şema 2.0, katsayı uydurma kuralları, uyum filtresi aşamaları, hexa_x Faz 2'de (X8/octa/sabit kanat dışarıda), veri kaynağı/lisans kuralları, lift_drag sürüklemesinin km'ye kalibrasyonu. CI (F1-02) Faz 2'nin ilk işi oldu.
 - 2026-12-12: sercan gerçek ortamını paylaştı (UTM Ubuntu 24.04 ARM64, Gazebo Harmonic 8.15, PX4 v1.18, ROS 2 Jazzy) ve kapsamı "model üretici + ajanlar" olarak seçti. Birincil hedef PX4 yapıldı (K23): PX4'te MulticopterMotorModel doğrudan çalıştığı için dokümandaki kf/km yaklaşımı geri geldi; airframe dosyası (CA_ROTOR FRD, SIM_GZ_EC, MPC_THR_HOVER) üretiliyor. `dronev kur` eklendi (K24): PX4 ağacına yalnız ekleme, çakışmada durur. Kurallar ogre, NumPy 1.26, çekirdek koruma ve gizlilik ile güncellendi; ajan tanımları PX4'e uyarlandı. 56 test geçiyor.
+- 2026-12-12: Araştırma 1 (veri setleri) yazıldı: `docs/arastirma/veri-setleri.md`. Sonuç: Gazebo'ya hazır açık lisanslı mesh yalnız PX4-gazebo-models (BSD-3, x500) ve Crazyflie (MIT); topluluk siteleri yalnız CC0/CC-BY filtresiyle, GrabCAD ve lisanssız F450 modelleri kullanılmaz. F450 gövdesi DJI ölçüleriyle parametrik üretilecek, ilk mesh'li referans X500 önerildi. kf/km için UIUC (C_T, C_P) + üretici itki tabloları (kf, ωmax); tork ölçümlü Tyto veritabanı lisans teyidine kadar yalnız çapraz kontrol. 3D→SDF dönüşüm araştırması ayrı yürüyor.
