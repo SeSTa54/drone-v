@@ -103,6 +103,24 @@ def hardpoint_sapmasi(mesh, sase: Sase, ornek: int = 20000) -> float:
     return float(mesafe.max())
 
 
+def montaj_yuksekligi(mesh, sase: Sase, yaricap_m: float = 0.02, ornek: int = 40000) -> float | None:
+    """Hardpoint'lerin yatay yakınındaki mesh'in üst yüzü (motor montaj yüzeyi), hardpoint'ler üzerinden medyan.
+
+    Mesh üstü her zaman montaj yüzeyi değildir (X500'de GPS direği/üst plaka 2.6 cm yukarıda). Bir hardpoint'in
+    yakınında yeterli yüzey yoksa None (çağıran sınır kutusu üstüne geri düşer).
+    """
+    trimesh = _trimesh()
+    yuzey, _ = trimesh.sample.sample_surface(mesh, ornek, seed=0)
+    bulut = np.vstack([mesh.vertices, yuzey])
+    tepeler = []
+    for h in sase.hardpointler:
+        yakin = bulut[np.hypot(bulut[:, 0] - h.xyz_m[0], bulut[:, 1] - h.xyz_m[1]) < yaricap_m]
+        if len(yakin) < 20:
+            return None
+        tepeler.append(float(yakin[:, 2].max()))
+    return float(np.median(tepeler))
+
+
 def _yaw(derece: int) -> np.ndarray:
     a = np.radians(derece)
     T = np.eye(4)
@@ -143,6 +161,12 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
         if ikinci - en_iyi < 1e-3:
             uyarilar.append("ileri yön simetri nedeniyle belirsiz (X şasede normal); burun +X kabul edildi")
 
+    # 5) Düşey ince ayar: mesh üstü yerine hardpoint çevresindeki montaj yüzeyi hardpoint düzlemine oturur
+    if not any(mk.ofset_m) and (tepe := montaj_yuksekligi(mesh, sase)) is not None and abs(z_hp - tepe) > 1e-4:
+        mesh.apply_translation([0.0, 0.0, z_hp - tepe])
+        uyarilar.append(f"montaj yüzeyi mesh üstünden {(z_hp - tepe) * 100:+.1f} cm "
+                        "kaydırılarak hardpoint düzlemine oturtuldu")
+
     boyut = mesh.bounds[1] - mesh.bounds[0]
     aciklik = float(np.hypot(boyut[0], boyut[1]))
     if not 0.8 * beklenen <= aciklik <= 2.0 * beklenen:
@@ -153,7 +177,7 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
     if sapma > 0.01:
         uyarilar.append(f"hardpoint–mesh sapması {sapma * 100:.1f} cm > 1 cm")
 
-    # 5) Atalet şekli: homojen yoğunluk, kütle veritabanından (K26)
+    # 6) Atalet şekli: homojen yoğunluk, kütle veritabanından (K26)
     atalet = cog = None
     if mesh.is_watertight and mesh.volume > 0:
         m = mesh.copy()
@@ -165,10 +189,15 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
     else:
         uyarilar.append("mesh su geçirmez değil: atalet mesh'ten hesaplanmadı, parametrik yaklaşım kullanılır")
 
-    # 6) Sadeleştirme (görsel)
+    # 7) Sadeleştirme (görsel)
     if len(mesh.faces) > mk.max_ucgen:
         try:
-            mesh = mesh.simplify_quadric_decimation(face_count=mk.max_ucgen)
+            # açık kenarlı (su geçirmez olmayan) CAD'de tek geçiş hedefe inmez: birkaç geçiş, ilerleme durunca bırak
+            for _ in range(4):
+                once_n = len(mesh.faces)
+                mesh = mesh.simplify_quadric_decimation(face_count=mk.max_ucgen)
+                if len(mesh.faces) <= mk.max_ucgen * 1.05 or len(mesh.faces) > 0.95 * once_n:
+                    break
         except (ImportError, ValueError) as e:
             uyarilar.append(f"sadeleştirilemedi ({e}); `pip install fast-simplification`")
     if len(mesh.faces) > mk.max_ucgen * 1.05:

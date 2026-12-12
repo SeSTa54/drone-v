@@ -300,3 +300,12 @@ açı toleransıyla bu tabloya bakar. PX4 tarafında CA_ROTOR_COUNT/CA_ROTORn ko
 airframe `@type` Hexarotor/Octorotor olur; ArduPilot için FRAME_CLASS 1/2/3, FRAME_TYPE X=1, +=0. Keşifte 6/8 motorlu
 ürün varsayılan olarak X düzeniyle alınır ve `frame_duzeni` tahmini işaretlenir (+ düzen sayfada açıkça yazmıyorsa).
 Desteklenmeyen motor sayısı (3, 12 vb.) yine engeldir.
+
+## K33 – Mesh düşey hizalaması montaj yüzeyinden (2026-12-12)
+**Durum:** Kabul (X500 mesh kayması düzeltmesi)
+**Bağlam:** K26 hattı mesh'in en üst noktasını hardpoint düzlemine oturtuyordu. PX4 x500 mesh'inde orta üst plaka/GPS
+bölümü motor montaj yüzeyinden 2.6 cm yüksekte; motorlar 2.7 cm aşağıda kalıyordu.
+**Karar:** Yaw seçildikten sonra her hardpoint'in 2 cm yatay çevresindeki mesh yüzeyinin tepesi bulunur, medyanı
+hardpoint düzlemine oturtulur (bir hardpoint'in yakınında yüzey yoksa eski kural kalır; elle `ofset_m` verilmişse
+dokunulmaz). X500: sapma 2.7 cm → 0.2 cm. Açık kenarlı CAD'de sadeleştirme birkaç geçiş yapar (X500 216k → 14k üçgen;
+10k hedefi açık kenarlar korunduğu için tam tutmuyor, uyarı olarak raporlanır).

@@ -122,3 +122,15 @@ def test_parametrik_gorsel_varsayilan(f450, tmp_path):
     hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
     assert (hedef / "meshes" / "dji_f450.dae").exists()
     assert "kol_1_gorsel" not in (hedef / "model.sdf").read_text()
+
+
+def test_ust_plaka_direk_varken_montaj_yuzeyine_oturur(f450, tmp_path):
+    """X500 durumu: gövde ortasında motor yüzeyinden yüksek bir direk (GPS) mesh üstünü yanıltmamalı."""
+    m = parametrik_mesh(f450.sase)
+    direk = trimesh.creation.box(extents=(0.03, 0.03, 0.08))
+    direk.apply_translation((0, 0, m.bounds[1][2] + 0.04 - 0.005))
+    yol = tmp_path / "direkli.stl"
+    trimesh.util.concatenate([m, direk]).export(yol)
+    r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "o")
+    assert r.hardpoint_sapma_m < 0.01
+    assert any("hardpoint düzlemine oturtuldu" in u for u in r.uyarilar)
