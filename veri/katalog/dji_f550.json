@@ -1,10 +1,10 @@
 {
   "sema_surumu": "1.0",
-  "hedef": "DJI F550",
+  "hedef": "DJI Flame Wheel F550",
   "sase_id": "dji_f550",
   "ad": "DJI Flame Wheel F550",
   "tarih": "2026-12-12",
-  "durum": "engellendi",
+  "durum": "insan_incelemesi",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -15,68 +15,17 @@
   ],
   "sayfalar": [
     {
+      "url": "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+      "durum": "erisilemedi",
+      "hata": "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    },
+    {
       "url": "https://www.dji.com/downloads/products/flame-wheel-arf",
       "durum": "erisilemedi",
       "hata": "https://www.dji.com/downloads/products/flame-wheel-arf: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    },
-    {
-      "url": "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
-      "durum": "metin_verildi",
-      "bulgu_sayisi": 5
     }
   ],
-  "olculer": {
-    "onerilen_pervane_inc": {
-      "alan": "onerilen_pervane_inc",
-      "deger": 10,
-      "kaynaklar": [
-        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html"
-      ],
-      "alinti": "se: 550mm Takeoff Weight: 1200g ~ 2400g Propeller: 10 x 4.5in; 8 x 4.5in Package: 6 x arms (4 whi",
-      "guven": "orta",
-      "catisma": []
-    },
-    "mtow_g": {
-      "alan": "mtow_g",
-      "deger": 2400.0,
-      "kaynaklar": [
-        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html"
-      ],
-      "alinti": "Weight: 478g Diagonal Wheelbase: 550mm Takeoff Weight: 1200g ~ 2400g Propeller: 10 x 4.5in; 8 x 4.5in Packag",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "bos_kutle_g": {
-      "alan": "bos_kutle_g",
-      "deger": 478.0,
-      "kaynaklar": [
-        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html"
-      ],
-      "alinti": "rms and integrated power control board. Frame Weight: 478g Diagonal Wheelbase: 550mm Takeoff Weigh",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "motor_sayisi": {
-      "alan": "motor_sayisi",
-      "deger": 6,
-      "kaynaklar": [
-        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html"
-      ],
-      "alinti": "lamewheel f550 basic kit hexacopter frame with strong",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "dingil_mm": {
-      "alan": "dingil_mm",
-      "deger": 550.0,
-      "kaynaklar": [
-        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html"
-      ],
-      "alinti": "power control board. Frame Weight: 478g Diagonal Wheelbase: 550mm Takeoff Weight: 1200g ~ 2400g Propeller",
-      "guven": "yuksek",
-      "catisma": []
-    }
-  },
+  "olculer": {},
   "modeller": [
     {
       "kaynak": "github",
@@ -158,7 +107,7 @@
     "ad": "DJI Flame Wheel F550",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.478,
+    "bos_kutle_kg": 0.408,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.138,
@@ -173,12 +122,12 @@
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 10.0,
+    "max_pervane_inc": 12.0,
     "motor_vida_araligi_mm": [
       19.0,
       25.0
     ],
-    "mtow_kg": 2.4,
+    "mtow_kg": 2.24,
     "hardpointler": [
       {
         "motor_no": 1,
@@ -245,28 +194,48 @@
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
     "tahmini_alanlar": [
       "batarya_montaj",
+      "bos_kutle_kg",
       "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
+      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
       "motor_vida_araligi_mm",
+      "mtow_kg",
       "otopilot_montaj"
     ]
   },
-  "sase_dosyasi": null,
-  "fizik_denemesi": null,
+  "sase_dosyasi": "veri/saseler/dji_f550.json",
+  "fizik_denemesi": {
+    "durum": "itki_yok",
+    "mesaj": "12.0\" ve [19.0, 25.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli"
+  },
   "karar_noktalari": [
     {
-      "kod": "motor_duzeni",
-      "ciddiyet": "engel",
+      "kod": "sayfa_yok",
+      "ciddiyet": "soru",
       "alan": null,
-      "mesaj": "6 motorlu şase: çekirdek yalnız quad_x destekliyor (hexa/octo düzeni için şema + fizik + SDF şablonu genişletilmeli, plan: docs/plan/katalog.md §9)",
-      "varsayilan": "kataloğa yazılmadı; rapor insan incelemesinde"
+      "mesaj": "hiçbir ürün sayfası okunamadı (2 URL denendi)",
+      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
+    },
+    {
+      "kod": "kutle_tahmini",
+      "ciddiyet": "soru",
+      "alan": "bos_kutle_kg",
+      "mesaj": "boş şase kütlesi bulunamadı, 0.408 kg tahmin edildi",
+      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
+    },
+    {
+      "kod": "fizik_itki_yok",
+      "ciddiyet": "soru",
+      "alan": null,
+      "mesaj": "12.0\" ve [19.0, 25.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli",
+      "varsayilan": "şase kataloğa yazıldı; itki verisi orkestratörün sonraki adımı"
     }
   ],
   "hatalar": [

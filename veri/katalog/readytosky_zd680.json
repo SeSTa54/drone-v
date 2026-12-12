@@ -1,6 +1,6 @@
 {
   "sema_surumu": "1.0",
-  "hedef": "ZD680",
+  "hedef": "Readytosky ZD680",
   "sase_id": "readytosky_zd680",
   "ad": "Readytosky ZD680",
   "tarih": "2026-12-12",
@@ -15,6 +15,16 @@
   ],
   "sayfalar": [
     {
+      "url": "https://www.rotorama.com/product/readytosky-zd680",
+      "durum": "erisilemedi",
+      "hata": "https://www.rotorama.com/product/readytosky-zd680: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    },
+    {
+      "url": "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
+      "durum": "erisilemedi",
+      "hata": "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    },
+    {
       "url": "https://robocraze.com/products/zd680-680mm-carbon-fiber-fpv-quadcopter-frame-kit",
       "durum": "erisilemedi",
       "hata": "https://robocraze.com/products/zd680-680mm-carbon-fiber-fpv-quadcopter-frame-kit: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
@@ -23,177 +33,9 @@
       "url": "https://rcdrone.top/products/zd550-zd680-kit",
       "durum": "erisilemedi",
       "hata": "https://rcdrone.top/products/zd550-zd680-kit: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    },
-    {
-      "url": "https://www.rotorama.com/product/readytosky-zd680",
-      "durum": "metin_verildi",
-      "bulgu_sayisi": 10
-    },
-    {
-      "url": "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-      "durum": "metin_verildi",
-      "bulgu_sayisi": 11
     }
   ],
-  "olculer": {
-    "motor_sayisi": {
-      "alan": "motor_sayisi",
-      "deger": 4,
-      "kaynaklar": [
-        "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "mm tubes, foldable arms, x4 configuration. motor mount hole",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "motor_vida_mm": {
-      "alan": "motor_vida_mm",
-      "deger": [
-        19.0,
-        22.0,
-        25.0
-      ],
-      "kaynaklar": [
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "tubes, foldable arms, X4 configuration. Motor mount holes: 19-25mm M3 Flight controller mounting holes: 30.",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "fc_montaj_mm": {
-      "alan": "fc_montaj_mm",
-      "deger": 30.5,
-      "kaynaklar": [
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "guration. Motor mount holes: 19-25mm M3 Flight controller mounting holes: 30.5x30.5mm M3 Max prop: 17\" Bottom plate 3mm, top",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "max_pervane_inc": {
-      "alan": "max_pervane_inc",
-      "deger": 17.0,
-      "kaynaklar": [
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "ntroller mounting holes: 30.5x30.5mm M3 Max prop: 17\" Bottom plate 3mm, top plate 1.5mm",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "malzeme": {
-      "alan": "malzeme",
-      "deger": "karbon_fiber",
-      "kaynaklar": [
-        "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "lot with room for sensors and payloads. Carbon plates and 20mm tubes, foldable arms, X",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "kol_boru_mm": {
-      "alan": "kol_boru_mm",
-      "deger": 20.0,
-      "kaynaklar": [
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "sensors and payloads. Carbon plates and 20mm tubes, foldable arms, X4 configuration. Motor",
-      "guven": "orta",
-      "catisma": []
-    },
-    "dingil_mm": {
-      "alan": "dingil_mm",
-      "deger": 680.0,
-      "kaynaklar": [
-        "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "t/readytosky-zd680 ZD680 17\" Frame with 680mm diagonal motor distance, built for 15-17\" propel",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "motor_onerisi": {
-      "alan": "motor_onerisi",
-      "deger": "3508",
-      "kaynaklar": [
-        "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear"
-      ],
-      "alinti": "Bottom plate thickness: 3mm Recommended motor (not included): 3508 Recommended propeller (not included): 1",
-      "guven": "orta",
-      "catisma": []
-    },
-    "hucre": {
-      "alan": "hucre",
-      "deger": [
-        4,
-        5,
-        6
-      ],
-      "kaynaklar": [
-        "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear"
-      ],
-      "alinti": "-6S or 40A 2-4S Battery (not included): 4-6S LiPo Flight control (not included): APM",
-      "guven": "orta",
-      "catisma": [
-        {
-          "deger": [
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "kaynak": "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-          "alinti": "15 inch CW/CCW ESC (not included): 30A 2-6S or 40A 2-4S Battery (not included): 4-6"
-        },
-        {
-          "deger": [
-            2,
-            3,
-            4
-          ],
-          "kaynak": "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-          "alinti": "CCW ESC (not included): 30A 2-6S or 40A 2-4S Battery (not included): 4-6S LiPo Fligh"
-        },
-        {
-          "deger": [
-            4
-          ],
-          "kaynak": "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-          "alinti": "W ESC (not included): 30A 2-6S or 40A 2-4S Battery (not included): 4-6S LiPo Flight contro"
-        },
-        {
-          "deger": [
-            6
-          ],
-          "kaynak": "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-          "alinti": "S or 40A 2-4S Battery (not included): 4-6S LiPo Flight control (not included): APM"
-        }
-      ]
-    },
-    "onerilen_pervane_inc": {
-      "alan": "onerilen_pervane_inc",
-      "deger": 15.0,
-      "kaynaklar": [
-        "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear",
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "80mm diagonal motor distance, built for 15-17\" propellers. Test platform for ArduPilot with room",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "katlanir": {
-      "alan": "katlanir",
-      "deger": true,
-      "kaynaklar": [
-        "https://www.rotorama.com/product/readytosky-zd680"
-      ],
-      "alinti": "payloads. Carbon plates and 20mm tubes, foldable arms, X4 configuration. Motor mount hol",
-      "guven": "orta",
-      "catisma": []
-    }
-  },
+  "olculer": {},
   "modeller": [
     {
       "kaynak": "elle_bakilacak",
@@ -254,10 +96,9 @@
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 17.0,
+    "max_pervane_inc": 15.0,
     "motor_vida_araligi_mm": [
       19.0,
-      22.0,
       25.0
     ],
     "mtow_kg": 3.43,
@@ -327,15 +168,18 @@
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear; https://www.rotorama.com/product/readytosky-zd680",
+    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
     "tahmini_alanlar": [
       "batarya_montaj",
       "bos_kutle_kg",
       "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
+      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
     ]
@@ -349,6 +193,13 @@
     "itki_orani": 0.438
   },
   "karar_noktalari": [
+    {
+      "kod": "sayfa_yok",
+      "ciddiyet": "soru",
+      "alan": null,
+      "mesaj": "hiçbir ürün sayfası okunamadı (4 URL denendi)",
+      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
+    },
     {
       "kod": "kutle_tahmini",
       "ciddiyet": "soru",

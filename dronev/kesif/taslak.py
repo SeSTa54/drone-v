@@ -5,6 +5,7 @@ kayıtlarına (DJI F450, Readytosky ZD680, PX4 x500) göre ayarlandı; docs/plan
 """
 
 import math
+import re
 
 from ..sabitler import duzen_hardpointleri
 from ..sema import Sase
@@ -19,6 +20,16 @@ def _d(o: dict[str, Birlesik], alan: str):
     return o[alan].deger if alan in o else None
 
 
+def addan_motor_sayisi(ad: str) -> int | None:
+    """Sayfa okunamadığında ürün adındaki düzen sözcüğü (Tarot 680PRO hexacopter, S900 = hexa, S1000 = octo)."""
+    a = ad.lower()
+    if re.search(r"hexa|\by6\b|\bs900\b|\bzd850\b|\bf550\b|\b6[\s-]*axis", a):
+        return 6
+    if re.search(r"octo|\bs1000\b|\bx8\b|\b8[\s-]*axis", a):
+        return 8
+    return None
+
+
 def kutle_tahmini_kg(dingil_m: float, motor_sayisi: int, malzeme: str | None) -> float:
     """Boş şase kütlesi ≈ k·D²·√(n/4). k=1.35 kg/m² (F450 0.282 kg@0.45 m → 1.39; ZD680 sınıfı ~0.6 kg@0.68 m)."""
     k = 1.35 if malzeme != "cam_elyaf" else 1.6
@@ -30,7 +41,7 @@ def taslak_uret(sase_id: str, ad: str, olculer: dict[str, Birlesik], kaynaklar: 
     """(sase_sozlugu, tahmini_alanlar, engeller). engel varsa taslak çekirdek şemasına uymaz."""
     engeller: list[str] = []
     tahmini: list[str] = []
-    n = _d(olculer, "motor_sayisi") or 4
+    n = _d(olculer, "motor_sayisi") or addan_motor_sayisi(ad) or 4
     duzen = {4: "quad_x", 6: "hexa_x", 8: "octo_x"}.get(n)  # K32: X düzeni varsayılan (piyasadaki çoğunluk)
     if duzen is None:
         engeller.append(f"{n} motorlu şase: desteklenen düzenler 4/6/8 motor (quad/hexa/octo)")

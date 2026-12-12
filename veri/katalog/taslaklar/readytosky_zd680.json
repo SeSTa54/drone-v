@@ -20,10 +20,9 @@
   ],
   "mesh_yolu": null,
   "mesh": null,
-  "max_pervane_inc": 17.0,
+  "max_pervane_inc": 15.0,
   "motor_vida_araligi_mm": [
     19.0,
-    22.0,
     25.0
   ],
   "mtow_kg": 3.43,
@@ -93,15 +92,18 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear; https://www.rotorama.com/product/readytosky-zd680",
+  "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
   "tahmini_alanlar": [
     "batarya_montaj",
     "bos_kutle_kg",
     "carpisma_kutusu_m",
     "govde_kutu_m",
     "govde_yaricap_m",
+    "hardpointler",
     "hardpointler.z",
     "kol_kutle_orani",
+    "max_pervane_inc",
+    "motor_vida_araligi_mm",
     "mtow_kg",
     "otopilot_montaj"
   ]

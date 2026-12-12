@@ -73,7 +73,8 @@ def test_tekrarlanan_id(tmp_path):
 
 
 def test_uyumlu_itki_filtresi(katalog):
-    assert [i.id for i in katalog.uyumlu_itki_ciftleri(katalog.sase("dji_f450"))] == ["e2212_920kv_1045_3s"]
+    ids = [i.id for i in katalog.uyumlu_itki_ciftleri(katalog.sase("dji_f450"))]
+    assert "e2212_920kv_1045_3s" in ids and "tmotor_mn3508_380kv_15x5_4s" not in ids  # 15" > 10" sınırı
 
 
 @pytest.mark.parametrize("ad", sorted(SEMALAR))

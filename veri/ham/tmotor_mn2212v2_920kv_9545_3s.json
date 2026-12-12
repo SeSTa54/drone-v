@@ -1,0 +1,43 @@
+{
+  "id": "tmotor_mn2212v2_920kv_9545_3s",
+  "motor_id": "tmotor_mn2212v2_kv920",
+  "pervane_inc": 9.5,
+  "pervane_adim_inc": 4.5,
+  "hucre": "3S",
+  "motor_kutle_kg": 0.065,
+  "pervane_kutle_kg": 0.01,
+  "esc_kutle_kg": 0.02,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://store.tmotor.com/goods-388-MN2212-V20.html (MN2212 V2.0 KV920 + 9545B, 11.1 V; motor 65 g kablolu). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 50,
+      "rpm": 4400,
+      "itki_g": 176
+    },
+    {
+      "gaz": 65,
+      "rpm": 5500,
+      "itki_g": 289
+    },
+    {
+      "gaz": 75,
+      "rpm": 6400,
+      "itki_g": 385
+    },
+    {
+      "gaz": 85,
+      "rpm": 7000,
+      "itki_g": 475
+    },
+    {
+      "gaz": 100,
+      "rpm": 7800,
+      "itki_g": 617
+    }
+  ]
+}

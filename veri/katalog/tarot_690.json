@@ -1,10 +1,10 @@
 {
   "sema_surumu": "1.0",
-  "hedef": "Tarot 690",
+  "hedef": "Tarot 690 hexacopter",
   "sase_id": "tarot_690",
   "ad": "Tarot 690 hexacopter",
   "tarih": "2026-12-12",
-  "durum": "engellendi",
+  "durum": "insan_incelemesi",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -16,64 +16,11 @@
   "sayfalar": [
     {
       "url": "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame",
-      "durum": "metin_verildi",
-      "bulgu_sayisi": 7
+      "durum": "erisilemedi",
+      "hata": "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
     }
   ],
-  "olculer": {
-    "motor_vida_mm": {
-      "alan": "motor_vida_mm",
-      "deger": [
-        16.0
-      ],
-      "kaynaklar": [
-        "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame"
-      ],
-      "alinti": "entire chassis weighs 600 grams. Uses a 16mm multi-axis motor mount.",
-      "guven": "orta",
-      "catisma": []
-    },
-    "motor_sayisi": {
-      "alan": "motor_sayisi",
-      "deger": 6,
-      "kaynaklar": [
-        "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame"
-      ],
-      "alinti": "tarot 690 hexacopter",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "bos_kutle_g": {
-      "alan": "bos_kutle_g",
-      "deger": 600.0,
-      "kaynaklar": [
-        "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame"
-      ],
-      "alinti": "arbon Fiber Hexacopter Frame The entire chassis weighs 600 grams. Uses a 16mm multi-axis motor mount.",
-      "guven": "yuksek",
-      "catisma": []
-    },
-    "katlanir": {
-      "alan": "katlanir",
-      "deger": true,
-      "kaynaklar": [
-        "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame"
-      ],
-      "alinti": "://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame Tarot 690",
-      "guven": "orta",
-      "catisma": []
-    },
-    "malzeme": {
-      "alan": "malzeme",
-      "deger": "karbon_fiber",
-      "kaynaklar": [
-        "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame"
-      ],
-      "alinti": "obotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame Tarot 690 Foldin",
-      "guven": "orta",
-      "catisma": []
-    }
-  },
+  "olculer": {},
   "modeller": [
     {
       "kaynak": "elle_bakilacak",
@@ -119,7 +66,7 @@
     "ad": "Tarot 690 hexacopter",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.6,
+    "bos_kutle_kg": 0.643,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.172,
@@ -134,11 +81,12 @@
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 11.0,
+    "max_pervane_inc": 15.5,
     "motor_vida_araligi_mm": [
-      16.0
+      19.0,
+      25.0
     ],
-    "mtow_kg": 3.3,
+    "mtow_kg": 3.54,
     "hardpointler": [
       {
         "motor_no": 1,
@@ -205,9 +153,10 @@
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame",
+    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
     "tahmini_alanlar": [
       "batarya_montaj",
+      "bos_kutle_kg",
       "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
@@ -215,19 +164,33 @@
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
+      "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
     ]
   },
-  "sase_dosyasi": null,
-  "fizik_denemesi": null,
+  "sase_dosyasi": "veri/saseler/tarot_690.json",
+  "fizik_denemesi": {
+    "durum": "gecti",
+    "itki": "tmotor_mn3508_380kv_15x5_4s",
+    "batarya": "lipo_4s_5000",
+    "toplam_kutle_kg": 2.015,
+    "itki_orani": 0.442
+  },
   "karar_noktalari": [
     {
-      "kod": "motor_duzeni",
-      "ciddiyet": "engel",
+      "kod": "sayfa_yok",
+      "ciddiyet": "soru",
       "alan": null,
-      "mesaj": "6 motorlu şase: çekirdek yalnız quad_x destekliyor (hexa/octo düzeni için şema + fizik + SDF şablonu genişletilmeli, plan: docs/plan/katalog.md §9)",
-      "varsayilan": "kataloğa yazılmadı; rapor insan incelemesinde"
+      "mesaj": "hiçbir ürün sayfası okunamadı (1 URL denendi)",
+      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
+    },
+    {
+      "kod": "kutle_tahmini",
+      "ciddiyet": "soru",
+      "alan": "bos_kutle_kg",
+      "mesaj": "boş şase kütlesi bulunamadı, 0.643 kg tahmin edildi",
+      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
     }
   ],
   "hatalar": [

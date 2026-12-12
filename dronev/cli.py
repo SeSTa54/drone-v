@@ -164,6 +164,14 @@ def _kesif_tablo(a):
     print(tablo_yaz(a.veri, a.hedef_dosya))
 
 
+def _katsayi(a):
+    from .katsayi import uydur_ve_yaz
+
+    for yol in a.ham:
+        hedef, rapor = uydur_ve_yaz(yol, a.veri / "itki")
+        print(f"{hedef}: kf R²={rapor['kf_r2']:.3f}, km {rapor['km_yontemi']}, {rapor['nokta']} nokta")
+
+
 def _mesh(a):
     from .mesh import mesh_dosyasi, mesh_isle
 
@@ -256,6 +264,10 @@ def main(argv=None) -> int:
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--hedef-dosya", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "sase-katalogu.md")
     s.set_defaults(f=_kesif_tablo)
+    s = alt.add_parser("katsayi", help="üretici itki tablosundan (veri/ham/*.json) kf/km/ω_max kaydı üret")
+    s.add_argument("ham", type=Path, nargs="+")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.set_defaults(f=_katsayi)
     s = alt.add_parser("mesh", help="şasenin 3D modelini işle, rapor ve atalet önerisi ver")
     s.add_argument("sase_id")
     s.add_argument("--veri", type=Path, default=yollar.VERI)

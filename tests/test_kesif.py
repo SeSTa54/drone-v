@@ -138,6 +138,7 @@ def test_kesfet_yeni_sase_kataloga_girer(veri):
 def test_kesfet_hexa_kabul_edilir(veri):
     """K32: 6 motorlu şase hexa_x düzeniyle kataloğa girer (ArduPilot motor sırası)."""
     url, t, _ = _metin("f550_getfpv.txt")
+    (veri / "saseler" / "dji_f550.json").unlink(missing_ok=True)
     r = kesfet("DJI F550", veri=veri, metinler=[(url, t)], getirici=SahteGetirici({}), model_kaynaklari=set())
     assert r.durum == "hazir"
     assert not any(k.kod == "motor_duzeni" for k in r.karar_noktalari)
@@ -178,6 +179,8 @@ def test_toplu_kesfet_kuyrukla_devam_eder(veri, monkeypatch):
     (veri / "katalog" / "kaynaklar.json").write_text(json.dumps(kayit))
     (veri / "katalog" / "tohumlar.json").write_text(json.dumps({"saseler": []}))
     (veri / "saseler" / "holybro_s500_v2.json").unlink(missing_ok=True)
+    (veri / "saseler" / "tarot_680pro.json").unlink(missing_ok=True)
+    (veri / "kuyruk.json").unlink(missing_ok=True)
     urunler = {"products": [
         {"title": "Holybro S500 V2 Frame Kit", "handle": "s500", "vendor": "Holybro", "product_type": "Frame",
          "body_html": "<p>Wheelbase: 480mm</p><p>Frame weight: 560g</p><p>Motor mount holes 16/19mm</p>"},
