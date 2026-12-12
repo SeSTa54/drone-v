@@ -4,14 +4,14 @@
   "ad": "DJI Spreading Wings S900",
   "kategori": "multirotor",
   "frame_duzeni": "hexa_x",
-  "bos_kutle_kg": 1.2,
-  "kol_kutle_orani": 0.6,
+  "bos_kutle_kg": 2.274,
+  "kol_kutle_orani": 0.383,
   "govde_kutu_m": [
     0.225,
     0.225,
     0.08
   ],
-  "govde_yaricap_m": 0.095,
+  "govde_yaricap_m": 0.136,
   "atalet_3x3": null,
   "carpisma_kutusu_m": [
     0.74,
@@ -110,15 +110,11 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html; https://www.colorado.edu/iriss/s900",
+  "kaynak": "DJI S900 kılavuzu/spesifikasyonu: https://www.colorado.edu/iriss/s900, https://manualmachine.com/dji/s900/1380066-user-manual (dingil 900 mm, kol 358 mm, merkez gövde Ø272 mm, toplam 3.3 kg, kalkış 4.7-8.2 kg, kol 316 g motor+ESC+pervane dahil, motor 158 g, pervane 13 g). bos_kutle = 3.3 - 6x(0.158+0.013) kg (ESC ve iniş takımı dahil); hardpoint dingilden türetildi, CAD yok. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_s900.json, docs/arastirma/govde/dji_s900.md",
   "tahmini_alanlar": [
     "batarya_montaj",
-    "frame_duzeni",
     "govde_kutu_m",
-    "govde_yaricap_m",
     "hardpointler.z",
-    "kol_kutle_orani",
-    "max_pervane_inc",
     "motor_vida_araligi_mm",
     "otopilot_montaj"
   ]

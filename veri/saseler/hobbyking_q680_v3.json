@@ -93,7 +93,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
+  "kaynak": "dronev kesfet: https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html | CAD araştırması 2026-12-12: veri/katalog/cad/hobbyking_q680_v3.json, docs/arastirma/govde/hobbyking_q680_v3.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
   "tahmini_alanlar": [
     "batarya_montaj",
     "govde_kutu_m",

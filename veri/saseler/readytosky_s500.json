@@ -20,7 +20,7 @@
   ],
   "mesh_yolu": null,
   "mesh": null,
-  "max_pervane_inc": 11.0,
+  "max_pervane_inc": 12.0,
   "motor_vida_araligi_mm": [
     16.0,
     19.0
@@ -92,7 +92,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+  "kaynak": "dronev kesfet: https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear | CAD araştırması 2026-12-12: veri/katalog/cad/readytosky_s500.json, docs/arastirma/govde/readytosky_s500.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
   "tahmini_alanlar": [
     "batarya_montaj",
     "carpisma_kutusu_m",
@@ -100,7 +100,6 @@
     "govde_yaricap_m",
     "hardpointler.z",
     "kol_kutle_orani",
-    "max_pervane_inc",
     "motor_vida_araligi_mm",
     "mtow_kg",
     "otopilot_montaj"

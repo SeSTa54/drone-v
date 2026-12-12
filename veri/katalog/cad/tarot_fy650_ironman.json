@@ -1,0 +1,135 @@
+{
+  "sase_id": "tarot_fy650_ironman",
+  "cad_kaynaklari": [
+    {
+      "url": "https://raw.githubusercontent.com/zahirmahammad/rotorSv1/main/CrazyS/rotors_description/meshes/tarot650.stl",
+      "bicim": "STL ikili (başlık 'STLB ATF 12.9.0.99' = Autodesk dışa aktarımı, mm, 482 640 üçgen, 95 parça)",
+      "tam_govde": true,
+      "lisans_ham": "Depo alt klasörü CrazyS/LICENSE: Apache License 2.0 (ETH Zurich telif başlıkları xacro'larda); mesh dosyasının kendi yazarı/lisansı yazmıyor",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Adı yalnız 'tarot650'. Ölçüm: motorlar (±212.0, ±219.75) mm → köşegen 610.7 mm; plakalar 143x162 mm, aralık 212.0/235.6 mm; motor üstü plaka ortasından +38 mm. 650 Sport'un 190x200 plakasına uymuyor; Iron Man'in 650 mm dingiline de uymuyor (%6). Autodesk başlığı ve GrabCAD 'Tarot Ironman 650' (Inventor) modeliyle olası ortak köken → lisans zinciri belirsiz, kimlik teyitsiz."
+    },
+    {
+      "url": "https://grabcad.com/library/tarot-ironman-650-2",
+      "bicim": "STEP/IGES, Autodesk Inventor, AutoCAD",
+      "tam_govde": true,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403); bilgi stlfinder sayfasından: https://www.stlfinder.com/model/tarot-ironman-650/5278670",
+      "not": "Yazar Galih Sukma Adjie, açıklama 'measured size'. sercan'ın makinesinden indirilip ölçülmeli."
+    },
+    {
+      "url": "https://www.printables.com/model/1208928-tarot-iron-man-650-drone-mounts",
+      "bicim": "STL (parça: montajlar)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.stlfinder.com/model/tarot-iron-man-650-canopy/6313908",
+      "bicim": "STL (parça: kanopi, Thingiverse)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız toplayıcı sayfası",
+      "not": "Üst plaka dış ölçüsü için kullanılabilir."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/irreligious86/Tarot-IronMan-650/main/README.md",
+      "bicim": "depo (içerik listelenemedi)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "README okundu (boş); dosya listesi 403",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 650,
+      "birim": "mm",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "yontem": "sayfa metni: 'Size motor to motor: 650mm'"
+    },
+    "motor_xy_m": {
+      "deger": 0.2298,
+      "birim": "m",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "yontem": "dingilden türetildi: 0.325 m yarıçap, quad_x 45°"
+    },
+    "dingil_cad_mm": {
+      "deger": 610.7,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/zahirmahammad/rotorSv1/main/CrazyS/rotors_description/meshes/tarot650.stl",
+      "yontem": "CAD'den ölçüldü ama model kimliği teyitsiz → ÇATIŞMA, kayda işlenmedi"
+    },
+    "yerden_alt_cubuklar_mm": {
+      "deger": 180,
+      "birim": "mm",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "yontem": "sayfa metni: 'Height from ground to lower rods: 180mm'"
+    },
+    "yerden_ust_mm": {
+      "deger": 220,
+      "birim": "mm",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "yontem": "sayfa metni: 'Height from ground to top: 220mm'"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.476,
+      "birim": "kg",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "yontem": "sayfa metni: 'Weight: 476g' (robotshop 'only 476 grams')"
+    },
+    "max_pervane_inc": {
+      "deger": 11,
+      "birim": "inc",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "yontem": "sayfa metni: 'Propeller size: 10~11 inch'"
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": "kg",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": "mm",
+      "kaynak_url": null,
+      "yontem": "bulunamadı (robotshop forumu: sayı yok)"
+    },
+    "motor_ust_z_m": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı (yalnız kimliği teyitsiz CAD: +0.038)"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    }
+  },
+  "cad_yok": true,
+  "aranan_yerler": [
+    "Gazebo Fuel API https://fuel.gazebosim.org/1.0/models?q=<ad> (tarot, hexsoon, 650, 680, 690, edu, hexa): 0 eşleşme; PX4 hesabındaki 24 modelde Tarot/Hexsoon yok",
+    "GitHub kod araması 'tarot extension:sdf|dae|urdf', 'hexsoon extension:sdf', 'tarot650 extension:xacro'",
+    "GitHub depo araması (tarot 650/680/690, xs690, fy690, hexsoon, edu450/edu650, td650)",
+    "ArduPilot/SITL_Models ve PX4 depolarında 'tarot'/'hexsoon' kod araması: 0",
+    "stlfinder.com toplayıcı (tarot-650, tarot-680-pro, tarot+hexacopter)",
+    "AircraftVerse (Zenodo, CC BY 4.0): tasarım-arama üretimi, ticari şase karşılığı yok, uygulanamaz"
+  ],
+  "tarih": "2026-12-12"
+}

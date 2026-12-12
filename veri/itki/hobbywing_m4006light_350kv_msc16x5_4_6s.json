@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "hobbywing_m4006light_350kv_msc16x5_4_6s",
+  "motor_id": "hobbywing_m4006light_kv350",
+  "pervane_inc": 16.0,
+  "pervane_adim_inc": 5.4,
+  "hucre": "6S",
+  "kf": 6.224e-05,
+  "km": 1.215e-06,
+  "omega_max_rad_s": 588.32,
+  "motor_kutle_kg": 0.0661,
+  "pervane_kutle_kg": 0.0337,
+  "esc_kutle_kg": 0.018,
+  "motor_vida_araligi_mm": 25.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20260728/e4bc1b0028bd79a050ff9ed375bcc8b3.pdf (Hobbywing M4006 Light 350KV + MSC 16x5.4, 23 V 6S; motor 66.1 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/m4006light.txt). Erişim 2026-12-12. | dronev katsayi: 22 nokta, kf R²=0.999, km tork tablosu, R²=0.999, ω_max = tablodaki en yüksek rpm (5618). Tahmini: esc_kutle_kg, pervane_kutle_kg, zaman_sabitleri"
+}

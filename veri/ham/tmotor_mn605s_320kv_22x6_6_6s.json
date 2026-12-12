@@ -1,0 +1,179 @@
+{
+  "id": "tmotor_mn605s_320kv_22x6_6_6s",
+  "motor_id": "tmotor_mn605s_kv320",
+  "pervane_inc": 22.0,
+  "pervane_adim_inc": 6.6,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.35,
+  "pervane_kutle_kg": 0.068,
+  "esc_kutle_kg": 0.052,
+  "motor_vida_araligi_mm": 35.0,
+  "tahmini_alanlar": [
+    "motor_vida_araligi_mm",
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://store.tmotor.com/product/mn605-s-kv170-motor-navigator-type.html (MN605-S KV170 UAV Motor SET for Aerial Photograph Drones: MN605S KV320 + T-MOTOR P22*6.6, 23.56 V; motor 350 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn605-s-kv170-motor-navigator-type.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 2832,
+      "itki_g": 1502.0,
+      "voltaj_v": 23.84,
+      "akim_a": 6.7,
+      "tork_nm": 0.34
+    },
+    {
+      "gaz": 42,
+      "rpm": 2988,
+      "itki_g": 1696.0,
+      "voltaj_v": 23.83,
+      "akim_a": 7.7,
+      "tork_nm": 0.37
+    },
+    {
+      "gaz": 44,
+      "rpm": 3084,
+      "itki_g": 1772.0,
+      "voltaj_v": 23.8,
+      "akim_a": 8.3,
+      "tork_nm": 0.4
+    },
+    {
+      "gaz": 46,
+      "rpm": 3197,
+      "itki_g": 1913.0,
+      "voltaj_v": 23.77,
+      "akim_a": 9.0,
+      "tork_nm": 0.44
+    },
+    {
+      "gaz": 48,
+      "rpm": 3311,
+      "itki_g": 2092.0,
+      "voltaj_v": 23.75,
+      "akim_a": 10.0,
+      "tork_nm": 0.47
+    },
+    {
+      "gaz": 50,
+      "rpm": 3462,
+      "itki_g": 2294.0,
+      "voltaj_v": 23.71,
+      "akim_a": 11.4,
+      "tork_nm": 0.51
+    },
+    {
+      "gaz": 52,
+      "rpm": 3586,
+      "itki_g": 2483.0,
+      "voltaj_v": 23.68,
+      "akim_a": 12.5,
+      "tork_nm": 0.55
+    },
+    {
+      "gaz": 54,
+      "rpm": 3704,
+      "itki_g": 2658.0,
+      "voltaj_v": 23.64,
+      "akim_a": 14.0,
+      "tork_nm": 0.59
+    },
+    {
+      "gaz": 56,
+      "rpm": 3801,
+      "itki_g": 2797.0,
+      "voltaj_v": 23.6,
+      "akim_a": 14.7,
+      "tork_nm": 0.62
+    },
+    {
+      "gaz": 58,
+      "rpm": 3926,
+      "itki_g": 2989.0,
+      "voltaj_v": 23.56,
+      "akim_a": 16.3,
+      "tork_nm": 0.67
+    },
+    {
+      "gaz": 60,
+      "rpm": 4031,
+      "itki_g": 3140.0,
+      "voltaj_v": 23.52,
+      "akim_a": 17.4,
+      "tork_nm": 0.72
+    },
+    {
+      "gaz": 62,
+      "rpm": 4137,
+      "itki_g": 3277.0,
+      "voltaj_v": 23.48,
+      "akim_a": 18.7,
+      "tork_nm": 0.77
+    },
+    {
+      "gaz": 64,
+      "rpm": 4265,
+      "itki_g": 3509.0,
+      "voltaj_v": 23.44,
+      "akim_a": 20.2,
+      "tork_nm": 0.81
+    },
+    {
+      "gaz": 66,
+      "rpm": 4346,
+      "itki_g": 3620.0,
+      "voltaj_v": 23.4,
+      "akim_a": 21.7,
+      "tork_nm": 0.85
+    },
+    {
+      "gaz": 68,
+      "rpm": 4465,
+      "itki_g": 3875.0,
+      "voltaj_v": 23.35,
+      "akim_a": 23.3,
+      "tork_nm": 0.91
+    },
+    {
+      "gaz": 70,
+      "rpm": 4584,
+      "itki_g": 4054.0,
+      "voltaj_v": 23.3,
+      "akim_a": 25.2,
+      "tork_nm": 0.95
+    },
+    {
+      "gaz": 75,
+      "rpm": 4859,
+      "itki_g": 4584.0,
+      "voltaj_v": 23.17,
+      "akim_a": 30.0,
+      "tork_nm": 1.06
+    },
+    {
+      "gaz": 80,
+      "rpm": 5105,
+      "itki_g": 5038.0,
+      "voltaj_v": 23.05,
+      "akim_a": 35.1,
+      "tork_nm": 1.17
+    },
+    {
+      "gaz": 90,
+      "rpm": 5591,
+      "itki_g": 6108.0,
+      "voltaj_v": 22.75,
+      "akim_a": 45.3,
+      "tork_nm": 1.42
+    },
+    {
+      "gaz": 100,
+      "rpm": 6008,
+      "itki_g": 7178.0,
+      "voltaj_v": 22.46,
+      "akim_a": 58.6,
+      "tork_nm": 1.67
+    }
+  ]
+}

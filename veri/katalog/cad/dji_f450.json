@@ -1,0 +1,287 @@
+{
+  "sase_id": "dji_f450",
+  "cad_kaynaklari": [
+    {
+      "url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "bicim": "DAE (MeshLab/VCGLib; başlıkta Y_UP ama geometri Z-yukarı; m; 173 651 üçgen; motorlar dahil, pervanesiz)",
+      "tam_govde": true,
+      "lisans_ham": "MIT License, Copyright (c) 2016 Jnaneshwar Das (depo LICENSE; mesh için ayrı not yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp), sha256 53476ff41dff2743f28f02a36225e4de29a14509047e274a7f1a9dff97b4d1c2",
+      "not": "Motor merkezleri (±159.7, ±159.7) mm (bbox x merkezi -4.1 mm düzeltildi); pad üstü 75.4 mm, plakalar 36.9–38.5 ve 74.4–75.9 mm, motor üstü 103.5 mm. Köken notu: MeshLab ile işlenmiş, ilk kaynağı belirtilmemiş (PX4 sitl_gazebo çatalı)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/f450-1.sdf",
+      "bicim": "SDF (Gazebo Classic)",
+      "tam_govde": false,
+      "lisans_ham": "MIT (depo)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Pervaneler iris_prop mesh'i; rotor pozları ölçüde kullanılmadı."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f450/dji_f450_central_top.dae",
+      "bicim": "DAE (FBX, mm birimi; üst plaka 116x116 mm)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Kol bağlantı delikleri köşegende 39.25 ve 59.07 mm; kol mesh'indeki kök delikleri -25.3 ve -6.1 mm → kol ofseti 64.9 mm (şablon 65 mm)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f450/dji_f450_central_bottom.dae",
+      "bicim": "DAE (FBX, mm; alt plaka/PDB 182x118 mm)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+      "bicim": "DAE (FBX, mm; dji_f450_arm.dae bu dosyaya sembolik bağ)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Motor deliği deseni 15.8x16.2 mm kare, merkezi kol kökünden 163.8 mm → F450 dingili 457.4 mm."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pavanandrea/QuadcopterFlightSimulator/main/cad/f450_quadcopter_lowpoly.stl",
+      "bicim": "STL/OBJ/STEP/F3D (düşük poligon, 2368 üçgen, mm)",
+      "tam_govde": true,
+      "lisans_ham": "MIT License, Copyright (c) 2025 Andrea Pavan",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Stilize; motorlar + yönünde (eksenler üzerinde, r≈225 mm), pervaneler/iniş takımı dahil (489x489x174 mm). X kaydına 45° dönüş gerekir, hat yalnız 90° adım destekliyor → seçilmedi."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MikeS96/autonomous_landing_uav/master/mavros_off_board/sdf/quad_f450_camera.sdf",
+      "bicim": "SDF",
+      "tam_govde": false,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız GitHub kod araması",
+      "not": ""
+    },
+    {
+      "url": "https://github.com/PranavSharmaOleti/F450",
+      "bicim": "F3D (Fusion 360) + FEA raporu",
+      "tam_govde": true,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "dosya listesi okundu (F450 Frame_GIT.f3d); F3D açılamadı",
+      "not": "trimesh/cascadio F3D okumaz; sercan Fusion'dan STEP alabilir."
+    },
+    {
+      "url": "https://github.com/keithalexanderjr/keith_alexander_f450_quadcopter",
+      "bicim": "CAD (biçim görülmedi)",
+      "tam_govde": null,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız depo araması",
+      "not": ""
+    },
+    {
+      "url": "https://github.com/Rocker21/F450-Quadcopter-CAD",
+      "bicim": "CAD (özel tasarım)",
+      "tam_govde": null,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız depo araması",
+      "not": "Özgün DJI değil, \"custom F450\"."
+    },
+    {
+      "url": "https://github.com/dbaldwin/garagepilots",
+      "bicim": "STL (parça: dji_f450_long/short_extensions)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız kod araması",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/model/96984-dji-f450-bottom-plate-naze32-mount-30x30",
+      "bicim": "STL (parça: alt plaka)",
+      "tam_govde": false,
+      "lisans_ham": "belirli lisans yok, \"ticari değil\" (veri-setleri.md)",
+      "karar": "uygun_degil",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/model/96983-dji-f450-hobbyking-q450-top-dome-hood",
+      "bicim": "STL (parça: kubbe)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.manualsdir.com/manuals/585910/dji-f450-v20-f450-v21.html?page=7",
+      "bicim": "Kılavuz (metin; ölçülü çizim yok)",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli kılavuz",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız sayfa okundu (WebFetch)",
+      "not": "Dingil 450 mm, 282 g, kalkış 800–1600 g, pervane 10x3.8 (3S) / 8x4.5 (4S); kutu içeriği: M3x8 x16 (motor), M2.5x6 x24."
+    },
+    {
+      "url": "https://www.dji.com/downloads/products/flame-wheel-arf",
+      "bicim": "Kılavuz PDF",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (dl.djicdn.com engelli)",
+      "not": ""
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "cad_olcum",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 451.7,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "yontem": "CAD'den ölçüldü: 4 motorun üst bölge sınır kutusu merkezleri ±159.7 mm"
+    },
+    "dingil_mm_capraz_mrs": {
+      "deger": 457.4,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+      "yontem": "CAD'den ölçüldü: plaka–kol delik eşleşmesi 64.9 mm + kol motor deseni 163.8 mm (çapraz kontrol, kullanılmadı)"
+    },
+    "dingil_mm_uretici": {
+      "deger": 450,
+      "birim": "mm",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585910/dji-f450-v20-f450-v21.html?page=7",
+      "yontem": "sayfa metni: \"Diagonal Wheelbase 450 mm\""
+    },
+    "motor_xy_m": {
+      "deger": 0.1597,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "yontem": "CAD'den ölçüldü (yarıçap 0.2258 m)"
+    },
+    "motor_montaj_z_m": {
+      "deger": 0.019,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "yontem": "CAD'den ölçüldü: pad üstü 75.4 mm, plaka yığını 36.9–75.9 mm, orta düzlem 56.4 mm (MRS montajı: +19.7 mm)"
+    },
+    "motor_ust_z_m": {
+      "deger": 0.0471,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "yontem": "CAD'den ölçüldü: mesh'teki motor üstü 103.5 mm (motor modeline bağlı; bilgi için)"
+    },
+    "motor_yonleri": {
+      "deger": "M1 ön-sağ CCW, M2 arka-sol CCW, M3 ön-sol CW, M4 arka-sağ CW",
+      "birim": "-",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/sdf/drones/f450.sdf.jinja",
+      "yontem": "ArduPilot quad_x (dronev/sabitler.py); MRS şablonu aynı"
+    },
+    "otopilot_montaj_z_m": {
+      "deger": 0.0195,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "yontem": "CAD'den ölçüldü: üst plaka üst yüzeyi (FC merkezi değil → tahmini kalır)"
+    },
+    "batarya_montaj_z_m": {
+      "deger": -0.0195,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "yontem": "CAD'den ölçüldü: alt plaka alt yüzeyi (pil yeri kullanıcıya bağlı → tahmini kalır)"
+    },
+    "govde_plaka_mm": {
+      "deger": "üst 116x116; alt 182x118 (PDB); yığın 39",
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f450/",
+      "yontem": "CAD'den ölçüldü (plaka MRS, yığın Open-UAV)"
+    },
+    "max_pervane_inc": {
+      "deger": 10,
+      "birim": "inç",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585910/dji-f450-v20-f450-v21.html?page=7",
+      "yontem": "sayfa metni: \"10 × 3.8in (@3S); 8 × 4.5in (@4S)\" (önerilen en büyük)"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": "bulunamadı",
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+      "yontem": "resmî değer bulunamadı; MRS kol mesh'inde 16 mm kare (köşegen 22.6) desen; kayıtta [16,19] tahmini kaldı"
+    },
+    "mtow_kg": {
+      "deger": 1.6,
+      "birim": "kg",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585910/dji-f450-v20-f450-v21.html?page=7",
+      "yontem": "sayfa metni: \"Takeoff Weight: 800g ~ 1600g\""
+    },
+    "bos_kutle_kg": {
+      "deger": 0.282,
+      "birim": "kg",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585910/dji-f450-v20-f450-v21.html?page=7",
+      "yontem": "sayfa metni: \"Frame Weight: 282 g\""
+    },
+    "mesh_hatti_denemesi": {
+      "deger": {
+        "hardpoint_sapma_m": 0.0022,
+        "ucgen": "175117 -> 12976",
+        "yaw_derece": 180,
+        "boyut_m": [
+          0.36,
+          0.36,
+          0.15
+        ],
+        "onerilen_mesh": {
+          "yol_veya_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+          "sha256": "53476ff41dff2743f28f02a36225e4de29a14509047e274a7f1a9dff97b4d1c2",
+          "birim": "m",
+          "yukari_eksen": "+z",
+          "ileri_eksen": "otomatik",
+          "olcek_carpani": 1.0,
+          "ofset_m": [
+            0.0,
+            0.0,
+            0.0352
+          ],
+          "max_ucgen": 10000,
+          "lisans": "MIT",
+          "kaynak": "https://github.com/Open-UAV/sitl_gazebo/tree/master/models/f450-1"
+        }
+      },
+      "birim": "-",
+      "kaynak_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+      "yontem": "dronev.mesh.mesh_isle yerelde çalıştırıldı. ofset_m z=0.0352: hat montaj yüzeyini mesh'teki motor üstüne (2 cm yarıçap) oturtuyor; ofsetsiz sapma 3.4 mm ama gövde 2.8 cm aşağıda kalıyor."
+    }
+  },
+  "cad_yok": false,
+  "tarih": "2026-12-12"
+}

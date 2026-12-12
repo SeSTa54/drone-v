@@ -17,6 +17,14 @@ from .sema import ItkiCifti
 R2_ESIGI = 0.98
 KAPSAM_MIN = 1.4  # K34: üretici tabloları %50 gazdan başlar (T-Motor MN4014: 1.49×)
 VARSAYILAN_CP_CT = 0.40  # K16: tork ölçümü yoksa km = kf·(C_P/C_T)·D/(2π)
+
+
+def cp_ct_varsayilan(pervane_inc: float) -> float:
+    """K35: statik C_P/C_T, UIUC ölçümleri + APC verisinden çapa göre (docs/arastirma/itki/uiuc.md, apc.md).
+    ≤11": 0.40 (UIUC 0.36–0.42), 12–16": 0.31 (UIUC 0.30–0.32, APC 0.29–0.34), ≥17": 0.30 (0.29–0.33)."""
+    if pervane_inc <= 11.5:
+        return VARSAYILAN_CP_CT
+    return 0.31 if pervane_inc < 16.5 else 0.30
 RPM_RAD = 2 * math.pi / 60
 
 
@@ -50,8 +58,9 @@ def uydur(ham: dict) -> tuple[dict, dict]:
         km, r2_km = _orijinden_uydur(w[sec] ** 2, np.array([torklar[i] for i in sec], float))
         km_yontemi = f"tork tablosu, R²={r2_km:.3f}"
     else:
-        km = kf * ham.get("cp_ct", VARSAYILAN_CP_CT) * D / (2 * math.pi)
-        km_yontemi = f"oran (C_P/C_T={ham.get('cp_ct', VARSAYILAN_CP_CT)}, K16)"
+        cp_ct = ham.get("cp_ct", cp_ct_varsayilan(ham["pervane_inc"]))
+        km = kf * cp_ct * D / (2 * math.pi)
+        km_yontemi = f"oran (C_P/C_T={cp_ct}, K16/K35)"
         tahmini.append("km")
     kayit = {
         "sema_surumu": "1.0", "id": ham["id"], "motor_id": ham["motor_id"], "pervane_inc": ham["pervane_inc"],

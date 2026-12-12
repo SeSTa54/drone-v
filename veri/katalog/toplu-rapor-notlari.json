@@ -1,11 +1,11 @@
 {
   "dji_s900": [
-    "kayıttaki 1.2 kg yalnız merkez gövde; kollar (316 g/adet) motor+ESC+pervane içeriyor, gerçek boş şase kütlesi sayfada yok",
-    "DJI'nin kendi itki sistemi (4114 400KV, 15x5.2, 6S) katalogda yok; MN3508 4S ile yaklaşıldı"
+    "boş şase kütlesi DJI sayılarından türetildi: 3.3 kg toplam − 6×(158+13 g) motor+pervane (docs/arastirma/govde/dji_s900.md)",
+    "DJI'nin kendi itki sistemi (4114 400KV, 15x5.2, 6S) katalogda yok; en yakın datasheet'li ikili seçildi"
   ],
   "dji_s1000": [
-    "kayıttaki 1.33 kg yalnız merkez gövde; kollar (325 g/adet) motor+ESC+pervane içeriyor",
-    "DJI'nin kendi itki sistemi (4114 400KV, 15x5.2, 6S) katalogda yok; MN3508 4S ile yaklaşıldı"
+    "boş şase kütlesi DJI sayılarından türetildi: 4.2 kg toplam − 8×(motor+pervane) (docs/arastirma/govde/dji_s1000.md)",
+    "DJI'nin kendi itki sistemi (4114 400KV, 15x5.2, 6S) katalogda yok; en yakın datasheet'li ikili seçildi"
   ],
   "hexsoon_edu450": [
     "870 g 'bataryasız, motor/ESC/pervane takılı' kütle; fizik motorları ayrıca eklediği için toplam fazla sayılıyor"
@@ -22,7 +22,8 @@
     "tohum adı 'cam elyaf' diyor ama bulunan sayfa PCB + karbon iniş takımlı sürüm"
   ],
   "tarot_680pro": [
-    "boş kütle 0.81 kg (Net Weight) seçildi; HobbyKing 780 g diyor"
+    "boş kütle 0.81 kg (Net Weight) seçildi; HobbyKing 780 g diyor",
+    "hardpoint z tahmini: lisanssız CAD motor ÜST yüzünü veriyor (0.037 m), katalog tanımı motor MONTAJ yüzeyi (K35)"
   ],
   "tarot_xs690": [
     "Flyingtech 'Weight: 675' birimsiz yazıyor; tartım değeri gerekli"
@@ -39,5 +40,11 @@
   ],
   "holybro_qav250": [
     "5\" pervane için itki tablosu katalogda yok (T-Motor sayfaları pervane belirtmiyor)"
+  ],
+  "dji_f450": [
+    "MIT lisanslı tam gövde mesh'i var (Open-UAV f450.dae, 12.7 MB); kayda bağlanmadı, karar bekliyor (docs/arastirma/govde-modelleri.md)"
+  ],
+  "tarot_650_sport": [
+    "BSD-3 parçalı mesh seti var (CTU-MRS T650); dronev mesh tek dosya aldığı için bağlanmadı"
   ]
 }

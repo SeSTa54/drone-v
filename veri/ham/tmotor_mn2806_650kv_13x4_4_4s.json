@@ -1,0 +1,123 @@
+{
+  "id": "tmotor_mn2806_650kv_13x4_4_4s",
+  "motor_id": "tmotor_mn2806_kv650",
+  "pervane_inc": 13.0,
+  "pervane_adim_inc": 4.4,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.046,
+  "pervane_kutle_kg": 0.0214,
+  "esc_kutle_kg": 0.015,
+  "motor_vida_araligi_mm": 19.0,
+  "tahmini_alanlar": [
+    "motor_vida_araligi_mm",
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://store.tmotor.com/product/mn2806-motor-antigravity-type.html (Antigravity MN2806 UAV Motor for Lightweight & Endurance Drone: MN2806 KV650 + T-MOTOR P13*4.4, 15.33 V; motor 46 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn2806-motor-antigravity-type.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 2994,
+      "itki_g": 269.0,
+      "voltaj_v": 15.51,
+      "akim_a": 1.32,
+      "tork_nm": 0.04
+    },
+    {
+      "gaz": 45,
+      "rpm": 3371,
+      "itki_g": 346.0,
+      "voltaj_v": 15.51,
+      "akim_a": 1.88,
+      "tork_nm": 0.06
+    },
+    {
+      "gaz": 50,
+      "rpm": 3694,
+      "itki_g": 417.0,
+      "voltaj_v": 15.43,
+      "akim_a": 2.48,
+      "tork_nm": 0.07
+    },
+    {
+      "gaz": 55,
+      "rpm": 3989,
+      "itki_g": 485.0,
+      "voltaj_v": 15.42,
+      "akim_a": 3.13,
+      "tork_nm": 0.08
+    },
+    {
+      "gaz": 60,
+      "rpm": 4278,
+      "itki_g": 557.0,
+      "voltaj_v": 15.39,
+      "akim_a": 3.88,
+      "tork_nm": 0.09
+    },
+    {
+      "gaz": 65,
+      "rpm": 4538,
+      "itki_g": 626.0,
+      "voltaj_v": 15.37,
+      "akim_a": 4.64,
+      "tork_nm": 0.11
+    },
+    {
+      "gaz": 70,
+      "rpm": 4777,
+      "itki_g": 700.0,
+      "voltaj_v": 15.33,
+      "akim_a": 5.46,
+      "tork_nm": 0.11
+    },
+    {
+      "gaz": 75,
+      "rpm": 5041,
+      "itki_g": 785.0,
+      "voltaj_v": 15.33,
+      "akim_a": 6.49,
+      "tork_nm": 0.13
+    },
+    {
+      "gaz": 80,
+      "rpm": 5284,
+      "itki_g": 863.0,
+      "voltaj_v": 15.28,
+      "akim_a": 7.59,
+      "tork_nm": 0.14
+    },
+    {
+      "gaz": 85,
+      "rpm": 5510,
+      "itki_g": 941.0,
+      "voltaj_v": 15.25,
+      "akim_a": 8.77,
+      "tork_nm": 0.15
+    },
+    {
+      "gaz": 90,
+      "rpm": 5729,
+      "itki_g": 1015.0,
+      "voltaj_v": 15.22,
+      "akim_a": 10.01,
+      "tork_nm": 0.16
+    },
+    {
+      "gaz": 95,
+      "rpm": 5925,
+      "itki_g": 1090.0,
+      "voltaj_v": 15.19,
+      "akim_a": 11.29,
+      "tork_nm": 0.18
+    },
+    {
+      "gaz": 100,
+      "rpm": 6061,
+      "itki_g": 1138.0,
+      "voltaj_v": 15.17,
+      "akim_a": 12.28,
+      "tork_nm": 0.18
+    }
+  ]
+}

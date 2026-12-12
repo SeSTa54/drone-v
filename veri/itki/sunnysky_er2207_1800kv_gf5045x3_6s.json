@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "sunnysky_er2207_1800kv_gf5045x3_6s",
+  "motor_id": "sunnysky_er2207_kv1800",
+  "pervane_inc": 5,
+  "pervane_adim_inc": 4.5,
+  "hucre": "6S",
+  "kf": 1.564e-06,
+  "km": 1.264e-08,
+  "omega_max_rad_s": 3249.77,
+  "motor_kutle_kg": 0.0368,
+  "pervane_kutle_kg": 0.0039,
+  "esc_kutle_kg": 0.034,
+  "motor_vida_araligi_mm": 16,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://www.rcsunnysky.com/r-fpvracingmachineseries/1061.html (E-R2207 KV1800 + GF5045*3, 22.2 V; motor 36.8 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 13 nokta, kf R²=1.000, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (31033). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+}

@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "tmotor_mn2806_400kv_12x4_6s",
+  "motor_id": "tmotor_mn2806_kv400",
+  "pervane_inc": 12.0,
+  "pervane_adim_inc": 4.0,
+  "hucre": "6S",
+  "kf": 2.206e-05,
+  "km": 3.583e-07,
+  "omega_max_rad_s": 652.93,
+  "motor_kutle_kg": 0.046,
+  "pervane_kutle_kg": 0.0179,
+  "esc_kutle_kg": 0.01,
+  "motor_vida_araligi_mm": 19.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://store.tmotor.com/product/mn2806-motor-antigravity-type.html (Antigravity MN2806 UAV Motor for Lightweight & Endurance Drone: MN2806 KV400 + T-MOTOR P12*4, 23.12 V; motor 46 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn2806-motor-antigravity-type.html). Erişim 2026-12-12. | dronev katsayi: 13 nokta, kf R²=1.000, km tork tablosu, R²=0.986, ω_max = tablodaki en yüksek rpm (6235). Tahmini: esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+}

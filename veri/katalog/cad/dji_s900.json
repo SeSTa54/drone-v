@@ -1,0 +1,220 @@
+{
+  "sase_id": "dji_s900",
+  "cad_kaynaklari": [
+    {
+      "url": "https://www.3dcadbrowser.com/3d-model/dji-spreading-wings-s900",
+      "bicim": "STEP AP214/IGES/MAX/OBJ/FBX/C4D/BLEND",
+      "tam_govde": true,
+      "lisans_ham": "Royalty-free (site lisansı; kaynak dosya yeniden dağıtımı yasak)",
+      "karar": "uygun_degil",
+      "erisim": "yalnız sayfa okundu (indirme hesap ister)",
+      "not": "Yükleyen \"martins Ezuma\", 2020."
+    },
+    {
+      "url": "https://www.cgtrader.com/3d-print-models/science/engineering/dji-s900-drone",
+      "bicim": "3D baskı biçimleri (liste yok)",
+      "tam_govde": null,
+      "lisans_ham": "Royalty Free License, 30 USD",
+      "karar": "uygun_degil",
+      "erisim": "yalnız sayfa okundu",
+      "not": "Ücretli."
+    },
+    {
+      "url": "https://www.cgtrader.com/3d-models/aircraft/other/dji-s900-camera-drone",
+      "bicim": "görsel model",
+      "tam_govde": true,
+      "lisans_ham": "okunmadı (ücretli pazar)",
+      "karar": "uygun_degil",
+      "erisim": "yalnız arama sonucu",
+      "not": ""
+    },
+    {
+      "url": "https://blendermarket.com/products/dji-s900-hexacopter-drone",
+      "bicim": "BLEND",
+      "tam_govde": true,
+      "lisans_ham": "ücretli pazar lisansı",
+      "karar": "uygun_degil",
+      "erisim": "yalnız arama sonucu",
+      "not": ""
+    },
+    {
+      "url": "https://www.stlfinder.com/model/dji-s900-hex-rotor-drone-gHqDrE7Z/555942",
+      "bicim": "STL (toplayıcı)",
+      "tam_govde": null,
+      "lisans_ham": "sayfa ilgisiz bir CrealityCloud modeline (CC BY-NC-SA) bağlanıyor",
+      "karar": "uygun_degil",
+      "erisim": "yalnız sayfa okundu",
+      "not": "Toplayıcı kaydı güvenilmez."
+    },
+    {
+      "url": "https://github.com/JOCIIIII/A4VAI-Unreal",
+      "bicim": "Unreal varlık betiği (make_s900_pawn.py)",
+      "tam_govde": null,
+      "lisans_ham": "okunmadı",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız kod araması",
+      "not": "Unreal/Fab varlığına dayanıyor olabilir."
+    },
+    {
+      "url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "bicim": "Kılavuz (metin; s.2 ölçü çizimi metni bozuk: \"305mm\", \"433mm\", \"12 6mm\" okunuyor)",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız sayfa okundu (WebFetch)",
+      "not": "Ölçülü çizimin hangi ölçüye ait olduğu metinden çıkarılamadı → PDF sercan'ın makinesinde açılmalı."
+    },
+    {
+      "url": "https://www.bhphotovideo.com/lit_files/96536.pdf",
+      "bicim": "Kılavuz PDF",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (curl 403; WebFetch metin çıkaramadı)",
+      "not": ""
+    },
+    {
+      "url": "https://www.colorado.edu/iriss/s900",
+      "bicim": "Spesifikasyon sayfası",
+      "tam_govde": false,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "önceki keşifte okundu (veri/katalog/sayfalar/dji_s900_colorado.txt)",
+      "not": ""
+    },
+    {
+      "url": "https://www.dji.com/spreading-wings-s900/specs",
+      "bicim": "Spesifikasyon",
+      "tam_govde": false,
+      "lisans_ham": "DJI",
+      "karar": "olcu_referansi",
+      "erisim": "okunmadı (www.dji.com yönlendirme)",
+      "not": ""
+    },
+    {
+      "url": "https://fuel.gazebosim.org/1.0/models?q=s900",
+      "bicim": "Gazebo Fuel araması",
+      "tam_govde": null,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "API okundu: 0 sonuç (s900, s1000, dji, hexa, octo, spreading)",
+      "not": ""
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 900,
+      "birim": "mm",
+      "kaynak_url": "https://www.colorado.edu/iriss/s900",
+      "yontem": "sayfa metni: \"Diagonal Wheelbase 900mm\""
+    },
+    "motor_yaricap_m": {
+      "deger": 0.45,
+      "birim": "m",
+      "kaynak_url": "https://www.colorado.edu/iriss/s900",
+      "yontem": "dingilden türetildi: hexa_x ±30/±90/±150°"
+    },
+    "motor_montaj_z_m": {
+      "deger": "bulunamadı",
+      "birim": "m",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "kayıtta 0.03 tahmini kaldı"
+    },
+    "kol_uzunlugu_mm": {
+      "deger": 358,
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "sayfa metni: \"Frame Arm Length 358mm\""
+    },
+    "merkez_govde_cap_mm": {
+      "deger": 272,
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "sayfa metni: \"Center Frame Diameter 272mm\" → govde_yaricap_m 0.136"
+    },
+    "motor_yonleri": {
+      "deger": "DJI: M1,M3,M5 CCW; M2,M4,M6 CW; M1-M2 burun, M4-M5 kuyruk",
+      "birim": "-",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "sayfa metni. Kayıt ArduPilot hexa_x düzenini kullanır (CLAUDE.md); DJI numaralandırmasının saat yönü mü tersi mi olduğu metinden doğrulanamadı → kollar ArduPilot düzenine göre takılmalı"
+    },
+    "batarya_tepsisi_mm": {
+      "deger": "80x120x200 (en büyük)",
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "sayfa metni"
+    },
+    "otopilot_montaj": {
+      "deger": "bulunamadı",
+      "birim": "-",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "kılavuz yalnız \"PMU yanındaki ayrılmış yer\" diyor; konum ölçüsü yok"
+    },
+    "inis_takimi_mm": {
+      "deger": "460x450x360",
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "sayfa metni (carpisma_kutusu yüksekliği 0.36 ile uyumlu)"
+    },
+    "max_pervane_inc": {
+      "deger": 15,
+      "birim": "inç",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "DJI pervanesi 1552 (15x5.2); ayrı üst sınır yok"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": "bulunamadı",
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "motor 4114 (41x14 stator); vida deseni yazmıyor; kayıtta [19,25] tahmini"
+    },
+    "mtow_kg": {
+      "deger": 8.2,
+      "birim": "kg",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "sayfa metni: \"Takeoff Weight 4.7Kg ~ 8.2Kg\""
+    },
+    "bos_kutle_kg": {
+      "deger": 2.274,
+      "birim": "kg",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "türetildi: \"Total Weight 3.3Kg\" − 6×(motor 158 g + pervane 13 g); ESC ve iniş takımı dahil (ESC kütlesi itki kaydında da varsa küçük çift sayım)"
+    },
+    "kol_kutle_orani": {
+      "deger": 0.383,
+      "birim": "-",
+      "kaynak_url": "https://manualmachine.com/dji/s900/1380066-user-manual",
+      "yontem": "türetildi: 6×(316 − 171 g) / 2274 g (kol 316 g motor+ESC+pervane dahil)"
+    }
+  },
+  "cad_yok": true,
+  "tarih": "2026-12-12"
+}

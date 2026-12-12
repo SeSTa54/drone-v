@@ -9,7 +9,7 @@
   "govde_kutu_m": [
     0.113,
     0.113,
-    0.078
+    0.043
   ],
   "govde_yaricap_m": 0.048,
   "atalet_3x3": null,
@@ -92,7 +92,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html; https://drones.altigator.com/hexsoon-edu450-p-42732.html; https://rcdrone.top/products/hex-edu-450-education-rack",
+  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html; https://drones.altigator.com/hexsoon-edu450-p-42732.html; https://rcdrone.top/products/hex-edu-450-education-rack; https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/hexsoon_edu450.json",
   "tahmini_alanlar": [
     "batarya_montaj",
     "govde_kutu_m",

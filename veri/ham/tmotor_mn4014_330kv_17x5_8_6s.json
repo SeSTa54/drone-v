@@ -1,0 +1,54 @@
+{
+  "id": "tmotor_mn4014_330kv_17x5_8_6s",
+  "motor_id": "tmotor_mn4014_kv330",
+  "pervane_inc": 17.0,
+  "pervane_adim_inc": 5.8,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.171,
+  "pervane_kutle_kg": 0.0386,
+  "esc_kutle_kg": 0.019,
+  "motor_vida_araligi_mm": 25.0,
+  "tahmini_alanlar": [
+    "motor_vida_araligi_mm",
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html (MN4014 Aerial Photograph UAV Motor - Longer Flight Time: MN4014 KV330 + T-MOTOR 17*5.8CF, 22.2 V; motor 171 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4014-kv330-motor-navigator-type.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 50,
+      "rpm": 3400,
+      "itki_g": 1050.0,
+      "voltaj_v": 22.2,
+      "akim_a": 4.7
+    },
+    {
+      "gaz": 65,
+      "rpm": 4100,
+      "itki_g": 1580.0,
+      "voltaj_v": 22.2,
+      "akim_a": 8.0
+    },
+    {
+      "gaz": 75,
+      "rpm": 4600,
+      "itki_g": 1970.0,
+      "voltaj_v": 22.2,
+      "akim_a": 10.7
+    },
+    {
+      "gaz": 85,
+      "rpm": 5100,
+      "itki_g": 2300.0,
+      "voltaj_v": 22.2,
+      "akim_a": 14.4
+    },
+    {
+      "gaz": 100,
+      "rpm": 5400,
+      "itki_g": 2600.0,
+      "voltaj_v": 22.2,
+      "akim_a": 17.0
+    }
+  ]
+}

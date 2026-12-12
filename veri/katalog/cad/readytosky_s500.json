@@ -1,0 +1,221 @@
+{
+  "sase_id": "readytosky_s500",
+  "cad_kaynaklari": [
+    {
+      "url": "https://github.com/colgecen/DroneSkeleton",
+      "bicim": "OpenSCAD polyhedron (.scad), STL dışa aktarılabilir",
+      "tam_govde": true,
+      "lisans_ham": "MIT License (LICENSE dosyası, \"Copyright (c) 2026 Alperen Çölgeçen\")",
+      "karar": "kullanilabilir",
+      "erisim": "raw.githubusercontent.com ile indirildi (/tmp, depoya girmedi); depo ağacı API 403",
+      "not": "Tam S500 X montajı (4 kol, 4 bacak, üst/alt plaka, batarya plakası, raylar). ANCAK bu Readytosky S500 değil: uzun alt plaka (195×118 mm), raylar ve sönümleyiciler Holybro S500 V2 kitine benziyor; Readytosky S500 ise \"PCB Version\" (entegre PCB merkez plakalı) olarak satılıyor; görsel karşılaştırma yapılmadı. Ölçüm: motor merkezi (Ø11 mil deliği) yarıçap 234.9 mm → çapraz 469.8 mm; motor delikleri 16/19/25 mm çapraz desen, Ø3.3. Parçalar \"exported polyhedron\": kaynak STL'in kökeni (üretici CAD'inden türetilmişse MIT beyanı tartışmalı) belirsiz. Ürün eşleşmesi teyitsiz olduğu için kayda mesh olarak BAĞLANMADI; holybro_s500_v2 için değerlendirilmeli."
+    },
+    {
+      "url": "https://docs.holybro.com/drone-development-kit/s500-frame-kit",
+      "bicim": "\"S500 frame 3D CAD File\" (biçim belirtilmemiş; /files/UBjpIH5EsclDXCr2DFaj)",
+      "tam_govde": true,
+      "lisans_ham": "sayfada lisans yok",
+      "karar": "olcu_referansi",
+      "erisim": "erisilemedi: docs.holybro.com curl ile engelli; sayfa WebFetch ile okundu (sayfada ajanlara yönelik gömülü talimat var, uyulmadı)",
+      "not": "Holybro S500 (V1) CAD'i. Readytosky S500 ile aynı kalıp olup olmadığı teyitsiz. Lisans yok → yalnız ölçü referansı; sercan makinesinde indirilip motor merkezi ölçülebilir."
+    },
+    {
+      "url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "bicim": "ürün sayfası",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "WebFetch okundu",
+      "not": "Readytosky markalı sayfa; çizim yok."
+    },
+    {
+      "url": "https://evelta.com/readytosky-s500-quadcopter-frame-with-plastic-landing-gear",
+      "bicim": "ürün sayfası (plastik iniş takımlı sürüm)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "WebFetch okundu",
+      "not": "Readytosky: 500 mm, 405 g / 580 g (gimbal ile)."
+    },
+    {
+      "url": "https://hobbyking.com/en_us/s500-glass-fiber-quadcopter-frame-480mm-integrated-pcb-version.html",
+      "bicim": "ürün sayfası (HobbyKing S500, aynı sınıf)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "WebFetch okundu",
+      "not": "\"Motor centers: 480mm\", 405 g, 16~19~25 mm. Readytosky ile aynı kütle; aynı kalıp olması olası ama teyitsiz."
+    },
+    {
+      "url": "https://speedyfpv.com/products/s500-480mm-quadcopter-drone-frame-integrated-pdb-landing-gear-mount",
+      "bicim": "ürün sayfası (S500 480 mm)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "WebFetch okundu",
+      "not": "\"Motor centers: 480mm\", yükseklik 170 mm, 405 g."
+    },
+    {
+      "url": "https://manuals.plus/asin/B01N0AX1MZ.pdf",
+      "bicim": "Readytosky S500 kılavuz PDF",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "erisilemedi (WebFetch client_error)",
+      "not": ""
+    }
+  ],
+  "aramalar": [
+    {
+      "yer": "GrabCAD",
+      "url": "https://grabcad.com/library?query=s500%20frame",
+      "sonuc": "erisilemedi: 403 (curl ve WebFetch)"
+    },
+    {
+      "yer": "Thingiverse",
+      "url": "https://www.thingiverse.com/search?q=s500%20frame&type=things",
+      "sonuc": "erisilemedi: 403; site filtreli web aramasında bu şasenin gövde modeli çıkmadı"
+    },
+    {
+      "yer": "Printables",
+      "url": "https://www.printables.com/search/models?q=s500%20frame",
+      "sonuc": "sayfa JS ile yükleniyor (WebFetch 'No items found', doğrulanamadı); site filtreli web araması"
+    },
+    {
+      "yer": "Cults3D",
+      "url": "https://cults3d.com/en/search?q=s500%20frame",
+      "sonuc": "erisilemedi: WebFetch client_error, curl engelli"
+    },
+    {
+      "yer": "Gazebo Fuel API",
+      "url": "https://fuel.gazebosim.org/1.0/models?q=s500%20frame",
+      "sonuc": "0 sonuç"
+    },
+    {
+      "yer": "GitHub arama API",
+      "url": "https://api.github.com/search/repositories?q=s500%20frame",
+      "sonuc": "arama çalıştı; depo ağacı ve github.com HTML bu oturumda 403 (yalnız raw.githubusercontent.com açık)"
+    },
+    {
+      "yer": "PX4-gazebo-models / ArduPilot SITL_Models / AircraftVerse",
+      "url": "https://github.com/PX4/PX4-gazebo-models",
+      "sonuc": "bu ürüne ait model yok (PX4 depoda yalnız x500 ailesi vb.; AircraftVerse tasarım-arama üretimi, ticari şase içermez)"
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil": {
+      "deger": 500,
+      "birim": "mm",
+      "kaynak_url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "yontem": "Readytosky sayfa metni: \"Wheelbase: 500mm\"",
+      "catisma": [
+        {
+          "deger": 480,
+          "birim": "mm",
+          "kaynak_url": "https://hobbyking.com/en_us/s500-glass-fiber-quadcopter-frame-480mm-integrated-pcb-version.html",
+          "yontem": "HobbyKing S500 \"Motor centers: 480mm\" (aynı sınıf, farklı satıcı)"
+        },
+        {
+          "deger": 469.8,
+          "birim": "mm",
+          "kaynak_url": "https://github.com/colgecen/DroneSkeleton",
+          "yontem": "MIT S500 modelinde CAD'den ölçüldü (motor mil deliği merkezleri, yarıçap 234.9 mm); ürün eşleşmesi teyitsiz"
+        }
+      ]
+    },
+    "bos_kutle_kg": {
+      "deger": 0.405,
+      "birim": "kg",
+      "kaynak_url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "yontem": "sayfa metni: \"Weight: 405g\" (gimbal hariç)"
+    },
+    "max_pervane_inc": {
+      "deger": 12,
+      "birim": "inc",
+      "kaynak_url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "yontem": "sayfa metni: \"Prop Suggest: 1045/1047/1147/1238\" → en büyük önerilen 12\""
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "Readytosky sayfası vermiyor. Aynı sınıf HobbyKing/SpeedyFPV S500: 16~19~25 mm; MIT S500 modelinde de 16/19/25 ölçüldü. Kayıttaki [16,19] tahmini kalır."
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi"
+    },
+    "hardpoint_z": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "motor montaj yüzeyi yüksekliği hiçbir kaynakta yok; kayıttaki z=0.03 m tahmini kalır (MIT S500 modelinde motor yüzeyi alt plakadan ~35 mm yukarıda, ürün eşleşmesi teyitsiz)"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "otopilot/batarya montaj merkezi hiçbir kaynakta ölçülü verilmiyor"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "otopilot/batarya montaj merkezi hiçbir kaynakta ölçülü verilmiyor"
+    },
+    "motor_1": {
+      "deger": [
+        0.1768,
+        -0.1768,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CCW"
+    },
+    "motor_2": {
+      "deger": [
+        -0.1768,
+        0.1768,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CCW"
+    },
+    "motor_3": {
+      "deger": [
+        0.1768,
+        0.1768,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CW"
+    },
+    "motor_4": {
+      "deger": [
+        -0.1768,
+        -0.1768,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CW"
+    }
+  },
+  "cad_yok": true,
+  "cad_yok_notu": "MIT lisanslı tam 'S500' modeli bulundu ama Readytosky S500 ile eşleşmesi teyitsiz (farklı alt plaka/raylar, 469.8 mm çapraz): kayda bağlanmadı, görsel parametrik.",
+  "tarih": "2026-12-12"
+}

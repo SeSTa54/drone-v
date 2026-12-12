@@ -1,0 +1,67 @@
+{
+  "id": "hobbywing_xrotor2812_1100kv_hq8x4_5x3_6s",
+  "motor_id": "hobbywing_xrotor2812_kv1100",
+  "pervane_inc": 8.0,
+  "pervane_adim_inc": 4.5,
+  "pervane_kanat": 3,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.0838,
+  "pervane_kutle_kg": 0.011,
+  "esc_kutle_kg": 0.056,
+  "motor_vida_araligi_mm": 19.0,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/925469b9eb75d17f5ca2071657652f75.pdf (Hobbywing XRotor-2812 1100KV + HQ8x4.5x3, 24 V 6S; motor 83.8 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2812_1100kv.txt). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 8581,
+      "itki_g": 839.0,
+      "voltaj_v": 24.0,
+      "akim_a": 6.6
+    },
+    {
+      "gaz": 50,
+      "rpm": 10422,
+      "itki_g": 1270.0,
+      "voltaj_v": 24.0,
+      "akim_a": 11.7
+    },
+    {
+      "gaz": 60,
+      "rpm": 12043,
+      "itki_g": 1725.0,
+      "voltaj_v": 24.0,
+      "akim_a": 18.4
+    },
+    {
+      "gaz": 70,
+      "rpm": 13563,
+      "itki_g": 2211.0,
+      "voltaj_v": 24.0,
+      "akim_a": 26.8
+    },
+    {
+      "gaz": 80,
+      "rpm": 15041,
+      "itki_g": 2741.0,
+      "voltaj_v": 24.0,
+      "akim_a": 37.6
+    },
+    {
+      "gaz": 90,
+      "rpm": 16340,
+      "itki_g": 3286.0,
+      "voltaj_v": 24.0,
+      "akim_a": 51.1
+    },
+    {
+      "gaz": 100,
+      "rpm": 17186,
+      "itki_g": 3722.0,
+      "voltaj_v": 24.0,
+      "akim_a": 64.1
+    }
+  ]
+}

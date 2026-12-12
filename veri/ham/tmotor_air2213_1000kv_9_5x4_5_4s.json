@@ -1,0 +1,138 @@
+{
+  "id": "tmotor_air2213_1000kv_9_5x4_5_4s",
+  "motor_id": "tmotor_air2213_kv1000",
+  "pervane_inc": 9.5,
+  "pervane_adim_inc": 4.5,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.052,
+  "pervane_kutle_kg": 0.00336,
+  "esc_kutle_kg": 0.017,
+  "motor_vida_araligi_mm": 16.0,
+  "tahmini_alanlar": [
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://store.tmotor.com/product/air-gear-355-combo-set.html (Air Gear 355 UAV Power Combo Set for Training & DIY Drones: AIR2213 KV1000 + MF9545, 16 V; motor 52 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/air-gear-355-combo-set.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 30,
+      "rpm": 3419,
+      "itki_g": 179.0,
+      "voltaj_v": 16.0,
+      "akim_a": 1.01,
+      "tork_nm": 0.02
+    },
+    {
+      "gaz": 35,
+      "rpm": 3890,
+      "itki_g": 238.0,
+      "voltaj_v": 16.0,
+      "akim_a": 1.41,
+      "tork_nm": 0.03
+    },
+    {
+      "gaz": 40,
+      "rpm": 4378,
+      "itki_g": 301.0,
+      "voltaj_v": 16.0,
+      "akim_a": 1.91,
+      "tork_nm": 0.04
+    },
+    {
+      "gaz": 45,
+      "rpm": 4795,
+      "itki_g": 357.0,
+      "voltaj_v": 16.0,
+      "akim_a": 2.46,
+      "tork_nm": 0.05
+    },
+    {
+      "gaz": 50,
+      "rpm": 5256,
+      "itki_g": 431.0,
+      "voltaj_v": 16.0,
+      "akim_a": 3.16,
+      "tork_nm": 0.06
+    },
+    {
+      "gaz": 55,
+      "rpm": 5731,
+      "itki_g": 517.0,
+      "voltaj_v": 16.0,
+      "akim_a": 4.05,
+      "tork_nm": 0.07
+    },
+    {
+      "gaz": 60,
+      "rpm": 6186,
+      "itki_g": 604.0,
+      "voltaj_v": 16.0,
+      "akim_a": 5.04,
+      "tork_nm": 0.08
+    },
+    {
+      "gaz": 65,
+      "rpm": 6603,
+      "itki_g": 691.0,
+      "voltaj_v": 16.0,
+      "akim_a": 6.13,
+      "tork_nm": 0.09
+    },
+    {
+      "gaz": 70,
+      "rpm": 6997,
+      "itki_g": 778.0,
+      "voltaj_v": 16.0,
+      "akim_a": 7.3,
+      "tork_nm": 0.1
+    },
+    {
+      "gaz": 75,
+      "rpm": 7346,
+      "itki_g": 857.0,
+      "voltaj_v": 16.0,
+      "akim_a": 8.46,
+      "tork_nm": 0.11
+    },
+    {
+      "gaz": 80,
+      "rpm": 7681,
+      "itki_g": 940.0,
+      "voltaj_v": 16.0,
+      "akim_a": 9.76,
+      "tork_nm": 0.12
+    },
+    {
+      "gaz": 85,
+      "rpm": 7998,
+      "itki_g": 1020.0,
+      "voltaj_v": 16.0,
+      "akim_a": 11.13,
+      "tork_nm": 0.13
+    },
+    {
+      "gaz": 90,
+      "rpm": 8292,
+      "itki_g": 1099.0,
+      "voltaj_v": 16.0,
+      "akim_a": 12.58,
+      "tork_nm": 0.14
+    },
+    {
+      "gaz": 95,
+      "rpm": 8585,
+      "itki_g": 1180.0,
+      "voltaj_v": 16.0,
+      "akim_a": 14.13,
+      "tork_nm": 0.15
+    },
+    {
+      "gaz": 100,
+      "rpm": 8768,
+      "itki_g": 1233.0,
+      "voltaj_v": 16.0,
+      "akim_a": 15.17,
+      "tork_nm": 0.16
+    }
+  ]
+}

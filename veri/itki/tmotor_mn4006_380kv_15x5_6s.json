@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "tmotor_mn4006_380kv_15x5_6s",
+  "motor_id": "tmotor_mn4006_kv380",
+  "pervane_inc": 15.0,
+  "pervane_adim_inc": 5.0,
+  "hucre": "6S",
+  "kf": 5.167e-05,
+  "km": 9.623e-07,
+  "omega_max_rad_s": 646.85,
+  "motor_kutle_kg": 0.068,
+  "pervane_kutle_kg": 0.0293,
+  "esc_kutle_kg": 0.017,
+  "motor_vida_araligi_mm": 25.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://store.tmotor.com/product/mn4006-kv380-motor-antigravity-type.html (Antigravity MN4006 KV380 UAV Motor - Ultralight & Efficient Cooling: MN4006 KV380 + T-MOTOR 15*5” CF, 24 V; motor 68 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4006-kv380-motor-antigravity-type.html). Erişim 2026-12-12. | dronev katsayi: 7 nokta, kf R²=0.999, km tork tablosu, R²=0.999, ω_max = tablodaki en yüksek rpm (6177). Tahmini: esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+}

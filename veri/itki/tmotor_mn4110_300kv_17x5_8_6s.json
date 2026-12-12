@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "tmotor_mn4110_300kv_17x5_8_6s",
+  "motor_id": "tmotor_mn4110_kv300",
+  "pervane_inc": 17.0,
+  "pervane_adim_inc": 5.8,
+  "hucre": "6S",
+  "kf": 8.237e-05,
+  "km": 1.657e-06,
+  "omega_max_rad_s": 585.07,
+  "motor_kutle_kg": 0.152,
+  "pervane_kutle_kg": 0.0386,
+  "esc_kutle_kg": 0.02,
+  "motor_vida_araligi_mm": 25.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://store.tmotor.com/product/mn4110-motor-navigator-type.html (MN4110 UAV / Drone Motor - Only 152g 12N14P: MN4110 KV300 + P17*5.8, 23.57 V; motor 152 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4110-motor-navigator-type.html). Erişim 2026-12-12. | dronev katsayi: 23 nokta, kf R²=0.998, km tork tablosu, R²=0.998, ω_max = tablodaki en yüksek rpm (5587). Tahmini: esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "sunnysky_r2207_2580kv_gf5040x3_4s",
+  "motor_id": "sunnysky_r2207_kv2580",
+  "pervane_inc": 5,
+  "pervane_adim_inc": 4,
+  "pervane_kanat": 3,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.0375,
+  "pervane_kutle_kg": 0.0039,
+  "esc_kutle_kg": 0.034,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/r-fpvracingmachineseries/1065.html (R2207 KV2580 + GF5040*3, 14.8 V; motor 37.5 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 8904,
+      "itki_g": 100,
+      "voltaj_v": 14.8,
+      "akim_a": 1.4
+    },
+    {
+      "gaz": null,
+      "rpm": 12584,
+      "itki_g": 200,
+      "voltaj_v": 14.8,
+      "akim_a": 3.2
+    },
+    {
+      "gaz": null,
+      "rpm": 15337,
+      "itki_g": 300,
+      "voltaj_v": 14.8,
+      "akim_a": 5.4
+    },
+    {
+      "gaz": null,
+      "rpm": 17892,
+      "itki_g": 400,
+      "voltaj_v": 14.8,
+      "akim_a": 7.8
+    },
+    {
+      "gaz": null,
+      "rpm": 20103,
+      "itki_g": 500,
+      "voltaj_v": 14.8,
+      "akim_a": 10.4
+    },
+    {
+      "gaz": null,
+      "rpm": 21911,
+      "itki_g": 600,
+      "voltaj_v": 14.8,
+      "akim_a": 13.4
+    },
+    {
+      "gaz": null,
+      "rpm": 23542,
+      "itki_g": 700,
+      "voltaj_v": 14.8,
+      "akim_a": 16.2
+    },
+    {
+      "gaz": null,
+      "rpm": 25520,
+      "itki_g": 800,
+      "voltaj_v": 14.8,
+      "akim_a": 19.5
+    },
+    {
+      "gaz": null,
+      "rpm": 26919,
+      "itki_g": 900,
+      "voltaj_v": 14.8,
+      "akim_a": 23.1
+    },
+    {
+      "gaz": null,
+      "rpm": 28617,
+      "itki_g": 1000,
+      "voltaj_v": 14.8,
+      "akim_a": 26.4
+    },
+    {
+      "gaz": null,
+      "rpm": 31796,
+      "itki_g": 1265,
+      "voltaj_v": 14.8,
+      "akim_a": 36.6
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "hobbywing_xrotor3115_900kv_hq10x5x3_6s",
+  "motor_id": "hobbywing_xrotor3115_kv900",
+  "pervane_inc": 10.0,
+  "pervane_adim_inc": 5.0,
+  "hucre": "6S",
+  "kf": 2.234e-05,
+  "km": 3.613e-07,
+  "omega_max_rad_s": 1483.98,
+  "motor_kutle_kg": 0.125,
+  "pervane_kutle_kg": 0.018,
+  "esc_kutle_kg": 0.07,
+  "motor_vida_araligi_mm": 19.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/d033a5d81f23ba27cb86ab0c6b29bc31.pdf (Hobbywing XRotor-3115 900KV + HQ10x5x3, 24 V 6S; motor 125 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor3115_900kv.txt). Erişim 2026-12-12. | dronev katsayi: 7 nokta, kf R²=0.993, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (14171). Tahmini: esc_kutle_kg, km, pervane_kutle_kg, zaman_sabitleri"
+}

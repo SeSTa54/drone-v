@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "sunnysky_x6215s_350kv_c20x6_2_6s",
+  "motor_id": "sunnysky_x6215s_kv350",
+  "pervane_inc": 20,
+  "pervane_adim_inc": 6.2,
+  "hucre": "6S",
+  "kf": 0.0001365,
+  "km": 3.31e-06,
+  "omega_max_rad_s": 637.43,
+  "motor_kutle_kg": 0.35,
+  "pervane_kutle_kg": 0.0551,
+  "esc_kutle_kg": 0.041,
+  "motor_vida_araligi_mm": 35,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://www.rcsunnysky.com/xs-multi-rotorpowered/1091.html (X6215S KV350 + EOLO C20*6.2, 22.2 V; motor 350 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 9 nokta, kf R²=0.999, km oran (C_P/C_T=0.3, K16/K35), ω_max = tablodaki en yüksek rpm (6087). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+}

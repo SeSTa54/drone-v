@@ -1,0 +1,174 @@
+{
+  "sase_id": "foxtech_hover1",
+  "cad_kaynaklari": [
+    {
+      "url": "https://store.foxtech.com/hover-1-quadcopter",
+      "bicim": "ürün sayfası",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "WebFetch okundu; curl engelli",
+      "not": "İndirilebilir kılavuz/3D/çizim yok."
+    },
+    {
+      "url": "https://sketchfab.com/3d-models/hover-1-a604f51adefe47ed9f27146f7449d195",
+      "bicim": "Sketchfab modeli (164k üçgen, 2017)",
+      "tam_govde": null,
+      "lisans_ham": "sayfada lisans görünmüyor",
+      "karar": "uygun_degil",
+      "erisim": "yalnız sayfa okundu; indirme seçeneği görünmüyor",
+      "not": "Başlık yalnız \"hover 1\"; Foxtech Hover 1 olduğu teyit edilemedi. Lisans yok → kullanılmaz."
+    }
+  ],
+  "aramalar": [
+    {
+      "yer": "GrabCAD",
+      "url": "https://grabcad.com/library?query=foxtech%20hover%201",
+      "sonuc": "erisilemedi: 403 (curl ve WebFetch)"
+    },
+    {
+      "yer": "Thingiverse",
+      "url": "https://www.thingiverse.com/search?q=foxtech%20hover%201&type=things",
+      "sonuc": "erisilemedi: 403; site filtreli web aramasında bu şasenin gövde modeli çıkmadı"
+    },
+    {
+      "yer": "Printables",
+      "url": "https://www.printables.com/search/models?q=foxtech%20hover%201",
+      "sonuc": "sayfa JS ile yükleniyor (WebFetch 'No items found', doğrulanamadı); site filtreli web araması"
+    },
+    {
+      "yer": "Cults3D",
+      "url": "https://cults3d.com/en/search?q=foxtech%20hover%201",
+      "sonuc": "erisilemedi: WebFetch client_error, curl engelli"
+    },
+    {
+      "yer": "Gazebo Fuel API",
+      "url": "https://fuel.gazebosim.org/1.0/models?q=foxtech%20hover%201",
+      "sonuc": "0 sonuç"
+    },
+    {
+      "yer": "GitHub arama API",
+      "url": "https://api.github.com/search/repositories?q=foxtech%20hover%201",
+      "sonuc": "arama çalıştı; depo ağacı ve github.com HTML bu oturumda 403 (yalnız raw.githubusercontent.com açık)"
+    },
+    {
+      "yer": "PX4-gazebo-models / ArduPilot SITL_Models / AircraftVerse",
+      "url": "https://github.com/PX4/PX4-gazebo-models",
+      "sonuc": "bu ürüne ait model yok (PX4 depoda yalnız x500 ailesi vb.; AircraftVerse tasarım-arama üretimi, ticari şase içermez)"
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil": {
+      "deger": 610,
+      "birim": "mm",
+      "kaynak_url": "https://store.foxtech.com/hover-1-quadcopter",
+      "yontem": "sayfa metni: \"Wheelbase 610 mm\""
+    },
+    "katlanmis_olcu": {
+      "deger": [
+        285,
+        285,
+        175
+      ],
+      "birim": "mm",
+      "kaynak_url": "https://store.foxtech.com/hover-1-quadcopter",
+      "yontem": "sayfa metni: \"Folding Size 285*285*175 mm\""
+    },
+    "bos_kutle_kg": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "yalnız \"Take-off Weight 1.4 kg (battery excluded)\" var: motor/ESC/pervane dahil hazır uçak kütlesi, çıplak şase değil. Kayıttaki 0.502 tahmini kalır."
+    },
+    "max_pervane_inc": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "resmi üst sınır yok; kitle gelen pervane \"Foxtech Supreme C/F Propeller (15x5.0) V2\" / \"1552 Folding Propeller\". Kayıttaki 15 tahmini kalır."
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "sayfada yok (motor T-Motor MN3508 KV380)"
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi"
+    },
+    "hardpoint_z": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "motor montaj yüzeyi yüksekliği hiçbir kaynakta yok; kayıttaki z=0.03 m tahmini kalır"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "otopilot/batarya montaj merkezi hiçbir kaynakta ölçülü verilmiyor"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "otopilot/batarya montaj merkezi hiçbir kaynakta ölçülü verilmiyor"
+    },
+    "motor_1": {
+      "deger": [
+        0.2157,
+        -0.2157,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://store.foxtech.com/hover-1-quadcopter",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CCW"
+    },
+    "motor_2": {
+      "deger": [
+        -0.2157,
+        0.2157,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://store.foxtech.com/hover-1-quadcopter",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CCW"
+    },
+    "motor_3": {
+      "deger": [
+        0.2157,
+        0.2157,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://store.foxtech.com/hover-1-quadcopter",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CW"
+    },
+    "motor_4": {
+      "deger": [
+        -0.2157,
+        -0.2157,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://store.foxtech.com/hover-1-quadcopter",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CW"
+    }
+  },
+  "cad_yok": true,
+  "cad_yok_notu": "Bu ürüne ait kullanılabilir lisanslı tam gövde modeli bulunamadı: görsel parametrik.",
+  "tarih": "2026-12-12"
+}

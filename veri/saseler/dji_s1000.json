@@ -4,19 +4,19 @@
   "ad": "DJI Spreading Wings S1000",
   "kategori": "multirotor",
   "frame_duzeni": "octo_x",
-  "bos_kutle_kg": 1.33,
-  "kol_kutle_orani": 0.45,
+  "bos_kutle_kg": 2.832,
+  "kol_kutle_orani": 0.435,
   "govde_kutu_m": [
     0.261,
     0.261,
     0.08
   ],
-  "govde_yaricap_m": 0.111,
+  "govde_yaricap_m": 0.169,
   "atalet_3x3": null,
   "carpisma_kutusu_m": [
     0.856,
     0.856,
-    0.269
+    0.305
   ],
   "mesh_yolu": null,
   "mesh": null,
@@ -128,16 +128,12 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+  "kaynak": "DJI S1000 spesifikasyonu https://www-v1.dji.com/spreading-wings-s1000/spec.html ve kılavuz https://manualmachine.com/dji/s1000/1380064-user-manual (dingil 1045 mm, kol 386 mm, merkez gövde Ø337.5 mm, toplam 4.2 kg, kalkış 6-11 kg, kol 325 g motor+ESC+pervane dahil, motor 158 g, pervane 13 g, iniş takımı 460x511x305 mm). bos_kutle = 4.2 - 8x(0.158+0.013) kg (ESC ve iniş takımı dahil); hardpoint dingilden türetildi, CAD yok. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_s1000.json, docs/arastirma/govde/dji_s1000.md",
   "tahmini_alanlar": [
     "batarya_montaj",
     "carpisma_kutusu_m",
-    "frame_duzeni",
     "govde_kutu_m",
-    "govde_yaricap_m",
     "hardpointler.z",
-    "kol_kutle_orani",
-    "max_pervane_inc",
     "motor_vida_araligi_mm",
     "otopilot_montaj"
   ]

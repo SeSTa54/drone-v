@@ -1,0 +1,216 @@
+{
+  "sase_id": "readytosky_zd550",
+  "cad_kaynaklari": [
+    {
+      "url": "https://www.printables.com/model/914491-readytosky-zd550-landing-gear-mount",
+      "bicim": "STL (+PDF)",
+      "tam_govde": false,
+      "lisans_ham": "sayfada belirli lisans yok (yalnız Printables genel koşulları bağlantısı)",
+      "karar": "uygun_degil",
+      "erisim": "yalnız sayfa okundu (WebFetch)",
+      "not": "Parça: iniş takımı bağlantısı (Yuri Rage). Tek ölçü: stok iniş takımı borusu Ø16 mm. Gövde modeli değil; lisans belirsiz."
+    },
+    {
+      "url": "https://cults3d.com/en/3d-model/game/droneframe-zd550-moving-fpv-camera-mount",
+      "bicim": "STL",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "uygun_degil",
+      "erisim": "erisilemedi (WebFetch client_error)",
+      "not": "Parça: FPV kamera tutucu. Gövde modeli değil."
+    },
+    {
+      "url": "https://github.com/5i5j/zd550-jetson-uav",
+      "bicim": "depo (URDF/xacro planlı)",
+      "tam_govde": false,
+      "lisans_ham": "README: \"MIT — see LICENSE\"; LICENSE dosyası boş, GitHub NOASSERTION",
+      "karar": "uygun_degil",
+      "erisim": "README raw okundu; depo ağacı 403",
+      "not": "README yol haritasında \"[ ] ZD550 URDF model\" işaretsiz: model henüz yok. Lisans dosyası boş olduğundan belirsiz."
+    },
+    {
+      "url": "https://github.com/mohamme-Mechatronics/Search-and-Rescue-Drone-ZD550-Frame",
+      "bicim": "SolidWorks Simulation (dosya listesi görülemedi)",
+      "tam_govde": null,
+      "lisans_ham": "depoda lisans yok (GitHub None)",
+      "karar": "uygun_degil",
+      "erisim": "README raw okundu; depo ağacı 403",
+      "not": "Gerilme analizi projesi; ZD550 tabanlı kendi tasarımı olabilir, CAD varsa da lisanssız → en fazla ölçü referansı. Ağaç listesi sercan makinesinde kontrol edilmeli."
+    },
+    {
+      "url": "https://rcdrone.top/products/zd550-zd680-kit",
+      "bicim": "ürün sayfası (görseller hash adlı .webp)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "WebFetch okundu",
+      "not": "Ölçülü çizim yok; metin ölçüleri alındı."
+    },
+    {
+      "url": "https://manuals.plus/asin/B08L36D9FR",
+      "bicim": "kurulum kılavuzu metni",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "WebFetch okundu (önbellek kopyası)",
+      "not": "Ölçülü çizim yok; M3x8 motor vidası, ürün kütlesi 1.76 lb (paketli) bilgisi."
+    }
+  ],
+  "aramalar": [
+    {
+      "yer": "GrabCAD",
+      "url": "https://grabcad.com/library?query=zd550",
+      "sonuc": "erisilemedi: 403 (curl ve WebFetch)"
+    },
+    {
+      "yer": "Thingiverse",
+      "url": "https://www.thingiverse.com/search?q=zd550&type=things",
+      "sonuc": "erisilemedi: 403; site filtreli web aramasında bu şasenin gövde modeli çıkmadı"
+    },
+    {
+      "yer": "Printables",
+      "url": "https://www.printables.com/search/models?q=zd550",
+      "sonuc": "sayfa JS ile yükleniyor (WebFetch 'No items found', doğrulanamadı); site filtreli web araması"
+    },
+    {
+      "yer": "Cults3D",
+      "url": "https://cults3d.com/en/search?q=zd550",
+      "sonuc": "erisilemedi: WebFetch client_error, curl engelli"
+    },
+    {
+      "yer": "Gazebo Fuel API",
+      "url": "https://fuel.gazebosim.org/1.0/models?q=zd550",
+      "sonuc": "0 sonuç"
+    },
+    {
+      "yer": "GitHub arama API",
+      "url": "https://api.github.com/search/repositories?q=zd550",
+      "sonuc": "arama çalıştı; depo ağacı ve github.com HTML bu oturumda 403 (yalnız raw.githubusercontent.com açık)"
+    },
+    {
+      "yer": "PX4-gazebo-models / ArduPilot SITL_Models / AircraftVerse",
+      "url": "https://github.com/PX4/PX4-gazebo-models",
+      "sonuc": "bu ürüne ait model yok (PX4 depoda yalnız x500 ailesi vb.; AircraftVerse tasarım-arama üretimi, ticari şase içermez)"
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil": {
+      "deger": 550,
+      "birim": "mm",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit",
+      "yontem": "sayfa metni: \"Diagonal wheelbase: 550mm\""
+    },
+    "bos_kutle_kg": {
+      "deger": 0.63,
+      "birim": "kg",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit",
+      "yontem": "sayfa metni: \"Weight: 630 ±2 g\""
+    },
+    "max_pervane_inc": {
+      "deger": 15,
+      "birim": "inc",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit",
+      "yontem": "sayfa metni: \"Prop: 12-15 inch CW CCW\" (aralığın üstü)"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "ZD550 için motor delik aralığı hiçbir kaynakta yok (rcdrone sayfasındaki 16/19 mm motora ait). Kayıttaki [19,25] tahmini kalır."
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi"
+    },
+    "hardpoint_z": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "motor montaj yüzeyi yüksekliği hiçbir kaynakta yok; kayıttaki z=0.03 m tahmini kalır"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "otopilot/batarya montaj merkezi hiçbir kaynakta ölçülü verilmiyor"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": null,
+      "kaynak_url": null,
+      "yontem": "bulunamadi",
+      "not": "otopilot/batarya montaj merkezi hiçbir kaynakta ölçülü verilmiyor"
+    },
+    "inis_takimi_yuksekligi": {
+      "deger": 260,
+      "birim": "mm",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit",
+      "yontem": "sayfa metni: \"Landing gear height: 260mm\""
+    },
+    "ana_plaka_kalinligi": {
+      "deger": 1.5,
+      "birim": "mm",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit",
+      "yontem": "sayfa metni: \"thickness of the main board : 1.5mm\""
+    },
+    "inis_takimi_boru_capi": {
+      "deger": 16,
+      "birim": "mm",
+      "kaynak_url": "https://www.printables.com/model/914491-readytosky-zd550-landing-gear-mount",
+      "yontem": "parça sayfası metni (stok borular Ø16 mm)"
+    },
+    "motor_1": {
+      "deger": [
+        0.1945,
+        -0.1945,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit ; https://www.desertcart.sg/products/372894574-zd550-folding-quadcopter-frame.md",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CCW"
+    },
+    "motor_2": {
+      "deger": [
+        -0.1945,
+        0.1945,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit ; https://www.desertcart.sg/products/372894574-zd550-folding-quadcopter-frame.md",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CCW"
+    },
+    "motor_3": {
+      "deger": [
+        0.1945,
+        0.1945,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit ; https://www.desertcart.sg/products/372894574-zd550-folding-quadcopter-frame.md",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CW"
+    },
+    "motor_4": {
+      "deger": [
+        -0.1945,
+        -0.1945,
+        0.03
+      ],
+      "birim": "m",
+      "kaynak_url": "https://rcdrone.top/products/zd550-zd680-kit ; https://www.desertcart.sg/products/372894574-zd550-folding-quadcopter-frame.md",
+      "yontem": "dingilden_turetildi (ArduPilot quad_x açıları, dronev/sabitler.py DUZENLER; z tahmini)",
+      "yon": "CW"
+    }
+  },
+  "cad_yok": true,
+  "cad_yok_notu": "Bu ürüne ait kullanılabilir lisanslı tam gövde modeli bulunamadı: görsel parametrik.",
+  "tarih": "2026-12-12"
+}

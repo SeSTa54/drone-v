@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "hobbywing_xrotor2812_1100kv_hq8x4_5x3_6s",
+  "motor_id": "hobbywing_xrotor2812_kv1100",
+  "pervane_inc": 8.0,
+  "pervane_adim_inc": 4.5,
+  "hucre": "6S",
+  "kf": 1.096e-05,
+  "km": 1.418e-07,
+  "omega_max_rad_s": 1799.71,
+  "motor_kutle_kg": 0.0838,
+  "pervane_kutle_kg": 0.011,
+  "esc_kutle_kg": 0.056,
+  "motor_vida_araligi_mm": 19.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/925469b9eb75d17f5ca2071657652f75.pdf (Hobbywing XRotor-2812 1100KV + HQ8x4.5x3, 24 V 6S; motor 83.8 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2812_1100kv.txt). Erişim 2026-12-12. | dronev katsayi: 7 nokta, kf R²=0.996, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (17186). Tahmini: esc_kutle_kg, km, pervane_kutle_kg, zaman_sabitleri"
+}

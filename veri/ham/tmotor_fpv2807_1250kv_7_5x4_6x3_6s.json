@@ -1,0 +1,98 @@
+{
+  "id": "tmotor_fpv2807_1250kv_7_5x4_6x3_6s",
+  "motor_id": "tmotor_fpv2807_kv1250",
+  "pervane_inc": 7.5,
+  "pervane_adim_inc": 4.6,
+  "pervane_kanat": 3,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.0526,
+  "pervane_kutle_kg": 0.0096,
+  "esc_kutle_kg": 0.04,
+  "motor_vida_araligi_mm": 19.0,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://uav-en.tmotor.com/2026/fpv-motor_0126/1333.html (2807 1250KV Custom Unbranded Motor for High-Speed FPV: 2807 KV1250 + c7.5*4.6*3, 22.09 V; motor 52.6 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/uav-en_fpv-motor_0126_1333.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 10,
+      "rpm": 2297,
+      "itki_g": 39.0,
+      "voltaj_v": 22.27,
+      "akim_a": 0.2,
+      "tork_nm": 0.01
+    },
+    {
+      "gaz": 20,
+      "rpm": 4575,
+      "itki_g": 161.0,
+      "voltaj_v": 22.25,
+      "akim_a": 0.97,
+      "tork_nm": 0.03
+    },
+    {
+      "gaz": 30,
+      "rpm": 6628,
+      "itki_g": 353.0,
+      "voltaj_v": 22.22,
+      "akim_a": 2.64,
+      "tork_nm": 0.06
+    },
+    {
+      "gaz": 40,
+      "rpm": 8556,
+      "itki_g": 604.0,
+      "voltaj_v": 22.17,
+      "akim_a": 5.46,
+      "tork_nm": 0.09
+    },
+    {
+      "gaz": 50,
+      "rpm": 10340,
+      "itki_g": 887.0,
+      "voltaj_v": 22.09,
+      "akim_a": 9.69,
+      "tork_nm": 0.14
+    },
+    {
+      "gaz": 60,
+      "rpm": 11890,
+      "itki_g": 1183.0,
+      "voltaj_v": 22.0,
+      "akim_a": 14.64,
+      "tork_nm": 0.18
+    },
+    {
+      "gaz": 70,
+      "rpm": 13186,
+      "itki_g": 1463.0,
+      "voltaj_v": 21.89,
+      "akim_a": 20.96,
+      "tork_nm": 0.22
+    },
+    {
+      "gaz": 80,
+      "rpm": 14333,
+      "itki_g": 1739.0,
+      "voltaj_v": 21.75,
+      "akim_a": 28.24,
+      "tork_nm": 0.26
+    },
+    {
+      "gaz": 90,
+      "rpm": 15269,
+      "itki_g": 1986.0,
+      "voltaj_v": 21.61,
+      "akim_a": 36.06,
+      "tork_nm": 0.3
+    },
+    {
+      "gaz": 100,
+      "rpm": 15966,
+      "itki_g": 2178.0,
+      "voltaj_v": 21.46,
+      "akim_a": 44.32,
+      "tork_nm": 0.33
+    }
+  ]
+}

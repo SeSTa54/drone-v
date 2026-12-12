@@ -110,7 +110,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://manuals.plus/asin/B08QZ83BXT; https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber; https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber; https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone",
+  "kaynak": "dronev kesfet: https://manuals.plus/asin/B08QZ83BXT; https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber; https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber; https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone | CAD araştırması 2026-12-12: veri/katalog/cad/zd850_hexa.json, docs/arastirma/govde/zd850_hexa.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
   "tahmini_alanlar": [
     "batarya_montaj",
     "frame_duzeni",

@@ -92,15 +92,13 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html; https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html; https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2",
+  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html; https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html; https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2; https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/td-650; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/hexsoon_edu650.json",
   "tahmini_alanlar": [
     "batarya_montaj",
     "govde_kutu_m",
     "govde_yaricap_m",
-    "hardpointler",
     "hardpointler.z",
     "kol_kutle_orani",
-    "max_pervane_inc",
     "motor_vida_araligi_mm",
     "mtow_kg",
     "otopilot_montaj"

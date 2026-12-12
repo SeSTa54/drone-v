@@ -9,9 +9,9 @@
   "govde_kutu_m": [
     0.12,
     0.12,
-    0.072
+    0.0215
   ],
-  "govde_yaricap_m": 0.051,
+  "govde_yaricap_m": 0.085,
   "atalet_3x3": null,
   "carpisma_kutusu_m": [
     0.359,
@@ -20,46 +20,47 @@
   ],
   "mesh_yolu": null,
   "mesh": null,
-  "max_pervane_inc": 10.5,
+  "max_pervane_inc": 10.0,
   "motor_vida_araligi_mm": [
     16.0,
-    19.0
+    19.0,
+    25.0
   ],
   "mtow_kg": 1.71,
   "hardpointler": [
     {
       "motor_no": 1,
       "xyz_m": [
-        0.1697,
-        -0.1697,
-        0.03
+        0.1661,
+        -0.1661,
+        0.0262
       ],
       "yon": "CCW"
     },
     {
       "motor_no": 2,
       "xyz_m": [
-        -0.1697,
-        0.1697,
-        0.03
+        -0.1661,
+        0.1661,
+        0.0262
       ],
       "yon": "CCW"
     },
     {
       "motor_no": 3,
       "xyz_m": [
-        0.1697,
-        0.1697,
-        0.03
+        0.1661,
+        0.1661,
+        0.0262
       ],
       "yon": "CW"
     },
     {
       "motor_no": 4,
       "xyz_m": [
-        -0.1697,
-        -0.1697,
-        0.03
+        -0.1661,
+        -0.1661,
+        0.0262
       ],
       "yon": "CW"
     }
@@ -68,7 +69,7 @@
     "xyz_m": [
       0.0,
       0.0,
-      0.035
+      0.0108
     ],
     "boyut_m": [
       0.06,
@@ -80,7 +81,7 @@
     "xyz_m": [
       0.0,
       0.0,
-      -0.04
+      -0.0573
     ],
     "boyut_m": null
   },
@@ -92,16 +93,11 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4",
+  "kaynak": "https://holybro.com/products/s500-v2-kit ve https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4 (dingil 480 mm, 383x385x240 mm, 2216 KV880, 1045 pervane); motor konumu, z ve vida deseni: colgecen/DroneSkeleton (MIT) S500 montaj geometrisi ölçümü (dingil 469.7 mm, spec -%2.1). CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_s500_v2.json, docs/arastirma/govde/holybro_s500_v2.md",
   "tahmini_alanlar": [
     "batarya_montaj",
     "bos_kutle_kg",
-    "govde_kutu_m",
-    "govde_yaricap_m",
-    "hardpointler.z",
     "kol_kutle_orani",
-    "max_pervane_inc",
-    "motor_vida_araligi_mm",
     "mtow_kg",
     "otopilot_montaj"
   ]

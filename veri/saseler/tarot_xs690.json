@@ -4,7 +4,7 @@
   "ad": "Tarot XS690",
   "kategori": "multirotor",
   "frame_duzeni": "quad_x",
-  "bos_kutle_kg": 0.643,
+  "bos_kutle_kg": 0.675,
   "kol_kutle_orani": 0.45,
   "govde_kutu_m": [
     0.172,
@@ -92,7 +92,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone; https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
+  "kaynak": "dronev kesfet: https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone; https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/tarot_xs690.json",
   "tahmini_alanlar": [
     "batarya_montaj",
     "bos_kutle_kg",

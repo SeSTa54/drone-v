@@ -92,7 +92,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://rcdrone.top/products/zd550-zd680-kit; https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone",
+  "kaynak": "dronev kesfet: https://rcdrone.top/products/zd550-zd680-kit; https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone | CAD araştırması 2026-12-12: veri/katalog/cad/readytosky_zd550.json, docs/arastirma/govde/readytosky_zd550.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
   "tahmini_alanlar": [
     "batarya_montaj",
     "govde_kutu_m",

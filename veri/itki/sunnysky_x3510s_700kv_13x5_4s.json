@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "sunnysky_x3510s_700kv_13x5_4s",
+  "motor_id": "sunnysky_x3510s_kv700",
+  "pervane_inc": 13,
+  "pervane_adim_inc": 5,
+  "hucre": "4S",
+  "kf": 3.183e-05,
+  "km": 5.186e-07,
+  "omega_max_rad_s": 732.1,
+  "motor_kutle_kg": 0.132,
+  "pervane_kutle_kg": 0.0214,
+  "esc_kutle_kg": 0.022,
+  "motor_vida_araligi_mm": 25,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://www.rcsunnysky.com/xs-multi-rotorpowered/2159.html (X3510S KV700 + EOLO13*5, 14.8 V; motor 132 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 12 nokta, kf R²=0.999, km oran (C_P/C_T=0.31, K16/K35), ω_max = tablodaki en yüksek rpm (6991). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+}

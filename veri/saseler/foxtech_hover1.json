@@ -92,7 +92,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://store.foxtech.com/hover-1-quadcopter",
+  "kaynak": "dronev kesfet: https://store.foxtech.com/hover-1-quadcopter | CAD araştırması 2026-12-12: veri/katalog/cad/foxtech_hover1.json, docs/arastirma/govde/foxtech_hover1.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
   "tahmini_alanlar": [
     "batarya_montaj",
     "bos_kutle_kg",

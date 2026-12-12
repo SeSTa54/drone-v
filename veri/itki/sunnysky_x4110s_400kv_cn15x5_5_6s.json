@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "sunnysky_x4110s_400kv_cn15x5_5_6s",
+  "motor_id": "sunnysky_x4110s_kv400",
+  "pervane_inc": 15,
+  "pervane_adim_inc": 5.5,
+  "hucre": "6S",
+  "kf": 5.085e-05,
+  "km": 9.56e-07,
+  "omega_max_rad_s": 739.01,
+  "motor_kutle_kg": 0.149,
+  "pervane_kutle_kg": 0.0293,
+  "esc_kutle_kg": 0.026,
+  "motor_vida_araligi_mm": 25,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://www.rcsunnysky.com/xs-multi-rotorpowered/1087.html (X4110S KV400 + EOLO CN15*5.5, 22.2 V; motor 149 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 14 nokta, kf R²=0.997, km oran (C_P/C_T=0.31, K16/K35), ω_max = tablodaki en yüksek rpm (7057). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+}

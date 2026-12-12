@@ -1,0 +1,203 @@
+{
+  "id": "tmotor_mn4110_300kv_17x5_8_6s",
+  "motor_id": "tmotor_mn4110_kv300",
+  "pervane_inc": 17.0,
+  "pervane_adim_inc": 5.8,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.152,
+  "pervane_kutle_kg": 0.0386,
+  "esc_kutle_kg": 0.02,
+  "motor_vida_araligi_mm": 25.0,
+  "tahmini_alanlar": [
+    "motor_vida_araligi_mm",
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://store.tmotor.com/product/mn4110-motor-navigator-type.html (MN4110 UAV / Drone Motor - Only 152g 12N14P: MN4110 KV300 + P17*5.8, 23.57 V; motor 152 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4110-motor-navigator-type.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 2809,
+      "itki_g": 690.0,
+      "voltaj_v": 23.77,
+      "akim_a": 2.23,
+      "tork_nm": 0.14
+    },
+    {
+      "gaz": 42,
+      "rpm": 2983,
+      "itki_g": 788.0,
+      "voltaj_v": 23.74,
+      "akim_a": 2.68,
+      "tork_nm": 0.16
+    },
+    {
+      "gaz": 44,
+      "rpm": 3079,
+      "itki_g": 841.0,
+      "voltaj_v": 23.72,
+      "akim_a": 2.95,
+      "tork_nm": 0.17
+    },
+    {
+      "gaz": 46,
+      "rpm": 3184,
+      "itki_g": 904.0,
+      "voltaj_v": 23.71,
+      "akim_a": 3.26,
+      "tork_nm": 0.18
+    },
+    {
+      "gaz": 48,
+      "rpm": 3268,
+      "itki_g": 955.0,
+      "voltaj_v": 23.69,
+      "akim_a": 3.52,
+      "tork_nm": 0.19
+    },
+    {
+      "gaz": 50,
+      "rpm": 3367,
+      "itki_g": 1018.0,
+      "voltaj_v": 23.67,
+      "akim_a": 3.84,
+      "tork_nm": 0.2
+    },
+    {
+      "gaz": 52,
+      "rpm": 3462,
+      "itki_g": 1079.0,
+      "voltaj_v": 23.65,
+      "akim_a": 4.18,
+      "tork_nm": 0.22
+    },
+    {
+      "gaz": 54,
+      "rpm": 3562,
+      "itki_g": 1141.0,
+      "voltaj_v": 23.64,
+      "akim_a": 4.54,
+      "tork_nm": 0.23
+    },
+    {
+      "gaz": 56,
+      "rpm": 3659,
+      "itki_g": 1213.0,
+      "voltaj_v": 23.62,
+      "akim_a": 4.96,
+      "tork_nm": 0.24
+    },
+    {
+      "gaz": 58,
+      "rpm": 3730,
+      "itki_g": 1264.0,
+      "voltaj_v": 23.61,
+      "akim_a": 5.24,
+      "tork_nm": 0.25
+    },
+    {
+      "gaz": 60,
+      "rpm": 3822,
+      "itki_g": 1333.0,
+      "voltaj_v": 23.59,
+      "akim_a": 5.66,
+      "tork_nm": 0.26
+    },
+    {
+      "gaz": 62,
+      "rpm": 3922,
+      "itki_g": 1408.0,
+      "voltaj_v": 23.57,
+      "akim_a": 6.12,
+      "tork_nm": 0.28
+    },
+    {
+      "gaz": 64,
+      "rpm": 4011,
+      "itki_g": 1474.0,
+      "voltaj_v": 23.55,
+      "akim_a": 6.53,
+      "tork_nm": 0.29
+    },
+    {
+      "gaz": 66,
+      "rpm": 4103,
+      "itki_g": 1547.0,
+      "voltaj_v": 23.53,
+      "akim_a": 7.03,
+      "tork_nm": 0.31
+    },
+    {
+      "gaz": 68,
+      "rpm": 4191,
+      "itki_g": 1616.0,
+      "voltaj_v": 23.51,
+      "akim_a": 7.5,
+      "tork_nm": 0.32
+    },
+    {
+      "gaz": 70,
+      "rpm": 4288,
+      "itki_g": 1688.0,
+      "voltaj_v": 23.49,
+      "akim_a": 8.06,
+      "tork_nm": 0.33
+    },
+    {
+      "gaz": 72,
+      "rpm": 4368,
+      "itki_g": 1761.0,
+      "voltaj_v": 23.48,
+      "akim_a": 8.51,
+      "tork_nm": 0.34
+    },
+    {
+      "gaz": 74,
+      "rpm": 4453,
+      "itki_g": 1824.0,
+      "voltaj_v": 23.46,
+      "akim_a": 9.06,
+      "tork_nm": 0.36
+    },
+    {
+      "gaz": 76,
+      "rpm": 4543,
+      "itki_g": 1909.0,
+      "voltaj_v": 23.43,
+      "akim_a": 9.72,
+      "tork_nm": 0.38
+    },
+    {
+      "gaz": 78,
+      "rpm": 4630,
+      "itki_g": 1973.0,
+      "voltaj_v": 23.41,
+      "akim_a": 10.29,
+      "tork_nm": 0.39
+    },
+    {
+      "gaz": 80,
+      "rpm": 4717,
+      "itki_g": 2049.0,
+      "voltaj_v": 23.4,
+      "akim_a": 10.86,
+      "tork_nm": 0.4
+    },
+    {
+      "gaz": 90,
+      "rpm": 5120,
+      "itki_g": 2461.0,
+      "voltaj_v": 23.32,
+      "akim_a": 14.43,
+      "tork_nm": 0.48
+    },
+    {
+      "gaz": 100,
+      "rpm": 5587,
+      "itki_g": 2947.0,
+      "voltaj_v": 23.23,
+      "akim_a": 19.35,
+      "tork_nm": 0.58
+    }
+  ]
+}

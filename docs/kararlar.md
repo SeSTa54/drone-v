@@ -327,3 +327,17 @@ dokunulmaz). X500: sapma 2.7 cm → 0.2 cm. Açık kenarlı CAD'de sadeleştirme
   `5" Plastic Props`, "10" will not fit") düzeltildi ve testlendi.
 - Kodun bilemeyeceği veri uyarıları (ör. S900 kütlesi yalnız merkez gövde, EDU kütlesi motorlar dahil)
   `veri/katalog/toplu-rapor-notlari.json`a yazılır; `dronev rapor` bunları `docs/toplu-rapor.md`ye taşır.
+
+## K35 – Aşama 1 araştırması: CAD kaynak kaydı, hardpoint z tanımı, itki ayrıştırıcıları (2026-12-12)
+**Durum:** Kabul (sercan: önce gövde modelleri dokümandaki Aşama 1'e göre araştırılacak)
+**Karar:**
+- Her şasenin bütün 3D model/çizim adayları `veri/katalog/cad/<id>.json`a lisans kararıyla (kullanilabilir / olcu_referansi /
+  uygun_degil) ve erişim durumuyla yazılır; `hardpoint_kaynagi` cad_olcum | cizim | dingilden_turetildi | bulunamadi,
+  `cad_yok` işaretli. Lisanssız/belirsiz CAD yalnız ölçü referansıdır: dosya depoya girmez, ölçülen koordinat girer.
+- Hardpoint z = motor montaj yüzeyi (mesh hattıyla aynı); orijin gövde plaka yığınının orta düzlemi. Motor üstü ayrıca
+  `olcumler.motor_ust_z_m` olarak tutulur.
+- İtki verisi kaynak başına özel ayrıştırıcıyla (`dronev/itki_kaynak/`: tmotor HTML, hobbywing PDF, sunnysky HTML, uiuc, apc)
+  `veri/ham/` biçimine çevrilir; ham sayfalar `veri/ham/kaynak/` altında saklanır.
+- Tork tablosu yoksa km için C_P/C_T çapa bağlı: ≤11" 0.40, 12–16" 0.31, ≥17" 0.30 (UIUC ölçümü + APC; K16'yı günceller).
+**Sonuç:** 22 şase, 171 aday kaynak; 6 şasede CAD ölçümlü hardpoint; 38 datasheet'li motor-pervane ikilisi (15 torklu).
+Rapor: `docs/arastirma/govde-modelleri.md`.

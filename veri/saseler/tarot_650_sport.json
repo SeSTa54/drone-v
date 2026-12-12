@@ -7,9 +7,9 @@
   "bos_kutle_kg": 0.75,
   "kol_kutle_orani": 0.45,
   "govde_kutu_m": [
-    0.15,
-    0.15,
-    0.054
+    0.196,
+    0.188,
+    0.0275
   ],
   "govde_yaricap_m": 0.064,
   "atalet_3x3": null,
@@ -32,7 +32,7 @@
       "xyz_m": [
         0.2121,
         -0.2121,
-        0.03
+        0.032
       ],
       "yon": "CCW"
     },
@@ -41,7 +41,7 @@
       "xyz_m": [
         -0.2121,
         0.2121,
-        0.03
+        0.032
       ],
       "yon": "CCW"
     },
@@ -50,7 +50,7 @@
       "xyz_m": [
         0.2121,
         0.2121,
-        0.03
+        0.032
       ],
       "yon": "CW"
     },
@@ -59,7 +59,7 @@
       "xyz_m": [
         -0.2121,
         -0.2121,
-        0.03
+        0.032
       ],
       "yon": "CW"
     }
@@ -92,13 +92,11 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://www.flyingtech.co.uk/product/tarot-650-sport-carbon-fibre-foldable-quadcopter-frame; https://www.robotshop.com/products/tarot-650-sport-folding-carbon-fiber-quadcopter-frame",
+  "kaynak": "dronev kesfet: https://www.flyingtech.co.uk/product/tarot-650-sport-carbon-fibre-foldable-quadcopter-frame; https://www.robotshop.com/products/tarot-650-sport-folding-carbon-fiber-quadcopter-frame; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/tarot_650_sport.json",
   "tahmini_alanlar": [
     "batarya_montaj",
     "carpisma_kutusu_m",
-    "govde_kutu_m",
     "govde_yaricap_m",
-    "hardpointler.z",
     "kol_kutle_orani",
     "motor_vida_araligi_mm",
     "otopilot_montaj"

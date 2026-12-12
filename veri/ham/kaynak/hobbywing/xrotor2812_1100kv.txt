@@ -1,0 +1,78 @@
+# kaynak: https://www.hobbywing.com/en/uploads/file/20251117/925469b9eb75d17f5ca2071657652f75.pdf
+# erişim 2026-12-12; pdftotext -layout (poppler 24.02) çıktısı, değiştirilmeden
+# --- pdf: https://www.hobbywing.com/en/uploads/file/20251117/925469b9eb75d17f5ca2071657652f75.pdf ---
+XRotor-2812 1100KV Specification(规格)
+Rated Voltage(LiPo)                                                                                           KV
+                                     4-6S                                                                                                                        1100KV
+工作额定电压(LiPo)                                                                                                  KV值
+
+No-Load Current                                                                                               Resistance
+                                     1.88A/24V                                                                                                                   46.6mΩ
+空载电流                                                                                                          相间内阻
+
+Rated power output                                                                                            Motor Weight
+                                     250W                                                                                                                        83.8g
+额定输出功率                                                                                                        电机重量
+
+Maximum Current                                                                                               Pole/Slot
+                                     64.1A/10s                                                                                                                   12N14P
+最大电流                                                                                                          槽极数
+
+Maximum power                                                                                                 Motor Lead Type
+                                     1538W/10s                                                                                                                   18AWG
+最大功率                                                                                                          线号
+
+Maximum propeller pull                                                                                        Motor Lead Length
+                                     3722g                                                                                                                       250mm
+最大螺旋桨拉力                                                                                                       出线长度
+                                                                                                              Enamelled Wire Insulation
+Motor Size
+                                     Φ34 *25.5mm                                                              Class                                              耐220℃高温 C级
+电机尺寸
+                                                                                                              漆包线绝缘等级
+Shaft Diameter                                                                                                Recommended ESC
+                                     D5+M5                                                                                                                       XRotor FPV-G2-65A-4in ECS
+出轴轴径                                                                                                          推荐电调
+
+Shaft Lenght                                                                                                  Propeller
+                                     15mm                                                                                                                        4-6S:HQ8x4.5x3R
+出轴长度                                                                                                          螺旋桨
+
+Screw Diameter / Thread
+                                     Φ19mm-4*M3
+底座螺纹
+
+
+
+
+Load Performance
+负载性能参数
+                                                                                    Voltage(V)    Propeller   Throttle（%)    Thrust(g)   Current(A)   Power(W)   Speed(RPM)   Efficiency(g/W)     Recommended full load full
+                                                                                    工作电压           螺旋桨            油门           拉力          电流         输入功率          转速              效率          throttle continuous running time
+                                                             Pout(W)   T(g/rotor)                                                                                                               推荐满载满油门连续运行时间
+
+                                                                                                                 40%           839          6.6         159        8581            5.28
+                                                             1200      4000
+
+                                                                                                                 50%          1270         11.7         282        10422           4.50
+                                                             960       3200
+
+                                                                                                                 60%          1725         18.4         442        12043           3.90
+                                                             720       2400
+                                                                                                 HQ8x4.5x3
+                                                                                       24V
+                                                                                    (6S LIPO)
+                                                                                                     R           70%          2211         26.8         644        13563           3.44                      15s
+                                                             480       1600                       Propeller
+
+                                                                                                                 80%          2741         37.6         904        15041           3.03
+                                                             240       800
+
+                                                                                                                 90%          3286         51.1        1226        16340           2.68
+                                                             0         0
+
+                                                                                                                 100%         3722         64.1        1538        17186           2.42
+
+                      The above data is measured at room temperature 25°C and sea level height. If the throttle input adjustment tensile force is measured, the full-load full
+                                             throttle running time should be controlled, otherwise there is a risk of burning the motor.
+                                 (以上数据为室温 25°C、海平面高度的环境下,变化油门输入调节拉力测得，应控制满载全油门运行时间，否则有烧毁电机的危险。)

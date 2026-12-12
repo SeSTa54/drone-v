@@ -1,0 +1,197 @@
+{
+  "sase_id": "holybro_s500_v2",
+  "cad_kaynaklari": [
+    {
+      "url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/arm.scad",
+      "bicim": "OpenSCAD polyhedron (4 kol, mm)",
+      "tam_govde": false,
+      "lisans_ham": "MIT License, Copyright (c) 2026 Alperen Çölgeçen (depo LICENSE)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (git, commit 15d139b2; yalnız /tmp)",
+      "not": "Pad delikleri: çaplar 16.0, 19.0, 24.9 mm, ortak merkez 234.87 mm; pad üstü z 36.9 mm (merkezde), normal 6° içe eğik."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/drone.scad",
+      "bicim": "OpenSCAD montaj dosyası (tam gövde)",
+      "tam_govde": true,
+      "lisans_ham": "MIT",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Yorumda kol ucu pad merkezi 236.34 mm deniyor (dış kontur; delik merkezi 234.87)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/top-plate.scad",
+      "bicim": "OpenSCAD (üst plaka 120.2x120.2x1.5, z 20–21.5 mm)",
+      "tam_govde": false,
+      "lisans_ham": "MIT",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi",
+      "not": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/bottom-plate.scad",
+      "bicim": "OpenSCAD (alt plaka 195x118x1.5, z 0–1.5 mm)",
+      "tam_govde": false,
+      "lisans_ham": "MIT",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi",
+      "not": ""
+    },
+    {
+      "url": "https://docs.holybro.com/drone-development-kit/s500-frame-kit",
+      "bicim": "GitBook ek: \"S500 frame 3D CAD File\" (/files/UBjpIH5EsclDXCr2DFaj, biçim yazmıyor)",
+      "tam_govde": true,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (dosya yolu çözülmedi)",
+      "not": "Üretici CAD'i; sercan indirmeli."
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0604/5905/7341/files/S500_V2_Kit_AssemblyManual.pdf?v=1646987800",
+      "bicim": "Montaj kılavuzu PDF",
+      "tam_govde": false,
+      "lisans_ham": "Holybro telifli",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız WebFetch ile okundu",
+      "not": "Motor vidası M3x7 (16 adet), 70/140 mm karbon direkler."
+    },
+    {
+      "url": "https://github.com/autonomous-forest-drone/autonomous_drone_3dmodels",
+      "bicim": "3D parçalar (S500 için aparatlar)",
+      "tam_govde": false,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız depo araması",
+      "not": ""
+    },
+    {
+      "url": "https://github.com/heleidsn/sitl_gazebo-classic",
+      "bicim": "SDF (models/s500, s500_frame)",
+      "tam_govde": null,
+      "lisans_ham": "kök LICENSE bulunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "dosya listesi okundu",
+      "not": "Gazebo Classic; ölçüde kullanılmadı."
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "cad_olcum",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 469.7,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/arm.scad",
+      "yontem": "CAD'den ölçüldü: pad delik çiftlerinin ortak merkezi 234.87 mm (x2)"
+    },
+    "dingil_mm_uretici": {
+      "deger": 480,
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/s500-v2-kit",
+      "yontem": "sayfa metni: \"Wheelbase:480mm\" (CAD ile fark %-2.1)"
+    },
+    "motor_xy_m": {
+      "deger": 0.1661,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/arm.scad",
+      "yontem": "CAD'den ölçüldü (yarıçap 0.2349 m, quad_x 45°)"
+    },
+    "motor_montaj_z_m": {
+      "deger": 0.0262,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/arm.scad",
+      "yontem": "CAD'den ölçüldü: pad üstü 36.9 mm; plakalar 0–21.5 mm, orta düzlem 10.75 mm"
+    },
+    "motor_pad_egimi_derece": {
+      "deger": 6.0,
+      "birim": "derece",
+      "kaynak_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/arm.scad",
+      "yontem": "CAD'den ölçüldü: pad üst yüz normali eksen boyunca -0.1045 (içe); doğrulanmadı, kayda yazılmadı"
+    },
+    "motor_yonleri": {
+      "deger": "M1 ön-sağ CCW, M2 arka-sol CCW, M3 ön-sol CW, M4 arka-sağ CW",
+      "birim": "-",
+      "kaynak_url": "-",
+      "yontem": "ArduPilot quad_x (dronev/sabitler.py)"
+    },
+    "otopilot_montaj_z_m": {
+      "deger": 0.0108,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/top-plate.scad",
+      "yontem": "CAD: üst plaka üstü (Holybro kılavuzu: FC \"center plate\"e bantla) → tahmini kalır"
+    },
+    "batarya_montaj_z_m": {
+      "deger": -0.0573,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/battery-plate.scad",
+      "yontem": "CAD: pil tahtası alt yüzü (-46.5 mm); pilin tahtanın altında mı üstünde mi durduğu doğrulanmadı → tahmini"
+    },
+    "govde_plaka_mm": {
+      "deger": "üst 120.2x120.2; alt 195x118; yığın 21.5",
+      "birim": "mm",
+      "kaynak_url": "https://github.com/colgecen/DroneSkeleton",
+      "yontem": "CAD'den ölçüldü"
+    },
+    "boyut_mm_uretici": {
+      "deger": "383x385x240",
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/s500-v2-kit",
+      "yontem": "sayfa metni"
+    },
+    "max_pervane_inc": {
+      "deger": 10,
+      "birim": "inç",
+      "kaynak_url": "https://holybro.com/products/s500-v2-kit",
+      "yontem": "sayfa metni: \"Propeller 1045\""
+    },
+    "motor_vida_araligi_mm": {
+      "deger": [
+        16,
+        19,
+        25
+      ],
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/master/arm.scad",
+      "yontem": "CAD'den ölçüldü: pad'de çapı 16.0, 19.0, 24.9 mm olan delik çiftleri"
+    },
+    "mtow_kg": {
+      "deger": "bulunamadı",
+      "birim": "kg",
+      "kaynak_url": "https://holybro.com/products/s500-v2-kit",
+      "yontem": "kayıtta 1.71 tahmini"
+    },
+    "bos_kutle_kg": {
+      "deger": "bulunamadı",
+      "birim": "kg",
+      "kaynak_url": "https://holybro.com/products/s500-v2-kit",
+      "yontem": "sayfada \"Weight:782g\" var ama S500 V2 Kit motor/ESC/pervane içeriyor; yalnız çerçeve kütlesi yok → kayıtta 0.311 tahmini"
+    }
+  },
+  "cad_yok": false,
+  "tarih": "2026-12-12"
+}
