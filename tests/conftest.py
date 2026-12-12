@@ -24,3 +24,8 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(pytest.mark.skip(reason="Gazebo Harmonic kurulu değil (ATLANDI, geçti sayılmaz)"))
         if "sitl" in item.keywords and sitl_yok:
             item.add_marker(pytest.mark.skip(reason="ArduPilot SITL kurulu değil (ATLANDI, geçti sayılmaz)"))
+
+
+@pytest.fixture(scope="session")
+def f450_ap(katalog):
+    return katalog.coz(build_oku(yollar.VERI / "ornekler" / "f450_3s_ardupilot.json"))

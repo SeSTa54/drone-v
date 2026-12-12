@@ -52,6 +52,11 @@ class FrameDuzeni(str, Enum):
     QUAD_X = "quad_x"
 
 
+class Otopilot(str, Enum):
+    PX4 = "px4"              # K23: birincil hedef (PX4 v1.18 SITL)
+    ARDUPILOT = "ardupilot"  # ikincil
+
+
 class MotorModeli(str, Enum):
     LIFT_DRAG = "lift_drag"
     MMM = "multicopter_motor_model"

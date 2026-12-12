@@ -2,13 +2,17 @@
 
 import json
 from pathlib import Path
-from typing import Literal
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from ..hatalar import SemaHatasi
-from .ortak import MODEL_AYAR, MotorModeli, SemaSurumu
+from .ortak import MODEL_AYAR, MotorModeli, Otopilot, SemaSurumu
 from .parcalar import ID_DESENI, BataryaProfili, ItkiCifti, Sase
+
+VARSAYILAN_MOTOR = {
+    Otopilot.PX4: MotorModeli.MMM,             # PX4 gz_bridge Actuators yayınlar, MMM doğrudan çalışır
+    Otopilot.ARDUPILOT: MotorModeli.LIFT_DRAG,  # K13
+}
 
 
 class DroneBuild(BaseModel):
@@ -18,8 +22,21 @@ class DroneBuild(BaseModel):
     sase_id: str
     itki_cifti_id: str
     batarya_id: str
-    otopilot: Literal["ardupilot"] = "ardupilot"
-    motor_modeli: MotorModeli = MotorModeli.LIFT_DRAG  # K13
+    otopilot: Otopilot = Otopilot.PX4  # K23
+    motor_modeli: MotorModeli | None = None  # None: otopilotun varsayılanı (K23)
+    airframe_id: int | None = Field(default=None, ge=1000, le=99999)  # PX4 SYS_AUTOSTART; None: otomatik
+
+    @model_validator(mode="after")
+    def _motor_otopilot_uyumu(self):
+        if self.motor_modeli is not None and self.motor_modeli != VARSAYILAN_MOTOR[self.otopilot]:
+            raise ValueError(
+                f"{self.otopilot.value} için motor_modeli '{VARSAYILAN_MOTOR[self.otopilot].value}' olmalı "
+                f"(K13, K23), gelen '{self.motor_modeli.value}'")
+        return self
+
+    @property
+    def etkin_motor_modeli(self) -> MotorModeli:
+        return self.motor_modeli or VARSAYILAN_MOTOR[self.otopilot]
 
 
 class CozulmusBuild(BaseModel):

@@ -2,6 +2,8 @@
 
 > **Güncelleme (2026-12-12):** K13 ile motor modeli varsayılanı `lift_drag` oldu; aşağıdaki `MMM` varsayılanı geçersizdir.
 > Uygulanan iş kalemleri ve durumları için `BENI_OKU.md` > Yapılanlar.
+> **Güncelleme (2026-12-12, K22):** F1-02 (CI) → Faz 2'de F2-01. F1-20 K21 ile kapandı (yerine F2-23..F2-25).
+> F1-03 ve F1-24..F1-28 bu fazda kalır.
 
 Sahibi: `mimar` · Tarih: 2026-12-12 · Durum: Taslak (uygulamaya hazır)
 İlgili: `CLAUDE.md`, `docs/ajanlar.md`, `docs/kararlar.md` (K1–K12)

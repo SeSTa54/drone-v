@@ -1,8 +1,9 @@
 <?xml version="1.0"?>
 <!-- dronev {{ surum }} tarafından üretildi. ELLE DÜZENLEMEYİN: değişiklik şablon veya veri üzerinden yapılır. -->
 <!-- Kaynak build: {{ m.ad }} | şase: {{ m.sase_ad }} | itki: {{ m.itki_id }} | batarya: {{ m.batarya_id }} -->
-<!-- Rotor eklemi, IMU ve ArduPilotPlugin düzeni ArduPilot/ardupilot_gazebo iris_with_ardupilot örneğini
-     referans alır (LGPL-3.0). Değerler veri ve fizik sonucundan hesaplanır. -->
+<!-- Otopilot: {{ m.otopilot }} | motor modeli: {{ m.motor_modeli }}
+     Referans düzenler: PX4/PX4-gazebo-models x500 (BSD-3-Clause), ArduPilot/ardupilot_gazebo iris (LGPL-3.0).
+     Tüm sayılar veri ve fizik sonucundan hesaplanır. -->
 <sdf version="1.9">
   <model name="{{ m.ad }}">
     <pose>0 0 {{ m.kalkis_z|f }} 0 0 0</pose>
@@ -32,19 +33,26 @@
 {% endfor %}
       <sensor name="imu_sensor" type="imu">
         <gz_frame_id>base_link</gz_frame_id>
+{% if m.otopilot == "ardupilot" %}
         <pose degrees="true">{{ m.imu_xyz|v }} 180 0 0</pose>
+{% else %}
+        <pose>{{ m.imu_xyz|v }} 0 0 0</pose>
+{% endif %}
         <always_on>1</always_on>
         <update_rate>1000</update_rate>
       </sensor>
       <sensor name="navsat_sensor" type="navsat">
+        <gz_frame_id>base_link</gz_frame_id>
         <always_on>1</always_on>
         <update_rate>10</update_rate>
       </sensor>
       <sensor name="air_pressure_sensor" type="air_pressure">
+        <gz_frame_id>base_link</gz_frame_id>
         <always_on>1</always_on>
         <update_rate>50</update_rate>
       </sensor>
       <sensor name="magnetometer_sensor" type="magnetometer">
+        <gz_frame_id>base_link</gz_frame_id>
         <always_on>1</always_on>
         <update_rate>50</update_rate>
       </sensor>

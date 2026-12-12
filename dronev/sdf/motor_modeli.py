@@ -41,15 +41,41 @@ class LiftDragStratejisi:
         return HAVA_YOGUNLUGU * cp * cp * alan * LD_CLA * LD_A0 * omega * omega
 
 
+# PX4-gazebo-models x500 örneğindeki değerler (BSD-3-Clause, referans)
+MMM_ROTOR_SURUKLEME = 8.06428e-05
+MMM_YUVARLANMA_MOMENTI = 1e-06
+MMM_GORSEL_YAVASLATMA = 10
+PX4_EC_MIN_ORANI = 0.15  # x500: SIM_GZ_EC_MIN 150 / MAX 1000
+
+
+class MmmStratejisi:
+    """PX4: gz-sim-multicopter-motor-model-system; PX4 gz_bridge command/motor_speed (Actuators) yayınlar."""
+
+    ad = MotorModeli.MMM
+
+    def baglam(self, cb: CozulmusBuild, fs: FizikSonucu) -> dict:
+        it = cb.itki
+        w_max = it.omega_max_rad_s
+        w_min = PX4_EC_MIN_ORANI * w_max
+        u_hover = (fs.omega_hover_rad_s - w_min) / (w_max - w_min)
+        return {"mmm": {
+            "motor_sabiti": it.kf, "moment_sabiti": moment_sabiti(it.km, it.kf), "max_hiz": w_max,
+            "t_yukari": it.zaman_sabiti_yukari_s, "t_asagi": it.zaman_sabiti_asagi_s,
+            "surukleme": MMM_ROTOR_SURUKLEME, "yuvarlanma": MMM_YUVARLANMA_MOMENTI,
+            "yavaslatma": MMM_GORSEL_YAVASLATMA,
+            "ec_min": round(w_min), "ec_max": round(w_max),
+            "thr_hover": min(max(u_hover, 0.1), 0.8),
+        }}
+
+
 def strateji_sec(m: MotorModeli):
     if m == MotorModeli.LIFT_DRAG:
         return LiftDragStratejisi()
-    raise SdfHatasi(
-        "multicopter_motor_model henüz desteklenmiyor: ArduPilotPlugin COMMAND tipi gz.msgs.Double yayınlıyor, "
-        "MulticopterMotorModel gz.msgs.Actuators bekliyor (K13). lift_drag kullanın.")
+    if m == MotorModeli.MMM:
+        return MmmStratejisi()
+    raise SdfHatasi(f"bilinmeyen motor modeli: {m}")
 
 
 def moment_sabiti(km: float, kf: float) -> float:
-    """K12: gz-sim momentConstant = km / kf (m). (b) stratejisi eklendiğinde kullanılacak."""
+    """K12: gz-sim momentConstant = km / kf (m)."""
     return km / kf
-

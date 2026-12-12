@@ -5,18 +5,24 @@ import json
 import sys
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from . import yollar
 from .fizik import fizik_hesapla
-from .hatalar import DronevHatasi, FizikKapisiHatasi
+from .hatalar import DronevHatasi, FizikKapisiHatasi, SemaHatasi
+from .kurulum import kur
 from .sdf import paket_yaz
-from .sema import Katalog, MotorModeli, build_oku
+from .sema import DroneBuild, Katalog, MotorModeli, build_oku
 from .sema.disa_aktar import disa_aktar
 
 
 def _coz(a):
     build = build_oku(a.build)
     if getattr(a, "motor_modeli", None):
-        build = build.model_copy(update={"motor_modeli": MotorModeli(a.motor_modeli)})
+        try:
+            build = DroneBuild.model_validate(build.model_dump() | {"motor_modeli": a.motor_modeli})
+        except ValidationError as e:
+            raise SemaHatasi(f"geçersiz --motor-modeli: {e}") from e
     return Katalog.yukle(a.veri).coz(build)
 
 
@@ -37,6 +43,16 @@ def _fizik(a):
         raise FizikKapisiHatasi(fs)
 
 
+def _kur(a):
+    if a.build:
+        cb = _coz(a)
+        paket = paket_yaz(cb, fizik_hesapla(cb), a.cikti, yollar.SABLONLAR)
+    else:
+        paket = a.paket
+    s = kur(paket, a.px4, uzerine_yaz=a.uzerine_yaz, render_engine=a.render_engine)
+    print(f"✓ model:    {s.model_dizini}\n✓ airframe: {s.airframe_dosyasi}\nÇalıştırmak için:\n  {s.calistir}")
+
+
 def _sema(a):
     for y in disa_aktar(a.hedef):
         print(y)
@@ -55,6 +71,16 @@ def main(argv=None) -> int:
             s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR)
             s.add_argument("--sablonlar", type=Path, default=yollar.SABLONLAR)
             s.add_argument("--zip", action="store_true")
+    s = alt.add_parser("kur", help="PX4 paketini PX4-Autopilot ağacına ekle (yalnız ekleme)")
+    g = s.add_mutually_exclusive_group(required=True)
+    g.add_argument("--build", type=Path, help="drone_build.json (önce üretir)")
+    g.add_argument("--paket", type=Path, help="önceden üretilmiş paket klasörü")
+    s.add_argument("--px4", type=Path, default=Path("~/src/PX4-Autopilot"))
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR)
+    s.add_argument("--uzerine-yaz", action="store_true")
+    s.add_argument("--render-engine", default="ogre", help="UTM/VirGL için ogre (ogre2 çöküyor)")
+    s.set_defaults(f=_kur, motor_modeli=None)
     s = alt.add_parser("sema-disa-aktar", help="JSON Schema dosyalarını yaz")
     s.add_argument("--hedef", type=Path, default=yollar.SEMA)
     s.set_defaults(f=_sema)

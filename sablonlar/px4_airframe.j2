@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# @name dronev {{ m.ad }} ({{ m.sase_ad }})
+#
+# @type Quadrotor
+#
+# dronev {{ surum }} tarafından üretildi. ELLE DÜZENLEMEYİN.
+# Toplam kütle {{ m.toplam_kutle|f }} kg, hover rotor hızı oranı {{ m.hover_gazi|f }}.
+
+. ${R}etc/init.d/rc.mc_defaults
+
+PX4_SIMULATOR=${PX4_SIMULATOR:=gz}
+PX4_GZ_WORLD=${PX4_GZ_WORLD:=default}
+PX4_SIM_MODEL=${PX4_SIM_MODEL:={{ m.ad }}}
+
+param set-default SIM_GZ_EN 1
+
+param set-default CA_AIRFRAME 0
+param set-default CA_ROTOR_COUNT {{ m.rotorlar|length }}
+{% for r in m.rotorlar %}
+
+param set-default CA_ROTOR{{ r.kanal }}_PX {{ r.px|f }}
+param set-default CA_ROTOR{{ r.kanal }}_PY {{ r.py|f }}
+param set-default CA_ROTOR{{ r.kanal }}_KM {{ r.ca_km|f }}
+{% endfor %}
+
+{% for r in m.rotorlar %}
+param set-default SIM_GZ_EC_FUNC{{ r.no }} {{ 100 + r.no }}
+param set-default SIM_GZ_EC_MIN{{ r.no }} {{ m.mmm.ec_min }}
+param set-default SIM_GZ_EC_MAX{{ r.no }} {{ m.mmm.ec_max }}
+{% endfor %}
+
+param set-default MPC_THR_HOVER {{ m.mmm.thr_hover|f }}
+param set-default NAV_DLL_ACT 2

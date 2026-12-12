@@ -11,9 +11,9 @@ def test_uret_hucre_uyumsuz_kod_3(tmp_path):
     assert main(["uret", str(yollar.VERI / "ornekler/f450_4s.json"), "--cikti", str(tmp_path)]) == 3
 
 
-def test_uret_mmm_kod_5(tmp_path):
-    assert main(["uret", str(yollar.VERI / "ornekler/f450_3s.json"), "--cikti", str(tmp_path),
-                 "--motor-modeli", "multicopter_motor_model"]) == 5
+def test_ardupilot_mmm_kod_2(tmp_path):
+    assert main(["uret", str(yollar.VERI / "ornekler/f450_3s_ardupilot.json"), "--cikti", str(tmp_path),
+                 "--motor-modeli", "multicopter_motor_model"]) == 2
 
 
 def test_gecersiz_build_kod_2(tmp_path):

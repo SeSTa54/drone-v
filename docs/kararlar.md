@@ -109,3 +109,128 @@ profil (a0=0.3, cla=4.25, cda=0.10) iris örneğinden, basınç merkezi cp = 0.6
 (b) seçilirse `SdfHatasi` (çıkış kodu 5) verilir. (b) için ileride Double→Actuators çeviren küçük bir gz-sim sistemi
 (C++) gerekir; Faz 2 adayı. km/kf (K12) (b) gelene kadar yalnızca fizik raporunda kullanılır.
 **Sonuç:** Yaw torku LiftDrag sürüklemesinden gelir, km ile birebir eşleşmez; F1-26'da yaw davranışı ayrıca gözlenir.
+
+---
+Faz 2 kararları (plan: `docs/plan/faz-2.md`)
+
+## K14 – Gerilim: her hücre için ayrı kayıt, otomatik ölçekleme yok (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** K5 ölçeklemeyi Faz 2'ye bırakmıştı. Seçenekler: (a) K5'i genişletip ω_max'ı KV·V ile çözümleme anında
+ölçeklemek, (b) her (motor, pervane, hücre) için ölçülmüş ayrı kayıt.
+**Karar:** (b). K5 aynen geçerli: `ItkiCifti.hucre` ölçüm hücresidir, farklı hücreli batarya `Katalog.coz`'da reddedilir.
+Çözümleme anında ölçekleme yapılmaz.
+**Gerekçe:** ω_max yük altında gerilimle doğrusal değil (motor direnci, ESC, akım sınırı); ω_max'taki %10 hata itki
+oranında ~%20 hataya dönüşüp hover kapısı kararını çevirebilir. Üreticiler gerilim başına ayrı tablo yayımlıyor.
+Üst hücrede akım/ısı sınırı aşılabilir; ölçekleme güvensiz kombinasyonu "uyumlu" gösterir.
+**Sonuç:** Kayıt sayısı artar; aynı `motor_id`'li kayıtların kütle/KV/vida tutarlılığı testle korunur (F2-26).
+Ölçekleme gerekirse ileride `tahmini` işaretli türetilmiş kayıt üreten ayrı bir araç olarak düşünülür (Faz 4 adayı).
+
+## K15 – Şema 2.0: ItkiCifti genişletmesi (2026-12-12)
+**Durum:** Kabul
+**Karar:** `SEMA_SURUMU = "2.0"` (yalnız 2.0 kabul, 1.0 göç mesajıyla reddedilir). `ItkiCifti`: `motor_kv` eklenir;
+`motor_vida_araligi_mm` float → list (motorun sunduğu desenler; uyum = şaseyle kesişim, tolerans 0.5 mm);
+`tahmini: bool` alanı yerine `tahmini_alanlar: list[str]` (Sase ile aynı) ve `tahmini` salt-okunur özellik;
+`uydurma: Uydurma | None` (ham tablo yolu, nokta sayısı, R², km yöntemi, km/kf, ölçüm voltajı, araç sürümü).
+`uydurma` yoksa kf/km/ω_max tahmini işaretli olmak zorunda. `FrameDuzeni.HEXA_X` eklenir (K18).
+`Sase` `kategori: sabit_kanat` kayıtlarını reddeder (K19). Faz 1 verisi F2-02'de göç ettirilir; Faz 1 tahmini F450
+kayıtları el hesabı referans testi için `tests/veri/`'de dondurulur.
+**Sonuç:** Ayrı `Motor` kaydı (normalizasyon) Faz 2'de yok; tekrar eden motor alanları tutarlılık testiyle korunur.
+
+## K16 – Katsayı uydurma yöntemi ve ham tablo biçimi (2026-12-12)
+**Durum:** Kabul
+**Karar:**
+- Ham CSV `veri/ham/<itki_id>.csv`, meta `veri/ham/<itki_id>.meta.yaml`. Değerler kaynaktaki birimle değiştirilmeden
+  yazılır; birim sütun sonekinde (`itki_g|kgf|n|lbf|ozf`, `tork_nm|kgfcm|gcm|ozfin`, `rpm`). Zorunlu: `rpm` + tek itki
+  sütunu; opsiyonel: `gaz_yuzde`, `voltaj_v`, `akim_a`, tork (boş hücre olabilir). Bilinmeyen sütun hata.
+  Kaynak PDF/görseli depoya girmez. Dönüşümler yalnız `dronev/katsayi/birimler.py`'de.
+- F = kf·ω² ve τ = km·ω² orijinden geçen en küçük karelerle; R² merkezli tanımla (1 − SS_res/SS_tot, SS_tot ortalamaya
+  göre); eşik 0.98, CLI'dan gevşetilemez. En az 4 nokta, ω kapsamı ≥ 1.5×, gaz artarken rpm azalamaz, voltaj ortalaması
+  hücreyle tutarlı ([3.0·n, 4.35·n] V), verilmişse üretici max itkisiyle ±%5.
+- ω_max = tablodaki en yüksek ω (yük altında, %100 gaz). %100 gaz satırı yoksa `omega_max_rad_s` tahmini işaretlenir.
+- Tork yoksa (veya < 4 dolu nokta): km = kf·(C_P/C_T)·D/(2π) (statik pervane katsayılarından türetilir);
+  C_P/C_T meta'da kaynağıyla verilir, yoksa `VARSAYILAN_CP_CT = 0.40` (UIUC statik verisi mertebesi, F2-06'da kaynakla
+  sabitlenir). Her iki durumda `"km"` `tahmini_alanlar`'a girer, `uydurma.km_yontemi = "oran"`.
+- Çıkış kodu 6 (`KatsayiHatasi`) uydurma reddi içindir; biçim hataları 2.
+**Sonuç:** Her ölçülmüş kayıt ham tablodan bayt bayt yeniden üretilebilir olmalı (F2-09); kayıt elle düzeltilmez,
+ham tablo veya meta düzeltilip yeniden üretilir (CLAUDE.md "elle düzenlenmez" kuralının veri karşılığı).
+
+## K17 – Uyum filtresi katmanları ve sıralama (2026-12-12)
+**Durum:** Kabul (hedef hover gazı: Önerildi, F2-28 sonrası gözden geçirilir)
+**Karar:** Aşamalar ucuzdan pahalıya: HUCRE → PERVANE → VIDA (saf veri, `dronev/sema/uyum_kurallari.py`, `Katalog.coz`
+ile ortak) → GEOMETRI (pervane–pervane, pervane–gövde) → FIZIK (`fizik_hesapla(kati=False)`; hover kapısı, MTOW,
+atalet, sıra, tork kontrollerinin hepsi geçmeli). Fizik içeren filtre `dronev/uyum/` paketinde; `sema` paketi `fizik`'i
+içe aktarmaz (K9 yönü korunur). Sonuç sözleşmesi `UyumRaporu` (`sema/uyum_raporu.schema.json`).
+Sıralama: geçenler `|hover_gazi − 0.50|` artan, eşitlikte itki/ağırlık azalan, sonra id. 0.50 ≈ itki/ağırlık 4,
+kapının (0.25–0.70) ortasına yakın; `--hedef-gaz` ile değiştirilebilir. Geçen aday yoksa çıkış kodu 3.
+**Sonuç:** Tek ölçütlü, açıklanabilir sıralama; çok ölçütlü puanlama (uçuş süresi, akım) Faz 2 dışı.
+
+## K18 – Frame düzenleri: Faz 2'de hexa_x, octa/X8/H dışarıda (2026-12-12)
+**Durum:** Kabul (hexa_x SITL teyidi F2-28)
+**Karar:** Motor sırası `sabitler.FRAME_TANIMLARI` tablosundan gelir (frame_class, frame_type, motor_no → açı, yön;
+açı önden saat yönünde, ArduPilot gösterimi). `motor_sirasi_kontrol` işaret yerine açıya bakar (±20°). Quad-X tablosu
+K6 ile aynı. Hexa-X (FRAME_CLASS 2, TYPE 1): M1 90° CW, M2 −90° CCW, M3 −30° CW, M4 150° CCW, M5 30° CCW, M6 −150° CW
+(ArduPilot wiki ile F2-17'de teyit; AP_MotorsMatrix GPL-3, yalnız referans). `ardupilot.parm.j2` FRAME_CLASS/TYPE'ı
+tablodan alır.
+**Gerekçe:** Hexa, motor sırası kodunu genelleştirmeye zorlar ve yeni fizik gerektirmez (düzlemsel). Düzlemsel octa
+yalnız tablo satırı + veri ister, Faz 2'de veri ihtiyacı yok. X8 koaksiyel itki kaybı ve çakışma muafiyeti gibi
+yeni fizik ister (Faz 3 sonrası, ayrı karar). H-frame farklı FRAME_TYPE ve yaw işareti ister; kapsam dışı.
+
+## K19 – Sabit kanat Faz 2'ye alınmaz (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** K11 sabit kanadı "Faz 2 sonrası" demişti; Faz 2 planında yeniden değerlendirildi.
+**Karar:** Faz 2'de yok. Ayrı fizik (C_L/C_D, statik marj, tutunma hızı), ayrı şablon (kanat ve kumanda yüzeyi LiftDrag,
+yüzey eklemleri, ArduPlane servo eşlemesi) ve ayrı güvenlik kapısı gerekir. CLAUDE.md'deki hover gazı kapısı sabit
+kanatta anlamsız; kural değişikliği proje sahibinin onayını ister. `kategori: sabit_kanat` kayıtları Faz 2'de açık
+mesajla reddedilir. Faz 3 sonunda `mimar` ayrı plan taslağı yazar.
+
+## K20 – Veri kaynakları ve lisans kuralları (2026-12-12)
+**Durum:** Kabul
+**Karar:**
+- Birincil: üreticinin yayımladığı itki test tabloları (gerilim başına), şase ve batarya üretici spesifikasyon sayfaları,
+  kit belgeleri. Yardımcı: UIUC Propeller Data Site (akademik, atıfla; yalnız C_P/C_T), APC performans dosyaları
+  (hesaplanmış, yalnız C_P/C_T yedeği). Kendi ölçümümüz "elle ölçüm".
+- Yalnız sayısal ölçüm değerleri atıfla transkript edilir; PDF, görsel ve tablo düzeni depoya girmez.
+- Her meta: `kaynak` (URL), `erisim_tarihi`, `lisans_notu`. İzinli alan adları `veri/KAYNAKLAR.md`'de; test, liste dışı
+  kaynaklı kaydı reddeder.
+- Kullanılmaz: eCalc vb. hesaplayıcı çıktıları, forum/video ölçümleri, kullanım koşulu veri yeniden kullanımını yasaklayan
+  veya koşulu teyit edilmemiş kaynaklar (koşul teyit edilince bu karar yeni kayıtla genişletilir).
+- Faz 2'de transkripsiyon elle veya yarı otomatiktir; site ayrıştırıcıları (adaptörler) Faz 4.
+
+## K21 – lift_drag sürüklemesinin km'ye kalibrasyonu; MMM köprüsü koşullu (2026-12-12)
+**Durum:** Önerildi (F2-24 yaw testiyle teyit)
+**Bağlam:** K13 ile LiftDrag kanat alanı kf'ye kalibre edildi ama `cda = 0.10` sabit; hover'da (α ≈ a0) iki kanadın
+tork/itki oranı τ/F = cp·cda/cla. F450'de cp ≈ 0.084 m ile τ/F ≈ 0.002 m çıkıyor; gerçek km/kf ≈ 0.016 m. Yaw otoritesi
+~8 kat düşük modelleniyor. Faz 2'de ölçülmüş/kaynaklı km geldiği için bu fark artık kapatılabilir.
+**Karar:** `cda = (km/kf)·cla/cp` ile kalibre edilir (F2-23); `PID_CMD_MAX ≥ 1.5·km·ω_max²` statik olarak denetlenir.
+Sim yaw testi (F2-24) ölçülen oranı km/kf'nin ±%30'u içinde bulursa "Kabul" ve MMM köprüsü (Double→Actuators gz-sim
+sistemi, K13) gerekmez; bulamazsa F2-25'te köprü Faz 3 sonrası iş olarak planlanır. F1-20 bu kararla kapanır.
+
+## K22 – Faz 1'den devralınan işler (2026-12-12)
+**Durum:** Kabul
+**Karar:** F1-02 (CI) Faz 2'nin ilk işi F2-01 olur. F1-03 ve F1-24..F1-28 (sim ortamı, uçuş testleri, kapanış)
+Faz 1'de kalır; Faz 2'nin Python kalemleri bunları beklemez, ancak Faz 2'nin sim kalemleri (F2-24, F2-28) ve
+kapanışı F1-27'ye bağlıdır. F1-20 K21 ile kapanır.
+
+## K23 – Birincil otopilot PX4 v1.18, ortam UTM ARM64 (2026-12-12)
+**Durum:** Kabul (K1'in otopilot kısmını değiştirir)
+**Bağlam:** sercan'ın çalışan ortamı: Apple Silicon + UTM Ubuntu 24.04 ARM64, Gazebo Harmonic 8.15, PX4 v1.18 SITL, ROS 2 Jazzy,
+Micro XRCE-DDS. Copilot çalışmaları (SafeMAV-MCP) PX4 Offboard üzerine kurulu.
+**Karar:** `DroneBuild.otopilot` varsayılanı `px4`. PX4 için motor modeli `gz-sim-multicopter-motor-model-system`: PX4 gz_bridge
+`command/motor_speed` (gz.msgs.Actuators) yayınladığı için doküman yaklaşımı (b) doğrudan çalışır, K13 yalnız ArduPilot için geçerli kalır.
+Çıktı: `model.sdf`, `model.config` ve `airframe/<id>_gz_<ad>` (CA_ROTOR* gövde FRD: PX = x, PY = −y; KM = ±km/kf;
+SIM_GZ_EC_MAX = ω_max, EC_MIN = 0.15·ω_max; MPC_THR_HOVER = (ω_hover − ω_min)/(ω_max − ω_min)).
+Airframe id verilmezse model adından kararlı 4900–4999 (PX4 gz örnekleri 4001–4099). Referans: PX4/PX4-gazebo-models x500 (BSD-3).
+IMU sensörü PX4'te döndürülmez (ArduPilot'ta 180° roll).
+
+## K24 – uav-sim'e kurulum: yalnız ekleme (2026-12-12)
+**Durum:** Kabul
+**Karar:** `dronev kur` modeli `Tools/simulation/gz/models/<ad>/`, airframe'i `build/px4_sitl_default/etc/init.d-posix/airframes/`
+altına kopyalar; PX4 kaynakları ve CMakeLists değişmez, yeniden derleme gerekmez. Çalıştırma:
+`PX4_GZ_SIM_RENDER_ENGINE=ogre PX4_SYS_AUTOSTART=<id> PX4_SIM_MODEL=gz_<ad> ./build/px4_sitl_default/bin/px4`.
+Çakışan id, var olan hedef ve dronev dışı model durumunda durur (çıkış kodu 7). `make clean` sonrası tekrar `dronev kur`.
+
+## K25 – Kapsam: model üretici + ajanlar (2026-12-12)
+**Durum:** Kabul (sercan'ın seçimi)
+**Karar:** drone-v, PX4 için Gazebo modeli üreten araç ve onu geliştiren ajanlardır. SafeMAV-MCP copilot, CBF-QP güvenlik
+kalkanı, YOLO algılama ve VLM işleri uav-sim deposunda kalır. drone-v'nin ürettiği modeller copilot'un uçurduğu araç olabilir;
+arayüz yalnızca PX4 model adı (`PX4_SIM_MODEL`) ve airframe id'sidir.

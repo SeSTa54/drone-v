@@ -7,10 +7,32 @@
       ],
       "title": "MotorModeli",
       "type": "string"
+    },
+    "Otopilot": {
+      "enum": [
+        "px4",
+        "ardupilot"
+      ],
+      "title": "Otopilot",
+      "type": "string"
     }
   },
   "additionalProperties": false,
   "properties": {
+    "airframe_id": {
+      "anyOf": [
+        {
+          "maximum": 99999,
+          "minimum": 1000,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Airframe Id"
+    },
     "batarya_id": {
       "title": "Batarya Id",
       "type": "string"
@@ -25,14 +47,19 @@
       "type": "string"
     },
     "motor_modeli": {
-      "$ref": "#/$defs/MotorModeli",
-      "default": "lift_drag"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MotorModeli"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "otopilot": {
-      "const": "ardupilot",
-      "default": "ardupilot",
-      "title": "Otopilot",
-      "type": "string"
+      "$ref": "#/$defs/Otopilot",
+      "default": "px4"
     },
     "sase_id": {
       "title": "Sase Id",

@@ -4,7 +4,7 @@
 Amaç: Önce yapay zekâ ajanları oluşturmak, ardından bu ajanların üzerine
 yeniden kullanılabilir bir framework kurmak.
 
-Ürün: İHA'lar için otomatik Gazebo model üretim sistemi (CAD-to-Sim). Katalogdan
+Ürün: İHA'lar için otomatik Gazebo model üretim sistemi (CAD-to-Sim), PX4 v1.18 hedefli. Katalogdan
 seçilen şase + motor/pervane + batarya, fizik doğrulamasından geçirilip Gazebo'da
 uçurulabilir SDF paketine (model.sdf, model.config, meshes) dönüştürülür.
 Kaynak: sercan'ın mimari dokümanı (Drone ve İHA Gazebo Model Üretim Sistemi, v1.0).
@@ -15,41 +15,51 @@ Depo: github.com/SeSTa54/drone-v
 2. **Planları ajanlarla detaylandırmak:** Tasarlanan ajanlar, mimari dokümandaki fazları ayrıntılı iş planlarına dönüştürür.
 3. **Framework'ü yazmak:** Detaylı planlara göre framework kodlanır ve drone-v deposuna eklenir.
 
-## Hızlı başlangıç
+## Kapsam (sercan'ın seçimi, K25)
+drone-v, PX4 için Gazebo modeli üreten araç ve onu geliştiren ajanlardır. Üretilen modeller sercan'ın uav-sim
+ortamına (UTM Ubuntu 24.04 ARM64 + Gazebo Harmonic + PX4 v1.18 + ROS 2 Jazzy) **yalnızca yeni dosya eklenerek** kurulur.
+SafeMAV-MCP copilot, CBF-QP güvenlik kalkanı ve YOLO/VLM algılama uav-sim içinde kalır.
+
+## Hızlı başlangıç (VM içinde)
 ```bash
 pip install -e ".[dev]"
-dronev uret veri/ornekler/f450_3s.json --zip   # ciktilar/f450_3s/ paketini üretir
-dronev fizik veri/ornekler/f450_3s.json        # yalnızca fizik sonucu (JSON)
-pytest                                         # 44 test; Gazebo/SITL testleri kurulum yoksa atlanır
+dronev uret veri/ornekler/f450_3s.json                       # ciktilar/f450_3s/: model.sdf, model.config, airframe/
+dronev kur --build veri/ornekler/f450_3s.json --px4 ~/src/PX4-Autopilot
+# Komutun yazdırdığı satırla çalıştır, örnek:
+# cd ~/src/PX4-Autopilot && PX4_GZ_SIM_RENDER_ENGINE=ogre PX4_SYS_AUTOSTART=4914 PX4_SIM_MODEL=gz_f450_3s ./build/px4_sitl_default/bin/px4
+dronev fizik veri/ornekler/f450_3s.json                      # yalnızca fizik sonucu (JSON)
+pytest                                                       # 56 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
-Gazebo'da denemek için: `export GZ_SIM_RESOURCE_PATH=$PWD/ciktilar` ve `gz sim -r ciktilar/f450_3s/dunya.sdf`,
-ardından `ardupilot.parm` ile ArduCopter SITL (`--model JSON`). Gazebo'da henüz uçurulmadı (F1-24..27).
+`dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
+x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
+ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 
 ## Depo yapısı
-- `CLAUDE.md`: tüm ajanların uyduğu proje kuralları (hedef ortam, yasaklar, fizik kuralları).
+- `CLAUDE.md`: tüm ajanların uyduğu proje kuralları (hedef ortam, yasaklar, fizik kuralları, çekirdek koruma, gizlilik).
 - `.claude/agents/`: 7 ajan tanımı (mimar, sema, fizik, sdf-uretici, test-ucus, katsayi, mesh).
-- `docs/ajanlar.md`: ajanların genel bakışı, veri akışı, fazlar.
-- `docs/plan/faz-1.md`: mimar ajanının Faz 1 planı (28 iş kalemi, sözleşmeler, F450 değerleri).
-- `docs/kararlar.md`: mimari kararlar K1–K13.
-- `dronev/sema/`: Pydantic sözleşme modelleri, katalog, JSON Schema dışa aktarımı.
+- `docs/ajanlar.md`: ajanların genel bakışı, veri akışı, fazlar, hedef ortam.
+- `docs/plan/faz-1.md`, `docs/plan/faz-2.md`: mimar ajanının faz planları.
+- `docs/kararlar.md`: mimari kararlar K1–K25.
+- `dronev/sema/`: Pydantic sözleşme modelleri (otopilot px4/ardupilot), katalog, JSON Schema dışa aktarımı.
 - `dronev/fizik/`: kütle, CoG, atalet (paralel eksen), hover kapısı, güvenlik kontrolleri.
-- `dronev/sdf/`: Jinja2 bağlamı, lift_drag motor stratejisi, paket yazıcı, SDF doğrulama.
-- `dronev/cli.py`: `dronev uret | fizik | sema-disa-aktar` (çıkış kodları 0/2/3/4/5).
-- `sablonlar/`: model.sdf, LiftDrag + ArduPilotPlugin, model.config, test dünyası, ArduPilot parametreleri.
-- `veri/`: F450 şasesi, 2212 920KV + 10x4.5 itki çifti (tahmini), 5 batarya, 2 örnek build.
+- `dronev/sdf/`: Jinja2 bağlamı, motor stratejileri (PX4: MulticopterMotorModel, ArduPilot: LiftDrag), paket yazıcı, doğrulama.
+- `dronev/kurulum.py`: PX4 ağacına yalnız ekleme yapan kurulum.
+- `dronev/cli.py`: `dronev uret | fizik | kur | sema-disa-aktar` (çıkış kodları 0/2/3/4/5/7).
+- `sablonlar/`: model.sdf, PX4 motor + airframe, ArduPilot LiftDrag + köprü, model.config, test dünyası (ogre).
+- `veri/`: F450 şasesi, 2212 920KV + 10x4.5 itki çifti (tahmini), 5 batarya, 3 örnek build.
 - `sema/`: üretilmiş JSON Schema dosyaları. `tests/`: pytest.
 
-## Faz 1 durumu
-| İş kalemleri | Durum |
+## Durum
+| İş | Durum |
 |---|---|
-| F1-01, F1-07..F1-16 (iskelet, şema, katalog, veri, fizik) | Tamam |
-| F1-17..F1-19, F1-21..F1-23 (şablonlar, lift_drag, paket, CLI, statik testler) | Tamam |
-| F1-04..F1-06 (motor modeli kararı) | Kaynak koddan karar verildi (K13); SITL ile teyit bekliyor |
-| F1-20 (ikinci motor modeli, MMM) | Ertelendi: köprü eklentisi gerekiyor (K13) |
-| F1-02 (CI), F1-03 (sim ortamı), F1-24..F1-28 (Gazebo/SITL uçuş testleri) | Yapılacak: Gazebo + ArduPilot kurulu makine gerekiyor |
+| Faz 1 çekirdeği: şema, katalog, fizik, SDF, CLI, statik testler | Tamam |
+| PX4 v1.18 hedefi: MulticopterMotorModel, airframe, `dronev kur` (K23, K24) | Tamam, uçuşla teyit bekliyor |
+| İlk PX4 SITL uçuşu (F1-24..F1-27) | Yapılacak: sercan'ın VM'inde |
+| CI (F2-01), katsayı modülü, şema 2.0, uyum filtresi, veritabanı (Faz 2) | Planlandı (`docs/plan/faz-2.md`) |
 
-## Varsayılan seçimler (sercan kararı bize bıraktı)
-Python 3.10+, Gazebo Harmonic (LTS), yalnızca ArduPilot SITL, SI birimleri, ENU eksenleri.
+## Seçimler
+Python 3.10+, Gazebo Harmonic, PX4 v1.18 (birincil) ve ArduPilot (ikincil), SI birimleri, model SDF'leri ENU,
+PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor).
 
 ## Yapılanlar (günlük)
 - 2026-12-12: Proje başlatıldı, amaç belirlendi, taslak plan hazırlandı. Henüz kod yok.
@@ -60,3 +70,5 @@ Python 3.10+, Gazebo Harmonic (LTS), yalnızca ArduPilot SITL, SI birimleri, ENU
 - 2026-12-12: Adım 2 tamamlandı: mimar ajanı Faz 1 planını (28 iş kalemi) ve K1–K12 kararlarını yazdı.
 - 2026-12-12: Adım 3 (Faz 1 çekirdeği) yazıldı: şema, katalog, fizik motoru, SDF üretici, CLI, F450 verisi, 44 test (hepsi geçiyor, 2 sim testi atlandı). `dronev uret` F450 paketini üretiyor (0.999 kg, hover gazı 0.543).
 - 2026-12-12: K13: ArduPilotPlugin COMMAND (gz.msgs.Double) ile MulticopterMotorModel (gz.msgs.Actuators) uyumsuz olduğu kaynak koddan doğrulandı; varsayılan motor modeli lift_drag yapıldı, kanat alanı kf'ye kalibre ediliyor.
+- 2026-12-12: Mimar ajanı Faz 2 planını yazdı (`docs/plan/faz-2.md`, F2-01..F2-29) ve K14–K22 kararlarını ekledi: her hücre için ayrı itki kaydı (ölçekleme yok), şema 2.0, katsayı uydurma kuralları, uyum filtresi aşamaları, hexa_x Faz 2'de (X8/octa/sabit kanat dışarıda), veri kaynağı/lisans kuralları, lift_drag sürüklemesinin km'ye kalibrasyonu. CI (F1-02) Faz 2'nin ilk işi oldu.
+- 2026-12-12: sercan gerçek ortamını paylaştı (UTM Ubuntu 24.04 ARM64, Gazebo Harmonic 8.15, PX4 v1.18, ROS 2 Jazzy) ve kapsamı "model üretici + ajanlar" olarak seçti. Birincil hedef PX4 yapıldı (K23): PX4'te MulticopterMotorModel doğrudan çalıştığı için dokümandaki kf/km yaklaşımı geri geldi; airframe dosyası (CA_ROTOR FRD, SIM_GZ_EC, MPC_THR_HOVER) üretiliyor. `dronev kur` eklendi (K24): PX4 ağacına yalnız ekleme, çakışmada durur. Kurallar ogre, NumPy 1.26, çekirdek koruma ve gizlilik ile güncellendi; ajan tanımları PX4'e uyarlandı. 56 test geçiyor.

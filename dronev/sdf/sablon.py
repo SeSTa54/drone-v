@@ -1,5 +1,6 @@
 """Jinja2 ortamı ve şablon bağlamı."""
 
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -44,8 +45,15 @@ def _base_link(fs: FizikSonucu, rotorlar: list[dict]) -> dict:
     return {"kutle": m_b, "cog": tuple(cog_b), "I": ((I + I.T) / 2).tolist()}
 
 
+def airframe_id(build) -> int:
+    """PX4 SYS_AUTOSTART. Verilmemişse model adından kararlı bir 4900-4999 değeri (PX4 gz örnekleri 4001-4099)."""
+    if build.airframe_id is not None:
+        return build.airframe_id
+    return 4900 + zlib.crc32(build.model_adi.encode()) % 100
+
+
 def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
-    strateji = strateji_sec(cb.build.motor_modeli)
+    strateji = strateji_sec(cb.build.etkin_motor_modeli)
     sb = strateji.baglam(cb, fs)
     r_p = cb.itki.pervane_inc * INC_M / 2
     m_p = cb.itki.pervane_kutle_kg
@@ -61,6 +69,8 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
             "renk": RENK_CCW if yon == "CCW" else RENK_CW,
             "carpan": cb.itki.omega_max_rad_s * (1 if yon == "CCW" else -1),
             "kanatlar": LiftDragStratejisi.kanatlar(yon, sb["ld"]["cp_m"]) if "ld" in sb else [],
+            "px": x, "py": -y,  # PX4 CA_ROTOR*: gövde FRD (ileri, sağ)
+            "ca_km": (1 if yon == "CCW" else -1) * cb.itki.km / cb.itki.kf,
             "kol_pose": f"{_v((x / 2, y / 2, z))} 0 0 {_f(np.arctan2(y, x))}", "kol_boy": L,
         })
     sase = cb.sase
@@ -68,7 +78,9 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
         "surum": __version__,
         "m": {
             "ad": cb.build.model_adi, "sase_ad": sase.ad, "itki_id": cb.itki.id, "batarya_id": cb.batarya.id,
-            "motor_modeli": cb.build.motor_modeli.value,
+            "motor_modeli": cb.build.etkin_motor_modeli.value,
+            "otopilot": cb.build.otopilot.value,
+            "airframe_id": airframe_id(cb.build),
             "kalkis_z": sase.carpisma_kutusu_m[2] / 2 + 0.01,
             "base": _base_link(fs, rotorlar), "rotorlar": rotorlar,
             "carpisma": sase.carpisma_kutusu_m, "govde_kutu": sase.govde_kutu_m,

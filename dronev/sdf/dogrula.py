@@ -32,8 +32,18 @@ def yapisal_kontrol(metin: str, motor_sayisi: int) -> None:
     if len(eklemler) != motor_sayisi:
         raise SdfHatasi(f"{motor_sayisi} rotor eklemi beklenirken {len(eklemler)} bulundu")
     ap = [p for p in model.findall("plugin") if p.get("name") == "ArduPilotPlugin"]
-    if len(ap) != 1 or len(ap[0].findall("control")) != motor_sayisi:
-        raise SdfHatasi("ArduPilotPlugin yok veya kanal sayısı motor sayısına eşit değil")
+    mmm = [p for p in model.findall("plugin") if "multicopter-motor-model" in p.get("filename", "")]
+    if ap:
+        if len(ap) != 1 or len(ap[0].findall("control")) != motor_sayisi:
+            raise SdfHatasi("ArduPilotPlugin kanal sayısı motor sayısına eşit değil")
+    elif len(mmm) != motor_sayisi:
+        raise SdfHatasi(f"{motor_sayisi} MulticopterMotorModel beklenirken {len(mmm)} bulundu")
+    elif sorted(int(p.find("motorNumber").text) for p in mmm) != list(range(motor_sayisi)):
+        raise SdfHatasi("MulticopterMotorModel motorNumber değerleri 0..n-1 olmalı")
+    sensorler = {s.get("type") for s in model.iter("sensor")}
+    eksik = {"imu", "air_pressure", "magnetometer", "navsat"} - sensorler
+    if eksik:
+        raise SdfHatasi(f"eksik sensör: {sorted(eksik)}")
     if any(p.get("filename", "").startswith("ignition") for p in model.iter("plugin")):
         raise SdfHatasi("ignition-* eklenti adı kullanılmış (CLAUDE.md)")
 

@@ -4,6 +4,5 @@
   "sase_id": "dji_f450",
   "itki_cifti_id": "e2212_920kv_1045_3s",
   "batarya_id": "lipo_4s_2200",
-  "otopilot": "ardupilot",
-  "motor_modeli": "lift_drag"
+  "otopilot": "px4"
 }
