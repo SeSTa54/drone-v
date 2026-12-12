@@ -20,6 +20,11 @@ drone-v, PX4 için Gazebo modeli üreten araç ve onu geliştiren ajanlardır. �
 ortamına (UTM Ubuntu 24.04 ARM64 + Gazebo Harmonic + PX4 v1.18 + ROS 2 Jazzy) **yalnızca yeni dosya eklenerek** kurulur.
 SafeMAV-MCP copilot, CBF-QP güvenlik kalkanı ve YOLO/VLM algılama uav-sim içinde kalır.
 
+## Otonom çalıştırma (Claude Code içinden)
+Depo klasöründe Claude Code açıp `/dronev` yazın: bütün şaseleri keşfeder, kataloğa ekler ve her birini
+Gazebo + PX4 modeline çevirir; insan gereken konuları `docs/toplu-rapor.md` içinde listeler.
+Tek ürün için `/dronev ZD680`. Durumu görmek için: `dronev durum` (hepsi) veya `dronev durum ZD680`.
+
 ## Hızlı başlangıç (VM içinde)
 ```bash
 pip install -e ".[dev,mesh]"          # STEP girişi için ayrıca: pip install -e ".[step]"
@@ -31,7 +36,7 @@ dronev kur --build veri/ornekler/f450_3s.json --px4 ~/src/PX4-Autopilot
 # cd ~/src/PX4-Autopilot && PX4_GZ_SIM_RENDER_ENGINE=ogre PX4_SYS_AUTOSTART=4914 PX4_SIM_MODEL=gz_f450_3s ./build/px4_sitl_default/bin/px4
 dronev fizik veri/ornekler/f450_3s.json                      # yalnızca fizik sonucu (JSON)
 dronev mesh <sase_id>                                        # şasenin 3D modelini işle: rapor + atalet/çarpışma önerisi
-pytest                                                       # 56 test; Gazebo/SITL testleri kurulum yoksa atlanır
+pytest                                                       # 81 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -88,3 +93,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-12: Aşama 2 hattı yazıldı (`dronev/mesh/`, K26): STL/OBJ/GLB/DAE (STEP: cascadio) okur, onarır, SDF ölçek çarpanını uygular, birimi dingil mesafesinden bulur (mm/cm/m/inç), yukarı eksenini +Z'ye ve burnu hardpoint'lere göre +X'e çevirir, orijini hardpoint düzlemine taşır, ≤10k üçgene sadeleştirir, `.dae` görsel üretir; su geçirmez mesh'ten kütleye ölçekli atalet önerir (`dronev mesh`). Şase kaydına `mesh` alanı eklendi (dosya depoya girmez, URL + sha256 ile önbelleğe). Mesh'i olmayan şaseler (F450) için ölçülerden parametrik görsel mesh üretiliyor; SDF görseli artık mesh. Kötü CAD testleri (mm + Y-up + kaydırılmış orijin + döndürülmüş), kutu ataleti (%1), sadeleştirme ve ölçek çarpanı testleri eklendi: 69 test geçiyor. K27 açık soru: hover kapısı PX4 x500 referansını reddediyor (hover_gazi 0.77).
 - 2026-12-12: K28: hover kapısı artık itki oranına (hover itkisi / maksimum itki, %25–70) uygulanıyor; PX4 x500 referansı (0.59) geçiyor, testle sabitlendi. CLAUDE.md ve fizik ajanı güncellendi.
 - 2026-12-12: Gerçek ürün örneği ZD680 eklendi ve "ürün adı → Gazebo modeli" akışı uçtan uca çalıştı. Ürün sayfalarından: 680 mm diyagonal, max 17" pervane, motor delik 19–25 mm, 20 mm kol (Rotorama), önerilen 3508 motor + 15" pervane + 4–6S (Robocraze). Şase kütlesi hiçbir sayfada yok (0.60 kg tahmini), lisanslı CAD yok (görsel parametrik). T-Motor MN3508 KV380 + 15x5CF 14.8 V tablosundan kf = 5.03e-5 (R² 0.984), ω_max 471 rad/s; km tork verisi olmadığı için tahmini. `dronev olustur readytosky_zd680` uyumlu parçaları seçiyor (MN3508 + 4S 5000 mAh), 1.97 kg, itki oranı 0.43, tüm kontroller geçiyor, PX4 airframe ve mesh üretiliyor. `dronev katalog` ve `dronev olustur` komutları eklendi. 75 test geçiyor.
+- 2026-12-12: Otonom orkestratör (K29). `/dronev` (Claude Code komutu) argümansız çalışınca bütün modeller için çalışır: şase ürünlerini keşfeder, `veri/kuyruk.json` kuyruğuna ekler, her ürünü katalog → itki → fizik → SDF paketi → kurulum adımlarından kendi geçirir; hatalı ürünü atlayıp devam eder, insan gereken konuları (tahmini kütle, belirsiz lisans, uçuş testi onayı) bloklamadan `insan_incelemesi` listesine yazar. `/dronev ZD680` tek hedef modu. Adım durumunu `dronev durum [hedef] [--json]` hesaplar (kaldığı yerden devam), kuyruğu `dronev kuyruk ekle|isaretle|listele` yönetir. 81 test geçiyor.

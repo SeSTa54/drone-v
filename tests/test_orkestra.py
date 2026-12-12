@@ -1,0 +1,79 @@
+"""Orkestratör durum makinesi: tek hedef ve toplu (bütün modeller) mod."""
+
+import json
+import shutil
+
+from dronev import yollar
+from dronev.cli import main
+from dronev.orkestra import (
+    ATLANDI,
+    EKSIK,
+    INSAN,
+    durum_hesapla,
+    kimlik,
+    kuyruga_ekle,
+    kuyruk_isaretle,
+    kuyruk_yukle,
+    toplu_durum,
+)
+
+
+def _veri(tmp_path):
+    v = tmp_path / "veri"
+    shutil.copytree(yollar.VERI, v)
+    (v / "kuyruk.json").unlink(missing_ok=True)
+    return v
+
+
+def test_kimlik():
+    assert kimlik("Readytosky ZD680 Karbon") == "readytosky_zd680_karbon"
+
+
+def test_bilinmeyen_hedef_kesif(tmp_path):
+    d = durum_hesapla("Holybro S500", veri=_veri(tmp_path), cikti=tmp_path / "c")
+    assert d.sase_id is None
+    assert d.sonraki.ad == "kesif" and d.sonraki.durum == EKSIK
+    assert "kesfet" in d.sonraki.komut
+
+
+def test_zd680_kutle_sorusu_bloklamaz(tmp_path):
+    d = durum_hesapla("ZD680", veri=_veri(tmp_path), cikti=tmp_path / "c")
+    assert d.sase_id == "readytosky_zd680"
+    assert any(a.ad == "sase_kutlesi" and a.durum == INSAN for a in d.adimlar)
+    assert d.sonraki.ad == "paket"  # insan sorusu yerine önce otomatik iş
+
+
+def test_f450_paketten_sonra_ucus_onayi(tmp_path):
+    v, c = _veri(tmp_path), tmp_path / "c"
+    d = durum_hesapla("dji_f450", veri=v, cikti=c)
+    assert d.sonraki.ad == "paket"
+    main(["olustur", "dji_f450", "--ad", d.adimlar[-1].komut.split("--ad ")[1], "--cikti", str(c),
+          "--veri", str(v), "--build-dizini", str(tmp_path / "b")])
+    d = durum_hesapla("dji_f450", veri=v, cikti=c)
+    durumlar = {a.ad: a.durum for a in d.adimlar}
+    assert durumlar["paket"] == "tamam" and durumlar["kur"] == "bekliyor"
+    assert d.sonraki.ad == "ucus_testi" and d.sonraki.durum == INSAN
+
+
+def test_kuyruk_ve_toplu_durum(tmp_path):
+    v = _veri(tmp_path)
+    assert kuyruga_ekle("Holybro S500", "https://ornek", v)
+    assert not kuyruga_ekle("holybro s500", "", v)  # aynı ürün iki kez eklenmez
+    kuyruga_ekle("Tarot 650", "", v)
+    kuyruk_isaretle("Tarot 650", ATLANDI, "ölçü bulunamadı", v)
+    t = toplu_durum(veri=v, cikti=tmp_path / "c").sozluk()
+    hedefler = [i["hedef"] for i in t["islenecek"]]
+    assert "Holybro S500" in hedefler and "readytosky_zd680" in hedefler and "dji_f450" in hedefler
+    assert [a["hedef"] for a in t["atlananlar"]] == ["Tarot 650"]
+    assert any(i["adim"] == "sase_kutlesi" for i in t["insan_incelemesi"])
+    assert t["toplam"] == 4
+    assert len(kuyruk_yukle(v)) == 2
+
+
+def test_cli_durum_hepsi_json(tmp_path, capsys):
+    v = _veri(tmp_path)
+    assert main(["kuyruk", "ekle", "Holybro S500", "--kaynak", "https://ornek", "--veri", str(v)]) == 0
+    capsys.readouterr()
+    assert main(["durum", "--json", "--veri", str(v), "--cikti", str(tmp_path / "c")]) == 0
+    s = json.loads(capsys.readouterr().out)
+    assert s["sonraki"] is not None and s["toplam"] == 3

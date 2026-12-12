@@ -1,0 +1,269 @@
+"""Hedef odaklı durum makinesi: bir ürün adı/şase id'si için hangi adımların bittiğini ve sıradakini söyler.
+
+`/dronev <hedef>` komutu (Claude Code) bu çıktıya bakarak sıradaki ajanı çağırır; Python tarafı LLM içermez,
+yalnızca depodaki veriye bakarak deterministik karar verir. İnsan gereken adımlar `insan` durumuyla işaretlenir.
+"""
+
+import json
+import re
+import unicodedata
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from . import yollar
+from .fizik import fizik_hesapla
+from .hatalar import DronevHatasi
+from .kurulum import AIRFRAME_DIZINI, MODEL_DIZINI
+from .sema import DroneBuild, Katalog
+
+TAMAM, EKSIK, INSAN, BEKLIYOR = "tamam", "eksik", "insan", "bekliyor"
+
+
+@dataclass
+class Adim:
+    ad: str
+    durum: str
+    aciklama: str
+    yapan: str            # ajan adı veya "insan"
+    komut: str = ""       # önerilen komut (varsa)
+
+
+@dataclass
+class Durum:
+    hedef: str
+    sase_id: str | None
+    adimlar: list[Adim] = field(default_factory=list)
+
+    @property
+    def sonraki(self) -> Adim | None:
+        """Önce ajanın kendi yapabileceği eksik adım; yoksa insana sorulacak ilk adım."""
+        return (next((a for a in self.adimlar if a.durum == EKSIK), None)
+                or next((a for a in self.adimlar if a.durum == INSAN), None))
+
+    @property
+    def sorular(self) -> list[Adim]:
+        return [a for a in self.adimlar if a.durum == INSAN]
+
+    def sozluk(self) -> dict:
+        d = asdict(self)
+        d["sonraki"] = asdict(self.sonraki) if self.sonraki else None
+        d["sorular"] = [asdict(a) for a in self.sorular]
+        d["bitti"] = self.sonraki is None
+        return d
+
+
+def kimlik(metin: str) -> str:
+    """'Readytosky ZD680' -> 'readytosky_zd680' (şase id biçimi)."""
+    t = unicodedata.normalize("NFKD", metin).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "_", t).strip("_")
+
+
+def sase_bul(katalog: Katalog, hedef: str):
+    k = kimlik(hedef)
+    saseler = katalog._sase
+    if k in saseler:
+        return saseler[k]
+    parcalar = [p for p in k.split("_") if p]
+    adaylar = [s for s in saseler.values()
+               if all(p in s.id or p in kimlik(s.ad) for p in parcalar)]
+    return adaylar[0] if len(adaylar) == 1 else None
+
+
+def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):
+    """Fizik kapısından geçen, itki oranı 0.45'e en yakın bileşim (dronev olustur ile aynı ölçüt)."""
+    adaylar = []
+    for it in katalog.uyumlu_itki_ciftleri(sase):
+        for bat in (b for b in katalog._batarya.values() if b.hucre == it.hucre):
+            b = DroneBuild(sema_surumu="1.0", model_adi=f"{sase.id}_{bat.id}"[:60], sase_id=sase.id,
+                           itki_cifti_id=it.id, batarya_id=bat.id, otopilot=otopilot)
+            try:
+                fs = fizik_hesapla(katalog.coz(b), kati=False)
+            except DronevHatasi:
+                continue
+            if fs.gecti:
+                adaylar.append((abs(fs.itki_orani - 0.45), b, fs))
+    return min(adaylar, key=lambda x: x[0]) if adaylar else None
+
+
+def durum_hesapla(hedef: str, *, veri: Path = yollar.VERI, cikti: Path = yollar.CIKTILAR,
+                  px4: Path | None = None, katalog: Katalog | None = None) -> Durum:
+    katalog = katalog or Katalog.yukle(veri)
+    sase = sase_bul(katalog, hedef)
+    d = Durum(hedef=hedef, sase_id=sase.id if sase else None)
+    A = d.adimlar.append
+    kesif_raporu = veri / "katalog" / f"{kimlik(hedef)}.json"
+
+    # 1. Keşif: ürün sayfalarından ölçü/kütle, açık lisanslı 3D model araması
+    if sase is None:
+        A(Adim("kesif", EKSIK, f"'{hedef}' katalogda yok: ürün sayfalarından ölçüleri bul, şase taslağı çıkar",
+               "katalog", f'dronev kesfet "{hedef}"'))
+        return d
+    A(Adim("kesif", TAMAM, f"veri/saseler/{sase.id}.json" + (" (keşif raporu var)" if kesif_raporu.exists() else ""),
+           "katalog"))
+
+    # 2. Ölçülmesi gereken değerler: kütle tahmini ise insan (bloklamaz, ama sorulur)
+    if "bos_kutle_kg" in sase.tahmini_alanlar:
+        A(Adim("sase_kutlesi", INSAN, f"şase kütlesi tahmini ({sase.bos_kutle_kg} kg): tartım değeri iste, "
+               "gelene kadar tahminle devam et", "insan"))
+    else:
+        A(Adim("sase_kutlesi", TAMAM, f"{sase.bos_kutle_kg} kg (ölçülmüş/kaynaklı)", "sema"))
+
+    # 3. İtki çifti: şaseye uyan motor-pervane verisi
+    uyumlu = katalog.uyumlu_itki_ciftleri(sase)
+    if not uyumlu:
+        A(Adim("itki", EKSIK, f"{sase.max_pervane_inc}\" pervane ve {sase.motor_vida_araligi_mm} mm vida aralığına "
+               "uyan itki çifti yok: üreticinin itki tablosundan kf/km/ω_max çıkar", "katsayi"))
+        return d
+    A(Adim("itki", TAMAM, ", ".join(i.id for i in uyumlu), "katsayi"))
+
+    # 4. 3D model: mesh varsa lisans/rapor, yoksa parametrik (bloklamaz)
+    if sase.mesh is None:
+        A(Adim("mesh", TAMAM, "lisanslı 3D model yok: görsel şase ölçülerinden parametrik üretilir", "mesh"))
+    elif not sase.mesh.lisans or "?" in sase.mesh.lisans or "belirsiz" in sase.mesh.lisans.lower():
+        A(Adim("mesh", INSAN, f"3D model lisansı belirsiz ({sase.mesh.lisans}): kullanım onayı gerekli", "insan"))
+    else:
+        A(Adim("mesh", TAMAM, f"{sase.mesh.kaynak} ({sase.mesh.lisans})", "mesh", f"dronev mesh {sase.id}"))
+
+    # 5. Fizik: geçen bileşim var mı
+    secim = en_iyi_build(katalog, sase)
+    if secim is None:
+        A(Adim("fizik", EKSIK, "hiçbir motor/pervane/batarya bileşimi fizik kapısından geçmiyor: başka itki çifti "
+               "veya batarya ekle", "fizik"))
+        return d
+    _, build, fs = secim
+    A(Adim("fizik", TAMAM, f"{build.itki_cifti_id} + {build.batarya_id}: {fs.toplam_kutle_kg:.2f} kg, "
+           f"itki oranı {fs.itki_orani:.2f}", "fizik"))
+
+    # 6. Paket: üretilmiş ve veriden yeni mi
+    paket = cikti / build.model_adi / "model.sdf"
+    veri_zamani = max((p.stat().st_mtime for k in ("saseler", "itki", "bataryalar")
+                       for p in (veri / k).glob("*.json")), default=0.0)
+    if not paket.exists() or paket.stat().st_mtime < veri_zamani:
+        A(Adim("paket", EKSIK, "Gazebo paketi yok veya veri daha yeni", "sdf-uretici",
+               f"dronev olustur {sase.id} --ad {build.model_adi}"))
+        return d
+    A(Adim("paket", TAMAM, str(paket.parent), "sdf-uretici"))
+
+    # 7. Kurulum: yalnız PX4 ağacı olan makinede (sercan'ın VM'i)
+    if px4 is None or not (px4 / MODEL_DIZINI).is_dir():
+        A(Adim("kur", BEKLIYOR, "PX4-Autopilot bu makinede yok: VM'de çalıştırılacak", "insan",
+               f"dronev kur --paket {paket.parent} --px4 ~/src/PX4-Autopilot"))
+    elif not (px4 / MODEL_DIZINI / build.model_adi).exists() or not list(
+            (px4 / AIRFRAME_DIZINI).glob(f"*_gz_{build.model_adi}")):
+        A(Adim("kur", EKSIK, "paket PX4 ağacına kurulmamış", "test-ucus",
+               f"dronev kur --paket {paket.parent} --px4 {px4}"))
+        return d
+    else:
+        A(Adim("kur", TAMAM, str(px4 / MODEL_DIZINI / build.model_adi), "test-ucus"))
+
+    # 8. Uçuş testi: her zaman insan onayıyla başlar
+    rapor = cikti / "test-raporu" / f"{build.model_adi}.md"
+    if rapor.exists() and "GEÇTİ" in rapor.read_text(encoding="utf-8"):
+        A(Adim("ucus_testi", TAMAM, str(rapor), "test-ucus"))
+    else:
+        A(Adim("ucus_testi", INSAN, "SITL kalkış-hover testi için onay ve VM erişimi gerekli", "insan"))
+    return d
+
+
+def durum_metni(d: Durum) -> str:
+    isaret = {TAMAM: "✓", EKSIK: "○", INSAN: "?", BEKLIYOR: "…"}
+    satirlar = [f"Hedef: {d.hedef}  (şase: {d.sase_id or 'katalogda yok'})"]
+    satirlar += [f"  {isaret[a.durum]} {a.ad:13s} [{a.yapan}] {a.aciklama}" for a in d.adimlar]
+    s = d.sonraki
+    satirlar.append(f"Sıradaki: {s.ad} → {s.yapan}" + (f"  ({s.komut})" if s.komut else "") if s else "Bitti.")
+    return "\n".join(satirlar)
+
+
+def json_metni(d: Durum) -> str:
+    return json.dumps(d.sozluk(), ensure_ascii=False, indent=2)
+
+
+# ---------------------------------------------------------------- toplu mod (varsayılan: bütün modeller)
+# Kuyruk: web keşfiyle bulunan ama henüz katalogda olmayan ürünler. Depoda tutulur ki kaldığı yerden devam edilsin.
+KUYRUK_DOSYASI = "kuyruk.json"
+ATLANDI = "atlandi"
+
+
+def kuyruk_yukle(veri: Path = yollar.VERI) -> list[dict]:
+    yol = veri / KUYRUK_DOSYASI
+    return json.loads(yol.read_text(encoding="utf-8"))["urunler"] if yol.exists() else []
+
+
+def kuyruk_yaz(urunler: list[dict], veri: Path = yollar.VERI) -> None:
+    urunler = sorted(urunler, key=lambda u: kimlik(u["hedef"]))
+    (veri / KUYRUK_DOSYASI).write_text(
+        json.dumps({"aciklama": "dronev keşif kuyruğu: bulunan ürünler; orkestratör sırayla işler",
+                    "urunler": urunler}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def kuyruga_ekle(hedef: str, kaynak: str, veri: Path = yollar.VERI) -> bool:
+    """Ürünü kuyruğa ekler; aynı kimlik zaten varsa False döner (tekrar keşfi önler)."""
+    urunler = kuyruk_yukle(veri)
+    if any(kimlik(u["hedef"]) == kimlik(hedef) for u in urunler):
+        return False
+    urunler.append({"hedef": hedef, "kaynak": kaynak, "durum": "yeni", "not": ""})
+    kuyruk_yaz(urunler, veri)
+    return True
+
+
+def kuyruk_isaretle(hedef: str, durum: str, not_: str = "", veri: Path = yollar.VERI) -> None:
+    urunler = kuyruk_yukle(veri)
+    for u in urunler:
+        if kimlik(u["hedef"]) == kimlik(hedef):
+            u["durum"], u["not"] = durum, not_
+            break
+    else:
+        raise KeyError(hedef)
+    kuyruk_yaz(urunler, veri)
+
+
+@dataclass
+class TopluDurum:
+    durumlar: list[Durum]
+    atlananlar: list[dict]
+
+    def sozluk(self) -> dict:
+        islenecek = [d for d in self.durumlar if d.sonraki and d.sonraki.durum == EKSIK]
+        return {
+            "toplam": len(self.durumlar) + len(self.atlananlar),
+            "hazir": [d.sase_id for d in self.durumlar if d.sonraki is None
+                      or (d.sonraki.durum == INSAN and d.sonraki.ad == "ucus_testi")],
+            # sıradaki iş: insan beklemeyen ilk model (toplu modda insan soruları bloklamaz)
+            "sonraki": ({"hedef": islenecek[0].hedef, **asdict(islenecek[0].sonraki)} if islenecek else None),
+            "islenecek": [{"hedef": d.hedef, "adim": d.sonraki.ad} for d in islenecek],
+            "insan_incelemesi": [{"hedef": d.hedef, "adim": a.ad, "aciklama": a.aciklama}
+                                 for d in self.durumlar for a in d.sorular],
+            "atlananlar": self.atlananlar,
+        }
+
+
+def toplu_durum(*, veri: Path = yollar.VERI, cikti: Path = yollar.CIKTILAR, px4: Path | None = None) -> TopluDurum:
+    """Katalogdaki her şase + kuyruktaki her yeni ürün için durum. Hatalı model atlanır, iş durmaz."""
+    katalog = Katalog.yukle(veri)
+    hedefler = list(katalog._sase)
+    atlananlar = []
+    for u in kuyruk_yukle(veri):
+        if u["durum"] == ATLANDI:
+            atlananlar.append(u)
+        elif sase_bul(katalog, u["hedef"]) is None:
+            hedefler.append(u["hedef"])
+    durumlar = []
+    for h in hedefler:
+        try:
+            durumlar.append(durum_hesapla(h, veri=veri, cikti=cikti, px4=px4, katalog=katalog))
+        except DronevHatasi as e:
+            atlananlar.append({"hedef": h, "durum": ATLANDI, "not": str(e)})
+    return TopluDurum(durumlar, atlananlar)
+
+
+def toplu_metin(t: TopluDurum) -> str:
+    s = t.sozluk()
+    satirlar = [(f"Toplam {s['toplam']} model | hazır {len(s['hazir'])} | işlenecek {len(s['islenecek'])} | "
+                 f"insan incelemesi {len(s['insan_incelemesi'])} | atlanan {len(s['atlananlar'])}")]
+    satirlar += [f"  ○ {i['hedef']}: {i['adim']}" for i in s["islenecek"]]
+    satirlar += [f"  ? {i['hedef']}: {i['adim']} – {i['aciklama']}" for i in s["insan_incelemesi"]]
+    satirlar += [f"  ✗ {i['hedef']}: {i['not']}" for i in s["atlananlar"]]
+    n = s["sonraki"]
+    satirlar.append(f"Sıradaki: {n['hedef']} → {n['ad']} [{n['yapan']}]" + (f"  ({n['komut']})" if n["komut"] else "")
+                    if n else "İnsan beklemeyen iş kalmadı: yeni ürün keşfi yapılabilir.")
+    return "\n".join(satirlar)

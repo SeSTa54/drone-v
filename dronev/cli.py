@@ -95,6 +95,34 @@ def _olustur(a):
     _uret(a)
 
 
+def _durum(a):
+    import json
+
+    from .orkestra import durum_hesapla, durum_metni, json_metni, toplu_durum, toplu_metin
+
+    px4 = a.px4.expanduser() if a.px4 else None
+    if a.hedef in (None, "hepsi"):
+        t = toplu_durum(veri=a.veri, cikti=a.cikti, px4=px4)
+        print(json.dumps(t.sozluk(), ensure_ascii=False, indent=2) if a.json else toplu_metin(t))
+        return
+    d = durum_hesapla(a.hedef, veri=a.veri, cikti=a.cikti, px4=px4)
+    print(json_metni(d) if a.json else durum_metni(d))
+
+
+def _kuyruk(a):
+    from .orkestra import kuyruga_ekle, kuyruk_isaretle, kuyruk_yukle
+
+    if a.islem == "ekle":
+        for h in a.hedefler:
+            print(("eklendi: " if kuyruga_ekle(h, a.kaynak or "", a.veri) else "zaten var: ") + h)
+    elif a.islem == "isaretle":
+        for h in a.hedefler:
+            kuyruk_isaretle(h, a.durum, a.not_ or "", a.veri)
+    else:
+        for u in kuyruk_yukle(a.veri):
+            print(f"{u['durum']:8s} {u['hedef']}  {u['kaynak']}  {u['not']}")
+
+
 def _mesh(a):
     from .mesh import mesh_dosyasi, mesh_isle
 
@@ -153,6 +181,21 @@ def main(argv=None) -> int:
     s.add_argument("--build-dizini", type=Path, default=yollar.CIKTILAR / "buildler")
     s.add_argument("--zip", action="store_true")
     s.set_defaults(f=_olustur)
+    s = alt.add_parser("durum", help="bütün modellerin (veya bir hedefin) adım durumu; orkestratör bunu kullanır")
+    s.add_argument("hedef", nargs="?", help="ürün adı veya şase id (ör. 'ZD680'); verilmezse bütün modeller")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR)
+    s.add_argument("--px4", type=Path)
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(f=_durum)
+    s = alt.add_parser("kuyruk", help="keşif kuyruğu: bulunan ürünleri ekle, işaretle, listele")
+    s.add_argument("islem", choices=["ekle", "isaretle", "listele"])
+    s.add_argument("hedefler", nargs="*")
+    s.add_argument("--kaynak", help="ürünün bulunduğu sayfa (URL)")
+    s.add_argument("--durum", default="atlandi", help="isaretle için: atlandi, yeni ...")
+    s.add_argument("--not", dest="not_", help="neden atlandı vb.")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.set_defaults(f=_kuyruk)
     s = alt.add_parser("mesh", help="şasenin 3D modelini işle, rapor ve atalet önerisi ver")
     s.add_argument("sase_id")
     s.add_argument("--veri", type=Path, default=yollar.VERI)

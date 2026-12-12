@@ -268,3 +268,14 @@ K4 kapısı (hover_gazi ≤ 0.70) PX4'ün kendi referans modelini reddeder; itki
 **Karar:** Kapı `itki_orani = (m·g/n) / (kf·ω_max²)` üzerinden: 0.25 ≤ itki_orani ≤ 0.70. `hover_gazi = √itki_orani`
 (rotor hızı oranı) raporlanmaya ve PX4 MPC_THR_HOVER tahmininde kullanılmaya devam eder. Gerekçe: doküman "itki oranı"
 diyor ve PX4'ün test edilmiş x500 modeli (itki_orani ≈ 0.59) geçmeli; testle sabitlendi. F450 3S: 0.294, geçer.
+
+## K29 – Otonom orkestratör: varsayılan "bütün modeller" (2026-12-12)
+**Durum:** Kabul (sercan: "bütün modeller için yapmasını istiyorum")
+**Karar:** Giriş noktası Claude Code'da `/dronev` komutudur (`.claude/commands/dronev.md`). Argümansız çalışınca
+toplu moddadır: seçili kaynaklarda şase ürünlerini keşfeder, `veri/kuyruk.json` kuyruğuna ekler, her ürün için
+kesif → sase_kutlesi → itki → mesh → fizik → paket → kur → ucus_testi adımlarını yürütür. Hangi adımın sırada olduğunu
+LLM değil `dronev durum --json` (deterministik, depodaki dosyalardan) söyler; böylece her çalıştırma kaldığı yerden devam
+eder. Toplu modda insan soruları (tahmini kütle, belirsiz lisans, uçuş testi onayı) bloklamaz: tahminle/parametrik
+görselle devam edilir, `insan_incelemesi` listesine düşer. İki denemede ilerlemeyen veya hata veren ürün
+`atlandi` işaretlenip geçilir. `/dronev <ürün>` tek hedef modu olarak kalır. Alt ajanlar alt ajan çağıramadığı için
+orkestrasyonu ana oturum yapar.
