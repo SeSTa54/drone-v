@@ -69,6 +69,11 @@ def sase_bul(katalog: Katalog, hedef: str):
     return adaylar[0] if len(adaylar) == 1 else None
 
 
+def secim_puani(itki_orani: float, itki) -> float:
+    """Küçük daha iyi. Hedef itki oranı 0.45; datasheet'e dayanmayan (yalnız tahmin) itki kaydı 0.1 ceza alır (K34)."""
+    return abs(itki_orani - 0.45) + (0.1 if itki.kaynak.lower().startswith("tahmini") else 0.0)
+
+
 def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):
     """Fizik kapısından geçen, itki oranı 0.45'e en yakın bileşim (dronev olustur ile aynı ölçüt)."""
     adaylar = []
@@ -81,7 +86,7 @@ def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):
             except DronevHatasi:
                 continue
             if fs.gecti:
-                adaylar.append((abs(fs.itki_orani - 0.45), b, fs))
+                adaylar.append((secim_puani(fs.itki_orani, it), b, fs))
     return min(adaylar, key=lambda x: x[0]) if adaylar else None
 
 
@@ -243,9 +248,11 @@ def toplu_durum(*, veri: Path = yollar.VERI, cikti: Path = yollar.CIKTILAR, px4:
     hedefler = list(katalog._sase)
     atlananlar = []
     for u in kuyruk_yukle(veri):
+        if sase_bul(katalog, u["hedef"]) is not None:
+            continue  # sonradan (ör. ajanın okuduğu sayfayla) kataloğa girdi: şase olarak zaten sayılıyor
         if u["durum"] == ATLANDI:
             atlananlar.append(u)
-        elif sase_bul(katalog, u["hedef"]) is None:
+        else:
             hedefler.append(u["hedef"])
     durumlar = []
     for h in hedefler:
@@ -267,3 +274,55 @@ def toplu_metin(t: TopluDurum) -> str:
     satirlar.append(f"Sıradaki: {n['hedef']} → {n['ad']} [{n['yapan']}]" + (f"  ({n['komut']})" if n["komut"] else "")
                     if n else "İnsan beklemeyen iş kalmadı: yeni ürün keşfi yapılabilir.")
     return "\n".join(satirlar)
+
+
+# ---------------------------------------------------------------- toplu rapor (docs/toplu-rapor.md)
+# Orkestratörün her tur sonunda yeniden yazdığı insan-okur özet. Elle düzenlenmez; `dronev rapor` üretir.
+ELLE_NOTLAR = "toplu-rapor-notlari.json"  # veri/katalog altında: ajanların bulduğu, kodun bilemeyeceği uyarılar
+
+
+def rapor_metni(*, veri: Path = yollar.VERI, cikti: Path = yollar.CIKTILAR, tarih: str = "") -> str:
+    t = toplu_durum(veri=veri, cikti=cikti)
+    katalog = Katalog.yukle(veri)
+    notlar_yolu = veri / "katalog" / ELLE_NOTLAR
+    notlar = json.loads(notlar_yolu.read_text(encoding="utf-8")) if notlar_yolu.exists() else {}
+    satir = ["# Toplu çalışma raporu", "",
+             f"`dronev rapor` tarafından üretildi{(' (' + tarih + ')') if tarih else ''}. Elle düzenlemeyin.", "",
+             "| Şase | Düzen | Boş kütle | Seçilen itki + batarya | Toplam | İtki oranı | Paket | Sıradaki |",
+             "|---|---|---|---|---|---|---|---|"]
+    for d in sorted(t.durumlar, key=lambda d: d.sase_id or d.hedef):
+        s = katalog._sase.get(d.sase_id) if d.sase_id else None
+        adim = {a.ad: a for a in d.adimlar}
+        fz = adim.get("fizik")
+        secim = en_iyi_build(katalog, s) if s and fz and fz.durum == TAMAM else None
+        sonraki = d.sonraki.ad if d.sonraki else "bitti"
+        satir.append("| " + " | ".join([
+            f"{s.ad} (`{s.id}`)" if s else d.hedef,
+            s.frame_duzeni.value if s else "–",
+            (f"{s.bos_kutle_kg} kg" + (" (tahmini)" if "bos_kutle_kg" in s.tahmini_alanlar else "")) if s else "–",
+            f"{secim[1].itki_cifti_id} + {secim[1].batarya_id}" if secim else "–",
+            f"{secim[2].toplam_kutle_kg:.2f} kg" if secim else "–",
+            f"{secim[2].itki_orani:.2f}" if secim else "–",
+            "var" if adim.get("paket") and adim["paket"].durum == TAMAM else "yok",
+            sonraki]) + " |")
+    satir += ["", "## İnsan incelemesi bekleyenler", ""]
+    for d in sorted(t.durumlar, key=lambda d: d.sase_id or d.hedef):
+        maddeler = [f"{a.ad}: {a.aciklama}" for a in d.adimlar if a.durum in (INSAN, EKSIK) and a.ad != "ucus_testi"]
+        rapor = veri / "katalog" / f"{d.sase_id}.json"
+        if d.sase_id and rapor.exists():
+            for k in json.loads(rapor.read_text(encoding="utf-8")).get("karar_noktalari", []):
+                if k["kod"] in ("catisma", "lisans_belirsiz", "fizik_gecmedi"):
+                    maddeler.append(f"{k['kod']} ({k.get('alan') or '-'}): {k['mesaj']}")
+        maddeler += notlar.get(d.sase_id or "", [])
+        if maddeler:
+            satir.append(f"- **{d.sase_id or d.hedef}**")
+            satir += [f"  - {m}" for m in maddeler]
+    for a in t.atlananlar:
+        satir.append(f"- **{a['hedef']}** (atlandı): {a.get('not', '')}")
+    hazir = [d.sase_id for d in t.durumlar if d.sonraki and d.sonraki.ad == "ucus_testi"]
+    satir += ["", "## Uçuş testi bekleyenler (VM)", "",
+              ("Her biri için VM'de: `dronev kur --paket ciktilar/<model> --px4 ~/src/PX4-Autopilot`, sonra komutun "
+               "yazdırdığı PX4 satırı. Test raporu `ciktilar/test-raporu/<model>.md` içinde GEÇTİ yazınca adım kapanır."),
+              "",
+              ", ".join(f"`{h}`" for h in hazir) if hazir else "yok", ""]
+    return "\n".join(satir)

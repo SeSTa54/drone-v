@@ -20,7 +20,7 @@
   ],
   "mesh_yolu": null,
   "mesh": null,
-  "max_pervane_inc": 15.5,
+  "max_pervane_inc": 17.0,
   "motor_vida_araligi_mm": [
     19.0,
     25.0
@@ -92,17 +92,15 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+  "kaynak": "dronev kesfet: https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone; https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
   "tahmini_alanlar": [
     "batarya_montaj",
     "bos_kutle_kg",
     "carpisma_kutusu_m",
     "govde_kutu_m",
     "govde_yaricap_m",
-    "hardpointler",
     "hardpointler.z",
     "kol_kutle_orani",
-    "max_pervane_inc",
     "motor_vida_araligi_mm",
     "mtow_kg",
     "otopilot_montaj"

@@ -4,7 +4,7 @@
   "sase_id": "dji_f550",
   "ad": "DJI Flame Wheel F550",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -15,99 +15,116 @@
   ],
   "sayfalar": [
     {
-      "url": "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
-      "durum": "erisilemedi",
-      "hata": "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    },
-    {
       "url": "https://www.dji.com/downloads/products/flame-wheel-arf",
       "durum": "erisilemedi",
-      "hata": "https://www.dji.com/downloads/products/flame-wheel-arf: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "hata": "çevrimdışı ve önbellekte yok: https://www.dji.com/downloads/products/flame-wheel-arf"
+    },
+    {
+      "url": "https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 6
+    },
+    {
+      "url": "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 4
+    },
+    {
+      "url": "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 6
     }
   ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "github",
-      "baslik": "zainhaider626/f550-hexacopter-frame",
-      "sayfa_url": "https://github.com/zainhaider626/f550-hexacopter-frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+  "olculer": {
+    "mtow_g": {
+      "alan": "mtow_g",
+      "deger": 2400.0,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235",
+        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+        "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7"
+      ],
+      "alinti": "Weight: 478g Diagonal Wheelbase: 550mm Takeoff Weight: 1200g ~ 2400g Recommended Propeller: 10 x 4\" or 8 x 4",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "github",
-      "baslik": "nikhiltelase/agri-drone",
-      "sayfa_url": "https://github.com/nikhiltelase/agri-drone",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 550.0,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235",
+        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+        "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7"
+      ],
+      "alinti": "Hexacopter Drone Kit Frame Weight: 478g Diagonal Wheelbase: 550mm Takeoff Weight: 1200g ~ 2400g Recommend",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=f550%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 478.0,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235",
+        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+        "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7"
+      ],
+      "alinti": "e Wheel F550 Basic Hexacopter Drone Kit Frame Weight: 478g Diagonal Wheelbase: 550mm Takeoff Weigh",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=f550%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 6,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235"
+      ],
+      "alinti": "i-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw55",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 10,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235",
+        "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+        "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7"
+      ],
+      "alinti": "keoff Weight: 1200g ~ 2400g Recommended Propeller: 10 x 4\" or 8 x 4.5\" Recommended Motor: 22x15 o",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        3,
+        4
+      ],
+      "kaynaklar": [
+        "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7"
+      ],
+      "alinti": "Signal Frequency: 30Hz ~ 450Hz Battery: 3S ~ 4S LiPo Motor Stator Size: 22x12mm Motor K",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": [
+            4
+          ],
+          "kaynak": "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
+          "alinti": "l Frequency: 30Hz ~ 450Hz Battery: 3S ~ 4S LiPo Motor Stator Size: 22x12mm Motor KV: 92"
+        }
+      ]
     }
-  ],
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
     "id": "dji_f550",
     "ad": "DJI Flame Wheel F550",
     "kategori": "multirotor",
-    "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.408,
+    "frame_duzeni": "hexa_x",
+    "bos_kutle_kg": 0.478,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.138,
@@ -116,33 +133,33 @@
     ],
     "govde_yaricap_m": 0.059,
     "carpisma_kutusu_m": [
-      0.409,
-      0.409,
+      0.46,
+      0.46,
       0.17
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 12.0,
+    "max_pervane_inc": 10.0,
     "motor_vida_araligi_mm": [
       19.0,
       25.0
     ],
-    "mtow_kg": 2.24,
+    "mtow_kg": 2.4,
     "hardpointler": [
       {
         "motor_no": 1,
         "xyz_m": [
-          0.1945,
-          -0.1945,
+          0.0,
+          -0.275,
           0.03
         ],
-        "yon": "CCW"
+        "yon": "CW"
       },
       {
         "motor_no": 2,
         "xyz_m": [
-          -0.1945,
-          0.1945,
+          0.0,
+          0.275,
           0.03
         ],
         "yon": "CCW"
@@ -150,8 +167,8 @@
       {
         "motor_no": 3,
         "xyz_m": [
-          0.1945,
-          0.1945,
+          0.2382,
+          0.1375,
           0.03
         ],
         "yon": "CW"
@@ -159,8 +176,26 @@
       {
         "motor_no": 4,
         "xyz_m": [
-          -0.1945,
-          -0.1945,
+          -0.2382,
+          -0.1375,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 5,
+        "xyz_m": [
+          0.2382,
+          -0.1375,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 6,
+        "xyz_m": [
+          -0.2382,
+          0.1375,
           0.03
         ],
         "yon": "CW"
@@ -194,51 +229,28 @@
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235; https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html; https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
       "carpisma_kutusu_m",
+      "frame_duzeni",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
       "motor_vida_araligi_mm",
-      "mtow_kg",
       "otopilot_montaj"
     ]
   },
   "sase_dosyasi": "veri/saseler/dji_f550.json",
   "fizik_denemesi": {
-    "durum": "itki_yok",
-    "mesaj": "12.0\" ve [19.0, 25.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli"
+    "durum": "gecti",
+    "itki": "tmotor_air2216ii_920kv_t1045_4s",
+    "batarya": "lipo_4s_10000",
+    "toplam_kutle_kg": 2.094,
+    "itki_orani": 0.262
   },
-  "karar_noktalari": [
-    {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (2 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.408 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    },
-    {
-      "kod": "fizik_itki_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "12.0\" ve [19.0, 25.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli",
-      "varsayilan": "şase kataloğa yazıldı; itki verisi orkestratörün sonraki adımı"
-    }
-  ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=f550+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "karar_noktalari": [],
+  "hatalar": []
 }

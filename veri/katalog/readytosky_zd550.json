@@ -4,7 +4,7 @@
   "sase_id": "readytosky_zd550",
   "ad": "Readytosky ZD550",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -16,103 +16,112 @@
   "sayfalar": [
     {
       "url": "https://rcdrone.top/products/zd550-zd680-kit",
-      "durum": "erisilemedi",
-      "hata": "https://rcdrone.top/products/zd550-zd680-kit: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 6
+    },
+    {
+      "url": "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 7
     }
   ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "github",
-      "baslik": "Andresse2020/NovaDrone-Hardware",
-      "sayfa_url": "https://github.com/Andresse2020/NovaDrone-Hardware",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "NOASSERTION",
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+  "olculer": {
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone"
+      ],
+      "alinti": "d550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone 550mm diagonal wheelbase we",
+      "guven": "dusuk",
+      "catisma": []
     },
-    {
-      "kaynak": "github",
-      "baslik": "5i5j/zd550-jetson-uav",
-      "sayfa_url": "https://github.com/5i5j/zd550-jetson-uav",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "NOASSERTION",
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 12.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/zd550-zd680-kit",
+        "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone"
+      ],
+      "alinti": "ht: 630 ±2 g Landing gear height: 260mm Prop: 12-15 inch CW CCW Motor: 3508 thickness of the mai",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "github",
-      "baslik": "mohamme-Mechatronics/Search-and-Rescue-Drone-ZD550-Frame",
-      "sayfa_url": "https://github.com/mohamme-Mechatronics/Search-and-Rescue-Drone-ZD550-Frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    "max_pervane_inc": {
+      "alan": "max_pervane_inc",
+      "deger": 15.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/zd550-zd680-kit",
+        "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone"
+      ],
+      "alinti": "ht: 630 ±2 g Landing gear height: 260mm Prop: 12-15 inch CW CCW Motor: 3508 thickness of the mai",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=zd550%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 550.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/zd550-zd680-kit",
+        "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone"
+      ],
+      "alinti": "/zd550-zd680-kit ZD550 frame parameters Diagonal wheelbase: 550mm Weight: 630 ±2 g Landing gear height: 2",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=zd550%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+    "yukseklik_mm": {
+      "alan": "yukseklik_mm",
+      "deger": 260.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/zd550-zd680-kit"
+      ],
+      "alinti": "gonal wheelbase: 550mm Weight: 630 ±2 g Landing gear height: 260mm Prop: 12-15 inch CW CCW Motor: 3508 thi",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 630.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/zd550-zd680-kit",
+        "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone"
+      ],
+      "alinti": "me parameters Diagonal wheelbase: 550mm Weight: 630 ±2 g Landing gear height: 260mm Prop: 12-15",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "katlanir": {
+      "alan": "katlanir",
+      "deger": true,
+      "kaynaklar": [
+        "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone"
+      ],
+      "alinti": "ytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone 550mm diagonal wheel",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "3508",
+      "kaynaklar": [
+        "https://rcdrone.top/products/zd550-zd680-kit"
+      ],
+      "alinti": "r height: 260mm Prop: 12-15 inch CW CCW Motor: 3508 thickness of the main board : 1.5mm",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone"
+      ],
+      "alinti": "4170609-readytosky-zd550-quadcopter-frame-kit-550mm-fo",
+      "guven": "yuksek",
+      "catisma": []
     }
-  ],
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
@@ -120,27 +129,27 @@
     "ad": "Readytosky ZD550",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.408,
+    "bos_kutle_kg": 0.63,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.138,
       0.138,
-      0.051
+      0.078
     ],
     "govde_yaricap_m": 0.059,
     "carpisma_kutusu_m": [
       0.409,
       0.409,
-      0.17
+      0.26
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 12.0,
+    "max_pervane_inc": 15.0,
     "motor_vida_araligi_mm": [
       19.0,
       25.0
     ],
-    "mtow_kg": 2.24,
+    "mtow_kg": 3.46,
     "hardpointler": [
       {
         "motor_no": 1,
@@ -203,21 +212,17 @@
       "xyz_m": [
         0.0,
         0.0,
-        -0.102
+        -0.156
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://rcdrone.top/products/zd550-zd680-kit; https://www.desertcart.ma/products/644170609-readytosky-zd550-quadcopter-frame-kit-550mm-folding-carbon-fiber-drone",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
-      "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
-      "max_pervane_inc",
       "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
@@ -225,33 +230,12 @@
   },
   "sase_dosyasi": "veri/saseler/readytosky_zd550.json",
   "fizik_denemesi": {
-    "durum": "itki_yok",
-    "mesaj": "12.0\" ve [19.0, 25.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli"
+    "durum": "gecti",
+    "itki": "tmotor_mn3508_380kv_15x5_4s",
+    "batarya": "lipo_4s_5000",
+    "toplam_kutle_kg": 2.002,
+    "itki_orani": 0.439
   },
-  "karar_noktalari": [
-    {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (1 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.408 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    },
-    {
-      "kod": "fizik_itki_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "12.0\" ve [19.0, 25.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli",
-      "varsayilan": "şase kataloğa yazıldı; itki verisi orkestratörün sonraki adımı"
-    }
-  ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=zd550+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "karar_noktalari": [],
+  "hatalar": []
 }

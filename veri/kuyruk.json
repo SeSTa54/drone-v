@@ -34,8 +34,8 @@
     {
       "hedef": "Foxtech Hover 1",
       "kaynak": "tohum",
-      "durum": "atlandi",
-      "not": "insan incelemesi bekliyor: motor-motor çapraz mesafesi (wheelbase) bulunamadı: geometri kurulamaz"
+      "durum": "kesfedildi",
+      "not": "katalog ajanı ürün sayfasını okudu (veri/katalog/sayfalar)"
     },
     {
       "hedef": "Hexsoon EDU-450",
@@ -76,8 +76,8 @@
     {
       "hedef": "iFlight Chimera7 Pro V2",
       "kaynak": "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
-      "durum": "atlandi",
-      "not": "insan incelemesi bekliyor: motor-motor çapraz mesafesi (wheelbase) bulunamadı: geometri kurulamaz"
+      "durum": "kesfedildi",
+      "not": "katalog ajanı ürün sayfasını okudu (veri/katalog/sayfalar)"
     },
     {
       "hedef": "Readytosky S500 (cam elyaf)",

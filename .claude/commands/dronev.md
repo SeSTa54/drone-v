@@ -36,7 +36,8 @@ Adımlar sırası: kesif → sase_kutlesi → itki → mesh → fizik → paket 
      okuyup `--metin dosya=url` verir, bkz. `.claude/agents/katalog.md`); o da sonuç vermezse ürün sayfalarından ölçüleri
      (çapraz motor mesafesi, kol, max pervane, motor vida aralığı, kütle, MTOW) bul ve `sema` ajanıyla
      `veri/saseler/<id>.json` yaz. Bulunamayan değer `tahmini_alanlar`a yazılır, `kaynak` her zaman doldurulur.
-   - `katsayi` (itki): uyumlu motor-pervane için üretici itki tablosundan `katsayi` ajanıyla `veri/itki/` kaydı.
+   - `katsayi` (itki): uyumlu motor-pervane için üreticinin itki tablosunu bul, `veri/ham/<id>.json`a yaz
+     (meta + satırlar: rpm, itki_g, varsa tork_nm) ve `python -m dronev.cli katsayi veri/ham/<id>.json` çalıştır.
    - `mesh`: açık lisanslı 3D model varsa `mesh` ajanı; yoksa parametrik (bir şey yapmana gerek yok).
    - `fizik`: geçen bileşim yoksa başka itki çifti/batarya ekle; yine olmuyorsa ürünü atla.
    - `sdf-uretici` (paket): `sonraki.komut`u çalıştır (`dronev olustur ...`).
@@ -55,8 +56,8 @@ Tek hedef modunda bu soruları en sonda tek mesajda sor.
 ## Kayıt (her turda)
 - Yeni bir genel karar verdiysen `docs/kararlar.md`ye yeni K numarasıyla ekle (eski kayıtları silme).
 - `BENI_OKU.md` "Yapılanlar" bölümüne tarihli bir satır ekle: kaç ürün keşfedildi, kaçı pakete ulaştı, atlananlar.
-- `docs/toplu-rapor.md` dosyasını `durum` çıktısından yeniden yaz: hazır modeller, işlenenler,
-  insan incelemesi bekleyenler (neden), atlananlar (neden).
+- `python -m dronev.cli rapor` ile `docs/toplu-rapor.md`yi yeniden üret (hazır modeller, seçilen parçalar, insan
+  incelemesi bekleyenler ve nedenleri, uçuş testi bekleyenler). Rapor elle düzenlenmez.
 - Dalda commit et (`main`e doğrudan yazma); push et.
 
 ## Bitiş

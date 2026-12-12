@@ -4,7 +4,7 @@
   "sase_id": "iflight_chimera7",
   "ad": "iFlight Chimera7 Pro V2",
   "tarih": "2026-12-12",
-  "durum": "engellendi",
+  "durum": "insan_incelemesi",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -15,60 +15,91 @@
   ],
   "sayfalar": [
     {
-      "url": "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
-      "durum": "erisilemedi",
-      "hata": "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    },
-    {
       "url": "https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html",
-      "durum": "erisilemedi",
-      "hata": "https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 2
     },
     {
       "url": "https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html",
-      "durum": "erisilemedi",
-      "hata": "https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    }
-  ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=chimera7%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 4
     },
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=chimera7%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+      "url": "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 3
     }
   ],
+  "olculer": {
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 327.0,
+      "kaynaklar": [
+        "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
+        "https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html"
+      ],
+      "alinti": "Pro V2 Frame Kit - 7.5\" longrange frame Wheelbase: 327mm Frame Dimension: L270*W199*H34 mm Frame",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 7.5,
+      "kaynaklar": [
+        "https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html"
+      ],
+      "alinti": "m Frame Dimension: L270 x W199 x H34 mm Prop Length: 7.5\"",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "2806",
+      "kaynaklar": [
+        "https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html"
+      ],
+      "alinti": "t Titan Chimera7 LR frame (7\" LR frame) Motors: XING 2806.5 1300KV / XING2 2809 1250KV / T-Motor",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": "2809 KV1250",
+          "kaynak": "https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html",
+          "alinti": "ame) Motors: XING 2806.5 1300KV / XING2 2809 1250KV / T-Motor F90 1300KV Motor x4 Propeller"
+        }
+      ]
+    },
+    "motor_vida_mm": {
+      "alan": "motor_vida_mm",
+      "deger": [
+        16.0,
+        19.0
+      ],
+      "kaynaklar": [
+        "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
+        "https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html"
+      ],
+      "alinti": "Body Dimension: 34mm Arm Thickness: 6mm Motor Mounting: 16x16mm / 19*19mm Weight: 175grams (not including TPU part",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 175.0,
+      "kaynaklar": [
+        "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890"
+      ],
+      "alinti": ": 6mm Motor Mounting: 16x16mm / 19*19mm Weight: 175grams (not including TPU parts)",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 355.0,
+          "kaynak": "https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html",
+          "alinti": "2 O4 7.5\" LR Frame Kit Wheelbase: 327mm Weight: 355g (+-5g) Motor Mounting: 16x16mm / 19x19m"
+        }
+      ]
+    }
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
@@ -76,33 +107,33 @@
     "ad": "iFlight Chimera7 Pro V2",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.273,
+    "bos_kutle_kg": 0.175,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
-      0.113,
-      0.113,
-      0.045
+      0.082,
+      0.082,
+      0.037
     ],
-    "govde_yaricap_m": 0.048,
+    "govde_yaricap_m": 0.035,
     "carpisma_kutusu_m": [
-      0.338,
-      0.338,
-      0.15
+      0.251,
+      0.251,
+      0.125
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 10.0,
+    "max_pervane_inc": 7.5,
     "motor_vida_araligi_mm": [
       16.0,
       19.0
     ],
-    "mtow_kg": 1.5,
+    "mtow_kg": 0.98,
     "hardpointler": [
       {
         "motor_no": 1,
         "xyz_m": [
-          0.1591,
-          -0.1591,
+          0.1156,
+          -0.1156,
           0.03
         ],
         "yon": "CCW"
@@ -110,8 +141,8 @@
       {
         "motor_no": 2,
         "xyz_m": [
-          -0.1591,
-          0.1591,
+          -0.1156,
+          0.1156,
           0.03
         ],
         "yon": "CCW"
@@ -119,8 +150,8 @@
       {
         "motor_no": 3,
         "xyz_m": [
-          0.1591,
-          0.1591,
+          0.1156,
+          0.1156,
           0.03
         ],
         "yon": "CW"
@@ -128,8 +159,8 @@
       {
         "motor_no": 4,
         "xyz_m": [
-          -0.1591,
-          -0.1591,
+          -0.1156,
+          -0.1156,
           0.03
         ],
         "yon": "CW"
@@ -159,52 +190,43 @@
       "xyz_m": [
         0.0,
         0.0,
-        -0.09
+        -0.075
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html; https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890; https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
       "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
-      "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
     ]
   },
-  "sase_dosyasi": null,
-  "fizik_denemesi": null,
+  "sase_dosyasi": "veri/saseler/iflight_chimera7.json",
+  "fizik_denemesi": {
+    "durum": "itki_yok",
+    "mesaj": "7.5\" ve [16.0, 19.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli"
+  },
   "karar_noktalari": [
     {
-      "kod": "sayfa_yok",
+      "kod": "catisma",
       "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (3 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
+      "alan": "bos_kutle_g",
+      "mesaj": "kaynaklar farklı değer veriyor: seçilen 175.0, diğerleri [355.0]",
+      "varsayilan": "175.0 kullanıldı (kaynak önceliği + tekrar sayısı)"
     },
     {
-      "kod": "dingil_yok",
-      "ciddiyet": "engel",
-      "alan": null,
-      "mesaj": "motor-motor çapraz mesafesi (wheelbase) bulunamadı: geometri kurulamaz",
-      "varsayilan": "kataloğa yazılmadı; rapor insan incelemesinde"
-    },
-    {
-      "kod": "kutle_tahmini",
+      "kod": "fizik_itki_yok",
       "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.273 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
+      "alan": null,
+      "mesaj": "7.5\" ve [16.0, 19.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli",
+      "varsayilan": "şase kataloğa yazıldı; itki verisi orkestratörün sonraki adımı"
     }
   ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=chimera7+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "hatalar": []
 }

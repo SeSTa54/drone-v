@@ -13,89 +13,167 @@
     "dronev kur (VM, PX4 ağacına yalnız ekleme)",
     "SITL kalkış-hover testi"
   ],
-  "sayfalar": [],
-  "olculer": {},
-  "modeller": [
+  "sayfalar": [
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=s900%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+      "url": "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 9
     },
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=s900%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+      "url": "https://www.colorado.edu/iriss/s900",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 5
     }
   ],
+  "olculer": {
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "plastik",
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html"
+      ],
+      "alinti": "otal Weight: 3.3 Kg Propeller: folding, plastic, 15 x 5.2\" / 381 x 132 mm, 13 g Motor:",
+      "guven": "dusuk",
+      "catisma": []
+    },
+    "katlanir": {
+      "alan": "katlanir",
+      "deger": true,
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html"
+      ],
+      "alinti": "8.2 Kg Total Weight: 3.3 Kg Propeller: folding, plastic, 15 x 5.2\" / 381 x 132 mm, 13",
+      "guven": "orta",
+      "catisma": []
+    },
+    "mtow_g": {
+      "alan": "mtow_g",
+      "deger": 8200.0,
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+        "https://www.colorado.edu/iriss/s900"
+      ],
+      "alinti": "h landing gear base and servos): 1.2 kg Take-off Weight: 4.7 to 8.2 Kg Total Weight: 3.3 Kg Propeller: folding",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "boyut_mm": {
+      "alan": "boyut_mm",
+      "deger": [
+        460,
+        450,
+        360
+      ],
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html"
+      ],
+      "alinti": "power 500 W, weight 158 g Landing gear: 460 x 450 x 360 mm",
+      "guven": "orta",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 15,
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html"
+      ],
+      "alinti": "ght: 4.7 to 8.2 Kg Total Weight: 3.3 Kg Propeller: folding, plastic, 15 x 5.2\" / 381 x 132 mm, 13 g Motor: stator 41",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 6,
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html"
+      ],
+      "alinti": "dji spreading wings s900 hexacopter diagonal wheelbase",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 900.0,
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+        "https://www.colorado.edu/iriss/s900"
+      ],
+      "alinti": "tml DJI Spreading Wings S900 Hexacopter Diagonal Wheelbase: 900 mm Frame Arm Length: 358 mm Frame Arm Weig",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 460.0,
+          "kaynak": "https://www.colorado.edu/iriss/s900",
+          "alinti": "unting Base, Servos) 1185g Landing Gear Size 460mm(Length)x450mm(Width)x360mm(Height) Take"
+        }
+      ]
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 1200.0,
+      "kaynaklar": [
+        "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html"
+      ],
+      "alinti": "g Center Frame Diameter: 272 mm Center Frame Weight (with landing gear base and servos): 1.2 kg Take-off Weight: 4.7 to 8.2 Kg Total We",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 316.0,
+          "kaynak": "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+          "alinti": "0 mm Frame Arm Length: 358 mm Frame Arm Weight (with motor, ESC, and propellers): 316 g Center Frame Diameter: 272 mm Center Fr"
+        },
+        {
+          "deger": 316.0,
+          "kaynak": "https://www.colorado.edu/iriss/s900",
+          "alinti": "900mm Frame Arm Length 358mm Frame Arm Weight (Including Motor, ESC, Propeller ) 316g Center Frame Diameter 272mm Center Fram"
+        }
+      ]
+    }
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
     "id": "dji_s900",
     "ad": "DJI Spreading Wings S900",
     "kategori": "multirotor",
-    "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 1.094,
-    "kol_kutle_orani": 0.45,
+    "frame_duzeni": "hexa_x",
+    "bos_kutle_kg": 1.2,
+    "kol_kutle_orani": 0.6,
     "govde_kutu_m": [
       0.225,
       0.225,
-      0.072
+      0.08
     ],
     "govde_yaricap_m": 0.095,
     "carpisma_kutusu_m": [
-      0.656,
-      0.656,
-      0.24
+      0.74,
+      0.74,
+      0.36
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 20.0,
+    "max_pervane_inc": 15.0,
     "motor_vida_araligi_mm": [
       19.0,
       25.0
     ],
-    "mtow_kg": 6.02,
+    "mtow_kg": 8.2,
     "hardpointler": [
       {
         "motor_no": 1,
         "xyz_m": [
-          0.3182,
-          -0.3182,
+          0.0,
+          -0.45,
           0.03
         ],
-        "yon": "CCW"
+        "yon": "CW"
       },
       {
         "motor_no": 2,
         "xyz_m": [
-          -0.3182,
-          0.3182,
+          0.0,
+          0.45,
           0.03
         ],
         "yon": "CCW"
@@ -103,8 +181,8 @@
       {
         "motor_no": 3,
         "xyz_m": [
-          0.3182,
-          0.3182,
+          0.3897,
+          0.225,
           0.03
         ],
         "yon": "CW"
@@ -112,8 +190,26 @@
       {
         "motor_no": 4,
         "xyz_m": [
-          -0.3182,
-          -0.3182,
+          -0.3897,
+          -0.225,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 5,
+        "xyz_m": [
+          0.3897,
+          -0.225,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 6,
+        "xyz_m": [
+          -0.3897,
+          0.225,
           0.03
         ],
         "yon": "CW"
@@ -143,23 +239,20 @@
       "xyz_m": [
         0.0,
         0.0,
-        -0.144
+        -0.216
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html; https://www.colorado.edu/iriss/s900",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
-      "carpisma_kutusu_m",
+      "frame_duzeni",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
       "motor_vida_araligi_mm",
-      "mtow_kg",
       "otopilot_montaj"
     ]
   },
@@ -167,27 +260,25 @@
   "fizik_denemesi": {
     "durum": "gecti",
     "itki": "tmotor_mn3508_380kv_15x5_4s",
-    "batarya": "lipo_4s_2200",
-    "toplam_kutle_kg": 2.186,
-    "itki_orani": 0.48
+    "batarya": "lipo_4s_5000",
+    "toplam_kutle_kg": 2.918,
+    "itki_orani": 0.427
   },
   "karar_noktalari": [
     {
-      "kod": "sayfa_yok",
+      "kod": "catisma",
       "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (0 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
+      "alan": "dingil_mm",
+      "mesaj": "kaynaklar farklı değer veriyor: seçilen 900.0, diğerleri [460.0]",
+      "varsayilan": "900.0 kullanıldı (kaynak önceliği + tekrar sayısı)"
     },
     {
-      "kod": "kutle_tahmini",
+      "kod": "catisma",
       "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 1.094 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
+      "alan": "bos_kutle_g",
+      "mesaj": "kaynaklar farklı değer veriyor: seçilen 1200.0, diğerleri [316.0, 316.0]",
+      "varsayilan": "1200.0 kullanıldı (kaynak önceliği + tekrar sayısı)"
     }
   ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=s900+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "hatalar": []
 }

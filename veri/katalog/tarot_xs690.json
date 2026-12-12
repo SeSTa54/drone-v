@@ -17,53 +17,117 @@
     {
       "url": "https://robu.in/product/tarot-xs690-frame-tl69a01-multi-copter-frame/",
       "durum": "erisilemedi",
-      "hata": "https://robu.in/product/tarot-xs690-frame-tl69a01-multi-copter-frame/: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "hata": "çevrimdışı ve önbellekte yok: https://robu.in/product/tarot-xs690-frame-tl69a01-multi-copter-frame/"
+    },
+    {
+      "url": "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 7
     },
     {
       "url": "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone",
-      "durum": "erisilemedi",
-      "hata": "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 9
     }
   ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=xs690%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+  "olculer": {
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        4
+      ],
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone"
+      ],
+      "alinti": "(TL2955) Battery Compatibility: 10-15C, 14.8V - 22.2V, 4000-5000mAh Frame Material: H",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": [
+            6
+          ],
+          "kaynak": "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone",
+          "alinti": "Battery Compatibility: 10-15C, 14.8V - 22.2V, 4000-5000mAh Frame Material: High-stre"
+        }
+      ]
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=xs690%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+    "katlanir": {
+      "alan": "katlanir",
+      "deger": true,
+      "kaynaklar": [
+        "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame"
+      ],
+      "alinti": "k/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame Tarot XS690 Long Endur",
+      "guven": "orta",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 690.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone",
+        "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame"
+      ],
+      "alinti": "Endurance CF Foldable Quadcopter Frame Wheelbase: 690mm Weight: 675 Material: Carbon Fibre Payl",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone",
+        "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame"
+      ],
+      "alinti": "Wheelbase: 690mm Weight: 675 Material: Carbon Fibre Payload mount rail: 10mm Carbon F",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone",
+        "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame"
+      ],
+      "alinti": "ng-endurance-cf-foldable-quadcopter-frame tarot xs690",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "4008",
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone"
+      ],
+      "alinti": "7 inch T series carbon fiber propellers Motor: 4008 Martin brushless motor (TL2955) Battery",
+      "guven": "orta",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 14.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone",
+        "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame"
+      ],
+      "alinti": "e Payload mount rail: 10mm Carbon Fiber 14-17 inch Propellers",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "max_pervane_inc": {
+      "alan": "max_pervane_inc",
+      "deger": 17.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone",
+        "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame"
+      ],
+      "alinti": "e Payload mount rail: 10mm Carbon Fiber 14-17 inch Propellers",
+      "guven": "yuksek",
+      "catisma": []
     }
-  ],
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
@@ -86,7 +150,7 @@
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 15.5,
+    "max_pervane_inc": 17.0,
     "motor_vida_araligi_mm": [
       19.0,
       25.0
@@ -158,17 +222,15 @@
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone; https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
     "tahmini_alanlar": [
       "batarya_montaj",
       "bos_kutle_kg",
       "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
-      "max_pervane_inc",
       "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
@@ -184,13 +246,6 @@
   },
   "karar_noktalari": [
     {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (2 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
       "kod": "kutle_tahmini",
       "ciddiyet": "soru",
       "alan": "bos_kutle_kg",
@@ -198,7 +253,5 @@
       "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
     }
   ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=xs690+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "hatalar": []
 }

@@ -1,0 +1,8 @@
+# https://rcdrone.top/products/zd550-zd680-kit
+ZD550 frame parameters
+Diagonal wheelbase: 550mm
+Weight: 630 ±2 g
+Landing gear height: 260mm
+Prop: 12-15 inch CW CCW
+Motor: 3508
+thickness of the main board : 1.5mm

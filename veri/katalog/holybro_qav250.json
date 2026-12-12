@@ -4,7 +4,7 @@
   "sase_id": "holybro_qav250",
   "ad": "Holybro QAV250",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -17,102 +17,103 @@
     {
       "url": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_qav250_pixhawk4_mini",
       "durum": "erisilemedi",
-      "hata": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_qav250_pixhawk4_mini: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "hata": "çevrimdışı ve önbellekte yok: https://docs.px4.io/v1.18/en/frames_multicopter/holybro_qav250_pixhawk4_mini"
+    },
+    {
+      "url": "https://holybro.com/products/spare-parts-qav250-kit",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 4
+    },
+    {
+      "url": "https://holybro.com/products/qav250-kit",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 5
     }
   ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "github",
-      "baslik": "ArduJimmy/Arduino-Quadcopter-Multiwii-5-Inch-QAV250-with-BMP180",
-      "sayfa_url": "https://github.com/ArduJimmy/Arduino-Quadcopter-Multiwii-5-Inch-QAV250-with-BMP180",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+  "olculer": {
+    "yukseklik_mm": {
+      "alan": "yukseklik_mm",
+      "deger": 37.0,
+      "kaynaklar": [
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "Frame Kit Wheelbase: 250mm Weight:148g Height: 37mm Carbon fiber-ARM: 3mm",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "github",
-      "baslik": "db-it/ZMR250-VTx-antenna-mount",
-      "sayfa_url": "https://github.com/db-it/ZMR250-VTx-antenna-mount",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "GPL-3.0",
-        "kimlik": "gpl",
-        "karar": "kosullu",
-        "gerekce": "GPL: depoya kopyalanmaz (CLAUDE.md), yalnız URL ile",
-        "atif_gerekir": true
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "eelbase: 250mm Weight:148g Height: 37mm Carbon fiber-ARM: 3mm",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": "plastik",
+          "kaynak": "https://holybro.com/products/qav250-kit",
+          "alinti": "ns:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props Recommended Battery Specification"
+        }
+      ]
     },
-    {
-      "kaynak": "github",
-      "baslik": "db-it/ZMR250-LED-Neopixel-Stick-Holder",
-      "sayfa_url": "https://github.com/db-it/ZMR250-LED-Neopixel-Stick-Holder",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "GPL-3.0",
-        "kimlik": "gpl",
-        "karar": "kosullu",
-        "gerekce": "GPL: depoya kopyalanmaz (CLAUDE.md), yalnız URL ile",
-        "atif_gerekir": true
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 250.0,
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit",
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "s-qav250-kit SKU510073 QAV250 Frame Kit Wheelbase: 250mm Weight:148g Height: 37mm Carbon fiber-A",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=qav250%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 148.0,
+      "kaynaklar": [
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "10073 QAV250 Frame Kit Wheelbase: 250mm Weight:148g Height: 37mm Carbon fiber-ARM: 3mm",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=qav250%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 5.0,
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit"
+      ],
+      "alinti": "sions:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props Recommended Battery Specification: 4S 2",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "2207 KV1950",
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit"
+      ],
+      "alinti": "Wheelbase:250mm Dimensions:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props Recommended Battery Sp",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "boyut_mm": {
+      "alan": "boyut_mm",
+      "deger": [
+        198,
+        235,
+        85
+      ],
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit"
+      ],
+      "alinti": "Complete Kit Wheelbase:250mm Dimensions:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props R",
+      "guven": "yuksek",
+      "catisma": []
     }
-  ],
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
@@ -120,18 +121,18 @@
     "ad": "Holybro QAV250",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.084,
+    "bos_kutle_kg": 0.148,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.08,
       0.08,
-      0.033
+      0.011
     ],
     "govde_yaricap_m": 0.034,
     "carpisma_kutusu_m": [
       0.197,
       0.197,
-      0.11
+      0.037
     ],
     "mesh_yolu": null,
     "mesh": null,
@@ -140,7 +141,7 @@
       16.0,
       19.0
     ],
-    "mtow_kg": 0.88,
+    "mtow_kg": 0.95,
     "hardpointler": [
       {
         "motor_no": 1,
@@ -203,18 +204,15 @@
       "xyz_m": [
         0.0,
         0.0,
-        -0.066
+        -0.022
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://holybro.com/products/qav250-kit; https://holybro.com/products/spare-parts-qav250-kit",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
-      "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
@@ -230,20 +228,6 @@
   },
   "karar_noktalari": [
     {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (1 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.084 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    },
-    {
       "kod": "fizik_itki_yok",
       "ciddiyet": "soru",
       "alan": null,
@@ -251,7 +235,5 @@
       "varsayilan": "şase kataloğa yazıldı; itki verisi orkestratörün sonraki adımı"
     }
   ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=qav250+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "hatalar": []
 }

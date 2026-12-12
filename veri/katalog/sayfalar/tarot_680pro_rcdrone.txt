@@ -1,0 +1,12 @@
+# https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00
+Tarot 680 PRO Hexacopter Frame Kit TL68P00 - 6-Axis Folding Aircraft Frame
+Brand: TAROT
+Model: 680 PRO
+Wheelbase Diameter: 695mm
+Net Weight: 0.81kg
+Full Weight: 1.05kg
+Propeller Compatibility: 12-13 inch carbon fiber propeller (TL2829)
+Recommended Motor: 4S/620KV 4006 brushless motor (TL68P02)
+Power Requirements: 14.8V 4000-5000mAh battery
+ESC Compatibility: 20-30A
+Material: Toray 3K hollow pure carbon fiber, reinforced nylon

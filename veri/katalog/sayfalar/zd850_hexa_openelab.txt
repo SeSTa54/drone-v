@@ -1,0 +1,8 @@
+# https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber
+ZD850 850mm Compact Folding Hexacopter Drone Frame Kit Full Carbon Fiber
+Each frame measures 850mm diagonally motor-to-motor.
+Center plate specification 245mm*180mm more space, the center plate middle height of about 35mm.
+The tripod adopts 16mm diameter carbon fiber tube, height 350mm, tripod crossbar 500mm, more grounding area and more stable.
+The arm is up 5 ° force effect to play in place, a larger diameter of 20mm carbon tube.
+The diagonal wheelbase of the motor mount is about 850mm, and it can support up to 16 inch paddle.
+Aluminum alloy folding parts, nylon tube clamp (tighter clamp) 8 holes motor mount, compatible with more motors.

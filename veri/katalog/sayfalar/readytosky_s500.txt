@@ -1,0 +1,8 @@
+# https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear
+Technical Specifications
+Brand: ReadytoSky
+Wheelbase: 500mm
+Weight: 405g
+Motor suggest: 2212 KV980; 2216 KV880 KV900; 3108 900KV (not include)
+Prop Suggest: 1045/1047/1147/1238 (not include)
+Battery Suggest: 3S-4S 2200mAh-5200mAh (not include)

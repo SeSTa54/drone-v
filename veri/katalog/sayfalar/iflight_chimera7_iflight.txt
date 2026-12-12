@@ -1,0 +1,8 @@
+# https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890
+Chimera7 Pro V2 Frame Kit - 7.5" longrange frame
+Wheelbase: 327mm
+Frame Dimension: L270*W199*H34 mm
+Frame Body Dimension: 34mm
+Arm Thickness: 6mm
+Motor Mounting: 16x16mm / 19*19mm
+Weight: 175grams (not including TPU parts)

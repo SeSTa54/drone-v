@@ -1,0 +1,7 @@
+# https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html
+Hexsoon EDU-650 (formerly known as TD-650)
+650mm Carbon Fiber frame
+4x Motors HS4012 370KV
+4x Propellers T-Motor MF1503
+4x ESCs Hexsoon 40A
+8000mAh to 12000mAh 6S battery

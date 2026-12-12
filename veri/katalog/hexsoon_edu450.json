@@ -4,7 +4,7 @@
   "sase_id": "hexsoon_edu450",
   "ad": "Hexsoon EDU-450",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -13,46 +13,103 @@
     "dronev kur (VM, PX4 ağacına yalnız ekleme)",
     "SITL kalkış-hover testi"
   ],
-  "sayfalar": [],
-  "olculer": {},
-  "modeller": [
+  "sayfalar": [
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=edu-450%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+      "url": "https://drones.altigator.com/hexsoon-edu450-p-42732.html",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 5
     },
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=edu-450%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+      "url": "https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 1
+    },
+    {
+      "url": "https://rcdrone.top/products/hex-edu-450-education-rack",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 2
     }
   ],
+  "olculer": {
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        3
+      ],
+      "kaynaklar": [
+        "https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html"
+      ],
+      "alinti": "4x ESCs Hexsoon 20A 3300mAh to 5300mAh 3S battery",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://drones.altigator.com/hexsoon-edu450-p-42732.html"
+      ],
+      "alinti": "ecifications drone type: quadrotor (4 motors in x) mat",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 450.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/hex-edu-450-education-rack"
+      ],
+      "alinti": "ion-rack Hexsoon EDU-450 Specifications Wheelbase: 450MM/17.7 inch Dimensions: 360x*360x*260MM M",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://drones.altigator.com/hexsoon-edu450-p-42732.html"
+      ],
+      "alinti": "pe: Quadrotor (4 motors in X) Material: Carbon Length: 450 mm Size: 360 * 360 * 260 mm",
+      "guven": "dusuk",
+      "catisma": []
+    },
+    "boyut_mm": {
+      "alan": "boyut_mm",
+      "deger": [
+        360,
+        360,
+        260
+      ],
+      "kaynaklar": [
+        "https://drones.altigator.com/hexsoon-edu450-p-42732.html"
+      ],
+      "alinti": ") Material: Carbon Length: 450 mm Size: 360 * 360 * 260 mm Motors 920 kv ESC 20A Propellers 1045 A",
+      "guven": "orta",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 10,
+      "kaynaklar": [
+        "https://drones.altigator.com/hexsoon-edu450-p-42732.html"
+      ],
+      "alinti": "60 * 360 * 260 mm Motors 920 kv ESC 20A Propellers 1045 Assembled technical parameters: Empty w",
+      "guven": "dusuk",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 870.0,
+      "kaynaklar": [
+        "https://drones.altigator.com/hexsoon-edu450-p-42732.html",
+        "https://rcdrone.top/products/hex-edu-450-education-rack"
+      ],
+      "alinti": "2216 KV:920 Propeller: T-MOTOR T1045 II Weight (frame): 870g (excluding battery) Max Payload: 960g (",
+      "guven": "yuksek",
+      "catisma": []
+    }
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
@@ -60,18 +117,18 @@
     "ad": "Hexsoon EDU-450",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.273,
+    "bos_kutle_kg": 0.87,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.113,
       0.113,
-      0.045
+      0.078
     ],
     "govde_yaricap_m": 0.048,
     "carpisma_kutusu_m": [
       0.338,
       0.338,
-      0.15
+      0.26
     ],
     "mesh_yolu": null,
     "mesh": null,
@@ -80,7 +137,7 @@
       16.0,
       19.0
     ],
-    "mtow_kg": 1.5,
+    "mtow_kg": 4.79,
     "hardpointler": [
       {
         "motor_no": 1,
@@ -143,18 +200,15 @@
       "xyz_m": [
         0.0,
         0.0,
-        -0.09
+        -0.156
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html; https://drones.altigator.com/hexsoon-edu450-p-42732.html; https://rcdrone.top/products/hex-edu-450-education-rack",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
-      "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
@@ -167,27 +221,10 @@
   "fizik_denemesi": {
     "durum": "gecti",
     "itki": "e2212_920kv_1045_3s",
-    "batarya": "lipo_3s_5000",
-    "toplam_kutle_kg": 1.205,
-    "itki_orani": 0.355
+    "batarya": "lipo_3s_2200",
+    "toplam_kutle_kg": 1.587,
+    "itki_orani": 0.468
   },
-  "karar_noktalari": [
-    {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (0 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.273 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    }
-  ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=edu-450+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "karar_noktalari": [],
+  "hatalar": []
 }

@@ -65,6 +65,8 @@ def _katalog(a):
 
 def _olustur(a):
     """Ürün adından (şase id) uçtan uca: uyumlu itki + batarya seç, fizikten geçir, build yaz, paketi üret."""
+    from .orkestra import secim_puani
+
     k = Katalog.yukle(a.veri)
     sase = k.sase(a.sase_id)
     adaylar = []
@@ -80,7 +82,7 @@ def _olustur(a):
                 continue
             fs = fizik_hesapla(cb, kati=False)
             if fs.gecti:
-                adaylar.append((abs(fs.itki_orani - 0.45), build, cb, fs))
+                adaylar.append((secim_puani(fs.itki_orani, it), build, cb, fs))
     if not adaylar:
         raise KatalogHatasi(f"'{sase.id}' için fizik kapısından geçen motor/pervane/batarya bileşimi yok")
     _, build, cb, fs = min(adaylar, key=lambda x: x[0])
@@ -162,6 +164,17 @@ def _kesif_tablo(a):
     from .kesif.tablo import tablo_yaz
 
     print(tablo_yaz(a.veri, a.hedef_dosya))
+
+
+def _rapor(a):
+    import datetime
+
+    from .orkestra import rapor_metni
+
+    a.cikis.parent.mkdir(parents=True, exist_ok=True)
+    a.cikis.write_text(rapor_metni(veri=a.veri, cikti=a.cikti, tarih=datetime.datetime.now(datetime.UTC).date().isoformat()),
+                       encoding="utf-8")
+    print(a.cikis)
 
 
 def _katsayi(a):
@@ -264,6 +277,11 @@ def main(argv=None) -> int:
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--hedef-dosya", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "sase-katalogu.md")
     s.set_defaults(f=_kesif_tablo)
+    s = alt.add_parser("rapor", help="toplu çalışma raporunu (docs/toplu-rapor.md) yeniden yaz")
+    s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "toplu-rapor.md")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR)
+    s.set_defaults(f=_rapor)
     s = alt.add_parser("katsayi", help="üretici itki tablosundan (veri/ham/*.json) kf/km/ω_max kaydı üret")
     s.add_argument("ham", type=Path, nargs="+")
     s.add_argument("--veri", type=Path, default=yollar.VERI)

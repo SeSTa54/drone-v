@@ -1,0 +1,11 @@
+# https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7
+DJI F330 Specifications
+Frame Diagonal Wheelbase: 330mm
+Frame Weight: 156g
+Takeoff Weight: 600g ~ 1200g
+ESC Current: 18A OPTO
+Signal Frequency: 30Hz ~ 450Hz
+Battery: 3S ~ 4S LiPo
+Motor Stator Size: 22×12mm
+Motor KV: 920rpm/V
+Propeller: 8 × 4.5in

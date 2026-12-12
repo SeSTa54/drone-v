@@ -4,19 +4,19 @@
   "ad": "Holybro QAV250",
   "kategori": "multirotor",
   "frame_duzeni": "quad_x",
-  "bos_kutle_kg": 0.084,
+  "bos_kutle_kg": 0.148,
   "kol_kutle_orani": 0.45,
   "govde_kutu_m": [
     0.08,
     0.08,
-    0.033
+    0.011
   ],
   "govde_yaricap_m": 0.034,
   "atalet_3x3": null,
   "carpisma_kutusu_m": [
     0.197,
     0.197,
-    0.11
+    0.037
   ],
   "mesh_yolu": null,
   "mesh": null,
@@ -25,7 +25,7 @@
     16.0,
     19.0
   ],
-  "mtow_kg": 0.88,
+  "mtow_kg": 0.95,
   "hardpointler": [
     {
       "motor_no": 1,
@@ -88,18 +88,15 @@
     "xyz_m": [
       0.0,
       0.0,
-      -0.066
+      -0.022
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+  "kaynak": "dronev kesfet: https://holybro.com/products/qav250-kit; https://holybro.com/products/spare-parts-qav250-kit",
   "tahmini_alanlar": [
     "batarya_montaj",
-    "bos_kutle_kg",
-    "carpisma_kutusu_m",
     "govde_kutu_m",
     "govde_yaricap_m",
-    "hardpointler",
     "hardpointler.z",
     "kol_kutle_orani",
     "max_pervane_inc",

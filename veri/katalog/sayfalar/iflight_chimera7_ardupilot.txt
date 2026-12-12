@@ -1,0 +1,5 @@
+# https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html
+iFlight Titan Chimera7 LR frame (7" LR frame)
+Motors: XING 2806.5 1300KV / XING2 2809 1250KV / T-Motor F90 1300KV Motor x4
+Propellers: Gemfan 7040 propellers x4
+Battery: 3000mAh 6S

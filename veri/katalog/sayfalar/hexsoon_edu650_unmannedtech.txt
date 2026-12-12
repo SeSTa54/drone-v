@@ -1,0 +1,9 @@
+# https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2
+Hexsoon TD 650 V2 Specifications
+Dimension: 502*706*330mm
+Weight: 1595g w/o batteries
+Motor: HS4012 370kv
+ESC: 40A
+Propeller: 1503
+Battery: 6s 12000mah (weight:1545g)
+Loading: 0.5~1.5kg

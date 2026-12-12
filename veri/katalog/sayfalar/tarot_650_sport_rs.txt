@@ -1,0 +1,6 @@
+# https://www.robotshop.com/products/tarot-650-sport-folding-carbon-fiber-quadcopter-frame
+Specifications
+Wheelbase Diameter: 600MM
+Propeller Size: 12-15"
+Battery Specifications: 4000-5000mA
+Total weight: 1KG

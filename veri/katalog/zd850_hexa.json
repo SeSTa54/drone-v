@@ -4,7 +4,7 @@
   "sase_id": "zd850_hexa",
   "ad": "ZD850 katlanır hexacopter",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -15,93 +15,236 @@
   ],
   "sayfalar": [
     {
-      "url": "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
-      "durum": "erisilemedi",
-      "hata": "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    }
-  ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=zd850%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+      "url": "https://manuals.plus/asin/B08QZ83BXT",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 8
     },
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=zd850%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+      "url": "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 12
+    },
+    {
+      "url": "https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 6
+    },
+    {
+      "url": "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 15
     }
   ],
+  "olculer": {
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 850.0,
+      "kaynaklar": [
+        "https://manuals.plus/asin/B08QZ83BXT",
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone"
+      ],
+      "alinti": "arger diameter of 20mm carbon tube. The diagonal wheelbase of the motor mount is about 850mm, and it can support up to 16 inch paddl",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 6,
+      "kaynaklar": [
+        "https://manuals.plus/asin/B08QZ83BXT",
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone"
+      ],
+      "alinti": "zd850 katlanır hexacopter",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 12.0,
+      "kaynaklar": [
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber"
+      ],
+      "alinti": "tor-to-motor. Configuration: Hexacopter Prop: 12-16 inch CW CCW Motor: 38-42 motor (recommended",
+      "guven": "dusuk",
+      "catisma": []
+    },
+    "katlanir": {
+      "alan": "katlanir",
+      "deger": true,
+      "kaynaklar": [
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber"
+      ],
+      "alinti": "enelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "max_pervane_inc": {
+      "alan": "max_pervane_inc",
+      "deger": 16.0,
+      "kaynaklar": [
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber"
+      ],
+      "alinti": "ount is about 850mm, and it can support up to 16 inch paddle. Aluminum alloy folding parts, n",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "3508",
+      "kaynaklar": [
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber"
+      ],
+      "alinti": "er Prop: 12-16 inch CW CCW Motor: 38-42 motor (recommended at least 3508 motor) ESC: 40-50A(2-6s) ; 40A (2-4S) B",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 1210.0,
+      "kaynaklar": [
+        "https://manuals.plus/asin/B08QZ83BXT"
+      ],
+      "alinti": "acopter frame Diagonal Wheelbase: 850mm Net Weight (Frame Kit): Approximately 1210g Max Propeller Size Support: 16-inch Arm",
+      "guven": "orta",
+      "catisma": []
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "kaynaklar": [
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber"
+      ],
+      "alinti": "ESC: 40-50A(2-6s) ; 40A (2-4S) Battery: 2-6S Lipo",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": [
+            2,
+            3,
+            4
+          ],
+          "kaynak": "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+          "alinti": "st 3508 motor) ESC: 40-50A(2-6s) ; 40A (2-4S) Battery: 2-6S Lipo"
+        },
+        {
+          "deger": [
+            6
+          ],
+          "kaynak": "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+          "alinti": "C: 40-50A(2-6s) ; 40A (2-4S) Battery: 2-6S Lipo"
+        }
+      ]
+    },
+    "kol_boru_mm": {
+      "alan": "kol_boru_mm",
+      "deger": 20.0,
+      "kaynaklar": [
+        "https://manuals.plus/asin/B08QZ83BXT",
+        "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone"
+      ],
+      "alinti": "10g Max Propeller Size Support: 16-inch Arm Tube Diameter: 20mm (Carbon Fiber) Landing Gear Height: 350",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 16.0,
+          "kaynak": "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+          "alinti": "height of about 35mm. The tripod adopts 16mm diameter carbon fiber tube, height 350mm, tripod crossbar 500mm, m"
+        }
+      ]
+    },
+    "yukseklik_mm": {
+      "alan": "yukseklik_mm",
+      "deger": 350.0,
+      "kaynaklar": [
+        "https://manuals.plus/asin/B08QZ83BXT",
+        "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber"
+      ],
+      "alinti": "adopts 16mm diameter carbon fiber tube, height 350mm, tripod crossbar 500mm, more grounding",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 35.0,
+          "kaynak": "https://manuals.plus/asin/B08QZ83BXT",
+          "alinti": "Landing Gear Height: 350mm Center Plate Height: Approximately 35mm"
+        },
+        {
+          "deger": 35.0,
+          "kaynak": "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+          "alinti": "0mm more space, the center plate middle height of about 35mm. The tripod adopts 16mm diameter carbon"
+        }
+      ]
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://manuals.plus/asin/B08QZ83BXT",
+        "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+        "https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone"
+      ],
+      "alinti": "folding-hexacopter-drone-frame-kit-full-carbon-fiber ZD850 850mm Compact Folding Hexac",
+      "guven": "yuksek",
+      "catisma": []
+    }
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
     "id": "zd850_hexa",
     "ad": "ZD850 katlanır hexacopter",
     "kategori": "multirotor",
-    "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.975,
+    "frame_duzeni": "hexa_x",
+    "bos_kutle_kg": 1.21,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.212,
       0.212,
-      0.069
+      0.08
     ],
     "govde_yaricap_m": 0.09,
     "carpisma_kutusu_m": [
-      0.621,
-      0.621,
-      0.23
+      0.7,
+      0.7,
+      0.35
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 19.0,
+    "max_pervane_inc": 16.0,
     "motor_vida_araligi_mm": [
       19.0,
       25.0
     ],
-    "mtow_kg": 5.36,
+    "mtow_kg": 6.65,
     "hardpointler": [
       {
         "motor_no": 1,
         "xyz_m": [
-          0.3005,
-          -0.3005,
+          0.0,
+          -0.425,
           0.03
         ],
-        "yon": "CCW"
+        "yon": "CW"
       },
       {
         "motor_no": 2,
         "xyz_m": [
-          -0.3005,
-          0.3005,
+          0.0,
+          0.425,
           0.03
         ],
         "yon": "CCW"
@@ -109,8 +252,8 @@
       {
         "motor_no": 3,
         "xyz_m": [
-          0.3005,
-          0.3005,
+          0.3681,
+          0.2125,
           0.03
         ],
         "yon": "CW"
@@ -118,8 +261,26 @@
       {
         "motor_no": 4,
         "xyz_m": [
-          -0.3005,
-          -0.3005,
+          -0.3681,
+          -0.2125,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 5,
+        "xyz_m": [
+          0.3681,
+          -0.2125,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 6,
+        "xyz_m": [
+          -0.3681,
+          0.2125,
           0.03
         ],
         "yon": "CW"
@@ -149,21 +310,18 @@
       "xyz_m": [
         0.0,
         0.0,
-        -0.138
+        -0.21
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://manuals.plus/asin/B08QZ83BXT; https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber; https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber; https://www.robozar.com/public/products/zd850-hexa-rotor-frame-for-drone",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
-      "carpisma_kutusu_m",
+      "frame_duzeni",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
-      "max_pervane_inc",
       "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
@@ -173,27 +331,10 @@
   "fizik_denemesi": {
     "durum": "gecti",
     "itki": "tmotor_mn3508_380kv_15x5_4s",
-    "batarya": "lipo_4s_2200",
-    "toplam_kutle_kg": 2.067,
-    "itki_orani": 0.453
+    "batarya": "lipo_4s_5000",
+    "toplam_kutle_kg": 2.928,
+    "itki_orani": 0.428
   },
-  "karar_noktalari": [
-    {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (1 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.975 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    }
-  ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=zd850+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "karar_noktalari": [],
+  "hatalar": []
 }

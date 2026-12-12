@@ -1,0 +1,10 @@
+# https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231
+DJI Flame Wheel F330 Basic Quadcopter Kit
+Frame Weight: 156g
+Diagonal Wheelbase: 330mm
+Takeoff Weight: 600g ~ 1200g
+Recommended Propeller: 8 x 4.5"
+Recommended Motor: 22 x 12mm (Stator size)
+Recommended ESC: 18A OPTO
+Recommended Battery: 3S~4S LiPo
+Needed to complete: (4) ESC (18A), (4) Motor (22 x 12mm Stator size), (4) 8 x 4.5" Blades

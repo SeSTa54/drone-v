@@ -210,3 +210,21 @@ def test_cli_kesfet_json(veri, capsys):
     assert kod == 0
     d = json.loads(capsys.readouterr().out)
     assert d["sase_id"] == "holybro_s500_v2" and d["olculer"]["dingil_mm"]["deger"] == 480
+
+
+@pytest.mark.parametrize("metin,beklenen", [
+    ("Weight: 630 ±2 g", {"bos_kutle_g": 630.0}),
+    ("weighing just 630g", {"bos_kutle_g": 630.0}),
+    ("All-up-weight: about 2.6~2.8kg", {"mtow_g": 2800.0}),
+    ("Take-off Weight 1.4 kg (battery excluded)", {}),
+    ("Full Weight 1.05kg\nNet Weight 0.81kg", {"bos_kutle_g": 810.0}),
+    ('5" Plastic Props', {"onerilen_pervane_inc": 5.0}),
+    ('Propeller 8x4.5 (10" will not fit on the F330)', {"onerilen_pervane_inc": 8}),
+])
+def test_olcu_kaliplari_katalog_turu(metin, beklenen):
+    """2026-12-12 tam taramasında katalog ajanlarının bulduğu okunmayan/yanlış okunan kalıplar."""
+    from dronev.kesif.olcu import olcu_cikar
+
+    bulunan = {x.alan: x.deger for x in olcu_cikar(metin, "u") if x.alan in
+               ("bos_kutle_g", "mtow_g", "onerilen_pervane_inc", "max_pervane_inc")}
+    assert bulunan == beklenen

@@ -4,7 +4,7 @@
   "sase_id": "hobbyking_q680_v3",
   "ad": "HobbyKing Q680 V3 (cam elyaf)",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -16,49 +16,79 @@
   "sayfalar": [
     {
       "url": "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
-      "durum": "erisilemedi",
-      "hata": "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 7
     }
   ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=q680%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+  "olculer": {
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html"
+      ],
+      "alinti": "n_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integr",
+      "guven": "yuksek",
+      "catisma": []
     },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=q680%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+    "yukseklik_mm": {
+      "alan": "yukseklik_mm",
+      "deger": 55.0,
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html"
+      ],
+      "alinti": "egrated PCB Version Specs: Width: 680mm Height: 55mm Weight: 560g (Without electronics) Moto",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_vida_mm": {
+      "alan": "motor_vida_mm",
+      "deger": [
+        16.0,
+        19.0,
+        25.0
+      ],
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html"
+      ],
+      "alinti": "55mm Weight: 560g (Without electronics) Motor Mount Bolt Holes: 16/19/25mm Required: Motors: 4 x 22~35mm 600~1000kv",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        3
+      ],
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html"
+      ],
+      "alinti": "30A OPTO) Battery: 1 x 2200~3300mAh 3s 11.1v LiPoly battery",
+      "guven": "orta",
+      "catisma": []
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "cam_elyaf",
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html"
+      ],
+      "alinti": "0mm-integrated-pcb-version.html Q680 V3 Glass Fiber Quadcopter Frame 680mm Integrated PCB V",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 560.0,
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html"
+      ],
+      "alinti": "ersion Specs: Width: 680mm Height: 55mm Weight: 560g (Without electronics) Motor Mount Bolt",
+      "guven": "orta",
+      "catisma": []
     }
-  ],
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
@@ -66,27 +96,28 @@
     "ad": "HobbyKing Q680 V3 (cam elyaf)",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.624,
+    "bos_kutle_kg": 0.56,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.17,
       0.17,
-      0.059
+      0.017
     ],
     "govde_yaricap_m": 0.072,
     "carpisma_kutusu_m": [
       0.501,
       0.501,
-      0.196
+      0.055
     ],
     "mesh_yolu": null,
     "mesh": null,
     "max_pervane_inc": 15.0,
     "motor_vida_araligi_mm": [
+      16.0,
       19.0,
       25.0
     ],
-    "mtow_kg": 3.43,
+    "mtow_kg": 3.08,
     "hardpointler": [
       {
         "motor_no": 1,
@@ -149,22 +180,19 @@
       "xyz_m": [
         0.0,
         0.0,
-        -0.118
+        -0.033
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
-      "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
       "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
-      "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
     ]
@@ -172,28 +200,11 @@
   "sase_dosyasi": "veri/saseler/hobbyking_q680_v3.json",
   "fizik_denemesi": {
     "durum": "gecti",
-    "itki": "tmotor_mn3508_380kv_15x5_4s",
-    "batarya": "lipo_4s_5000",
-    "toplam_kutle_kg": 1.996,
-    "itki_orani": 0.438
+    "itki": "e2212_920kv_1045_3s",
+    "batarya": "lipo_3s_5000",
+    "toplam_kutle_kg": 1.492,
+    "itki_orani": 0.44
   },
-  "karar_noktalari": [
-    {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (1 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.624 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    }
-  ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=q680+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "karar_noktalari": [],
+  "hatalar": []
 }

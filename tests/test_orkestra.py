@@ -77,3 +77,19 @@ def test_cli_durum_hepsi_json(tmp_path, capsys):
     assert main(["durum", "--json", "--veri", str(v), "--cikti", str(tmp_path / "c")]) == 0
     s = json.loads(capsys.readouterr().out)
     assert s["sonraki"] is not None and s["toplam"] == len(list((v / "saseler").glob("*.json"))) + 1
+
+
+def test_rapor_uretilir(tmp_path):
+    from dronev.orkestra import rapor_metni
+
+    m = rapor_metni(veri=_veri(tmp_path), cikti=tmp_path / "c")
+    assert "| Şase |" in m and "dji_f450" in m and "İnsan incelemesi" in m
+
+
+def test_datasheetli_itki_tercih_edilir():
+    from types import SimpleNamespace
+
+    from dronev.orkestra import secim_puani
+
+    tahmin, olcum = SimpleNamespace(kaynak="tahmini: C_T≈0.10"), SimpleNamespace(kaynak="https://store.tmotor.com")
+    assert secim_puani(0.45, tahmin) > secim_puani(0.40, olcum)

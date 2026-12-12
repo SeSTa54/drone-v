@@ -1,0 +1,12 @@
+# https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html
+DJI Spreading Wings S900 Hexacopter
+Diagonal Wheelbase: 900 mm
+Frame Arm Length: 358 mm
+Frame Arm Weight (with motor, ESC, and propellers): 316 g
+Center Frame Diameter: 272 mm
+Center Frame Weight (with landing gear base and servos): 1.2 kg
+Take-off Weight: 4.7 to 8.2 Kg
+Total Weight: 3.3 Kg
+Propeller: folding, plastic, 15 x 5.2" / 381 x 132 mm, 13 g
+Motor: stator 41 x 14 mm, KV 400 rpm/V, maximum power 500 W, weight 158 g
+Landing gear: 460 x 450 x 360 mm

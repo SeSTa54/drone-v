@@ -4,7 +4,7 @@
   "ad": "Readytosky S500 (cam elyaf)",
   "kategori": "multirotor",
   "frame_duzeni": "quad_x",
-  "bos_kutle_kg": 0.338,
+  "bos_kutle_kg": 0.405,
   "kol_kutle_orani": 0.45,
   "govde_kutu_m": [
     0.125,
@@ -25,7 +25,7 @@
     16.0,
     19.0
   ],
-  "mtow_kg": 1.86,
+  "mtow_kg": 2.23,
   "hardpointler": [
     {
       "motor_no": 1,
@@ -92,14 +92,12 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+  "kaynak": "dronev kesfet: https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
   "tahmini_alanlar": [
     "batarya_montaj",
-    "bos_kutle_kg",
     "carpisma_kutusu_m",
     "govde_kutu_m",
     "govde_yaricap_m",
-    "hardpointler",
     "hardpointler.z",
     "kol_kutle_orani",
     "max_pervane_inc",

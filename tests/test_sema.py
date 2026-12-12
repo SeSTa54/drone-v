@@ -81,3 +81,14 @@ def test_uyumlu_itki_filtresi(katalog):
 def test_json_sema_depoyla_senkron(ad):
     """sema/*.schema.json dosyaları modellerle aynı olmalı: `dronev sema-disa-aktar` çalıştırın."""
     assert (yollar.SEMA / f"{ad}.schema.json").read_text(encoding="utf-8") == sema_metni(SEMALAR[ad])
+
+
+def test_itki_kayitlari_ham_tablodan_yeniden_uretilir(tmp_path):
+    """K34: veri/ham/*.json olan her itki kaydı `dronev katsayi` ile bayt bayt aynı üretilir (elle düzeltme yok)."""
+    from dronev.katsayi import uydur_ve_yaz
+
+    hamlar = sorted((yollar.VERI / "ham").glob("*.json"))
+    assert hamlar
+    for ham in hamlar:
+        yeni, _ = uydur_ve_yaz(ham, tmp_path)
+        assert yeni.read_text(encoding="utf-8") == (yollar.VERI / "itki" / yeni.name).read_text(encoding="utf-8")

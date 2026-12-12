@@ -309,3 +309,21 @@ bölümü motor montaj yüzeyinden 2.6 cm yüksekte; motorlar 2.7 cm aşağıda 
 hardpoint düzlemine oturtulur (bir hardpoint'in yakınında yüzey yoksa eski kural kalır; elle `ofset_m` verilmişse
 dokunulmaz). X500: sapma 2.7 cm → 0.2 cm. Açık kenarlı CAD'de sadeleştirme birkaç geçiş yapar (X500 216k → 14k üçgen;
 10k hedefi açık kenarlar korunduğu için tam tutmuyor, uyarı olarak raporlanır).
+
+## K34 – Katsayı uydurma, itki seçimi ve ilk tam tarama (2026-12-12)
+**Durum:** Kabul
+**Karar:**
+- `dronev katsayi veri/ham/<id>.json` üretici tablosundan kf (F = kf·ω², orijinden en küçük kareler, R² ≥ 0.98),
+  km (≥4 tork noktası varsa tork tablosundan, yoksa K16 oranı) ve ω_max (tablodaki en yüksek rpm) çıkarır. K16'daki
+  CSV + YAML yerine tek JSON (meta + satırlar) kullanılır: ek bağımlılık yok, ajan tek dosya yazar. ω kapsamı eşiği
+  1.5× → 1.4× (üretici tabloları %50 gazdan başlıyor: T-Motor MN4014 1.49×). `tests/test_sema.py` her kaydın ham
+  tablodan bayt bayt yeniden üretildiğini denetler.
+- Otomatik parça seçimi (`dronev olustur`, orkestratör) itki oranı 0.45'e en yakını seçer; yalnız tahmine dayanan
+  (`kaynak` "tahmini" ile başlayan) itki kaydı 0.1 ceza alır, böylece datasheet'li kayıt tercih edilir.
+- İlk tam tarama: bu bulut konteyneri mağaza sitelerine erişemediği için (proxy 403) ürün sayfaları katalog
+  ajanlarınca WebFetch ile okundu, özellik metinleri `veri/katalog/sayfalar/` altına kaynak URL'siyle kondu ve
+  `dronev kesfet --metin` ile işlendi (değerleri ayrıştırıcı çıkarır, ajan yorumlamaz). Ajanların bulduğu ayrıştırıcı
+  hataları (±'lı kütle, "weighing", tireli "all-up-weight", "battery excluded" MTOW değil, "Full Weight" boş kütle değil,
+  `5" Plastic Props`, "10" will not fit") düzeltildi ve testlendi.
+- Kodun bilemeyeceği veri uyarıları (ör. S900 kütlesi yalnız merkez gövde, EDU kütlesi motorlar dahil)
+  `veri/katalog/toplu-rapor-notlari.json`a yazılır; `dronev rapor` bunları `docs/toplu-rapor.md`ye taşır.

@@ -4,7 +4,7 @@
   "sase_id": "readytosky_s500",
   "ad": "Readytosky S500 (cam elyaf)",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -13,46 +13,95 @@
     "dronev kur (VM, PX4 ağacına yalnız ekleme)",
     "SITL kalkış-hover testi"
   ],
-  "sayfalar": [],
-  "olculer": {},
-  "modeller": [
+  "sayfalar": [
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=readytosky%20s500%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
-    },
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=readytosky%20s500%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+      "url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 8
     }
   ],
+  "olculer": {
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "2212 KV980",
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "eadytoSky Wheelbase: 500mm Weight: 405g Motor suggest: 2212 KV980; 2216 KV880 KV900; 3108 900KV (not incl",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": "3108 KV900",
+          "kaynak": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+          "alinti": "suggest: 2212 KV980; 2216 KV880 KV900; 3108 900KV (not include) Prop Suggest: 1045/1047/1"
+        }
+      ]
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "velta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear Technical Specificat",
+      "guven": "orta",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 500.0,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "hnical Specifications Brand: ReadytoSky Wheelbase: 500mm Weight: 405g Motor suggest: 2212 KV980;",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        3,
+        4
+      ],
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "147/1238 (not include) Battery Suggest: 3S-4S 2200mAh-5200mAh (not include)",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 405.0,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "ions Brand: ReadytoSky Wheelbase: 500mm Weight: 405g Motor suggest: 2212 KV980; 2216 KV880 K",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carb",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 10,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "6 KV880 KV900; 3108 900KV (not include) Prop Suggest: 1045/1047/1147/1238 (not include) Battery Su",
+      "guven": "orta",
+      "catisma": []
+    }
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
@@ -60,7 +109,7 @@
     "ad": "Readytosky S500 (cam elyaf)",
     "kategori": "multirotor",
     "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.338,
+    "bos_kutle_kg": 0.405,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.125,
@@ -80,7 +129,7 @@
       16.0,
       19.0
     ],
-    "mtow_kg": 1.86,
+    "mtow_kg": 2.23,
     "hardpointler": [
       {
         "motor_no": 1,
@@ -147,14 +196,12 @@
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
       "carpisma_kutusu_m",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
       "max_pervane_inc",
@@ -166,28 +213,11 @@
   "sase_dosyasi": "veri/saseler/readytosky_s500.json",
   "fizik_denemesi": {
     "durum": "gecti",
-    "itki": "e2212_920kv_1045_3s",
-    "batarya": "lipo_3s_5000",
-    "toplam_kutle_kg": 1.27,
-    "itki_orani": 0.374
+    "itki": "tmotor_mn2212v2_920kv_9545_3s",
+    "batarya": "lipo_3s_2200",
+    "toplam_kutle_kg": 1.13,
+    "itki_orani": 0.475
   },
-  "karar_noktalari": [
-    {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (0 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.338 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    }
-  ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=readytosky+s500+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "karar_noktalari": [],
+  "hatalar": []
 }

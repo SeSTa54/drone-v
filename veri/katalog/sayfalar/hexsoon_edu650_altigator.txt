@@ -1,0 +1,9 @@
+# https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html
+Hexsoon TD-650 - Drone Frame
+Drone type: Quadrotor (4 motors in X)
+Material: Carbon
+Max payload: 1 Kg
+Flight time without payload (with recommended battery): up to 37 min
+Weight (without battery): 1.6 Kg
+Size: 500 x 500 x 330 mm
+Scope of delivery: 4x Propellers APC 1455, 4x Motors T-Motor 4010 370KV

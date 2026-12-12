@@ -1,0 +1,13 @@
+# https://drones.altigator.com/hexsoon-edu450-p-42732.html
+HEXSOON Frame EDU450 v2 Technical specifications
+Drone type: Quadrotor (4 motors in X)
+Material: Carbon
+Length: 450 mm
+Size: 360 * 360 * 260 mm
+Motors 920 kv
+ESC 20A
+Propellers 1045
+Assembled technical parameters:
+Empty weight: 870g
+Max. payload: 960g
+Recommended battery: 45/5000 mAh

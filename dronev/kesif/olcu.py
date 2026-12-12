@@ -64,6 +64,10 @@ def olcu_cikar(metin: str, kaynak: str, baslik: str | None = None) -> list[Bulgu
     b: list[Bulgu] = []
 
     def ekle(alan, deger, m, oncelik):
+        # "(10" will not fit on the F330)": olumsuz cümle önerilen/max değer değildir
+        if alan.endswith("pervane_inc") and re.match(r"\s*(?:will not|won'?t|does not|doesn'?t|can'?t|not)\s*fit",
+                                                      tl[m.end():m.end() + 25]):
+            return
         b.append(Bulgu(alan=alan, deger=deger, alinti=_alinti(t, m), kaynak=kaynak, oncelik=oncelik))
 
     # --- dingil (wheelbase / diagonal motor distance)
@@ -80,20 +84,23 @@ def olcu_cikar(metin: str, kaynak: str, baslik: str | None = None) -> list[Bulgu
 
     # --- kütle (takeoff/payload bağlamı hariç)
     for m in re.finditer(r"(frame weight|net weight|weight of (?:the )?frame|frame only|chassis weighs|"
-                         r"weighs|weight|ağırlık|kütle)\s*(?:\([^)]*\))?[^0-9\n]{0,30}?" + SAYI +
-                         r"\s*(kg|g|gr|grams?)\b", tl):
+                         r"weighing|weighs|weight|ağırlık|kütle)\s*(?:\([^)]*\))?[^0-9\n]{0,30}?" + SAYI +
+                         r"(?:\s*±\s*\d+(?:[.,]\d+)?)?\s*(kg|g|gr|grams?)\b", tl):
         onceki = tl[max(0, m.start() - 25):m.start()].split("\n")[-1] + m.group(1)
-        if re.search(r"take[\s-]*off|takeoff|payload|max|load|all[\s-]*up|auw|battery|motor|lipo|gross|kalkış",
-                     onceki):
+        if re.search(r"take[\s-]*off|takeoff|payload|max|load|all[\s-]*up|auw|battery|motor|lipo|gross|kalkış|"
+                     r"full|total", onceki):
             continue
         v = _f(m.group(2)) * (1000 if m.group(3) == "kg" else 1)
         if 40 <= v <= 15000:
-            ekle("bos_kutle_g", v, m, 3 if "frame" in m.group(1) or "chassis" in m.group(1) else 2)
+            ekle("bos_kutle_g", v, m, 3 if re.search(r"frame|chassis|net", m.group(1)) else 2)
 
     for m in re.finditer(r"(take[\s-]*off weight|takeoff weight|mtow|max(?:imum)?\.? take[\s-]*off(?: weight)?|"
-                         r"all[\s-]*up weight|auw|kalkış ağırlığı)[^0-9\n]{0,30}?" + SAYI + r"(?:\s*(?:kg|g)?" + ARALIK + SAYI +
+                         r"all[\s-]*up[\s-]*weight|auw|kalkış ağırlığı)[^0-9\n]{0,30}?" + SAYI + r"(?:\s*(?:kg|g)?" + ARALIK + SAYI +
                          r")?\s*(kg|g|gr|grams?)\b", tl):
         v = max(_f(x) for x in (m.group(2), m.group(3)) if x) * (1000 if m.group(4) == "kg" else 1)
+        if re.search(r"battery excluded|without battery|excl(?:uding|\.)?\s*battery|w/?o battery|no battery",
+                     tl[m.start():m.end() + 30]):
+            continue  # Foxtech Hover 1: "Take-off Weight 1.4 kg (battery excluded)" boş araç kütlesidir, MTOW değil
         if 100 <= v <= 50000:
             ekle("mtow_g", v, m, 3)
     for m in re.finditer(r"payload[^0-9\n]{0,25}?" + SAYI + r"\s*(kg|g)\b", tl):
@@ -127,7 +134,7 @@ def olcu_cikar(metin: str, kaynak: str, baslik: str | None = None) -> list[Bulgu
         elif 3 <= a <= 32:
             ekle("max_pervane_inc" if ("max" in on or "up to" in on) else "onerilen_pervane_inc", a, m,
                  3 if ("max" in on or "up to" in on) else 2)
-    for m in re.finditer(SAYI + "(?:" + ARALIK + SAYI + ")?" + INC + r"\s*(?:carbon\s*(?:fiber)?\s*|cw/ccw\s*)?"
+    for m in re.finditer(SAYI + "(?:" + ARALIK + SAYI + ")?" + INC + r"\s*(?:carbon\s*(?:fiber)?\s*|plastic\s*|cw/ccw\s*)?"
                          r"(?:prop(?:eller)?s?|pervane)", tl):
         a, c = _f(m.group(1)), (_f(m.group(2)) if m.group(2) else None)
         if 3 <= a <= 32:

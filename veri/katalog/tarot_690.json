@@ -4,7 +4,7 @@
   "sase_id": "tarot_690",
   "ad": "Tarot 690 hexacopter",
   "tarih": "2026-12-12",
-  "durum": "insan_incelemesi",
+  "durum": "hazir",
   "entegrasyon_yolu": "parametrik",
   "adimlar": [
     "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
@@ -17,56 +17,130 @@
     {
       "url": "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame",
       "durum": "erisilemedi",
-      "hata": "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    }
-  ],
-  "olculer": {},
-  "modeller": [
-    {
-      "kaynak": "elle_bakilacak",
-      "baslik": "Printables araması",
-      "sayfa_url": "https://www.printables.com/search/models?q=tarot%20690%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": null,
-        "kimlik": "belirsiz",
-        "karar": "belirsiz",
-        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+      "hata": "çevrimdışı ve önbellekte yok: https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame"
     },
     {
-      "kaynak": "elle_bakilacak",
-      "baslik": "GrabCAD araması",
-      "sayfa_url": "https://grabcad.com/library?query=tarot%20690%20frame",
-      "dosya_url": null,
-      "bicim": null,
-      "lisans": {
-        "ham": "grabcad",
-        "kimlik": "grabcad",
-        "karar": "uygun_degil",
-        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
-        "atif_gerekir": false
-      },
-      "tam_govde": null,
-      "birim": "otomatik",
-      "olcek_carpani": 1.0,
-      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+      "url": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 14
+    },
+    {
+      "url": "https://rcdrone.top/products/tarot-fy690s-hexacopter-drone-tl68c01",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 4
     }
   ],
+  "olculer": {
+    "katlanir": {
+      "alan": "katlanir",
+      "deger": true,
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone"
+      ],
+      "alinti": "tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 6,
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+        "https://rcdrone.top/products/tarot-fy690s-hexacopter-drone-tl68c01"
+      ],
+      "alinti": "tarot 690 hexacopter",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone"
+      ],
+      "alinti": "inout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc",
+      "guven": "dusuk",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 690.0,
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone"
+      ],
+      "alinti": "ircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone Tarot FY690S TL68C01",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 600.0,
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+        "https://rcdrone.top/products/tarot-fy690s-hexacopter-drone-tl68c01"
+      ],
+      "alinti": "IY FPV Drone Wheelbase 680MM the entire chassis weighs only 600 grams Propellers: 11-13 inch carbon fiber Mot",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "2814 KV700",
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone"
+      ],
+      "alinti": "ellers: 11-13 inch carbon fiber Motors: 700KV 2814-550KV 4006 Series Battery: 11.1-14.8V 2",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": "4006 KV550",
+          "kaynak": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+          "alinti": "13 inch carbon fiber Motors: 700KV 2814-550KV 4006 Series Battery: 11.1-14.8V 2000-3000MHA"
+        }
+      ]
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        4
+      ],
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone"
+      ],
+      "alinti": "KV 2814-550KV 4006 Series Battery: 11.1-14.8V 2000-3000MHA 15C ESC: 20-30A brushless",
+      "guven": "dusuk",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 11.0,
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone"
+      ],
+      "alinti": "he entire chassis weighs only 600 grams Propellers: 11-13 inch carbon fiber Motors: 700KV 2814-550KV 4",
+      "guven": "dusuk",
+      "catisma": []
+    },
+    "max_pervane_inc": {
+      "alan": "max_pervane_inc",
+      "deger": 13.0,
+      "kaynaklar": [
+        "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone"
+      ],
+      "alinti": "he entire chassis weighs only 600 grams Propellers: 11-13 inch carbon fiber Motors: 700KV 2814-550KV 4",
+      "guven": "orta",
+      "catisma": []
+    }
+  },
+  "modeller": [],
   "secilen_model": null,
   "sase_taslagi": {
     "sema_surumu": "1.0",
     "id": "tarot_690",
     "ad": "Tarot 690 hexacopter",
     "kategori": "multirotor",
-    "frame_duzeni": "quad_x",
-    "bos_kutle_kg": 0.643,
+    "frame_duzeni": "hexa_x",
+    "bos_kutle_kg": 0.6,
     "kol_kutle_orani": 0.45,
     "govde_kutu_m": [
       0.172,
@@ -75,33 +149,33 @@
     ],
     "govde_yaricap_m": 0.073,
     "carpisma_kutusu_m": [
-      0.508,
-      0.508,
+      0.572,
+      0.572,
       0.198
     ],
     "mesh_yolu": null,
     "mesh": null,
-    "max_pervane_inc": 15.5,
+    "max_pervane_inc": 13.0,
     "motor_vida_araligi_mm": [
       19.0,
       25.0
     ],
-    "mtow_kg": 3.54,
+    "mtow_kg": 3.3,
     "hardpointler": [
       {
         "motor_no": 1,
         "xyz_m": [
-          0.244,
-          -0.244,
+          0.0,
+          -0.345,
           0.03
         ],
-        "yon": "CCW"
+        "yon": "CW"
       },
       {
         "motor_no": 2,
         "xyz_m": [
-          -0.244,
-          0.244,
+          0.0,
+          0.345,
           0.03
         ],
         "yon": "CCW"
@@ -109,8 +183,8 @@
       {
         "motor_no": 3,
         "xyz_m": [
-          0.244,
-          0.244,
+          0.2988,
+          0.1725,
           0.03
         ],
         "yon": "CW"
@@ -118,8 +192,26 @@
       {
         "motor_no": 4,
         "xyz_m": [
-          -0.244,
-          -0.244,
+          -0.2988,
+          -0.1725,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 5,
+        "xyz_m": [
+          0.2988,
+          -0.1725,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 6,
+        "xyz_m": [
+          -0.2988,
+          0.1725,
           0.03
         ],
         "yon": "CW"
@@ -153,17 +245,15 @@
       ],
       "boyut_m": null
     },
-    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "kaynak": "dronev kesfet: https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone; https://rcdrone.top/products/tarot-fy690s-hexacopter-drone-tl68c01",
     "tahmini_alanlar": [
       "batarya_montaj",
-      "bos_kutle_kg",
       "carpisma_kutusu_m",
+      "frame_duzeni",
       "govde_kutu_m",
       "govde_yaricap_m",
-      "hardpointler",
       "hardpointler.z",
       "kol_kutle_orani",
-      "max_pervane_inc",
       "motor_vida_araligi_mm",
       "mtow_kg",
       "otopilot_montaj"
@@ -172,28 +262,11 @@
   "sase_dosyasi": "veri/saseler/tarot_690.json",
   "fizik_denemesi": {
     "durum": "gecti",
-    "itki": "tmotor_mn3508_380kv_15x5_4s",
-    "batarya": "lipo_4s_5000",
-    "toplam_kutle_kg": 2.015,
-    "itki_orani": 0.442
+    "itki": "tmotor_air2216ii_920kv_t1045_4s",
+    "batarya": "lipo_4s_10000",
+    "toplam_kutle_kg": 2.216,
+    "itki_orani": 0.277
   },
-  "karar_noktalari": [
-    {
-      "kod": "sayfa_yok",
-      "ciddiyet": "soru",
-      "alan": null,
-      "mesaj": "hiçbir ürün sayfası okunamadı (1 URL denendi)",
-      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
-    },
-    {
-      "kod": "kutle_tahmini",
-      "ciddiyet": "soru",
-      "alan": "bos_kutle_kg",
-      "mesaj": "boş şase kütlesi bulunamadı, 0.643 kg tahmin edildi",
-      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
-    }
-  ],
-  "hatalar": [
-    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=tarot+690+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  ]
+  "karar_noktalari": [],
+  "hatalar": []
 }

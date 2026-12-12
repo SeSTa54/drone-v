@@ -1,0 +1,11 @@
+# https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html
+Q680 V3 Glass Fiber Quadcopter Frame 680mm Integrated PCB Version
+Specs:
+Width: 680mm
+Height: 55mm
+Weight: 560g (Without electronics)
+Motor Mount Bolt Holes: 16/19/25mm
+Required:
+Motors: 4 x 22~35mm 600~1000kv (or similar size/kv)
+ESCs: 4 x 30 Amp ESC (Recommend 30A OPTO)
+Battery: 1 x 2200~3300mAh 3s 11.1v LiPoly battery
