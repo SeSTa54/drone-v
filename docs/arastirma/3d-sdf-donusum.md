@@ -114,7 +114,7 @@ Kabuk (yüzey) modeli hacim yerine yüzey alanıyla ağırlıklandırılmamalı;
 **Öneri:** mesh'ten gelen atalet şasenin yalnızca *boş gövde* kısmı için `Sase.atalet_3x3` alanına yazılır (şemada
 bu alan zaten var). Motor, batarya, aviyonik (160 g) noktasal kütle olarak fizik modülünde eklenmeye devam eder.
 Bu, "mesh kütle/atalet kaynağı değildir" kuralını "mesh kütle kaynağı değildir; atalet şekli, veritabanı kütlesine
-ölçeklenerek ve tahmini işaretiyle kullanılabilir" diye yumuşatır. Bu bir karar adayıdır (K26), mimar ajanı onaylar.
+ölçeklenerek ve tahmini işaretiyle kullanılabilir" diye yumuşatır. **Bu öneri K26 olarak kabul edildi** (`docs/kararlar.md`).
 
 ## 8. Gazebo Harmonic için SDF en iyi uygulamaları
 
@@ -207,7 +207,7 @@ ARM64 VM'de süreler farklı olacaktır; Gazebo'da açılış testi VM'de yapıl
   kaba yaklaşım verirler. Veri seti araştırması bu ayrımı (CAD/STEP mı, görsel mesh mi) kaydetmeli.
 - Karbon fiber şaselerde plaka + ara parça + kol farklı yoğunlukta; homojen varsayım CoG'yi birkaç mm kaydırabilir.
 - ogre1'de glTF/PBR görünümü, `cascadio`'nun büyük STEP montajlarındaki bellek kullanımı (6 GB VM) denenmeli.
-- K26 karar adayı (Bölüm 7): mesh'ten gelen gövde ataleti kullanılsın mı? Önerim evet, tahmini işaretiyle.
+- K26 (Bölüm 7) kabul edildi: mesh'ten gelen gövde atalet şekli, tahmini işaretiyle kullanılır.
 
 ## Kaynaklar
 

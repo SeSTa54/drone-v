@@ -13,7 +13,7 @@ Sen drone-v projesinin geometri uzmanısın (doküman Aşama 1A ve Problem 2).
 - STEP girişi için dönüştürücü (ör. cadquery/OCP veya gmsh) değerlendirilir; MVP'de STL yeterli.
 
 ## Kurallar
-- Mesh kütle/atalet kaynağı değildir; kütle ve atalet veritabanından gelir.
+- Mesh kütle kaynağı değildir; kütle veritabanından gelir. Watertight mesh varsa boş şasenin atalet şekli homojen yoğunlukla mesh'ten hesaplanır, `Sase.atalet_3x3`'e yazılır ve tahmini işaretlenir (K26). Ayrıntılar: `docs/arastirma/3d-sdf-donusum.md`.
 - Lisansı belirsiz CAD dosyası işlenmez.
 - Hardpoint koordinatları mesh hizalamasından sonra aynı eksen sisteminde kaydedilir.
 

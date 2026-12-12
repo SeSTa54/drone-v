@@ -234,3 +234,16 @@ altına kopyalar; PX4 kaynakları ve CMakeLists değişmez, yeniden derleme gere
 **Karar:** drone-v, PX4 için Gazebo modeli üreten araç ve onu geliştiren ajanlardır. SafeMAV-MCP copilot, CBF-QP güvenlik
 kalkanı, YOLO algılama ve VLM işleri uav-sim deposunda kalır. drone-v'nin ürettiği modeller copilot'un uçurduğu araç olabilir;
 arayüz yalnızca PX4 model adı (`PX4_SIM_MODEL`) ve airframe id'sidir.
+
+## K26 – Mesh'ten gövde ataleti: şekil mesh'ten, kütle veriden (2026-12-12)
+**Durum:** Kabul (sercan teknik kararları Claude'a bıraktı)
+**Bağlam:** Araştırma 2 (`docs/arastirma/3d-sdf-donusum.md`). Faz 1'de gövde ataleti kutu yaklaşımıyla hesaplanıyor;
+mesh ajanı tanımı "mesh kütle/atalet kaynağı değildir" diyordu.
+**Karar:**
+- Kütle her zaman veritabanından (datasheet veya tartım) gelir; mesh kütle kaynağı değildir.
+- Watertight bir gövde mesh'i varsa boş şasenin atalet tensörü ve ağırlık merkezi, homojen yoğunluk
+  (`yogunluk = bos_kutle_kg / hacim`) ile mesh'ten hesaplanıp `Sase.atalet_3x3` alanına yazılır ve `tahmini_alanlar`
+  listesine `atalet_3x3` eklenir. Motor, batarya ve aviyonik (160 g) fizik modülünde noktasal kütle olarak eklenmeye devam eder.
+- Mesh watertight değilse ve onarılamıyorsa Faz 1 kutu yaklaşımı kullanılır.
+- Gazebo'nun `<inertial auto="true">` özelliği kullanılmaz; sayılar SDF'ye açık yazılır (test edilebilirlik).
+- Giriş yolları: X500 için PX4'ün BSD-3 mesh'i referansla, F450 için parametrik üretilen mesh, kullanıcı CAD'i için tam boru hattı.
