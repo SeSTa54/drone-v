@@ -292,6 +292,11 @@ alanlar kurallı tahminle doldurulup `tahmini_alanlar`a yazılır. İnsan karar�
 `engel` (hexa/octo, dingil yok) kataloğa yazdırmaz, `soru` bloklamaz. Mevcut `veri/saseler` kaydı ezilmez, taslak
 `veri/katalog/taslaklar/`a yazılır. Ayrıntı: `docs/plan/katalog.md`.
 
+## K31 – SDF sensörlerine gürültü zorunlu (2026-12-12)
+İlk PX4 SITL uçuşunda gürültüsüz IMU/baro/mag değerleri PX4 sensör doğrulayıcısında `STALE` sayıldı ve EKF2 başlamadı.
+Şablon her otopilot için IMU, barometre ve manyetometreye Gauss gürültüsü ekler; değerler PX4-gazebo-models x500_base
+(BSD-3-Clause) ile aynıdır. PX4 hedefinde IMU 250 Hz (x500 ile aynı), ArduPilot'ta 1000 Hz. Testle sabitlendi.
+
 ## K32 – Hexa ve octo düzenleri (2026-12-12)
 **Durum:** Kabul (sercan: "devam et"; F550, Tarot 680PRO/690 işlenebilsin)
 **Karar:** `frame_duzeni` artık quad_x, quad_plus, hexa_x, hexa_plus, octo_x, octo_plus. Motor sırası ve dönüş yönleri

@@ -158,3 +158,15 @@ def test_yapisal_kontrol_sifir_atalet_yakalar(f450):
     bozuk = re.sub(r"<izz>[^<]+</izz>", "<izz>0</izz>", metin, count=1)
     with pytest.raises(SdfHatasi, match="izz"):
         yapisal_kontrol(bozuk, 4)
+
+
+def test_sensor_gurultusu_px4_stale_olmaz(sdf, sdf_ap):
+    """K31: gürültüsüz IMU/baro/mag değerleri PX4 doğrulayıcısında STALE sayılır, EKF2 başlamaz."""
+    for kok in (sdf, sdf_ap):
+        b = kok.find("model/link[@name='base_link']")
+        imu = b.find("sensor[@name='imu_sensor']/imu")
+        for yol in ("angular_velocity/x", "angular_velocity/z", "linear_acceleration/y"):
+            assert float(imu.find(yol + "/noise/stddev").text) > 0
+        assert float(b.find("sensor[@name='air_pressure_sensor']/air_pressure/pressure/noise/stddev").text) > 0
+        assert float(b.find("sensor[@name='magnetometer_sensor']/magnetometer/x/noise/stddev").text) > 0
+    assert sdf.find("model/link/sensor[@name='imu_sensor']/update_rate").text == "250"
