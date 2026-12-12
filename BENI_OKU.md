@@ -41,6 +41,7 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 - `docs/plan/faz-1.md`, `docs/plan/faz-2.md`: mimar ajanının faz planları.
 - `docs/kararlar.md`: mimari kararlar K1–K25.
 - `docs/arastirma/veri-setleri.md`: Araştırma 1, açık lisanslı 3D model ve motor/pervane/batarya veri kaynakları.
+- `docs/arastirma/3d-sdf-donusum.md`: Araştırma 2, 3D model (STEP/STL/OBJ/GLB) → Gazebo SDF dönüşüm yöntemleri ve önerilen boru hattı.
 - `dronev/sema/`: Pydantic sözleşme modelleri (otopilot px4/ardupilot), katalog, JSON Schema dışa aktarımı.
 - `dronev/fizik/`: kütle, CoG, atalet (paralel eksen), hover kapısı, güvenlik kontrolleri.
 - `dronev/sdf/`: Jinja2 bağlamı, motor stratejileri (PX4: MulticopterMotorModel, ArduPilot: LiftDrag), paket yazıcı, doğrulama.
@@ -57,6 +58,7 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 | PX4 v1.18 hedefi: MulticopterMotorModel, airframe, `dronev kur` (K23, K24) | Tamam, uçuşla teyit bekliyor |
 | İlk PX4 SITL uçuşu (F1-24..F1-27) | Yapılacak: sercan'ın VM'inde |
 | CI (F2-01), katsayı modülü, şema 2.0, uyum filtresi, veritabanı (Faz 2) | Planlandı (`docs/plan/faz-2.md`) |
+| 3D→SDF dönüşüm yöntemi (mesh ajanı, Faz 3) | Araştırıldı (`docs/arastirma/3d-sdf-donusum.md`), K26 karar adayı bekliyor |
 
 ## Seçimler
 Python 3.10+, Gazebo Harmonic, PX4 v1.18 (birincil) ve ArduPilot (ikincil), SI birimleri, model SDF'leri ENU,
@@ -74,3 +76,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-12: Mimar ajanı Faz 2 planını yazdı (`docs/plan/faz-2.md`, F2-01..F2-29) ve K14–K22 kararlarını ekledi: her hücre için ayrı itki kaydı (ölçekleme yok), şema 2.0, katsayı uydurma kuralları, uyum filtresi aşamaları, hexa_x Faz 2'de (X8/octa/sabit kanat dışarıda), veri kaynağı/lisans kuralları, lift_drag sürüklemesinin km'ye kalibrasyonu. CI (F1-02) Faz 2'nin ilk işi oldu.
 - 2026-12-12: sercan gerçek ortamını paylaştı (UTM Ubuntu 24.04 ARM64, Gazebo Harmonic 8.15, PX4 v1.18, ROS 2 Jazzy) ve kapsamı "model üretici + ajanlar" olarak seçti. Birincil hedef PX4 yapıldı (K23): PX4'te MulticopterMotorModel doğrudan çalıştığı için dokümandaki kf/km yaklaşımı geri geldi; airframe dosyası (CA_ROTOR FRD, SIM_GZ_EC, MPC_THR_HOVER) üretiliyor. `dronev kur` eklendi (K24): PX4 ağacına yalnız ekleme, çakışmada durur. Kurallar ogre, NumPy 1.26, çekirdek koruma ve gizlilik ile güncellendi; ajan tanımları PX4'e uyarlandı. 56 test geçiyor.
 - 2026-12-12: Araştırma 1 (veri setleri) yazıldı: `docs/arastirma/veri-setleri.md`. Sonuç: Gazebo'ya hazır açık lisanslı mesh yalnız PX4-gazebo-models (BSD-3, x500) ve Crazyflie (MIT); topluluk siteleri yalnız CC0/CC-BY filtresiyle, GrabCAD ve lisanssız F450 modelleri kullanılmaz. F450 gövdesi DJI ölçüleriyle parametrik üretilecek, ilk mesh'li referans X500 önerildi. kf/km için UIUC (C_T, C_P) + üretici itki tabloları (kf, ωmax); tork ölçümlü Tyto veritabanı lisans teyidine kadar yalnız çapraz kontrol. 3D→SDF dönüşüm araştırması ayrı yürüyor.
+- 2026-12-12: Araştırma 2 (3D model → SDF dönüşümü) yazıldı: `docs/arastirma/3d-sdf-donusum.md`. Sonuç: görsel mesh ile fizik ayrı tutulur (PX4 x500 de böyle: `.dae` görsel, 5 kutu çarpışma, elle atalet). Önerilen boru hattı tamamen MIT/BSD/Apache Python paketleri, hepsinin ARM64 wheel'i var: cascadio (STEP) → trimesh (onarım, mm→m, Y-up→Z-up, orijin) → fast-simplification (≤10k üçgen) → çarpışma varsayılan kutu, isteğe bağlı CoACD → atalet şekli mesh'ten, kütle veritabanından (K26 adayı) → `.dae` (ogre için) + mevcut Jinja2 şablonu. PyMeshLab GPL olduğu için gömülmez; Gazebo'nun `auto` atalet ve `convex_decomposition` özellikleri test edilemediği için kullanılmaz; onshape-to-robot, Phobos, SolidWorks/Fusion exporter'ları yalnız isteğe bağlı ön uç/referans. Sentetik X şasede deneme: 18k→2,4k üçgen, CoACD 8 parça, 0,282 kg şasede Ixx=Iyy=0,00266, Izz=0,00529 kg·m². Giriş yolları: X500 hazır mesh, F450 parametrik üretim, kullanıcı CAD'i.
