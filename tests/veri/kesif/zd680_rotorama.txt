@@ -1,0 +1,9 @@
+# https://www.rotorama.com/product/readytosky-zd680
+ZD680 17"
+Frame with 680mm diagonal motor distance, built for 15-17" propellers.
+Test platform for ArduPilot with room for sensors and payloads.
+Carbon plates and 20mm tubes, foldable arms, X4 configuration.
+Motor mount holes: 19-25mm M3
+Flight controller mounting holes: 30.5x30.5mm M3
+Max prop: 17"
+Bottom plate 3mm, top plate 1.5mm

@@ -91,13 +91,13 @@ def durum_hesapla(hedef: str, *, veri: Path = yollar.VERI, cikti: Path = yollar.
     sase = sase_bul(katalog, hedef)
     d = Durum(hedef=hedef, sase_id=sase.id if sase else None)
     A = d.adimlar.append
-    kesif_raporu = veri / "katalog" / f"{kimlik(hedef)}.json"
 
     # 1. Keşif: ürün sayfalarından ölçü/kütle, açık lisanslı 3D model araması
     if sase is None:
         A(Adim("kesif", EKSIK, f"'{hedef}' katalogda yok: ürün sayfalarından ölçüleri bul, şase taslağı çıkar",
                "katalog", f'dronev kesfet "{hedef}"'))
         return d
+    kesif_raporu = veri / "katalog" / f"{sase.id}.json"  # dronev kesfet raporu şase id'siyle yazılır (K30)
     A(Adim("kesif", TAMAM, f"veri/saseler/{sase.id}.json" + (" (keşif raporu var)" if kesif_raporu.exists() else ""),
            "katalog"))
 

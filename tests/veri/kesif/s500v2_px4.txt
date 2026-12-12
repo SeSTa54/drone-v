@@ -1,0 +1,9 @@
+# https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4
+Holybro S500 V2 + Pixhawk 4 Build
+Key information
+Frame: Holybro S500
+Wheelbase:480mm
+Dimensions:383*385*240mm
+Motors - 2216 KV880 (V2 Update)
+Propeller 1045 (V2 Update)
+No LiPo battery is included.

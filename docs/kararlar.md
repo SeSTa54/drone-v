@@ -279,3 +279,15 @@ eder. Toplu modda insan soruları (tahmini kütle, belirsiz lisans, uçuş testi
 görselle devam edilir, `insan_incelemesi` listesine düşer. İki denemede ilerlemeyen veya hata veren ürün
 `atlandi` işaretlenip geçilir. `/dronev <ürün>` tek hedef modu olarak kalır. Alt ajanlar alt ajan çağıramadığı için
 orkestrasyonu ana oturum yapar.
+
+## K30 – Şase keşif ve katalog modülü (2026-12-12)
+**Durum:** Kabul (sercan: "bunu framework yapacak", "bütün modeller için")
+**Karar:** Keşif `dronev/kesif/` modülüdür (`dronev kesfet`, katalog ajanı). Kaynaklar yalnız
+`veri/katalog/kaynaklar.json` izinli listesidir (üretici 3 > doküman/açık depo 2 > bayi 1 önceliği); toplu modda
+adaylar tohum listesi, Shopify `products.json` ve HTML mağaza katalogları ile (anahtar varsa) Brave/SearXNG
+aramasından gelir, durum `veri/kuyruk.json`dadır. Ölçüler kural tabanlı desenlerle, alıntı ve kaynakla çıkarılır;
+LLM sayı üretmez (ağ yoksa ajan yalnız sayfa metnini `--metin` ile verir). 3D model yalnız `uygun`/`kosullu`
+lisansla seçilir, `belirsiz` ve NC/ND/Standard/GrabCAD kullanılmaz. Model yoksa ölçüden parametrik gövde. Ölçülmeyen
+alanlar kurallı tahminle doldurulup `tahmini_alanlar`a yazılır. İnsan kararı `karar_noktalari` ile yapısal döner:
+`engel` (hexa/octo, dingil yok) kataloğa yazdırmaz, `soru` bloklamaz. Mevcut `veri/saseler` kaydı ezilmez, taslak
+`veri/katalog/taslaklar/`a yazılır. Ayrıntı: `docs/plan/katalog.md`.

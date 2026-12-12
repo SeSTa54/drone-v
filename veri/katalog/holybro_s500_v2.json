@@ -1,0 +1,299 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "S500 V2",
+  "sase_id": "holybro_s500_v2",
+  "ad": "Holybro S500 V2",
+  "tarih": "2026-12-12",
+  "durum": "insan_incelemesi",
+  "entegrasyon_yolu": "parametrik",
+  "adimlar": [
+    "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur holybro_s500_v2",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://holybro.com/products/s500-v2-kit",
+      "durum": "erisilemedi",
+      "hata": "https://holybro.com/products/s500-v2-kit: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    },
+    {
+      "url": "https://www.getfpv.com/holybro-s500-arf-480mm-quadcopter-platform-frame-kit.html",
+      "durum": "erisilemedi",
+      "hata": "https://www.getfpv.com/holybro-s500-arf-480mm-quadcopter-platform-frame-kit.html: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    },
+    {
+      "url": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 4
+    }
+  ],
+  "olculer": {
+    "boyut_mm": {
+      "alan": "boyut_mm",
+      "deger": [
+        383,
+        385,
+        240
+      ],
+      "kaynaklar": [
+        "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4"
+      ],
+      "alinti": "Holybro S500 Wheelbase:480mm Dimensions:383*385*240mm Motors - 2216 KV880 (V2 Update) Propell",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "2216 KV880",
+      "kaynaklar": [
+        "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4"
+      ],
+      "alinti": "heelbase:480mm Dimensions:383*385*240mm Motors - 2216 KV880 (V2 Update) Propeller 1045 (V2 Update)",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 10,
+      "kaynaklar": [
+        "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4"
+      ],
+      "alinti": "5*240mm Motors - 2216 KV880 (V2 Update) Propeller 1045 (V2 Update) No LiPo battery is included",
+      "guven": "orta",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 480.0,
+      "kaynaklar": [
+        "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4"
+      ],
+      "alinti": "ild Key information Frame: Holybro S500 Wheelbase:480mm Dimensions:383*385*240mm Motors - 2216",
+      "guven": "yuksek",
+      "catisma": []
+    }
+  },
+  "modeller": [
+    {
+      "kaynak": "github",
+      "baslik": "colgecen/DroneSkeleton",
+      "sayfa_url": "https://github.com/colgecen/DroneSkeleton",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": "MIT",
+        "kimlik": "mit",
+        "karar": "uygun",
+        "gerekce": "MIT",
+        "atif_gerekir": true
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    },
+    {
+      "kaynak": "github",
+      "baslik": "autonomous-forest-drone/autonomous_drone_3dmodels",
+      "sayfa_url": "https://github.com/autonomous-forest-drone/autonomous_drone_3dmodels",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": null,
+        "kimlik": "belirsiz",
+        "karar": "belirsiz",
+        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
+        "atif_gerekir": false
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    },
+    {
+      "kaynak": "github",
+      "baslik": "Lowelldb/Drone-Project",
+      "sayfa_url": "https://github.com/Lowelldb/Drone-Project",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": null,
+        "kimlik": "belirsiz",
+        "karar": "belirsiz",
+        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
+        "atif_gerekir": false
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    },
+    {
+      "kaynak": "elle_bakilacak",
+      "baslik": "Printables araması",
+      "sayfa_url": "https://www.printables.com/search/models?q=s500%20frame",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": null,
+        "kimlik": "belirsiz",
+        "karar": "belirsiz",
+        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
+        "atif_gerekir": false
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+    },
+    {
+      "kaynak": "elle_bakilacak",
+      "baslik": "GrabCAD araması",
+      "sayfa_url": "https://grabcad.com/library?query=s500%20frame",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": "grabcad",
+        "kimlik": "grabcad",
+        "karar": "uygun_degil",
+        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
+        "atif_gerekir": false
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+    }
+  ],
+  "secilen_model": null,
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "holybro_s500_v2",
+    "ad": "Holybro S500 V2",
+    "kategori": "multirotor",
+    "frame_duzeni": "quad_x",
+    "bos_kutle_kg": 0.311,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.12,
+      0.12,
+      0.072
+    ],
+    "govde_yaricap_m": 0.051,
+    "carpisma_kutusu_m": [
+      0.359,
+      0.359,
+      0.24
+    ],
+    "mesh_yolu": null,
+    "mesh": null,
+    "max_pervane_inc": 10.5,
+    "motor_vida_araligi_mm": [
+      16.0,
+      19.0
+    ],
+    "mtow_kg": 1.71,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.1697,
+          -0.1697,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          -0.1697,
+          0.1697,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.1697,
+          0.1697,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.1697,
+          -0.1697,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.144
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "bos_kutle_kg",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
+      "mtow_kg",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/holybro_s500_v2.json (mevcut, korundu; taslak: veri/katalog/taslaklar/holybro_s500_v2.json)",
+  "fizik_denemesi": {
+    "durum": "gecti",
+    "itki": "e2212_920kv_1045_3s",
+    "batarya": "lipo_3s_5000",
+    "toplam_kutle_kg": 1.243,
+    "itki_orani": 0.366
+  },
+  "karar_noktalari": [
+    {
+      "kod": "kutle_tahmini",
+      "ciddiyet": "soru",
+      "alan": "bos_kutle_kg",
+      "mesaj": "boş şase kütlesi bulunamadı, 0.311 kg tahmin edildi",
+      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
+    }
+  ],
+  "hatalar": [
+    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=s500+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  ]
+}

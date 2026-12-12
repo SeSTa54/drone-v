@@ -13,6 +13,7 @@ Kurallar: `CLAUDE.md`. Tanımlar: `.claude/agents/*.md` (Claude Code alt ajan bi
 | test-ucus | Doğrulama | Statik testler + PX4 SITL/Gazebo kalkış-hover testi | 1 |
 | katsayi | 1B, Problem 3 | kf, km, ω_max eğri uydurma | 2 |
 | mesh | 1A, Problem 2 | trimesh boru hattı, .dae ve çarpışma geometrisi | 3 |
+| katalog | 1A, Bölüm 3.1 | Şase keşfi: ölçü çıkarma, açık 3D model + lisans filtresi, şase taslağı, keşif raporu (`dronev kesfet`, K30) | 2–4 |
 
 Faz 4 (scraping, PX4, faydalı yük) için ajanlar Faz 3 sonunda `mimar` tarafından tanımlanacak.
 

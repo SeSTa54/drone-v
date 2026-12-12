@@ -1,0 +1,25 @@
+{
+  "aciklama": "Lisansı teyit edilmiş açık 3D şase modelleri (elle doğrulanır, PR ile eklenir). Dosyalar depoya girmez; dosya_url'den talep anında önbelleğe alınır.",
+  "modeller": [
+    {
+      "baslik": "PX4 x500_base gövde (NXP HoverGames karbon şase)",
+      "eslesen_adlar": [
+        "holybro_x500_v2",
+        "holybro x500 v2",
+        "x500",
+        "x500 v2",
+        "px4 x500",
+        "nxp hovergames",
+        "nxp hgd"
+      ],
+      "sayfa_url": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base",
+      "dosya_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
+      "bicim": ".dae",
+      "lisans": "BSD-3-Clause",
+      "tam_govde": true,
+      "birim": "m",
+      "olcek_carpani": 1.0,
+      "not": "PX4 SDF'te scale 1 1 1 (teyit 2026-12-12). Gerçek X500 V2'nin birebir kopyası değil (NXP HGD gövdesi); ölçü karşılaştırması şart."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "aciklama": "Keşfe başlanacak yaygın multirotor şaseleri. Ölçü İÇERMEZ: yalnız ad, takma adlar ve bilinen ürün/doküman sayfaları. Ölçüleri `dronev kesfet` bu sayfalardan ve arama sonuçlarından kendisi çıkarır. URL'ler 2026-12-12 web aramasıyla bulundu.",
+  "saseler": [
+    {"id": "readytosky_zd680", "ad": "Readytosky ZD680", "uretici": "Readytosky", "takma_adlar": ["zd680", "zd 680", "zd680 carbon"], "urls": ["https://www.rotorama.com/product/readytosky-zd680", "https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear", "https://robocraze.com/products/zd680-680mm-carbon-fiber-fpv-quadcopter-frame-kit", "https://rcdrone.top/products/zd550-zd680-kit"]},
+    {"id": "readytosky_zd550", "ad": "Readytosky ZD550", "uretici": "Readytosky", "takma_adlar": ["zd550"], "urls": ["https://rcdrone.top/products/zd550-zd680-kit"]},
+    {"id": "zd850_hexa", "ad": "ZD850 katlanır hexacopter", "uretici": "çeşitli (klon)", "takma_adlar": ["zd850"], "urls": ["https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber"]},
+    {"id": "dji_f330", "ad": "DJI Flame Wheel F330", "uretici": "DJI", "takma_adlar": ["f330", "flame wheel 330"], "urls": ["https://www.dji.com/downloads/products/flame-wheel-arf", "https://ardupilot.org/copter/docs/dji-f330-flamewheel.html", "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231"]},
+    {"id": "dji_f450", "ad": "DJI Flame Wheel F450", "uretici": "DJI", "takma_adlar": ["f450", "flame wheel 450"], "urls": ["https://www.dji.com/downloads/products/flame-wheel-arf"]},
+    {"id": "dji_f550", "ad": "DJI Flame Wheel F550", "uretici": "DJI", "takma_adlar": ["f550", "flame wheel 550"], "urls": ["https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html", "https://www.dji.com/downloads/products/flame-wheel-arf"]},
+    {"id": "holybro_x500_v2", "ad": "Holybro X500 V2", "uretici": "Holybro", "takma_adlar": ["x500", "x500 v2", "px4 x500"], "urls": ["https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2", "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_x500V2_pixhawk5x"]},
+    {"id": "holybro_s500_v2", "ad": "Holybro S500 V2", "uretici": "Holybro", "takma_adlar": ["s500", "s500 v2"], "urls": ["https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4", "https://holybro.com/products/s500-v2-kit", "https://www.getfpv.com/holybro-s500-arf-480mm-quadcopter-platform-frame-kit.html"]},
+    {"id": "holybro_qav250", "ad": "Holybro QAV250", "uretici": "Holybro", "takma_adlar": ["qav250", "qav 250"], "urls": ["https://docs.px4.io/v1.18/en/frames_multicopter/holybro_qav250_pixhawk4_mini"]},
+    {"id": "tarot_650_sport", "ad": "Tarot 650 Sport", "uretici": "Tarot", "takma_adlar": ["tarot 650", "tl65s01", "650 sport"], "urls": ["https://www.robotshop.com/products/tarot-650-sport-folding-carbon-fiber-quadcopter-frame", "https://www.flyingtech.co.uk/product/tarot-650-sport-carbon-fibre-foldable-quadcopter-frame"]},
+    {"id": "tarot_fy650_ironman", "ad": "Tarot FY650 Iron Man", "uretici": "Tarot", "takma_adlar": ["fy650", "iron man 650", "tl65b01"], "urls": ["https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html"]},
+    {"id": "tarot_680pro", "ad": "Tarot 680PRO hexacopter", "uretici": "Tarot", "takma_adlar": ["tarot 680", "680pro", "tl68p00"], "urls": ["https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html", "https://www.robotshop.com/en/tarot-680-pro-folding-hexacopter-frame.html"]},
+    {"id": "tarot_690", "ad": "Tarot 690 hexacopter", "uretici": "Tarot", "takma_adlar": ["tarot 690", "fy690s", "tl68c01"], "urls": ["https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame"]},
+    {"id": "tarot_xs690", "ad": "Tarot XS690", "uretici": "Tarot", "takma_adlar": ["xs690", "tl69a01"], "urls": ["https://robu.in/product/tarot-xs690-frame-tl69a01-multi-copter-frame/", "https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone"]},
+    {"id": "hobbyking_q680_v3", "ad": "HobbyKing Q680 V3 (cam elyaf)", "uretici": "HobbyKing", "takma_adlar": ["q680"], "urls": ["https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html"]},
+    {"id": "iflight_chimera7", "ad": "iFlight Chimera7 Pro V2", "uretici": "iFlight", "takma_adlar": ["chimera7", "chimera 7"], "urls": ["https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890", "https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html", "https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html"]},
+    {"id": "hexsoon_edu450", "ad": "Hexsoon EDU-450", "uretici": "Hexsoon", "takma_adlar": ["edu-450", "edu450"], "urls": []},
+    {"id": "hexsoon_edu650", "ad": "Hexsoon EDU-650", "uretici": "Hexsoon", "takma_adlar": ["edu-650", "edu650"], "urls": []},
+    {"id": "dji_s900", "ad": "DJI Spreading Wings S900", "uretici": "DJI", "takma_adlar": ["s900"], "urls": []},
+    {"id": "dji_s1000", "ad": "DJI Spreading Wings S1000", "uretici": "DJI", "takma_adlar": ["s1000"], "urls": []},
+    {"id": "readytosky_s500", "ad": "Readytosky S500 (cam elyaf)", "uretici": "Readytosky", "takma_adlar": ["readytosky s500"], "urls": []},
+    {"id": "foxtech_hover1", "ad": "Foxtech Hover 1", "uretici": "Foxtech", "takma_adlar": ["hover 1"], "urls": []}
+  ]
+}

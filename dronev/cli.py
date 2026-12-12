@@ -123,6 +123,47 @@ def _kuyruk(a):
             print(f"{u['durum']:8s} {u['hedef']}  {u['kaynak']}  {u['not']}")
 
 
+def _kesfet(a):
+    from .kesif import kesfet, toplu_kesfet
+    from .kesif.modeller import KAYNAKLAR
+
+    kaynaklar = set(a.model_kaynaklari.split(",")) if a.model_kaynaklari else set(KAYNAKLAR)
+    if a.hedef in (None, "hepsi"):
+        raporlar = toplu_kesfet(veri=a.veri, en_fazla=a.en_fazla, aday_bul=not a.aday_bulma, cevrimdisi=a.cevrimdisi,
+                                onbellek=a.onbellek, model_kaynaklari=kaynaklar)
+        sayac = {}
+        for r in raporlar:
+            sayac[r.durum] = sayac.get(r.durum, 0) + 1
+        print(f"işlenen {len(raporlar)}: " + ", ".join(f"{k} {v}" for k, v in sorted(sayac.items())))
+        return
+    metinler = []
+    for m in a.metin or []:
+        dosya, _, etiket = m.partition("=")
+        metinler.append((etiket or f"dosya:{Path(dosya).name}", Path(dosya).read_text(encoding="utf-8")))
+    r = kesfet(a.hedef, veri=a.veri, urls=a.url or [], metinler=metinler, cevrimdisi=a.cevrimdisi,
+               onbellek=a.onbellek, model_kaynaklari=kaynaklar, yaz=not a.yazma, uzerine_yaz=a.uzerine_yaz)
+    if a.json:
+        print(json.dumps(r.model_dump(mode="json"), ensure_ascii=False, indent=2))
+        return
+    print(f"{r.ad} → {r.sase_id}: {r.durum}, yol: {r.entegrasyon_yolu}")
+    for alan, o in sorted(r.olculer.items()):
+        print(f"  {alan:22s} {o.deger}  [{o.guven}]" + (f"  çatışma: {[c['deger'] for c in o.catisma]}" if o.catisma else ""))
+    for m in r.modeller:
+        print(f"  model: {m.kaynak:10s} {m.lisans.karar.value:11s} {m.baslik[:70]}")
+    for k in r.karar_noktalari:
+        print(f"  {'✗' if k.ciddiyet == 'engel' else '?'} {k.kod}: {k.mesaj}  → {k.varsayilan}")
+    if r.fizik_denemesi:
+        print(f"  fizik: {r.fizik_denemesi}")
+    if r.sase_dosyasi:
+        print(f"  şase: {r.sase_dosyasi}")
+
+
+def _kesif_tablo(a):
+    from .kesif.tablo import tablo_yaz
+
+    print(tablo_yaz(a.veri, a.hedef_dosya))
+
+
 def _mesh(a):
     from .mesh import mesh_dosyasi, mesh_isle
 
@@ -196,6 +237,25 @@ def main(argv=None) -> int:
     s.add_argument("--not", dest="not_", help="neden atlandı vb.")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.set_defaults(f=_kuyruk)
+    s = alt.add_parser("kesfet", help="şase keşfi: ürün sayfası ölçüleri + açık lisanslı 3D model + şase taslağı; "
+                                      "hedefsiz/hepsi: bütün adaylar (kuyrukla devam eder)")
+    s.add_argument("hedef", nargs="?", help="ürün adı (ör. 'ZD680'); verilmezse bütün şaseler")
+    s.add_argument("--url", action="append", help="ek ürün sayfası (tekrarlanabilir)")
+    s.add_argument("--metin", action="append", help="DOSYA[=KAYNAK_URL]: ajanın okuduğu sayfa metni (ağ yoksa)")
+    s.add_argument("--model-kaynaklari", help="virgüllü: referans,github,sketchfab,thingiverse,elle")
+    s.add_argument("--cevrimdisi", action="store_true", help="yalnız önbellek")
+    s.add_argument("--onbellek", type=Path)
+    s.add_argument("--en-fazla", type=int, default=20, help="toplu modda bir turda işlenecek ürün")
+    s.add_argument("--aday-bulma", action="store_true", help="toplu modda yeni aday arama, yalnız kuyruğu işle")
+    s.add_argument("--yazma", action="store_true", help="hiçbir dosya yazma (kuru çalıştırma)")
+    s.add_argument("--uzerine-yaz", action="store_true", help="mevcut veri/saseler kaydını taslakla değiştir")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.set_defaults(f=_kesfet)
+    s = alt.add_parser("kesif-tablo", help="keşif raporlarından docs/katalog/sase-katalogu.md tablosunu üret")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--hedef-dosya", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "sase-katalogu.md")
+    s.set_defaults(f=_kesif_tablo)
     s = alt.add_parser("mesh", help="şasenin 3D modelini işle, rapor ve atalet önerisi ver")
     s.add_argument("sase_id")
     s.add_argument("--veri", type=Path, default=yollar.VERI)

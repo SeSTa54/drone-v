@@ -1,0 +1,12 @@
+# https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2
+PX4 Development Kit - X500 v2
+Mechanical Specification
+Wheelbase: 500mm
+Weight: 610g
+Arm: 16mm carbon fiber tubes, fiber reinforced nylon connectors
+Landing gear height: 215mm
+Motors: Holybro 2216 KV920 x4
+ESC: BLHeli S 20A x4, 4S
+Propellers: 1045 x6
+Battery: 4S 2000-5000mAh LiPo (not included)
+Payload: about 1 kg max

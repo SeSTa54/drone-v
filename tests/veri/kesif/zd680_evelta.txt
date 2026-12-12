@@ -1,0 +1,10 @@
+# https://evelta.com/zd680-680mm-carbon-fiber-quadcopter-frame-kit-with-carbon-fiber-landing-gear
+ZD680 680mm Carbon Fiber Quadcopter Frame Kit with Carbon Fiber Landing Gear
+Wheelbase: 680mm
+Material: 3K full carbon fiber, carbon fiber landing skid
+Bottom plate thickness: 3mm
+Recommended motor (not included): 3508
+Recommended propeller (not included): 15 inch CW/CCW
+ESC (not included): 30A 2-6S or 40A 2-4S
+Battery (not included): 4-6S LiPo
+Flight control (not included): APM
