@@ -1,0 +1,8 @@
+{
+  "sema_surumu": "1.0",
+  "model_adi": "zd680_4s",
+  "sase_id": "readytosky_zd680",
+  "itki_cifti_id": "tmotor_mn3508_380kv_15x5_4s",
+  "batarya_id": "lipo_4s_5000",
+  "otopilot": "px4"
+}

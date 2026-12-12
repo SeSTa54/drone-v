@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "tmotor_mn3508_380kv_15x5_4s",
+  "motor_id": "tmotor_mn3508_kv380",
+  "pervane_inc": 15,
+  "pervane_adim_inc": 5,
+  "hucre": "4S",
+  "kf": 5.032e-05,
+  "km": 1.221e-06,
+  "omega_max_rad_s": 471.24,
+  "motor_kutle_kg": 0.103,
+  "pervane_kutle_kg": 0.03,
+  "esc_kutle_kg": 0.04,
+  "motor_vida_araligi_mm": 25,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "https://store.tmotor.com/goods-354-MN3508.html (KV380, 15*5CF, 14.8 V tablosu: 2600-4500 rpm, 430-1100 g; motor 103 g kablolu). kf orijinden geçen en küçük kareler, R²=0.984; ω_max = 4500 rpm. Tahmini: km (tork ölçümü yok, K16: kf·0.40·D/2π), pervane/ESC kütlesi, vida aralığı, zaman sabitleri. Erişim 2026-12-12."
+}

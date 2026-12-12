@@ -23,7 +23,9 @@ SafeMAV-MCP copilot, CBF-QP güvenlik kalkanı ve YOLO/VLM algılama uav-sim iç
 ## Hızlı başlangıç (VM içinde)
 ```bash
 pip install -e ".[dev,mesh]"          # STEP girişi için ayrıca: pip install -e ".[step]"
-dronev uret veri/ornekler/f450_3s.json                       # ciktilar/f450_3s/: model.sdf, model.config, airframe/
+dronev katalog                                               # şaseleri listele (dji_f450, readytosky_zd680)
+dronev olustur readytosky_zd680 --ad zd680                   # ürün adından uçtan uca: parça seç → fizik → SDF/mesh → PX4 airframe
+dronev uret veri/ornekler/f450_3s.json                       # elle yazılmış build'den: model.sdf, model.config, airframe/
 dronev kur --build veri/ornekler/f450_3s.json --px4 ~/src/PX4-Autopilot
 # Komutun yazdırdığı satırla çalıştır, örnek:
 # cd ~/src/PX4-Autopilot && PX4_GZ_SIM_RENDER_ENGINE=ogre PX4_SYS_AUTOSTART=4914 PX4_SIM_MODEL=gz_f450_3s ./build/px4_sitl_default/bin/px4
@@ -48,9 +50,9 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 - `dronev/sdf/`: Jinja2 bağlamı, motor stratejileri (PX4: MulticopterMotorModel, ArduPilot: LiftDrag), paket yazıcı, doğrulama.
 - `dronev/mesh/`: 3D model hattı (oku, onar, ölçek/birim, eksen, orijin, ileri yön, sadeleştir, .dae, atalet önerisi) ve parametrik şase mesh'i.
 - `dronev/kurulum.py`: PX4 ağacına yalnız ekleme yapan kurulum.
-- `dronev/cli.py`: `dronev uret | fizik | mesh | kur | sema-disa-aktar` (çıkış kodları 0/2/3/4/5/6/7).
+- `dronev/cli.py`: `dronev katalog | olustur | uret | fizik | mesh | kur | sema-disa-aktar` (çıkış kodları 0/2/3/4/5/6/7).
 - `sablonlar/`: model.sdf, PX4 motor + airframe, ArduPilot LiftDrag + köprü, model.config, test dünyası (ogre).
-- `veri/`: F450 şasesi, 2212 920KV + 10x4.5 itki çifti (tahmini), 5 batarya, 3 örnek build.
+- `veri/`: şaseler (DJI F450, Readytosky ZD680), itki çiftleri (2212 920KV + 10x4.5 tahmini; T-Motor MN3508 KV380 + 15x5 tablodan), 5 batarya, örnek build'ler.
 - `sema/`: üretilmiş JSON Schema dosyaları. `tests/`: pytest.
 
 ## Durum
@@ -85,3 +87,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-12: Veri setleri raporu plan thread taslağıyla birleştirildi: AircraftVerse (CC BY 4.0, 27 714 STEP+STL+kütle tasarımı), torklu T-Motor AIR2216II tablosu (kf/km/ωmax tek kaynak), PX4 x500 motor sabitleri altın referans olarak, PX4 VTOL/Cessna mesh ölçek uyarıları.
 - 2026-12-12: Aşama 2 hattı yazıldı (`dronev/mesh/`, K26): STL/OBJ/GLB/DAE (STEP: cascadio) okur, onarır, SDF ölçek çarpanını uygular, birimi dingil mesafesinden bulur (mm/cm/m/inç), yukarı eksenini +Z'ye ve burnu hardpoint'lere göre +X'e çevirir, orijini hardpoint düzlemine taşır, ≤10k üçgene sadeleştirir, `.dae` görsel üretir; su geçirmez mesh'ten kütleye ölçekli atalet önerir (`dronev mesh`). Şase kaydına `mesh` alanı eklendi (dosya depoya girmez, URL + sha256 ile önbelleğe). Mesh'i olmayan şaseler (F450) için ölçülerden parametrik görsel mesh üretiliyor; SDF görseli artık mesh. Kötü CAD testleri (mm + Y-up + kaydırılmış orijin + döndürülmüş), kutu ataleti (%1), sadeleştirme ve ölçek çarpanı testleri eklendi: 69 test geçiyor. K27 açık soru: hover kapısı PX4 x500 referansını reddediyor (hover_gazi 0.77).
 - 2026-12-12: K28: hover kapısı artık itki oranına (hover itkisi / maksimum itki, %25–70) uygulanıyor; PX4 x500 referansı (0.59) geçiyor, testle sabitlendi. CLAUDE.md ve fizik ajanı güncellendi.
+- 2026-12-12: Gerçek ürün örneği ZD680 eklendi ve "ürün adı → Gazebo modeli" akışı uçtan uca çalıştı. Ürün sayfalarından: 680 mm diyagonal, max 17" pervane, motor delik 19–25 mm, 20 mm kol (Rotorama), önerilen 3508 motor + 15" pervane + 4–6S (Robocraze). Şase kütlesi hiçbir sayfada yok (0.60 kg tahmini), lisanslı CAD yok (görsel parametrik). T-Motor MN3508 KV380 + 15x5CF 14.8 V tablosundan kf = 5.03e-5 (R² 0.984), ω_max 471 rad/s; km tork verisi olmadığı için tahmini. `dronev olustur readytosky_zd680` uyumlu parçaları seçiyor (MN3508 + 4S 5000 mAh), 1.97 kg, itki oranı 0.43, tüm kontroller geçiyor, PX4 airframe ve mesh üretiliyor. `dronev katalog` ve `dronev olustur` komutları eklendi. 75 test geçiyor.

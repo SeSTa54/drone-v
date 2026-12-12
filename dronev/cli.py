@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from . import yollar
 from .fizik import fizik_hesapla
-from .hatalar import DronevHatasi, FizikKapisiHatasi, SemaHatasi
+from .hatalar import DronevHatasi, FizikKapisiHatasi, KatalogHatasi, SemaHatasi
 from .kurulum import kur
 from .sdf import paket_yaz
 from .sema import DroneBuild, Katalog, MotorModeli, build_oku
@@ -30,7 +30,7 @@ def _uret(a):
     cb = _coz(a)
     fs = fizik_hesapla(cb)
     hedef = paket_yaz(cb, fs, a.cikti, a.sablonlar, zip_=a.zip)
-    print(f"✓ {hedef}  (kütle {fs.toplam_kutle_kg:.3f} kg, hover gazı {fs.hover_gazi:.3f}, "
+    print(f"✓ {hedef}  (kütle {fs.toplam_kutle_kg:.3f} kg, itki oranı {fs.itki_orani:.3f}, "
           f"itki/ağırlık {fs.itki_agirlik_orani:.2f})")
     for u in fs.uyarilar:
         print(f"  uyarı: {u}")
@@ -55,6 +55,44 @@ def _kur(a):
         paket = a.paket
     s = kur(paket, a.px4, uzerine_yaz=a.uzerine_yaz, render_engine=a.render_engine)
     print(f"✓ model:    {s.model_dizini}\n✓ airframe: {s.airframe_dosyasi}\nÇalıştırmak için:\n  {s.calistir}")
+
+
+def _katalog(a):
+    k = Katalog.yukle(a.veri)
+    for sase in k._sase.values():
+        print(f"{sase.id:24s} {sase.ad}  (uyumlu itki çifti: {len(k.uyumlu_itki_ciftleri(sase))})")
+
+
+def _olustur(a):
+    """Ürün adından (şase id) uçtan uca: uyumlu itki + batarya seç, fizikten geçir, build yaz, paketi üret."""
+    k = Katalog.yukle(a.veri)
+    sase = k.sase(a.sase_id)
+    adaylar = []
+    itkiler = [k.itki_cifti(a.itki)] if a.itki else k.uyumlu_itki_ciftleri(sase)
+    for it in itkiler:
+        bataryalar = [k.batarya(a.batarya)] if a.batarya else [b for b in k._batarya.values() if b.hucre == it.hucre]
+        for bat in bataryalar:
+            build = DroneBuild(sema_surumu="1.0", model_adi=a.ad or f"{sase.id}_{bat.id}"[:60],
+                               sase_id=sase.id, itki_cifti_id=it.id, batarya_id=bat.id, otopilot=a.otopilot)
+            try:
+                cb = k.coz(build)
+            except DronevHatasi:
+                continue
+            fs = fizik_hesapla(cb, kati=False)
+            if fs.gecti:
+                adaylar.append((abs(fs.itki_orani - 0.45), build, cb, fs))
+    if not adaylar:
+        raise KatalogHatasi(f"'{sase.id}' için fizik kapısından geçen motor/pervane/batarya bileşimi yok")
+    _, build, cb, fs = min(adaylar, key=lambda x: x[0])
+    yol = a.build_dizini / f"{build.model_adi}.json"
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps(build.model_dump(mode="json", exclude_none=True), ensure_ascii=False, indent=2) + "\n",
+                   encoding="utf-8")
+    print(f"seçilen: {cb.itki.id} + {cb.batarya.id} (itki oranı {fs.itki_orani:.2f}, {len(adaylar)} aday içinden)")
+    print(f"build:   {yol}")
+    a.build = yol
+    a.motor_modeli = None
+    _uret(a)
 
 
 def _mesh(a):
@@ -100,6 +138,21 @@ def main(argv=None) -> int:
     s.add_argument("--uzerine-yaz", action="store_true")
     s.add_argument("--render-engine", default="ogre", help="UTM/VirGL için ogre (ogre2 çöküyor)")
     s.set_defaults(f=_kur, motor_modeli=None)
+    s = alt.add_parser("katalog", help="katalogdaki şaseleri listele")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.set_defaults(f=_katalog)
+    s = alt.add_parser("olustur", help="şase adından uçtan uca model: parça seç, fizik, SDF, PX4 airframe")
+    s.add_argument("sase_id")
+    s.add_argument("--itki")
+    s.add_argument("--batarya")
+    s.add_argument("--ad", help="model adı (varsayılan <sase>_<batarya>)")
+    s.add_argument("--otopilot", choices=["px4", "ardupilot"], default="px4")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR)
+    s.add_argument("--sablonlar", type=Path, default=yollar.SABLONLAR)
+    s.add_argument("--build-dizini", type=Path, default=yollar.CIKTILAR / "buildler")
+    s.add_argument("--zip", action="store_true")
+    s.set_defaults(f=_olustur)
     s = alt.add_parser("mesh", help="şasenin 3D modelini işle, rapor ve atalet önerisi ver")
     s.add_argument("sase_id")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
