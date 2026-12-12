@@ -23,14 +23,17 @@ Adımlar sırası: kesif → sase_kutlesi → itki → mesh → fizik → paket 
 
 ## Döngü (toplu mod)
 1. **Keşif turu** (kuyrukta `yeni` ürün yoksa veya kullanıcı yeni tur istediyse):
-   `katalog` işini sen yürüt: WebSearch/WebFetch ile seçili kaynaklarda (üretici siteleri, bilinen satıcılar,
+   Önce `python -m dronev.cli kesfet` çalıştır (toplu keşif: tohum listesi + mağaza katalogları, adayları kuyruğa
+   ekler, `yeni` olanları işler; engel çıkanları `atlandi` + insan incelemesi notuyla işaretler). Yeni ürün
+   gelmediyse veya ağ kısıtlıysa `katalog` işini sen yürüt: WebSearch/WebFetch ile seçili kaynaklarda (üretici siteleri, bilinen satıcılar,
    açık model depoları: PX4 gz models, Printables/Thingiverse yalnız açık lisanslılar) multirotor şase ürünlerini
    ara. Her bulunan ürün için `python -m dronev.cli kuyruk ekle "<Marka Model>" --kaynak <URL>`.
    Aynı ürün ikinci kez eklenmez (komut "zaten var" der). Bir turda en çok ~20 yeni ürün ekle, sonra işle.
    Genel amaçlı bütün interneti tarayan bot yazma (CLAUDE.md); yalnız seçtiğin kaynakları oku.
 2. `durum --json` çalıştır. `sonraki` boşsa 5. adıma geç.
 3. `sonraki.yapan` değerine göre işi yap:
-   - `katalog` (kesif): `dronev kesfet "<hedef>"` komutu varsa onu çalıştır; yoksa ürün sayfalarından ölçüleri
+   - `katalog` (kesif): `dronev kesfet "<hedef>"` çalıştır (sayfaya erişemezse `katalog` ajanı sayfayı WebFetch ile
+     okuyup `--metin dosya=url` verir, bkz. `.claude/agents/katalog.md`); o da sonuç vermezse ürün sayfalarından ölçüleri
      (çapraz motor mesafesi, kol, max pervane, motor vida aralığı, kütle, MTOW) bul ve `sema` ajanıyla
      `veri/saseler/<id>.json` yaz. Bulunamayan değer `tahmini_alanlar`a yazılır, `kaynak` her zaman doldurulur.
    - `katsayi` (itki): uyumlu motor-pervane için üretici itki tablosundan `katsayi` ajanıyla `veri/itki/` kaydı.
