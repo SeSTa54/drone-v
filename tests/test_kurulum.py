@@ -34,6 +34,7 @@ def test_yalniz_ekler_mevcutlara_dokunmaz(px4, paket):
     yeni = set(sonra) - set(once)
     assert yeni == {
         MODEL_DIZINI / "f450_3s" / "model.sdf", MODEL_DIZINI / "f450_3s" / "model.config",
+        MODEL_DIZINI / "f450_3s" / "meshes" / "dji_f450.dae",
         AIRFRAME_DIZINI / s.airframe_dosyasi.name}
     assert "PX4_SIM_MODEL=gz_f450_3s" in s.calistir and "PX4_GZ_SIM_RENDER_ENGINE=ogre" in s.calistir
 

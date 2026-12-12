@@ -19,17 +19,38 @@ def airframe_dosya_adi(bag: dict) -> str:
     return f"{bag['m']['airframe_id']}_gz_{bag['m']['ad']}"
 
 
-def sdf_uret(cb: CozulmusBuild, fs: FizikSonucu, sablon_dizini: Path) -> str:
-    return ortam(sablon_dizini).get_template("model.sdf.j2").render(**baglam(cb, fs))
+def sdf_uret(cb: CozulmusBuild, fs: FizikSonucu, sablon_dizini: Path, gorsel_mesh: str | None = None) -> str:
+    bag = baglam(cb, fs)
+    bag["m"]["gorsel_mesh"] = gorsel_mesh
+    return ortam(sablon_dizini).get_template("model.sdf.j2").render(**bag)
+
+
+def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tuple[str | None, list[str]]:
+    """meshes/<sase_id>.dae üretir. Döner: (dosya adı veya None, uyarılar). trimesh yoksa kutu görsele düşer."""
+    try:
+        from ..mesh import mesh_dosyasi, mesh_isle, parametrik_yaz
+    except ImportError:
+        return None, ["mesh paketi kurulu değil (pip install -e .[mesh]); görsel basit kutu"]
+    sase = cb.sase
+    if sase.mesh is None:
+        return parametrik_yaz(sase, mesh_dizini).name, []
+    rapor = mesh_isle(mesh_dosyasi(sase.mesh.yol_veya_url, sase.mesh.sha256, veri_koku), sase.mesh, sase, mesh_dizini)
+    (mesh_dizini / f"{sase.id}_rapor.json").write_text(
+        json.dumps(rapor.sozluk(), ensure_ascii=False, indent=2), encoding="utf-8")
+    return rapor.gorsel_dosya, rapor.uyarilar
 
 
 def paket_yaz(cb: CozulmusBuild, fs: FizikSonucu, cikti_kok: Path, sablon_dizini: Path,
-              *, zip_: bool = False) -> Path:
+              *, zip_: bool = False, veri_koku: Path | None = None) -> Path:
     hedef = Path(cikti_kok) / cb.build.model_adi
     if hedef.exists():
         shutil.rmtree(hedef)  # elle düzenleme kalıcı olamaz (CLAUDE.md)
     (hedef / "meshes").mkdir(parents=True)
+    from .. import yollar
+    gorsel, mesh_uyarilari = gorsel_mesh_yaz(cb, hedef / "meshes", veri_koku or yollar.VERI)
     env, bag = ortam(sablon_dizini), baglam(cb, fs)
+    bag["m"]["gorsel_mesh"] = gorsel
+    bag["m"]["mesh_uyarilari"] = mesh_uyarilari
     for dosya, sablon in DOSYALAR[cb.build.otopilot.value].items():
         (hedef / dosya).write_text(env.get_template(sablon).render(**bag), encoding="utf-8")
     if cb.build.otopilot.value == "px4":

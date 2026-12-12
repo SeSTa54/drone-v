@@ -20,6 +20,12 @@
       <collision name="govde_carpisma">
         <geometry><box><size>{{ m.carpisma|v }}</size></box></geometry>
       </collision>
+{% if m.gorsel_mesh %}
+      <visual name="govde_gorsel">
+        <geometry><mesh><uri>model://{{ m.ad }}/meshes/{{ m.gorsel_mesh }}</uri></mesh></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+      </visual>
+{% else %}
       <visual name="govde_gorsel">
         <geometry><box><size>{{ m.govde_kutu|v }}</size></box></geometry>
         <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
@@ -31,6 +37,7 @@
         <material><ambient>{{ r.renk }}</ambient><diffuse>{{ r.renk }}</diffuse></material>
       </visual>
 {% endfor %}
+{% endif %}
       <sensor name="imu_sensor" type="imu">
         <gz_frame_id>base_link</gz_frame_id>
 {% if m.otopilot == "ardupilot" %}

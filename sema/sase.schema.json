@@ -53,6 +53,126 @@
       "title": "Kategori",
       "type": "string"
     },
+    "MeshKaynagi": {
+      "additionalProperties": false,
+      "description": "Şasenin görsel 3D modeli (K26). Dosya depoya girmez; yerel yol veya https URL, talep anında önbelleğe.",
+      "properties": {
+        "birim": {
+          "default": "otomatik",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "inc",
+            "otomatik"
+          ],
+          "title": "Birim",
+          "type": "string"
+        },
+        "ileri_eksen": {
+          "anyOf": [
+            {
+              "enum": [
+                "+x",
+                "-x",
+                "+y",
+                "-y",
+                "+z",
+                "-z"
+              ],
+              "type": "string"
+            },
+            {
+              "const": "otomatik",
+              "type": "string"
+            }
+          ],
+          "default": "otomatik",
+          "title": "Ileri Eksen"
+        },
+        "kaynak": {
+          "minLength": 1,
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "lisans": {
+          "minLength": 1,
+          "title": "Lisans",
+          "type": "string"
+        },
+        "max_ucgen": {
+          "default": 10000,
+          "minimum": 100,
+          "title": "Max Ucgen",
+          "type": "integer"
+        },
+        "ofset_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Ofset M",
+          "type": "array"
+        },
+        "olcek_carpani": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Olcek Carpani",
+          "type": "number"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "yol_veya_url": {
+          "minLength": 1,
+          "title": "Yol Veya Url",
+          "type": "string"
+        },
+        "yukari_eksen": {
+          "default": "+z",
+          "enum": [
+            "+x",
+            "-x",
+            "+y",
+            "-y",
+            "+z",
+            "-z"
+          ],
+          "title": "Yukari Eksen",
+          "type": "string"
+        }
+      },
+      "required": [
+        "yol_veya_url",
+        "lisans",
+        "kaynak"
+      ],
+      "title": "MeshKaynagi",
+      "type": "object"
+    },
     "MontajNoktasi": {
       "additionalProperties": false,
       "properties": {
@@ -265,6 +385,17 @@
       "maximum": 30,
       "title": "Max Pervane Inc",
       "type": "number"
+    },
+    "mesh": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MeshKaynagi"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "mesh_yolu": {
       "anyOf": [

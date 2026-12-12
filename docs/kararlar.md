@@ -247,3 +247,18 @@ mesh ajanı tanımı "mesh kütle/atalet kaynağı değildir" diyordu.
 - Mesh watertight değilse ve onarılamıyorsa Faz 1 kutu yaklaşımı kullanılır.
 - Gazebo'nun `<inertial auto="true">` özelliği kullanılmaz; sayılar SDF'ye açık yazılır (test edilebilirlik).
 - Giriş yolları: X500 için PX4'ün BSD-3 mesh'i referansla, F450 için parametrik üretilen mesh, kullanıcı CAD'i için tam boru hattı.
+**Uygulama (`dronev/mesh/`):** 3D model yalnız görsel (`meshes/<sase_id>.dae`) ve çarpışma kutusu boyutu için kullanılır. Mesh su geçirmezse
+homojen yoğunlukla (yoğunluk = `bos_kutle_kg` / hacim) boş şase ataleti hesaplanır ve `dronev mesh <sase_id>` bunu
+**öneri** olarak yazar; veri kaydına (`Sase.atalet_3x3`) alınırsa `tahmini_alanlar`'a `atalet_3x3` eklenir. Üretim
+sırasında mesh'ten atalet otomatik alınmaz (veri depoda, sonuç tekrarlanabilir). Lisanslı CAD'i olmayan şaseler
+(F450) için görsel mesh şase ölçülerinden parametrik üretilir. Çarpışma varsayılanı kutu; CoACD isteğe bağlı (sonraki iş).
+Hat: oku (trimesh; STEP için cascadio) → onar → `olcek_carpani` (SDF `<scale>`, ör. PX4 VTOL 0.001) → birim
+(belirtilmezse dingil mesafesine en yakın m/cm/mm/inç) → yukarı ekseni +Z → orijin (yatay merkez, üst yüz = hardpoint
+düzlemi) → ileri yön (belirtilmezse 0/90/180/270° içinden hardpoint'lere en yakın) → sadeleştirme (≤10k) → .dae.
+PyMeshLab (GPL) kullanılmaz.
+
+## K27 – Hover kapısı PX4 x500 referansını reddediyor (2026-12-12)
+**Durum:** Açık soru (sercan'a soruldu)
+**Bağlam:** PX4 x500 sabitleriyle (kf 8.54858e-06, ω_max 1000 rad/s, ≈2.06 kg) itki_orani ≈ 0.59, hover_gazi = √0.59 ≈ 0.77.
+K4 kapısı (hover_gazi ≤ 0.70) PX4'ün kendi referans modelini reddeder; itki_orani'na uygulansaydı geçerdi.
+**Seçenekler:** (a) K4 aynen kalsın (x500 sınırda sayılır); (b) kapı itki_orani'na uygulansın (doküman ifadesine daha yakın).

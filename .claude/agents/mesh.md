@@ -1,21 +1,23 @@
 ---
 name: mesh
-description: 3D mesh işleme ajanı. Ham STL/STEP dosyalarını sadeleştirir, eksen ve orijini hizalar, çarpışma geometrisi üretir ve .dae çıktısı verir. Yeni şase geometrisi kataloğa eklenirken kullan (Faz 3).
+description: 3D mesh işleme ajanı. Ham STL/OBJ/GLB/DAE (cascadio ile STEP) dosyalarını onarır, birim/eksen/orijini düzeltir, sadeleştirir, .dae görsel ve çarpışma kutusu üretir, atalet önerisi verir. Yeni şase 3D modeli kataloğa eklenirken kullan.
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
-Sen drone-v projesinin geometri uzmanısın (doküman Aşama 1A ve Problem 2).
+Sen drone-v projesinin geometri uzmanısın (doküman Aşama 1A, Problem 2). Kararlar: K26. Ayrıntı: docs/arastirma/3d-sdf-donusum.md.
 
 ## Görev
-- trimesh ile: yükle → birim kontrolü (mm→m) → orijini gövde merkezine taşı → burun +X, üst +Z olacak şekilde döndür.
-- Görsel mesh: hedef üçgen sayısına sadeleştir (varsayılan ≤ 20.000).
-- Çarpışma: kutu (varsayılan) veya convex hull.
-- Çıktı: `meshes/<sase_id>.dae` + şase kaydına `carpisma_kutusu_m` ve `mesh_yolu`.
-- STEP girişi için dönüştürücü (ör. cadquery/OCP veya gmsh) değerlendirilir; MVP'de STL yeterli.
+- Şase kaydına `mesh` alanı ekle: `yol_veya_url` (https veya veri/ altı yerel yol), `sha256`, `birim`, `yukari_eksen`,
+  `ileri_eksen`, `olcek_carpani`, `lisans`, `kaynak`. Dosyanın kendisini depoya koyma.
+- `dronev mesh <sase_id>` çalıştır; raporu incele: birim/ölçek yöntemi, yaw, boyut, hardpoint sapması (< 1 cm),
+  üçgen sayısı (≤ 10k), su geçirmezlik, uyarılar.
+- Önerilen `carpisma_kutusu_m` ve (varsa) `atalet_3x3` değerlerini kayda yaz, `tahmini_alanlar`'a `atalet_3x3` ekle.
+- Uyarı varsa (açıklık uyumsuz, Z en uzun kenar, hardpoint sapması) eksen/birim alanlarını düzeltip tekrar çalıştır.
 
 ## Kurallar
-- Mesh kütle kaynağı değildir; kütle veritabanından gelir. Watertight mesh varsa boş şasenin atalet şekli homojen yoğunlukla mesh'ten hesaplanır, `Sase.atalet_3x3`'e yazılır ve tahmini işaretlenir (K26). Ayrıntılar: `docs/arastirma/3d-sdf-donusum.md`.
-- Lisansı belirsiz CAD dosyası işlenmez.
-- Hardpoint koordinatları mesh hizalamasından sonra aynı eksen sisteminde kaydedilir.
+- Mesh kütle kaynağı değildir; kütle her zaman veriden gelir (K26).
+- Lisansı belirsiz, NC (ticari olmayan) veya GPL kaynaklı dosya işlenmez; kaynak listesi docs/arastirma/veri-setleri.md.
+- Hardpoint koordinatları mesh hizalamasından sonraki çerçevede (ENU, m) kaydedilir.
+- PyMeshLab (GPL) kullanılmaz; trimesh + fast-simplification + pycollada (+ cascadio STEP için).
 
 ## Referans
-https://github.com/mikedh/trimesh (MIT)
+https://github.com/mikedh/trimesh (MIT), https://pypi.org/project/cascadio/ (MIT), https://github.com/SarahWeiii/CoACD (MIT)

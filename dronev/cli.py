@@ -34,6 +34,10 @@ def _uret(a):
           f"itki/ağırlık {fs.itki_agirlik_orani:.2f})")
     for u in fs.uyarilar:
         print(f"  uyarı: {u}")
+    rapor = hedef / "meshes" / f"{cb.sase.id}_rapor.json"
+    if rapor.exists():
+        for u in json.loads(rapor.read_text(encoding="utf-8"))["uyarilar"]:
+            print(f"  mesh uyarısı: {u}")
 
 
 def _fizik(a):
@@ -51,6 +55,21 @@ def _kur(a):
         paket = a.paket
     s = kur(paket, a.px4, uzerine_yaz=a.uzerine_yaz, render_engine=a.render_engine)
     print(f"✓ model:    {s.model_dizini}\n✓ airframe: {s.airframe_dosyasi}\nÇalıştırmak için:\n  {s.calistir}")
+
+
+def _mesh(a):
+    from .mesh import mesh_dosyasi, mesh_isle
+
+    sase = Katalog.yukle(a.veri).sase(a.sase_id)
+    if sase.mesh is None:
+        raise SemaHatasi(f"şase '{sase.id}' için mesh tanımlı değil (parametrik görsel kullanılıyor)")
+    r = mesh_isle(mesh_dosyasi(sase.mesh.yol_veya_url, sase.mesh.sha256, a.veri), sase.mesh, sase, a.cikti)
+    print(json.dumps(r.sozluk(), ensure_ascii=False, indent=2))
+    print("\nŞase kaydı için öneri (K26, tahmini_alanlar'a 'atalet_3x3' ekleyin):", file=sys.stderr)
+    oneri = {"carpisma_kutusu_m": [round(x, 4) for x in r.carpisma_kutusu_m]}
+    if r.atalet_3x3:
+        oneri["atalet_3x3"] = [[float(f"{v:.6g}") for v in satir] for satir in r.atalet_3x3]
+    print(json.dumps(oneri, ensure_ascii=False), file=sys.stderr)
 
 
 def _sema(a):
@@ -81,6 +100,11 @@ def main(argv=None) -> int:
     s.add_argument("--uzerine-yaz", action="store_true")
     s.add_argument("--render-engine", default="ogre", help="UTM/VirGL için ogre (ogre2 çöküyor)")
     s.set_defaults(f=_kur, motor_modeli=None)
+    s = alt.add_parser("mesh", help="şasenin 3D modelini işle, rapor ve atalet önerisi ver")
+    s.add_argument("sase_id")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR / "mesh")
+    s.set_defaults(f=_mesh)
     s = alt.add_parser("sema-disa-aktar", help="JSON Schema dosyalarını yaz")
     s.add_argument("--hedef", type=Path, default=yollar.SEMA)
     s.set_defaults(f=_sema)

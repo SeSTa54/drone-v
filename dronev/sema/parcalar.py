@@ -1,5 +1,7 @@
 """Parça kayıtları (sözleşme: docs/plan/faz-1.md §3.2)."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .ortak import (
@@ -30,6 +32,24 @@ class MontajNoktasi(BaseModel):
     boyut_m: Vec3 | None = None
 
 
+EksenAdi = Literal["+x", "-x", "+y", "-y", "+z", "-z"]
+
+
+class MeshKaynagi(BaseModel):
+    """Şasenin görsel 3D modeli (K26). Dosya depoya girmez; yerel yol veya https URL, talep anında önbelleğe."""
+    model_config = MODEL_AYAR
+    yol_veya_url: str = Field(min_length=1)
+    sha256: str | None = None
+    birim: Literal["m", "cm", "mm", "inc", "otomatik"] = "otomatik"
+    yukari_eksen: EksenAdi = "+z"
+    ileri_eksen: EksenAdi | Literal["otomatik"] = "otomatik"  # otomatik: hardpoint'lere en iyi uyan 90° adımı
+    olcek_carpani: float = Field(default=1.0, gt=0)  # SDF <scale> karşılığı (ör. PX4 standard_vtol 0.001)
+    ofset_m: Vec3 = (0.0, 0.0, 0.0)
+    max_ucgen: int = Field(default=10000, ge=100)
+    lisans: str = Field(min_length=1)
+    kaynak: str = Field(min_length=1)
+
+
 class Sase(BaseModel):
     model_config = MODEL_AYAR
     sema_surumu: SemaSurumu
@@ -44,6 +64,7 @@ class Sase(BaseModel):
     atalet_3x3: Matris3 | None = None
     carpisma_kutusu_m: Vec3
     mesh_yolu: str | None = None
+    mesh: MeshKaynagi | None = None  # None: şase ölçülerinden parametrik görsel mesh üretilir
     max_pervane_inc: float = Field(gt=0, le=30)
     motor_vida_araligi_mm: list[float]
     mtow_kg: float = Pozitif

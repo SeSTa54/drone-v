@@ -22,12 +22,13 @@ SafeMAV-MCP copilot, CBF-QP güvenlik kalkanı ve YOLO/VLM algılama uav-sim iç
 
 ## Hızlı başlangıç (VM içinde)
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev,mesh]"          # STEP girişi için ayrıca: pip install -e ".[step]"
 dronev uret veri/ornekler/f450_3s.json                       # ciktilar/f450_3s/: model.sdf, model.config, airframe/
 dronev kur --build veri/ornekler/f450_3s.json --px4 ~/src/PX4-Autopilot
 # Komutun yazdırdığı satırla çalıştır, örnek:
 # cd ~/src/PX4-Autopilot && PX4_GZ_SIM_RENDER_ENGINE=ogre PX4_SYS_AUTOSTART=4914 PX4_SIM_MODEL=gz_f450_3s ./build/px4_sitl_default/bin/px4
 dronev fizik veri/ornekler/f450_3s.json                      # yalnızca fizik sonucu (JSON)
+dronev mesh <sase_id>                                        # şasenin 3D modelini işle: rapor + atalet/çarpışma önerisi
 pytest                                                       # 56 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
@@ -45,8 +46,9 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 - `dronev/sema/`: Pydantic sözleşme modelleri (otopilot px4/ardupilot), katalog, JSON Schema dışa aktarımı.
 - `dronev/fizik/`: kütle, CoG, atalet (paralel eksen), hover kapısı, güvenlik kontrolleri.
 - `dronev/sdf/`: Jinja2 bağlamı, motor stratejileri (PX4: MulticopterMotorModel, ArduPilot: LiftDrag), paket yazıcı, doğrulama.
+- `dronev/mesh/`: 3D model hattı (oku, onar, ölçek/birim, eksen, orijin, ileri yön, sadeleştir, .dae, atalet önerisi) ve parametrik şase mesh'i.
 - `dronev/kurulum.py`: PX4 ağacına yalnız ekleme yapan kurulum.
-- `dronev/cli.py`: `dronev uret | fizik | kur | sema-disa-aktar` (çıkış kodları 0/2/3/4/5/7).
+- `dronev/cli.py`: `dronev uret | fizik | mesh | kur | sema-disa-aktar` (çıkış kodları 0/2/3/4/5/6/7).
 - `sablonlar/`: model.sdf, PX4 motor + airframe, ArduPilot LiftDrag + köprü, model.config, test dünyası (ogre).
 - `veri/`: F450 şasesi, 2212 920KV + 10x4.5 itki çifti (tahmini), 5 batarya, 3 örnek build.
 - `sema/`: üretilmiş JSON Schema dosyaları. `tests/`: pytest.
@@ -56,6 +58,8 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 |---|---|
 | Faz 1 çekirdeği: şema, katalog, fizik, SDF, CLI, statik testler | Tamam |
 | PX4 v1.18 hedefi: MulticopterMotorModel, airframe, `dronev kur` (K23, K24) | Tamam, uçuşla teyit bekliyor |
+| Aşama 1: veri seti araştırması | Tamam (`docs/arastirma/veri-setleri.md`) |
+| Aşama 2: 3D model → SDF hattı (K26) | Tamam: sentetik CAD testleriyle; gerçek modelle (x500, AircraftVerse) denenecek |
 | İlk PX4 SITL uçuşu (F1-24..F1-27) | Yapılacak: sercan'ın VM'inde |
 | CI (F2-01), katsayı modülü, şema 2.0, uyum filtresi, veritabanı (Faz 2) | Planlandı (`docs/plan/faz-2.md`) |
 | 3D→SDF dönüşüm yöntemi (mesh ajanı, Faz 3) | Araştırıldı (`docs/arastirma/3d-sdf-donusum.md`), K26 ile karar verildi, uygulama Faz 3 |
@@ -79,3 +83,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-12: Araştırma 2 (3D model → SDF dönüşümü) yazıldı: `docs/arastirma/3d-sdf-donusum.md`. Sonuç: görsel mesh ile fizik ayrı tutulur (PX4 x500 de böyle: `.dae` görsel, 5 kutu çarpışma, elle atalet). Önerilen boru hattı tamamen MIT/BSD/Apache Python paketleri, hepsinin ARM64 wheel'i var: cascadio (STEP) → trimesh (onarım, mm→m, Y-up→Z-up, orijin) → fast-simplification (≤10k üçgen) → çarpışma varsayılan kutu, isteğe bağlı CoACD → atalet şekli mesh'ten, kütle veritabanından (K26 adayı) → `.dae` (ogre için) + mevcut Jinja2 şablonu. PyMeshLab GPL olduğu için gömülmez; Gazebo'nun `auto` atalet ve `convex_decomposition` özellikleri test edilemediği için kullanılmaz; onshape-to-robot, Phobos, SolidWorks/Fusion exporter'ları yalnız isteğe bağlı ön uç/referans. Sentetik X şasede deneme: 18k→2,4k üçgen, CoACD 8 parça, 0,282 kg şasede Ixx=Iyy=0,00266, Izz=0,00529 kg·m². Giriş yolları: X500 hazır mesh, F450 parametrik üretim, kullanıcı CAD'i.
 - 2026-12-12: K26 kabul edildi: gövde ataletinin şekli mesh'ten (homojen yoğunluk), kütlesi veritabanından alınır, `atalet_3x3` tahmini işaretlenir; Gazebo auto atalet kullanılmaz. mesh ajanı tanımı buna göre güncellendi.
 - 2026-12-12: Veri setleri raporu plan thread taslağıyla birleştirildi: AircraftVerse (CC BY 4.0, 27 714 STEP+STL+kütle tasarımı), torklu T-Motor AIR2216II tablosu (kf/km/ωmax tek kaynak), PX4 x500 motor sabitleri altın referans olarak, PX4 VTOL/Cessna mesh ölçek uyarıları.
+- 2026-12-12: Aşama 2 hattı yazıldı (`dronev/mesh/`, K26): STL/OBJ/GLB/DAE (STEP: cascadio) okur, onarır, SDF ölçek çarpanını uygular, birimi dingil mesafesinden bulur (mm/cm/m/inç), yukarı eksenini +Z'ye ve burnu hardpoint'lere göre +X'e çevirir, orijini hardpoint düzlemine taşır, ≤10k üçgene sadeleştirir, `.dae` görsel üretir; su geçirmez mesh'ten kütleye ölçekli atalet önerir (`dronev mesh`). Şase kaydına `mesh` alanı eklendi (dosya depoya girmez, URL + sha256 ile önbelleğe). Mesh'i olmayan şaseler (F450) için ölçülerden parametrik görsel mesh üretiliyor; SDF görseli artık mesh. Kötü CAD testleri (mm + Y-up + kaydırılmış orijin + döndürülmüş), kutu ataleti (%1), sadeleştirme ve ölçek çarpanı testleri eklendi: 69 test geçiyor. K27 açık soru: hover kapısı PX4 x500 referansını reddediyor (hover_gazi 0.77).
