@@ -1,0 +1,307 @@
+{
+  "$defs": {
+    "BilesenKutle": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "atalet_kendi_3x3": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Atalet Kendi 3X3",
+          "type": "array"
+        },
+        "konum_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Konum M",
+          "type": "array"
+        },
+        "kutle_kg": {
+          "title": "Kutle Kg",
+          "type": "number"
+        },
+        "model": {
+          "enum": [
+            "kutu",
+            "silindir",
+            "cubuk",
+            "nokta",
+            "olculmus"
+          ],
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ad",
+        "kutle_kg",
+        "konum_m",
+        "atalet_kendi_3x3",
+        "model"
+      ],
+      "title": "BilesenKutle",
+      "type": "object"
+    },
+    "KontrolSonucu": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "deger": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deger"
+        },
+        "gecti": {
+          "title": "Gecti",
+          "type": "boolean"
+        },
+        "mesaj": {
+          "title": "Mesaj",
+          "type": "string"
+        },
+        "sinir": {
+          "title": "Sinir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ad",
+        "gecti",
+        "deger",
+        "sinir",
+        "mesaj"
+      ],
+      "title": "KontrolSonucu",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "atalet_3x3": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        }
+      ],
+      "title": "Atalet 3X3",
+      "type": "array"
+    },
+    "bilesenler": {
+      "items": {
+        "$ref": "#/$defs/BilesenKutle"
+      },
+      "title": "Bilesenler",
+      "type": "array"
+    },
+    "cog_m": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Cog M",
+      "type": "array"
+    },
+    "hover_gazi": {
+      "title": "Hover Gazi",
+      "type": "number"
+    },
+    "hover_itki_motor_basi_n": {
+      "title": "Hover Itki Motor Basi N",
+      "type": "number"
+    },
+    "itki_agirlik_orani": {
+      "title": "Itki Agirlik Orani",
+      "type": "number"
+    },
+    "itki_orani": {
+      "title": "Itki Orani",
+      "type": "number"
+    },
+    "kontroller": {
+      "items": {
+        "$ref": "#/$defs/KontrolSonucu"
+      },
+      "title": "Kontroller",
+      "type": "array"
+    },
+    "max_itki_motor_basi_n": {
+      "title": "Max Itki Motor Basi N",
+      "type": "number"
+    },
+    "model_adi": {
+      "title": "Model Adi",
+      "type": "string"
+    },
+    "motor_sayisi": {
+      "title": "Motor Sayisi",
+      "type": "integer"
+    },
+    "omega_hover_rad_s": {
+      "title": "Omega Hover Rad S",
+      "type": "number"
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    },
+    "toplam_kutle_kg": {
+      "title": "Toplam Kutle Kg",
+      "type": "number"
+    },
+    "uyarilar": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uyarilar",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "model_adi",
+    "toplam_kutle_kg",
+    "cog_m",
+    "atalet_3x3",
+    "bilesenler",
+    "motor_sayisi",
+    "hover_itki_motor_basi_n",
+    "max_itki_motor_basi_n",
+    "itki_orani",
+    "hover_gazi",
+    "omega_hover_rad_s",
+    "itki_agirlik_orani",
+    "kontroller",
+    "uyarilar"
+  ],
+  "title": "FizikSonucu",
+  "type": "object"
+}

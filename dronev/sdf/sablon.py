@@ -1,0 +1,79 @@
+"""Jinja2 ortamı ve şablon bağlamı."""
+
+from pathlib import Path
+
+import numpy as np
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+from .. import __version__
+from ..fizik.atalet import paralel_eksen, silindir_ataleti
+from ..sabitler import INC_M
+from ..sema import CozulmusBuild, FizikSonucu
+from .motor_modeli import LiftDragStratejisi, strateji_sec
+
+RENK_CCW = "0 0.3 1 1"
+RENK_CW = "1 0.3 0 1"
+
+
+def _f(x) -> str:
+    return f"{float(x):.9g}"
+
+
+def _v(v) -> str:
+    return " ".join(_f(x) for x in v)
+
+
+def ortam(sablon_dizini: Path) -> Environment:
+    env = Environment(loader=FileSystemLoader(str(sablon_dizini)), undefined=StrictUndefined,
+                      trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
+    env.filters["f"] = _f
+    env.filters["v"] = _v
+    return env
+
+
+def _base_link(fs: FizikSonucu, rotorlar: list[dict]) -> dict:
+    """Pervane kütleleri ayrı rotor linklerinde; base_link = toplam − pervaneler (atalet tutarlı)."""
+    m_top, cog_top, I_top = fs.toplam_kutle_kg, np.array(fs.cog_m), np.array(fs.atalet_3x3)
+    m_r = sum(r["kutle"] for r in rotorlar)
+    m_b = m_top - m_r
+    cog_b = (m_top * cog_top - sum(r["kutle"] * np.array(r["xyz"]) for r in rotorlar)) / m_b
+    I = I_top.copy()
+    for r in rotorlar:  # fizikte pervane nokta kütle; toplam CoG etrafındaki katkısını çıkar
+        I -= paralel_eksen(np.zeros((3, 3)), r["kutle"], np.array(r["xyz"]) - cog_top)
+    I -= m_b * ((cog_b - cog_top) @ (cog_b - cog_top) * np.eye(3) - np.outer(cog_b - cog_top, cog_b - cog_top))
+    return {"kutle": m_b, "cog": tuple(cog_b), "I": ((I + I.T) / 2).tolist()}
+
+
+def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
+    strateji = strateji_sec(cb.build.motor_modeli)
+    sb = strateji.baglam(cb, fs)
+    r_p = cb.itki.pervane_inc * INC_M / 2
+    m_p = cb.itki.pervane_kutle_kg
+    I_p = np.diag(silindir_ataleti(m_p, r_p, 0.005, "z"))
+    rotorlar = []
+    for h in sorted(cb.sase.hardpointler, key=lambda h: h.motor_no):
+        x, y, z = h.xyz_m
+        L = float(np.hypot(x, y))
+        yon = h.yon.value
+        rotorlar.append({
+            "no": h.motor_no, "kanal": h.motor_no - 1, "yon": yon, "xyz": (x, y, z),
+            "kutle": m_p, "I": tuple(float(v) for v in I_p), "yaricap": r_p,
+            "renk": RENK_CCW if yon == "CCW" else RENK_CW,
+            "carpan": cb.itki.omega_max_rad_s * (1 if yon == "CCW" else -1),
+            "kanatlar": LiftDragStratejisi.kanatlar(yon, sb["ld"]["cp_m"]) if "ld" in sb else [],
+            "kol_pose": f"{_v((x / 2, y / 2, z))} 0 0 {_f(np.arctan2(y, x))}", "kol_boy": L,
+        })
+    sase = cb.sase
+    return {
+        "surum": __version__,
+        "m": {
+            "ad": cb.build.model_adi, "sase_ad": sase.ad, "itki_id": cb.itki.id, "batarya_id": cb.batarya.id,
+            "motor_modeli": cb.build.motor_modeli.value,
+            "kalkis_z": sase.carpisma_kutusu_m[2] / 2 + 0.01,
+            "base": _base_link(fs, rotorlar), "rotorlar": rotorlar,
+            "carpisma": sase.carpisma_kutusu_m, "govde_kutu": sase.govde_kutu_m,
+            "imu_xyz": sase.otopilot_montaj.xyz_m,
+            "toplam_kutle": fs.toplam_kutle_kg, "hover_gazi": fs.hover_gazi,
+            **sb,
+        },
+    }

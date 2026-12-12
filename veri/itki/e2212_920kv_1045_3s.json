@@ -1,0 +1,19 @@
+{
+  "sema_surumu": "1.0",
+  "id": "e2212_920kv_1045_3s",
+  "motor_id": "dji_2212_920kv",
+  "pervane_inc": 10,
+  "pervane_adim_inc": 4.5,
+  "hucre": "3S",
+  "kf": 1.3e-5,
+  "km": 2.08e-7,
+  "omega_max_rad_s": 800,
+  "motor_kutle_kg": 0.056,
+  "pervane_kutle_kg": 0.012,
+  "esc_kutle_kg": 0.025,
+  "motor_vida_araligi_mm": 16,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "tahmini": true,
+  "kaynak": "tahmini: C_T≈0.10, ρ=1.225, D=0.254 m; Faz 2'de katsayi ajanı datasheet ile değiştirecek"
+}

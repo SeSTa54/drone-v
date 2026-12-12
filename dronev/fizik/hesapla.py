@@ -1,0 +1,46 @@
+"""Fizik motorunun tek giriş noktası (doküman Aşama 3)."""
+
+from ..hatalar import FizikKapisiHatasi
+from ..sema import SEMA_SURUMU, CozulmusBuild, FizikSonucu
+from .atalet import ataletleri_topla
+from .hover import hover_hesapla, hover_kapisi
+from .kontroller import (
+    atalet_kontrol,
+    motor_sirasi_kontrol,
+    mtow_kontrol,
+    pervane_cakisma_kontrol,
+    tork_dengesi_kontrol,
+)
+from .kutle import bilesenleri_olustur, kutle_ve_cog
+
+
+def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
+    bilesenler = bilesenleri_olustur(cb)
+    m, cog = kutle_ve_cog(bilesenler)
+    I = ataletleri_topla(bilesenler, cog)
+    n = len(cb.sase.hardpointler)
+    h = hover_hesapla(m, cb.itki, n)
+    kontroller = [
+        *atalet_kontrol(I),
+        tork_dengesi_kontrol(cb.sase, cb.itki),
+        motor_sirasi_kontrol(cb.sase),
+        *pervane_cakisma_kontrol(cb.sase, cb.itki),
+        mtow_kontrol(m, cb.sase),
+        hover_kapisi(h["hover_gazi"], h["itki_orani"]),
+    ]
+    uyarilar = []
+    if cb.itki.tahmini:
+        uyarilar.append(f"itki çifti '{cb.itki.id}' tahmini katsayılar kullanıyor")
+    if cb.sase.tahmini_alanlar:
+        uyarilar.append(f"şase '{cb.sase.id}' tahmini alanlar: {', '.join(cb.sase.tahmini_alanlar)}")
+    if h["itki_agirlik_orani"] < 2:
+        uyarilar.append(f"itki/ağırlık oranı {h['itki_agirlik_orani']:.2f} < 2: manevra payı düşük")
+    sonuc = FizikSonucu(
+        sema_surumu=SEMA_SURUMU, model_adi=cb.build.model_adi, toplam_kutle_kg=float(m),
+        cog_m=tuple(float(x) for x in cog), atalet_3x3=tuple(tuple(float(v) for v in r) for r in I),
+        bilesenler=bilesenler, motor_sayisi=n, kontroller=kontroller, uyarilar=uyarilar,
+        **{k: float(v) for k, v in h.items()},
+    )
+    if kati and not sonuc.gecti:
+        raise FizikKapisiHatasi(sonuc)
+    return sonuc

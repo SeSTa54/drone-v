@@ -35,11 +35,10 @@ katsayi ─┐            mesh ─┐
 3. trimesh boru hattı + hardpoint işaretleme web arayüzü.
 4. Seçili kaynaklar için veri çekme adaptörleri + ikinci otopilot + faydalı yük.
 
-## Açık teknik soru (Faz 1'in ilk işi)
-Doküman motorlar için `MulticopterMotorModel` (kf/km) öneriyor. ArduPilot'un resmi Gazebo örneği
-(`ardupilot_gazebo/models/iris_with_ardupilot`) ise pervane başına LiftDrag + `ArduPilotPlugin` VELOCITY
-kontrolü kullanıyor. `ArduPilotPlugin` COMMAND tipiyle konu (topic) üzerinden komut da gönderebiliyor.
-`sdf-uretici` iki yolu F450 ile SITL'de deneyip seçecek, karar `docs/kararlar.md`'ye yazılacak.
+## Motor modeli kararı (K13)
+`ArduPilotPlugin` COMMAND tipi `gz.msgs.Double` yayınlıyor, `MulticopterMotorModel` `gz.msgs.Actuators` bekliyor;
+bu yüzden Faz 1 varsayılanı ArduPilot'un iris örneğindeki gibi pervane başına LiftDrag + VELOCITY kontrolü.
+Kanat alanı kf'ye kalibre ediliyor. Ayrıntı: `docs/kararlar.md` K13. SITL uçuşuyla teyit edilecek.
 
 ## Bir ajanı kullanmak
 Claude Code bu depoda açıldığında ajanları otomatik tanır. Örnek: "sema ajanını kullanarak F450 kaydını oluştur".

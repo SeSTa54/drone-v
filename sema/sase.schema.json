@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "FrameDuzeni": {
+      "enum": [
+        "quad_x"
+      ],
+      "title": "FrameDuzeni",
+      "type": "string"
+    },
+    "Hardpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "motor_no": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Motor No",
+          "type": "integer"
+        },
+        "xyz_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Xyz M",
+          "type": "array"
+        },
+        "yon": {
+          "$ref": "#/$defs/Yon"
+        }
+      },
+      "required": [
+        "motor_no",
+        "xyz_m",
+        "yon"
+      ],
+      "title": "Hardpoint",
+      "type": "object"
+    },
+    "Kategori": {
+      "enum": [
+        "multirotor",
+        "sabit_kanat"
+      ],
+      "title": "Kategori",
+      "type": "string"
+    },
+    "MontajNoktasi": {
+      "additionalProperties": false,
+      "properties": {
+        "boyut_m": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Boyut M"
+        },
+        "xyz_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Xyz M",
+          "type": "array"
+        }
+      },
+      "required": [
+        "xyz_m"
+      ],
+      "title": "MontajNoktasi",
+      "type": "object"
+    },
+    "Yon": {
+      "enum": [
+        "CW",
+        "CCW"
+      ],
+      "title": "Yon",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ad": {
+      "title": "Ad",
+      "type": "string"
+    },
+    "atalet_3x3": {
+      "anyOf": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Atalet 3X3"
+    },
+    "batarya_montaj": {
+      "$ref": "#/$defs/MontajNoktasi"
+    },
+    "bos_kutle_kg": {
+      "exclusiveMinimum": 0,
+      "title": "Bos Kutle Kg",
+      "type": "number"
+    },
+    "carpisma_kutusu_m": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Carpisma Kutusu M",
+      "type": "array"
+    },
+    "frame_duzeni": {
+      "$ref": "#/$defs/FrameDuzeni"
+    },
+    "govde_kutu_m": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Govde Kutu M",
+      "type": "array"
+    },
+    "govde_yaricap_m": {
+      "exclusiveMinimum": 0,
+      "title": "Govde Yaricap M",
+      "type": "number"
+    },
+    "hardpointler": {
+      "items": {
+        "$ref": "#/$defs/Hardpoint"
+      },
+      "title": "Hardpointler",
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kategori": {
+      "$ref": "#/$defs/Kategori"
+    },
+    "kaynak": {
+      "minLength": 1,
+      "title": "Kaynak",
+      "type": "string"
+    },
+    "kol_kutle_orani": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Kol Kutle Orani",
+      "type": "number"
+    },
+    "max_pervane_inc": {
+      "exclusiveMinimum": 0,
+      "maximum": 30,
+      "title": "Max Pervane Inc",
+      "type": "number"
+    },
+    "mesh_yolu": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mesh Yolu"
+    },
+    "motor_vida_araligi_mm": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Motor Vida Araligi Mm",
+      "type": "array"
+    },
+    "mtow_kg": {
+      "exclusiveMinimum": 0,
+      "title": "Mtow Kg",
+      "type": "number"
+    },
+    "otopilot_montaj": {
+      "$ref": "#/$defs/MontajNoktasi"
+    },
+    "payload_mount": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MontajNoktasi"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    },
+    "tahmini_alanlar": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Tahmini Alanlar",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "id",
+    "ad",
+    "kategori",
+    "frame_duzeni",
+    "bos_kutle_kg",
+    "kol_kutle_orani",
+    "govde_kutu_m",
+    "govde_yaricap_m",
+    "carpisma_kutusu_m",
+    "max_pervane_inc",
+    "motor_vida_araligi_mm",
+    "mtow_kg",
+    "hardpointler",
+    "otopilot_montaj",
+    "batarya_montaj",
+    "kaynak"
+  ],
+  "title": "Sase",
+  "type": "object"
+}

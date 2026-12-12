@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<!-- dronev {{ surum }} tarafından üretildi. ELLE DÜZENLEMEYİN: değişiklik şablon veya veri üzerinden yapılır. -->
+<!-- Kaynak build: {{ m.ad }} | şase: {{ m.sase_ad }} | itki: {{ m.itki_id }} | batarya: {{ m.batarya_id }} -->
+<!-- Rotor eklemi, IMU ve ArduPilotPlugin düzeni ArduPilot/ardupilot_gazebo iris_with_ardupilot örneğini
+     referans alır (LGPL-3.0). Değerler veri ve fizik sonucundan hesaplanır. -->
+<sdf version="1.9">
+  <model name="{{ m.ad }}">
+    <pose>0 0 {{ m.kalkis_z|f }} 0 0 0</pose>
+    <link name="base_link">
+      <inertial>
+        <pose>{{ m.base.cog|v }} 0 0 0</pose>
+        <mass>{{ m.base.kutle|f }}</mass>
+        <inertia>
+          <ixx>{{ m.base.I[0][0]|f }}</ixx><ixy>{{ m.base.I[0][1]|f }}</ixy><ixz>{{ m.base.I[0][2]|f }}</ixz>
+          <iyy>{{ m.base.I[1][1]|f }}</iyy><iyz>{{ m.base.I[1][2]|f }}</iyz>
+          <izz>{{ m.base.I[2][2]|f }}</izz>
+        </inertia>
+      </inertial>
+      <collision name="govde_carpisma">
+        <geometry><box><size>{{ m.carpisma|v }}</size></box></geometry>
+      </collision>
+      <visual name="govde_gorsel">
+        <geometry><box><size>{{ m.govde_kutu|v }}</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+      </visual>
+{% for r in m.rotorlar %}
+      <visual name="kol_{{ r.no }}_gorsel">
+        <pose>{{ r.kol_pose }}</pose>
+        <geometry><box><size>{{ r.kol_boy|f }} 0.02 0.01</size></box></geometry>
+        <material><ambient>{{ r.renk }}</ambient><diffuse>{{ r.renk }}</diffuse></material>
+      </visual>
+{% endfor %}
+      <sensor name="imu_sensor" type="imu">
+        <gz_frame_id>base_link</gz_frame_id>
+        <pose degrees="true">{{ m.imu_xyz|v }} 180 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>1000</update_rate>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+      </sensor>
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+      </sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+      </sensor>
+    </link>
+{% for r in m.rotorlar %}
+
+    <!-- Motor {{ r.no }} ({{ r.yon }}) -->
+    <link name="rotor_{{ r.no }}">
+      <pose>{{ r.xyz|v }} 0 0 0</pose>
+      <inertial>
+        <mass>{{ r.kutle|f }}</mass>
+        <inertia>
+          <ixx>{{ r.I[0]|f }}</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>{{ r.I[1]|f }}</iyy><iyz>0</iyz>
+          <izz>{{ r.I[2]|f }}</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><length>0.005</length><radius>{{ r.yaricap|f }}</radius></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><length>0.003</length><radius>{{ r.yaricap|f }}</radius></cylinder></geometry>
+        <material><ambient>{{ r.renk }}</ambient><diffuse>{{ r.renk }}</diffuse><transparency>0.5</transparency></material>
+      </visual>
+    </link>
+    <joint name="rotor_{{ r.no }}_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_{{ r.no }}</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+        <dynamics><damping>0.004</damping></dynamics>
+      </axis>
+    </joint>
+{% endfor %}
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+{% include "_motor_" ~ m.motor_modeli ~ ".sdf.j2" %}
+  </model>
+</sdf>

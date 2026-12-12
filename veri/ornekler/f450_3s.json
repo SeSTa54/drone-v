@@ -1,0 +1,9 @@
+{
+  "sema_surumu": "1.0",
+  "model_adi": "f450_3s",
+  "sase_id": "dji_f450",
+  "itki_cifti_id": "e2212_920kv_1045_3s",
+  "batarya_id": "lipo_3s_2200",
+  "otopilot": "ardupilot",
+  "motor_modeli": "lift_drag"
+}

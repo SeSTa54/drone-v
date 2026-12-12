@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "Hucre": {
+      "enum": [
+        "3S",
+        "4S",
+        "6S"
+      ],
+      "title": "Hucre",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "boyut_m": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Boyut M",
+      "type": "array"
+    },
+    "hucre": {
+      "$ref": "#/$defs/Hucre"
+    },
+    "id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kapasite_mah": {
+      "exclusiveMinimum": 0,
+      "title": "Kapasite Mah",
+      "type": "integer"
+    },
+    "kaynak": {
+      "minLength": 1,
+      "title": "Kaynak",
+      "type": "string"
+    },
+    "kutle_kg": {
+      "exclusiveMinimum": 0,
+      "title": "Kutle Kg",
+      "type": "number"
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "id",
+    "hucre",
+    "kapasite_mah",
+    "kutle_kg",
+    "boyut_m",
+    "kaynak"
+  ],
+  "title": "BataryaProfili",
+  "type": "object"
+}

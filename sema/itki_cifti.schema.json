@@ -1,0 +1,118 @@
+{
+  "$defs": {
+    "Hucre": {
+      "enum": [
+        "3S",
+        "4S",
+        "6S"
+      ],
+      "title": "Hucre",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "esc_kutle_kg": {
+      "minimum": 0,
+      "title": "Esc Kutle Kg",
+      "type": "number"
+    },
+    "hucre": {
+      "$ref": "#/$defs/Hucre"
+    },
+    "id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kaynak": {
+      "minLength": 1,
+      "title": "Kaynak",
+      "type": "string"
+    },
+    "kf": {
+      "exclusiveMinimum": 0,
+      "title": "Kf",
+      "type": "number"
+    },
+    "km": {
+      "exclusiveMinimum": 0,
+      "title": "Km",
+      "type": "number"
+    },
+    "motor_id": {
+      "title": "Motor Id",
+      "type": "string"
+    },
+    "motor_kutle_kg": {
+      "exclusiveMinimum": 0,
+      "title": "Motor Kutle Kg",
+      "type": "number"
+    },
+    "motor_vida_araligi_mm": {
+      "exclusiveMinimum": 0,
+      "title": "Motor Vida Araligi Mm",
+      "type": "number"
+    },
+    "omega_max_rad_s": {
+      "exclusiveMinimum": 0,
+      "title": "Omega Max Rad S",
+      "type": "number"
+    },
+    "pervane_adim_inc": {
+      "exclusiveMinimum": 0,
+      "title": "Pervane Adim Inc",
+      "type": "number"
+    },
+    "pervane_inc": {
+      "exclusiveMinimum": 0,
+      "maximum": 30,
+      "title": "Pervane Inc",
+      "type": "number"
+    },
+    "pervane_kutle_kg": {
+      "exclusiveMinimum": 0,
+      "title": "Pervane Kutle Kg",
+      "type": "number"
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    },
+    "tahmini": {
+      "title": "Tahmini",
+      "type": "boolean"
+    },
+    "zaman_sabiti_asagi_s": {
+      "exclusiveMinimum": 0,
+      "title": "Zaman Sabiti Asagi S",
+      "type": "number"
+    },
+    "zaman_sabiti_yukari_s": {
+      "exclusiveMinimum": 0,
+      "title": "Zaman Sabiti Yukari S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "id",
+    "motor_id",
+    "pervane_inc",
+    "pervane_adim_inc",
+    "hucre",
+    "kf",
+    "km",
+    "omega_max_rad_s",
+    "motor_kutle_kg",
+    "pervane_kutle_kg",
+    "esc_kutle_kg",
+    "motor_vida_araligi_mm",
+    "zaman_sabiti_yukari_s",
+    "zaman_sabiti_asagi_s",
+    "tahmini",
+    "kaynak"
+  ],
+  "title": "ItkiCifti",
+  "type": "object"
+}

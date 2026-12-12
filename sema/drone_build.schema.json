@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "MotorModeli": {
+      "enum": [
+        "lift_drag",
+        "multicopter_motor_model"
+      ],
+      "title": "MotorModeli",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "batarya_id": {
+      "title": "Batarya Id",
+      "type": "string"
+    },
+    "itki_cifti_id": {
+      "title": "Itki Cifti Id",
+      "type": "string"
+    },
+    "model_adi": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Model Adi",
+      "type": "string"
+    },
+    "motor_modeli": {
+      "$ref": "#/$defs/MotorModeli",
+      "default": "lift_drag"
+    },
+    "otopilot": {
+      "const": "ardupilot",
+      "default": "ardupilot",
+      "title": "Otopilot",
+      "type": "string"
+    },
+    "sase_id": {
+      "title": "Sase Id",
+      "type": "string"
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "model_adi",
+    "sase_id",
+    "itki_cifti_id",
+    "batarya_id"
+  ],
+  "title": "DroneBuild",
+  "type": "object"
+}

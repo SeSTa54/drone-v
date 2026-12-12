@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dronev"
+version = "0.1.0"
+description = "İHA'lar için otomatik Gazebo model üretim sistemi (CAD-to-Sim)"
+readme = "BENI_OKU.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.6", "numpy>=1.24", "jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
+sim = ["pymavlink", "matplotlib"]
+
+[project.scripts]
+dronev = "dronev.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dronev*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gazebo: Gazebo Harmonic gerektirir", "sitl: ArduPilot SITL gerektirir"]
+
+[tool.ruff]
+line-length = 120

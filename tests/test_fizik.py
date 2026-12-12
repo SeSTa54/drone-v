@@ -1,0 +1,83 @@
+import numpy as np
+import pytest
+
+from dronev.fizik import fizik_hesapla
+from dronev.fizik.atalet import cubuk_ataleti, kutu_ataleti, paralel_eksen, silindir_ataleti
+from dronev.fizik.hover import hover_kapisi
+from dronev.hatalar import FizikKapisiHatasi
+from dronev.sabitler import G
+from dronev.sema import Yon
+
+
+def test_kutu_ataleti():
+    I = kutu_ataleti(12.0, (1, 2, 3))
+    assert np.allclose(np.diag(I), [13, 10, 5])
+
+
+def test_silindir_ataleti():
+    I = silindir_ataleti(2.0, 0.5, 1.0, "z")
+    assert np.allclose(np.diag(I), [(3 * 0.25 + 1) / 6, (3 * 0.25 + 1) / 6, 0.25])
+
+
+def test_cubuk_ataleti_x_ekseni():
+    I, merkez = cubuk_ataleti(3.0, (0, 0, 0), (2, 0, 0))
+    assert merkez == (1, 0, 0)
+    assert np.allclose(np.diag(I), [0, 1, 1])
+
+
+def test_paralel_eksen():
+    I = paralel_eksen(np.zeros((3, 3)), 2.0, (1, 0, 0))
+    assert np.allclose(np.diag(I), [0, 2, 2])
+
+
+def test_f450_referans(f450):
+    """docs/plan/faz-1.md §4 elle hesaplanan değerler (tolerans %1)."""
+    s = fizik_hesapla(f450)
+    assert s.toplam_kutle_kg == pytest.approx(0.282 + 4 * 0.093 + 0.185 + 0.160, rel=1e-9)
+    f_hover = 0.999 * G / 4
+    f_max = 1.3e-5 * 800 ** 2
+    assert s.itki_orani == pytest.approx(f_hover / f_max, rel=0.01)
+    assert s.hover_gazi == pytest.approx(0.543, rel=0.01)
+    assert s.omega_hover_rad_s == pytest.approx(434, rel=0.01)
+    assert s.itki_agirlik_orani == pytest.approx(3.4, rel=0.01)
+    ixx, iyy, izz = (s.atalet_3x3[i][i] for i in range(3))
+    assert 0.011 <= ixx <= 0.013 and 0.011 <= iyy <= 0.013 and 0.021 <= izz <= 0.024
+    assert s.cog_m[0] == pytest.approx(0, abs=1e-12) and s.cog_m[1] == pytest.approx(0, abs=1e-12)
+    assert s.gecti
+
+
+def test_aviyonik_ve_batarya_her_zaman_dahil(f450):
+    adlar = {b.ad for b in fizik_hesapla(f450).bilesenler}
+    assert {"aviyonik", "batarya"} <= adlar
+
+
+@pytest.mark.parametrize("gaz,gecti", [(0.24, False), (0.25, True), (0.70, True), (0.71, False)])
+def test_hover_kapisi_sinirlari(gaz, gecti):
+    assert hover_kapisi(gaz).gecti is gecti
+
+
+def test_agir_batarya_kapida_durur(f450):
+    agir = f450.batarya.model_copy(update={"kutle_kg": 1.6})
+    with pytest.raises(FizikKapisiHatasi, match="hover_kapisi"):
+        fizik_hesapla(f450.model_copy(update={"batarya": agir}))
+
+
+def test_yanlis_motor_yonu(f450):
+    hp = list(f450.sase.hardpointler)
+    hp[0] = hp[0].model_copy(update={"yon": Yon.CW})
+    sase = f450.sase.model_copy(update={"hardpointler": hp})
+    s = fizik_hesapla(f450.model_copy(update={"sase": sase}), kati=False)
+    kalan = {k.ad for k in s.kontroller if not k.gecti}
+    assert {"tork_dengesi", "motor_sirasi"} <= kalan
+
+
+def test_pervane_cakismasi(f450):
+    itki = f450.itki.model_copy(update={"pervane_inc": 13})
+    s = fizik_hesapla(f450.model_copy(update={"itki": itki}), kati=False)
+    assert not next(k for k in s.kontroller if k.ad == "pervane_pervane").gecti
+
+
+def test_kati_olmayan_mod_hata_atmaz(f450):
+    agir = f450.batarya.model_copy(update={"kutle_kg": 1.6})
+    s = fizik_hesapla(f450.model_copy(update={"batarya": agir}), kati=False)
+    assert not s.gecti

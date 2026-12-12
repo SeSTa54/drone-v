@@ -1,0 +1,13 @@
+{
+  "sema_surumu": "1.0",
+  "id": "lipo_3s_3300",
+  "hucre": "3S",
+  "kapasite_mah": 3300,
+  "kutle_kg": 0.27,
+  "boyut_m": [
+    0.135,
+    0.043,
+    0.025
+  ],
+  "kaynak": "tahmini: yaygın LiPo paketlerinin kütle/boyut mertebesi"
+}
