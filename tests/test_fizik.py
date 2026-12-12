@@ -59,7 +59,7 @@ def test_hover_kapisi_sinirlari(oran, gecti):
 def test_px4_x500_referansi_kapidan_gecer(f450):
     """K28: PX4 x500 sabitleri (kf 8.54858e-06, ω_max 1000, ≈2.06 kg) kapıdan geçmeli."""
     itki = f450.itki.model_copy(update={"kf": 8.54858e-06, "omega_max_rad_s": 1000.0})
-    agir = f450.batarya.model_copy(update={"kutle_kg": 1.065})  # toplam ≈ 2.06 kg
+    agir = f450.batarya.model_copy(update={"kutle_kg": 1.246})  # toplam ≈ 2.06 kg (MTOW kontrolü bu testin konusu değil)
     s = fizik_hesapla(f450.model_copy(update={"itki": itki, "batarya": agir}), kati=False)
     assert s.toplam_kutle_kg == pytest.approx(2.06, abs=0.01)
     assert s.itki_orani == pytest.approx(0.59, abs=0.01)
