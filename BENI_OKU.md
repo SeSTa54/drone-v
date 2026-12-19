@@ -43,7 +43,7 @@ dronev paket-dogrula ciktilar/f450_3s                        # paketi dronev_man
 dronev koken-ozeti                                           # kataloğun alan kökeni dağılımı → docs/katalog/koken-ozeti.md (K42)
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
-pytest                                                       # 348 test; Gazebo/SITL testleri kurulum yoksa atlanır
+pytest                                                       # 350 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -139,3 +139,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: Kabul tablosu ve airframe numarası düzeltmesi (K56, `airframe-id-kabul` dalı). Katalog kabul uçuşunun model başına sonuçları `docs/sitl-kabul.md`'de. Otomatik airframe numarası artık kurulum anında PX4 ağacına bakılarak seçiliyor: dolu numaraya denk gelirse sonraki boş numara kullanılıyor, aynı model yeniden kurulursa numarası değişmiyor; elle verilen numara çakışırsa kurulum eskisi gibi duruyor. 347 test geçiyor, 2 atlandı.
 - 2026-12-19: Görünüm kontrolü ve parametrik gövdelere ayak (K57, `parametrik-ayak` dalı). VM ekran kilidi kapatıldıktan sonra 23 modelin hepsi GUI açık yeniden uçtu ve görüntülendi: bozulma, eksik parça veya zemine gömülme yok, pervaneler dönüyor, renkler doğru. 3D modeli olmayan gövdeler havada asılı duruyormuş gibi görünüyordu, çünkü çarpışma kutusu iniş takımını içerdiği halde görselde ayak yoktu. Artık bu gövdelerde zemine inen temsili bir kızak çiziliyor; fizik değişmedi. 348 test geçiyor, 2 atlandı.
 - 2026-12-19: K57 VM'de doğrulandı. 14 parametrik gövde yeniden üretilip kuruldu (airframe numaraları korundu); hepsinde kızak tam zemine iniyor, gövde artık havada durmuyor ve zemine gömülmüyor. S900, EDU650 ve Q680 GUI açık uçtu, sorunsuz.
+- 2026-12-19: Büyük gövdelerde motor seçimi (K58, `secim-mtow` dalı). S1000 ve S900 için seçilen motorlar boş araçta yeterliydi ama üreticinin verdiği azami kalkış ağırlığını (11 kg / 8.2 kg) kaldıramıyordu. Otomatik seçim artık, üretici bu ağırlığı beyan etmişse, o ağırlıkta itki oranı %70'i aşan bileşimleri geride bırakıyor. S1000 artık 15" pervaneli SunnySky V4008 (5.1 kg), S900 SunnySky V3508 6S (4.6 kg) alıyor; diğer gövdelerin seçimi değişmedi. 350 test geçiyor, 2 atlandı.

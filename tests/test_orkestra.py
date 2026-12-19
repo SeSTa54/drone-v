@@ -1,6 +1,7 @@
 """Orkestratör durum makinesi: tek hedef ve toplu (bütün modeller) mod."""
 
 import json
+import pytest
 import shutil
 
 from dronev import yollar
@@ -99,3 +100,34 @@ def test_datasheetli_itki_tercih_edilir():
     assert secim_puani(0.45, tahmin) > secim_puani(0.40, olcum)
     # K44: tork ölçümü olmayan (km tahmin) çift, eşit itki oranında ölçümlü çiftin gerisinde kalır
     assert secim_puani(0.45, kayit(kf=Koken.HESAP, km=Koken.TAHMIN)) > secim_puani(0.45, olcum)
+
+
+def test_mtow_tasiyamayan_itki_cezalanir():
+    """K58: beyan MTOW'da itki oranı 0.70'i aşan seçim cezalı; tahmini MTOW seçimi etkilemez."""
+    from types import SimpleNamespace
+
+    from dronev.orkestra import mtow_itki_orani, secim_puani
+    from dronev.sema.ortak import Koken
+
+    it = SimpleNamespace(koken_of=lambda a: Koken.HESAP)
+
+    def sase(koken):
+        return SimpleNamespace(mtow_kg=11.0, koken_of=lambda a: koken)
+
+    beyan = sase(Koken.BEYAN)
+    assert mtow_itki_orani(0.46, 4.17, beyan) == pytest.approx(1.213, abs=1e-3)
+    zayif = secim_puani(0.46, it, beyan, 4.17)          # MTOW'da 1.21
+    guclu = secim_puani(0.325, it, beyan, 5.1)          # MTOW'da 0.70
+    assert zayif > guclu
+    assert secim_puani(0.46, it, sase(Koken.TAHMIN), 4.17) == secim_puani(0.46, it)
+
+
+def test_s1000_mtow_tasiyan_itki_secer():
+    from dronev.orkestra import en_iyi_build, mtow_itki_orani
+    from dronev.sema.katalog import Katalog
+
+    k = Katalog.yukle(yollar.VERI)
+    s = k.sase("dji_s1000")
+    _, b, fs = en_iyi_build(k, s)
+    # ceza yumuşak: kapıya en yakın oran ile MTOW taşıma dengelenir; eski seçim MTOW'da 1.21 idi
+    assert mtow_itki_orani(fs.itki_orani, fs.toplam_kutle_kg, s) < 0.75
