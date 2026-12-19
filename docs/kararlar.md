@@ -791,3 +791,30 @@ hacim/atalet. Seçilen (b): analitik örnekte hacim sapması <%0.05, atalet <%0.
 - Test montajı `tests/veri/quad_step_ornek.step` dronev'in kendi çizimi (`araclar/step_ornek_uret.py`, OCP yalnız
   üretimde): içi boş Ø16/14 mm borular hacimde doğru (dolu boru 4.3 kat olurdu).
 
+## K60 ek – Gerçek STEP bulguları: standart parça adları ve eksen seçimi (2026-12-19)
+**Bağlam:** Holybro X500 V2 STEP montajı (lisans belirsiz, yalnız VM'de ölçü için; depoya girmez) ile doğrulama:
+244 parça okundu, kapalı pay 0.987, 4.8 s. Ancak 232 parça karbon sayıldı: vidalar (GB70-M3), somunlar (ZSLM),
+4 motor (DJ-2216-KV880, 196 g), EVA ayak köpüğü (113 g), silikon halkalar, güç modülü ve XT60 konektör; adlar pinyin.
+Ölçek 0.714 (kapı dışı). STEP'in yukarı ekseni +Y idi; çevrilmeden atalet yanlış eksenlere düşer.
+**Karar:** `_DESEN`: DIN/GB/ISO vida kodları ve metrik diş (M2–M6), KV/motor kodu, XT konektör, ESC, PM güç
+modülü, kablo, "dian" (elektrik) → hariç/çelik; pinyin nilong (naylon), guijiao (silikon), EVA (köpük). Sınıflanamayan
+adlar eskisi gibi karbon (aluminyum olabilecek "MUJU"/"GUAN" parçalar için yoğunluk uydurulmadı). `kutle-ozellikleri`
+`--yukari/--ileri` (veya `otomatik`: en kısa eksen yukarı) ile sonuçları ENU'da verir. Yeniden ölçüm VM'de.
+
+## K61 – Motor bağlantı noktalarının mesh'ten otomatik tespiti (2026-12-19)
+**Durum:** Kabul (6 gerçek mesh + sentetik STEP; SITL etkisi yok: kayıt değişmedi)
+**Bağlam:** Hardpoint'ler şimdiye dek ürün sayfası, CAD ölçümü veya elle mesh incelemesinden geliyordu. Yeni bir
+gövde modeli geldiğinde motor noktalarının otomatik bulunması ve mevcut kayıtların mesh'le çapraz denetimi gerekli.
+**Seçenekler:** (a) adlandırılmış motor parçaları (yalnız montajlarda, ad güvenilmez); (b) vida deliği deseni
+(B-rep gerekir, üçgen mesh'te delik duvarı kapalı yüzey); (c) geometri: kol ucu + uçtaki düz yukarı yüzey. Seçilen (c),
+(a) ve (b) gerektirmez.
+**Karar:** `dronev/mesh/motor_tespit.py`: XY kutup yarıçapının açısal tepeleri kol uçlarını ve sayısını verir (uç
+köşesi kayması ortalama yönle düzeltilir); uç penceresinde (6 cm, ±4 cm) n_z>0.9 yüzler 2 mm katmanlara ayrılır,
+en yüksek 15 mm içinde alanı en büyük katmanın %25'inden az olmayan en üst katmanın alan merkezi motor merkezidir
+(küçük kelepçe dudakları elenir; Tarot'ta 30 → 3.5 mm). Büyük üçgenler 5 mm'ye bölünür. Katman alanı motor tabanının
+yarısından küçükse güven "dusuk". `mesh_isle` raporu `motor_tespit` ve `motor_tespit_sapma_m` verir; kol sayısı
+kayıttan farklıysa veya sapma >1 cm ise uyarır.
+**Sonuç (kayıtlı hardpoint'e en büyük XY uzaklığı):** F450 0.0, F330 5.1, F550 5.0, X500 V2 5.7, S500 V2 5.5,
+Tarot 650 3.0 mm; kol sayıları hepsinde doğru (4/4/6/4/4/4). Sentetik STEP'te motor üst yüzü ±2 mm. Parametrik
+kutu gövdelerde düz kol üstü uca kadar sürdüğünden merkez pencere ortasına (3 cm içeri) düşer: yöntem gerçek CAD için.
+

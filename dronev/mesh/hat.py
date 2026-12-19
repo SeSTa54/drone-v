@@ -46,6 +46,9 @@ class MeshRaporu:
     hacim_kutle_olcegi: float | None = None       # beyan / hesap
     kapali_govde_orani: float | None = None       # kapalı gövdelerin yüzey alanı payı (hariç parçalar dışında)
     malzeme_kutle_kg: dict | None = None
+    # K61: mesh'ten bulunan motor bağlantı noktaları (xyz, güven) ve kayıtlı hardpoint'lere en büyük XY uzaklığı
+    motor_tespit: list | None = None
+    motor_tespit_sapma_m: float | None = None
     uyarilar: list = field(default_factory=list)
 
     def sozluk(self) -> dict:
@@ -146,10 +149,26 @@ def _sozcukler(ad: str) -> set[str]:
     return {w.lower() for w in re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])", ad)}
 
 
+# K60: üretici montajlarındaki standart parça adları (DIN/GB/ISO vida kodları, metrik diş, motor KV kodu, konektör,
+# pinyin adlar: nilong = naylon, guijiao = silikon, eva köpüğü, dian = elektrik). Desen sırası önceliktir.
+_DESEN = (("haric", r"kv\d{2,4}|\d{3,4}kv|\d{4}-kv|(^|[^a-z])xt\d{2}|(^|[^a-z])esc([^a-z]|$)|(^|[^a-z])pm0\d|connector|cable"
+                    r"|wire|(^|[^a-z])dian([^a-z]|$)|-dian-|receiver|antenna"),
+          ("plastik", r"nilong"),
+          ("celik", r"(^|[^a-z0-9])(gb|din|iso)\d{2,4}|(^|[^a-z0-9])m(2|2\.5|25|3|4|5|6)([^a-z0-9.]|$)|bolt|(^|[^a-z])nut"
+                    r"([^a-z]|$)|washer|zslm|(^|[^a-z])ding([^a-z]|$)"),
+          ("kopuk", r"(^|[^a-z])eva([^a-z]|$)"),
+          ("kaucuk", r"guijiao"))
+
+
 def malzeme_sinifi(ad: str) -> str:
     """Parça adından malzeme sınıfı. Kısa malzeme anahtarları (pla, abs, alu, cf, tpu) yalnız tam sözcük olarak
-    eşleşir: "plate" PLA, "cable" ABS değildir (K60). Uzun anahtarlar alt dizgi olarak aranır."""
+    eşleşir: "plate" PLA, "cable" ABS değildir (K60). Önce standart parça desenleri (_DESEN), sonra anahtar sözcükler;
+    hiçbiri tutmazsa karbon."""
+    import re
     a, sozcuk = ad.lower(), _sozcukler(ad)
+    for sinif, desen in _DESEN:
+        if re.search(desen, a):
+            return sinif
     for sinif, anahtarlar in _ANAHTAR:
         if any((s in sozcuk) if s in _TAM_SOZCUK else (s in a) for s in anahtarlar):
             return sinif
@@ -198,14 +217,24 @@ def hacim_ataleti(govdeler, kutle: float) -> dict:
     return sonuc
 
 
-def parca_kutle_ozellikleri(yol: Path, kutle_kg: float | None = None) -> dict:
+def parca_kutle_ozellikleri(yol: Path, kutle_kg: float | None = None, yukari: str = "+z",
+                            ileri: str = "+x") -> dict:
     """K60: montaj dosyasından (STEP/DAE/GLB/...) parça başına kütle özellikleri. Her sahne yerleşimi için ad,
     malzeme sınıfı, kapalılık, hacim, yoğunlukla kütle, CoG ve kendi CoG'sindeki atalet; toplamda hariç parçalar
     (motor, aviyonik) dışındaki kütle, CoG ve atalet. kutle_kg verilirse toplam o kütleye ölçeklenir (hacim_ataleti).
-    Yoğunluklar tipik değer (köken tahmin); STEP'te hacim B-rep'in üçgenlenmesinden, sapma <%0.5 (test)."""
+    Yoğunluklar tipik değer (köken tahmin); STEP'te hacim B-rep'in üçgenlenmesinden, sapma <%0.5 (test).
+    yukari/ileri: kaynak eksenleri (ör. STEP'lerde sık "+y" yukarı); sonuçlar ENU model eksenlerinde. yukari="otomatik":
+    sınır kutusunun en kısa ekseni (multirotorlar yassı), işaret +; ileri o zaman kalan ilk eksen."""
     trimesh = _trimesh()
     yol = Path(yol)
     sahne = _scad_polyhedron(yol) if yol.suffix.lower() == ".scad" else trimesh.load(str(yol), force="scene")
+    if yukari == "otomatik":
+        boy = sahne.bounds[1] - sahne.bounds[0]
+        i = int(np.argmin(boy))
+        yukari = "+" + "xyz"[i]
+        if ileri.lstrip("+-") == "xyz"[i]:
+            ileri = "+" + "xyz"[(i + 1) % 3]
+    E = eksen_matrisi(yukari, ileri)
     parcalar, govdeler = [], []
     for dugum in sahne.graph.nodes_geometry:
         T, ad = sahne.graph[dugum]
@@ -214,7 +243,7 @@ def parca_kutle_ozellikleri(yol: Path, kutle_kg: float | None = None) -> dict:
             continue
         g = g.copy()
         g.merge_vertices(merge_tex=True, merge_norm=True)
-        g.apply_transform(T)
+        g.apply_transform(E @ T)
         malzeme = malzeme_sinifi(f"{dugum} {ad} {getattr(getattr(g.visual, 'material', None), 'name', '') or ''}")
         kapali = bool(g.is_watertight)
         hacim = abs(float(g.volume)) if kapali else None
@@ -232,7 +261,7 @@ def parca_kutle_ozellikleri(yol: Path, kutle_kg: float | None = None) -> dict:
         toplam["atalet"] = toplam["atalet"] * k
         toplam["olcek"] = None
     parcalar.sort(key=lambda p: p["ad"])
-    return {"kaynak": yol.name, "parcalar": parcalar,
+    return {"kaynak": yol.name, "eksen": {"yukari": yukari, "ileri": ileri}, "parcalar": parcalar,
             "toplam": {"kutle_hesap_kg": toplam["kutle_hesap_kg"], "kapali_oran": toplam["kapali_oran"],
                        "malzeme_kutle_kg": toplam["malzeme_kutle"], "olcek": toplam["olcek"],
                        "cog_m": None if toplam["cog"] is None else np.asarray(toplam["cog"]).tolist(),
@@ -536,6 +565,17 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
                         "carpisma_kutusu_m ve carpisma_merkezi_m değerleri yazılmalı (yoksa model zemine gömülür)")
     if sapma > 0.01:
         uyarilar.append(f"hardpoint–mesh sapması {sapma * 100:.1f} cm > 1 cm")
+    # K61: motor yuvalarını mesh'ten bul, kayıtla karşılaştır
+    from .motor_tespit import kayitla_karsilastir, motor_noktalari
+    vida = max(sase.motor_vida_araligi_mm) / 1000 if sase.motor_vida_araligi_mm else 0.019
+    tespit = motor_noktalari(mesh, vida + 0.006)
+    tespit_sapma = max(kayitla_karsilastir(tespit, sase.hardpointler), default=None)
+    if len(tespit) != len(sase.hardpointler):
+        uyarilar.append(f"mesh'te {len(tespit)} kol ucu bulundu, kayıtta {len(sase.hardpointler)} motor var")
+    elif tespit_sapma is not None and tespit_sapma > 0.01:
+        uyarilar.append(f"mesh'ten bulunan motor yuvaları kayıttaki hardpoint'lerden {tespit_sapma * 1000:.0f} mm uzak")
+    if any(t.guven == "dusuk" for t in tespit):
+        uyarilar.append("bazı kol uçlarında düz motor yuvası bulunamadı: motor noktası tespiti düşük güvenli")
 
     # 6) Atalet: kapalı gövde başına malzeme yoğunluğu, toplam kütle veritabanından (K26, K53)
     atalet = cog = None
@@ -584,4 +624,6 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
         cog_kabuk_m=tuple(float(v) for v in cog_k), atalet_parametrik_3x3=_m3(I_p),
         hacim_kutle_hesap_kg=float(h["kutle_hesap_kg"]),
         hacim_kutle_olcegi=None if h["olcek"] is None else float(h["olcek"]),
-        kapali_govde_orani=float(h["kapali_oran"]), malzeme_kutle_kg={k: float(v) for k, v in h["malzeme_kutle"].items()})
+        kapali_govde_orani=float(h["kapali_oran"]), malzeme_kutle_kg={k: float(v) for k, v in h["malzeme_kutle"].items()},
+        motor_tespit=[{"xyz_m": [round(c, 5) for c in t.xyz_m], "guven": t.guven} for t in tespit],
+        motor_tespit_sapma_m=tespit_sapma)

@@ -376,3 +376,53 @@ def test_cli_kutle_ozellikleri(capsys):
     main(["kutle-ozellikleri", str(yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step"), "--kutle", "0.25"])
     cikti = capsys.readouterr().out
     assert "arm_tube_carbon_1" in cikti and "0.25 kg'a ölçekli" in cikti
+
+
+def test_standart_parca_adlari():
+    """K60 ek: üretici STEP'lerindeki vida/somun kodları, motor KV kodu, konektörler ve pinyin adlar."""
+    from dronev.mesh.hat import malzeme_sinifi
+    beklenen = {"DJ-2216-KV880": "haric", "GB70-M3-10": "celik", "M3-8-PAN": "celik", "ZSLM-M3": "celik",
+                "LM-M3-NILONG": "plastik", "JIAO-EVA": "kopuk", "HUAN-GUIJIAO": "kaucuk", "PCB-PM06": "haric",
+                "X500-TAO-XT60": "haric", "BAN-DJ-DIAN-F2": "haric", "TOP-PLATE": "karbon",
+                "HMX5V-GUAN-DINGWEI": "karbon", "CARBON-FIBER-TUBE-1": "karbon"}
+    assert {a: malzeme_sinifi(a) for a in beklenen} == beklenen
+
+
+def test_kutle_ozellikleri_eksen_cevirme():
+    pytest.importorskip("cascadio")
+    from dronev.mesh.hat import parca_kutle_ozellikleri
+    yol = yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step"
+    z = parca_kutle_ozellikleri(yol)["toplam"]["atalet_3x3"]
+    y = parca_kutle_ozellikleri(yol, yukari="+y", ileri="+x")["toplam"]["atalet_3x3"]
+    assert y[2][2] == pytest.approx(z[1][1], rel=1e-9) and y[1][1] == pytest.approx(z[2][2], rel=1e-9)
+    assert parca_kutle_ozellikleri(yol, yukari="otomatik")["eksen"]["yukari"] == "+z"
+
+
+def test_motor_noktalari_sentetik_quad():
+    """K61: parametrik gövdede kol uçları ve motor yuvaları bulunur (kollar uca kadar düz: yuva kol ucunda)."""
+    from dronev.mesh import parametrik_mesh
+    from dronev.mesh.motor_tespit import kayitla_karsilastir, motor_noktalari
+    from dronev.sema.katalog import Katalog
+    k = Katalog.yukle(yollar.VERI)
+    for sid in ("dji_f450", "tarot_680pro", "dji_s1000"):
+        s = k.sase(sid)
+        n = motor_noktalari(parametrik_mesh(s))
+        assert len(n) == len(s.hardpointler), sid
+        # parametrik kol hardpoint'te biter: yuva merkezi uç penceresinin ortasına düşer (≤ 3 cm içeride)
+        assert max(kayitla_karsilastir(n, s.hardpointler)) < 0.035, sid
+
+
+def test_mesh_raporu_motor_tespiti(tmp_path):
+    """K61: mesh raporu motor yuvalarını bulur ve kayıtla karşılaştırır (sentetik STEP montajı, motor parçalı)."""
+    pytest.importorskip("cascadio")
+    import trimesh
+    from dronev.mesh.motor_tespit import motor_noktalari
+    sahne = trimesh.load(str(yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step"), force="scene")
+    m = sahne.to_geometry()
+    n = motor_noktalari(m)
+    assert len(n) == 4
+    # motor gövdesinin üst yüzü (z 28 mm) yuva olarak bulunur; merkez kol ekseninde, uca 14 mm içeride
+    r = (0.040 + 0.230 - 0.014)
+    for t in n:
+        assert np.hypot(*t.xyz_m[:2]) == pytest.approx(r, abs=0.002)
+        assert t.xyz_m[2] == pytest.approx(0.028, abs=0.001)
