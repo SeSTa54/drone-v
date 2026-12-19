@@ -286,6 +286,36 @@ def _cad_taslak(a):
           f"({sase['koken']['bos_kutle_kg']}), atalet {'hesap' if sase.get('atalet_3x3') else 'parametrik'}")
 
 
+def _cad_capraz(a):
+    from .mesh.cad_capraz import capraz_denetim
+    from .sema import Sase
+
+    dosyalar = [a.veri / "saseler" / f"{i}.json" for i in a.id] if a.id else sorted((a.veri / "saseler").glob("*.json"))
+    sonuclar, hata = [], 0
+    for f in dosyalar:
+        s = Sase.model_validate_json(f.read_text(encoding="utf-8"))
+        if s.mesh is None:
+            continue
+        try:
+            r = capraz_denetim(s, a.veri, a.tolerans)
+        except Exception as e:  # bir kaydın hatası diğerlerini durdurmaz
+            r = {"id": s.id, "gecti": False, "hata": f"{type(e).__name__}: {e}"}
+        sonuclar.append(r)
+        hata += not r["gecti"]
+    if a.json:
+        print(json.dumps(sonuclar, ensure_ascii=False, indent=2))
+    else:
+        for r in sonuclar:
+            if "hata" in r:
+                print(f"✗ {r['id']}: {r['hata']}")
+                continue
+            print(f"{'✓' if r['gecti'] else '✗'} {r['id']}: {r['duzen_taslak']}/{r['duzen_katalog']}, motor yarıçapı "
+                  f"{r['r_taslak_m']} / {r['r_katalog_m']} m ({r['r_fark_mm']:+} mm, %{100 * r['r_goreli']:+.1f}), "
+                  f"hardpoint z farkı {r['hardpoint_z_fark_mm']:+} mm")
+    if hata:
+        sys.exit(1)
+
+
 def _kutle_ozellikleri(a):
     from .mesh.hat import parca_kutle_ozellikleri
 
@@ -476,6 +506,12 @@ def main(argv=None) -> int:
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--yaz", action="store_true", help="taslağı veri/saseler/<id>.json olarak yaz (yoksa yalnız yazdır)")
     s.set_defaults(f=_cad_taslak)
+    s = alt.add_parser("cad-capraz", help="gerçek mesh'li katalog şaselerinde CAD taslağı ↔ kayıt çapraz denetimi (K76)")
+    s.add_argument("id", nargs="*")
+    s.add_argument("--tolerans", type=float, default=0.03, help="motor yarıçapı göreli farkı sınırı")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.set_defaults(f=_cad_capraz)
     s = alt.add_parser("sema-disa-aktar", help="JSON Schema dosyalarını yaz")
     s.add_argument("--hedef", type=Path, default=yollar.SEMA)
     s.set_defaults(f=_sema)

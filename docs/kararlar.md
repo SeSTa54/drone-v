@@ -1023,3 +1023,39 @@ ile birebir), z std 9.9 mm, xy maks 5.7 cm, yerde ivme std 0.0045, temas kopmas�
 (3 plakanın orta düzlemi) katalog F450 orijininden 2.49 cm aşağıda; hardpoint z ve çarpışma merkezi aynı farkla
 tutarlı. Açık: katalog F450 orijini taslak tanımına çekilmedi (uçuşu etkilemiyor).
 
+
+## K76 – CAD taslağı ↔ katalog çapraz denetimi (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** CAD → kayıt zinciri (K64/K75) yalnız X500 STEP'inde ve F450 DAE'sinde denenmişti. Katalogdaki gerçek mesh'li
+6 gövdenin (parçalı DAE/SCAD montajları, tek parça DAE, bir hexa) her biri aynı zincirden geçirilebilir.
+**Karar:** `dronev cad-capraz [id...]`: parçalı kayıtta parçalar kaydın montaj pozlarıyla adlandırılmış düğümler olarak
+GLB sahnesine dizilir (önbellek `capraz/`), `cad_taslagi` kaydın beyan kütlesi/MTOW/vida aralığıyla çalıştırılır;
+düzen, motor yarıçapı, hardpoint z ve gövde kutusu kayıtla karşılaştırılır. Kayıt değişmez, çıktı rapordur. Ölçüt:
+düzen aynı ve |Δr| ≤ max(%3, 6 mm); 6 mm K61 geometrik tespitin gerçek mesh'lerde ölçülen doğruluğu.
+
+| Gövde | Kaynak | Düzen | r taslak / kayıt (m) | Δr | Δz hardpoint |
+|---|---|---|---|---|---|
+| DJI F330 | ctu-mrs parçalı DAE | quad_x | 0.1591 / 0.1642 | −5.1 mm (%3.1) | 0 |
+| DJI F450 | Open-UAV tek DAE | quad_x | 0.2258 / 0.2258 | 0 | +24.9 mm |
+| DJI F550 | ctu-mrs parçalı DAE | hexa_x | 0.2685 / 0.2735 | −5.0 mm (%1.8) | 0 |
+| Holybro S500 V2 | DroneSkeleton SCAD | quad_x | 0.2376 / 0.2349 | +2.7 mm (%1.1) | −7.3 mm |
+| Holybro X500 V2 | PX4 tek DAE | quad_x | 0.2467 / 0.2523 | −5.6 mm (%2.2) | +24.7 mm |
+| Tarot 650 Sport | ctu-mrs parçalı DAE | quad_x | 0.303 / 0.300 | +3.0 mm (%1.0) | −30.6 mm |
+
+**Bulgular:** Düzen 6/6 doğru (hexa dahil). Motor yarıçapı kayıttan en çok 5.6 mm ayrışıyor; kayıtlar üreticinin beyan
+dingilinden (F330 0.165, F550 0.275, T650 0.300 m), taslak motor yuvası yüzeyinin alan merkezinden. F330/F550/X500'de
+taslak 5 mm içeride: yuva plakası kol tarafına uzadığı için alan merkezi içe kayıyor. Delik merkezlerinden (vida
+deliği çiftleri) eksen bulma denendi: kol üzerindeki kablo/hafifletme delikleri karıştığı için daha kötü sonuç verdi,
+elendi. Δz farkları ölçüm hatası değil, orijin tanımı farkı: taslak orijini gövde plakalarının orta düzlemi, eski
+katalog kayıtlarında (F450, X500, Tarot) orijin farklı seçilmiş; uçuşu etkilemiyor (K75 F450 uçuşu). Açık iş: katalog
+orijinlerini taslak tanımına çekmek (kayıt ve SITL tablosu birlikte değişir).
+
+**Ek – mesh'i olmayan 15 gövde için açık lisanslı CAD araması (2026-12-19):** Aranan kaynaklar ve sonuç:
+Gazebo Fuel (tarot/hexa/octo/s1000/s900/f450 sorguları: yalnız x500 türevleri ve X3/X4 genel modelleri, katalog
+gövdesi yok); GitHub depo araması (Tarot 680/690, ZD550/680, S1000/S900, Hexsoon EDU450/650: bulunan depolarda gövde
+CAD'i yok ya da lisans yok — lisanssız depo kullanılamaz); ctu-mrs (yalnız katalogda olan F330/F450/F550/T650/X500 ve
+katalogda olmayan T-Drones M690B; M690B'nin rotor ofsetleri 0.245×0.26 m asimetrik, beyan dingille doğrulanamadığı
+için eklenmedi). Printables ve Thingiverse bu ortamdan erişilemiyor (site tarayıcı olmayan istemciye 403; UA taklidi
+yapılmaz). GrabCAD modellerinin lisansı ticari kullanıma açık değil (CLAUDE.md: kullanılmaz). Sonuç: 15 gövde
+parametrik görselle kalır; açık iş: üreticiden (Holybro/Hexsoon/Tarot) resmi STEP veya kullanıcının elle eklediği
+lisanslı dosya gelirse `cad-taslak` + `cad-capraz` zinciri hazır.
