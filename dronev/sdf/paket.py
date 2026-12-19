@@ -89,10 +89,37 @@ def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tu
     sase = cb.sase
     if sase.mesh is None:
         return parametrik_yaz(sase, mesh_dizini).name, []
-    rapor = mesh_isle(mesh_dosyasi(sase.mesh.yol_veya_url, sase.mesh.sha256, veri_koku), sase.mesh, sase, mesh_dizini)
-    (mesh_dizini / f"{sase.id}_rapor.json").write_text(
-        json.dumps(rapor.sozluk(), ensure_ascii=False, indent=2), encoding="utf-8")
-    return rapor.gorsel_dosya, rapor.uyarilar
+    kaynak = mesh_dosyasi(sase.mesh.yol_veya_url, sase.mesh.sha256, veri_koku)
+    onbellek = _islenmis_mesh_dizini(kaynak, sase)
+    rapor_yolu = onbellek / f"{sase.id}_rapor.json"
+    if not rapor_yolu.exists():  # K46: işlenmiş mesh girdi + ayar + hat kodu özetine göre önbellekte
+        gecici = onbellek.with_name(onbellek.name + f".yaziliyor-{os.getpid()}")
+        shutil.rmtree(gecici, ignore_errors=True)
+        gecici.mkdir(parents=True)
+        rapor = mesh_isle(kaynak, sase.mesh, sase, gecici)
+        (gecici / rapor_yolu.name).write_text(json.dumps(rapor.sozluk(), ensure_ascii=False, indent=2), encoding="utf-8")
+        try:
+            gecici.rename(onbellek)
+        except OSError:  # başka süreç aynı anda yazdı; onunki kullanılır
+            shutil.rmtree(gecici, ignore_errors=True)
+    for f in onbellek.iterdir():
+        shutil.copy2(f, mesh_dizini / f.name)
+    r = json.loads(rapor_yolu.read_text(encoding="utf-8"))
+    return r["gorsel_dosya"], r["uyarilar"]
+
+
+def _islenmis_mesh_dizini(kaynak: Path, sase) -> Path:
+    """İşlenmiş mesh önbellek dizini: kaynak dosya, şase kaydı (mesh ayarı, hardpoint'ler) ve mesh hattı kodunun
+    sha256 özeti. Hat kodu değişince önbellek kendiliğinden geçersizleşir."""
+    from ..mesh import hat
+    from ..mesh.kaynak import _sha256, onbellek_dizini
+
+    h = hashlib.sha256()
+    h.update(_sha256(kaynak).encode())
+    h.update(sase.model_dump_json().encode())  # mesh ayarı, hardpoint'ler, kütle: hattın okuduğu her şey
+    for modul in Path(hat.__file__).parent.glob("*.py"):
+        h.update(modul.read_bytes())
+    return onbellek_dizini() / "islenmis" / h.hexdigest()[:20]
 
 
 def paket_yaz(cb: CozulmusBuild, fs: FizikSonucu, cikti_kok: Path, sablon_dizini: Path,

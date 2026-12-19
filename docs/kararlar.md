@@ -490,3 +490,19 @@ gövdeler kapsam dışı sayılır, ya da F330 için 8" düşük KV (2212 sını
 - APC 8×6 ve 9×6 sabit kanat (E) pervaneleri; itki tabloları gerçek ölçüm ama çok rotorlu kullanımda adım yüksek. Seçim
   ölçütü bunu bilmez; pervane kaydı geldiğinde (K43) `tur` alanıyla ayrılabilir.
 - Ayrıştırılamayan sayfalar: A serisi 1114 ve X serisi 54 (tablo düzeni farklı), atlandı.
+
+## K46 – F450 gerçek gövde mesh'i ve işlenmiş mesh önbelleği (2026-12-19)
+**Durum:** Kabul
+**Karar:**
+- `dji_f450.mesh` = Open-UAV/sitl_gazebo `f450.dae` (MIT, sha256 53476ff4…; CAD değerlendirmesi 2026-12-12'de
+  "kullanilabilir"). Mesh hattı: 175 117 → 12 851 üçgen, burun +X, hardpoint'ler mesh motor merkezleriyle 3.4 mm içinde
+  (ölçek ve konum doğrulaması), montaj yüzeyi +0.7 cm. Mesh su geçirmez değil: atalet parametrik kalır (K26).
+- Çarpışma kutusu mesh sınır kutusundan: 0.32×0.32×0.08 (tahmin) → 0.360×0.360×0.151 m (hesap).
+- Mesh hattı paket başına ~8 s sürüyordu ve F450 testlerin çoğunda kullanılıyor (test süresi 5 s → 97 s). İşlenmiş mesh
+  önbelleğe alındı: anahtar = kaynak dosya sha256 + şase kaydının tamamı + `dronev/mesh/*.py` kaynak kodu. Kod veya
+  kayıt değişince önbellek kendiliğinden geçersiz. Paket çıktısı bayt bayt aynı (test).
+- Üçgen sayısı 10 000 sınırının üstünde kalıyor (`max_ucgen` 8000 de 12 851 verdi; sadeleştirme bileşen sayısında
+  doyuyor). VirGL RTF etkisi SITL'de ölçülecek.
+- Diğer gövdeler: Tarot 650 Sport için ctu-mrs parçalı DAE (BSD-3) kullanılabilir ama parçaların birleştirilmesi gerekiyor;
+  ayrı iş. Kütlesi tahmini 4 şase için izinli kaynaklarda yeni kütle bulunamadı (S500 V2: Holybro yalnız ARF kit kütlesi
+  782 g veriyor, motor/ESC/pervane dahil; çıplak şase için üst sınır).
