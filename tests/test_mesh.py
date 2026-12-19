@@ -428,6 +428,33 @@ def test_mesh_raporu_motor_tespiti(tmp_path):
         assert t.xyz_m[2] == pytest.approx(0.028, abs=0.001)
 
 
+def test_konveks_ayristirma_l_parca():
+    """K62: konkav (L biçimli) gövde birden çok konveks parçaya ayrılır; parçalar gövdeyi kapsar, hacim kutudan küçük."""
+    pytest.importorskip("coacd")
+    import trimesh
+    from dronev.mesh.hat import konveks_ayristir
+    a = trimesh.creation.box((0.30, 0.04, 0.02))
+    b = trimesh.creation.box((0.04, 0.30, 0.02))
+    b.apply_translation((0.13, 0.13, 0))
+    m = trimesh.boolean.union([a, b]) if trimesh.boolean.engines_available else trimesh.util.concatenate([a, b])
+    hulls = konveks_ayristir(m, 8)
+    assert 2 <= len(hulls) <= 8 and all(h.is_convex for h in hulls)
+    u = trimesh.util.concatenate(hulls)
+    assert np.allclose(u.bounds, m.bounds, atol=0.01)
+    assert sum(h.volume for h in hulls) < 0.5 * np.prod(m.extents)
+    # tekrarlanabilir
+    assert [round(h.volume, 9) for h in konveks_ayristir(m, 8)] == [round(h.volume, 9) for h in hulls]
+
+
+def test_konveks_kapsama_olcusu():
+    import trimesh
+    from dronev.mesh.hat import konveks_kapsama
+    m = trimesh.creation.box((0.2, 0.2, 0.02))
+    assert konveks_kapsama(m, [m.convex_hull]) == 1.0
+    yarim = trimesh.creation.box((0.1, 0.2, 0.02))
+    yarim.apply_translation((-0.05, 0, 0))
+    assert 0.4 < konveks_kapsama(m, [yarim]) < 0.65
+
 def test_dolu_boru_ic_boslugu_analitik():
     """K63: dolu çizilmiş boruya et kalınlığı verilince kütle ve atalet içi boş boruyla aynı (analitik)."""
     import math
@@ -462,3 +489,16 @@ def test_boru_et_kaynaksiz_reddedilir():
     with pytest.raises(ValidationError, match="boru_et_kaynagi"):
         MeshParcasi(yol_veya_url="a.dae", sha256="0" * 64, boru_et_m=0.001)
     assert MeshParcasi(yol_veya_url="a.dae", sha256="0" * 64, boru_et_m=0.001, boru_et_kaynagi="elle ölçüm").boru_et_m
+
+
+def test_zemine_degen_parcalar_ortak_tabanli_kutu():
+    """K62 ek: zemine değen konveks parçalar ortak taban düzleminde kutu olur; diğerleri mesh kalır."""
+    import trimesh
+    from dronev.mesh.hat import zemin_temasini_kutula
+    ayak1 = trimesh.creation.box((0.02, 0.02, 0.1)); ayak1.apply_translation((0.1, 0, -0.15))     # alt -0.200
+    ayak2 = trimesh.creation.box((0.02, 0.02, 0.1)); ayak2.apply_translation((-0.1, 0, -0.147))   # alt -0.197
+    govde = trimesh.creation.box((0.2, 0.2, 0.04))
+    c = zemin_temasini_kutula([ayak1, ayak2, govde])
+    assert [x["tur"] for x in c] == ["kutu", "kutu", "mesh"]
+    for k in c[:2]:
+        assert k["merkez"][2] - k["boyut"][2] / 2 == pytest.approx(-0.200)

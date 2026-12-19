@@ -13,7 +13,7 @@ dependencies = ["pydantic>=2.6", "numpy>=1.24", "jinja2>=3.1"]
 [project.optional-dependencies]
 dev = ["pytest>=7", "ruff"]
 sim = ["pymavlink", "matplotlib"]
-mesh = ["trimesh>=4", "fast-simplification", "pycollada", "scipy", "networkx"]
+mesh = ["trimesh>=4", "fast-simplification", "pycollada", "scipy", "networkx", "coacd"]
 step = ["cascadio"]
 
 [project.scripts]

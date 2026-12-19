@@ -17,10 +17,23 @@
           <izz>{{ m.base.I[2][2]|f }}</izz>
         </inertia>
       </inertial>
+{% if m.carpisma_mesh %}
+{% for c in m.carpisma_mesh %}
+      <collision name="govde_konveks_{{ loop.index0 }}">
+{% if c.tur == "kutu" %}
+        <pose>{{ c.merkez|v }} 0 0 0</pose>
+        <geometry><box><size>{{ c.boyut|v }}</size></box></geometry>
+{% else %}
+        <geometry><mesh><uri>model://{{ m.ad }}/meshes/{{ c.dosya }}</uri></mesh></geometry>
+{% endif %}
+      </collision>
+{% endfor %}
+{% else %}
       <collision name="govde_carpisma">
         <pose>{{ m.carpisma_merkezi|v }} 0 0 0</pose>
         <geometry><box><size>{{ m.carpisma|v }}</size></box></geometry>
       </collision>
+{% endif %}
 {% if m.gorsel_mesh %}
       <visual name="govde_gorsel">
         <geometry><mesh><uri>model://{{ m.ad }}/meshes/{{ m.gorsel_mesh }}</uri></mesh></geometry>

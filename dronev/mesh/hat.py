@@ -6,6 +6,7 @@ oku → onar → birim/ölçek → eksen (yukarı + ileri) → orijin → sadele
 """
 
 import hashlib
+import json
 import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -49,6 +50,7 @@ class MeshRaporu:
     # K61: mesh'ten bulunan motor bağlantı noktaları (xyz, güven) ve kayıtlı hardpoint'lere en büyük XY uzaklığı
     motor_tespit: list | None = None
     motor_tespit_sapma_m: float | None = None
+    carpisma_parcalari: list | None = None        # K62: konveks çarpışma STL dosya adları (meshes/ altında)
     uyarilar: list = field(default_factory=list)
 
     def sozluk(self) -> dict:
@@ -219,6 +221,64 @@ def hacim_ataleti(govdeler, kutle: float) -> dict:
     k = kutle / M
     sonuc.update(olcek=k, atalet=k * (I + I.T) / 2, cog=cog)
     return sonuc
+
+
+KONVEKS_UCGEN_SINIRI = 25000  # CoACD girdi mesh'i bu üçgen sayısına sadeleştirilir (süre ~10 s)
+
+
+def konveks_ayristir(mesh, max_parca: int = 16, esik: float = 0.05) -> list:
+    """K62: CoACD (MIT, Wei vd. 2022, arXiv:2205.02961) ile çarpışmaya duyarlı yaklaşık konveks ayrıştırma. Girdi
+    KONVEKS_UCGEN_SINIRI'na sadeleştirilir (yalnız çarpışma için; görsel mesh değişmez). seed sabit: aynı girdi aynı
+    çıktı. Döner: konveks trimesh listesi (model çerçevesinde)."""
+    trimesh = _trimesh()
+    try:
+        import coacd
+    except ImportError as e:
+        raise MeshHatasi("konveks çarpışma için `pip install coacd` gerekli (VM'de: pip install --no-deps coacd)") from e
+    coacd.set_log_level("error")
+    m = mesh
+    if len(m.faces) > KONVEKS_UCGEN_SINIRI:
+        import fast_simplification
+        v, f = fast_simplification.simplify(np.asarray(m.vertices, np.float32), np.asarray(m.faces),
+                                            target_reduction=1 - KONVEKS_UCGEN_SINIRI / len(m.faces))
+        m = trimesh.Trimesh(v, f, process=True)
+    parcalar = coacd.run_coacd(coacd.Mesh(np.asarray(m.vertices, float), np.asarray(m.faces, np.int64)),
+                               threshold=esik, max_convex_hull=max_parca, preprocess_mode="auto",
+                               resolution=50, mcts_iterations=100, mcts_max_depth=2, seed=0)
+    hulls = [trimesh.Trimesh(v, f, process=True).convex_hull for v, f in parcalar]
+    return [h for h in hulls if h.volume > 1e-9]
+
+
+ZEMIN_TEMAS_M = 0.005
+
+
+def zemin_temasini_kutula(hulls) -> list[dict]:
+    """K62 ek: zemine değen (alt noktası en alttakine 5 mm yakın) konveks parçalar, alt yüzleri ortak zemin düzleminde
+    eksen hizalı kutuya çevrilir. Neden: VM'de (Gazebo Harmonic, varsayılan fizik) ayakta birden çok küçük mesh–düzlem
+    teması yerde arm öncesi sürekli temas kopması ve IMU'da 0.3–0.5 m/s² titreşim üretti; kutu–düzlem teması kararlı
+    (sınır kutusu çarpışmasında 0.0045 m/s²). Döner: [{"tur": "mesh", "hull": ...} | {"tur": "kutu", "boyut", "merkez"}]."""
+    zemin = min(float(h.bounds[0][2]) for h in hulls)
+    sonuc = []
+    for h in hulls:
+        lo, hi = np.array(h.bounds[0], float), np.array(h.bounds[1], float)
+        if lo[2] < zemin + ZEMIN_TEMAS_M:
+            lo[2] = zemin
+            sonuc.append({"tur": "kutu", "boyut": (hi - lo).tolist(), "merkez": ((hi + lo) / 2).tolist()})
+        else:
+            sonuc.append({"tur": "mesh", "hull": h})
+    return sonuc
+
+
+def konveks_kapsama(mesh, hulls, tolerans_m: float = 0.01, ornek: int = 20000) -> float:
+    """Görsel yüzeyden örneklenen noktaların, en yakın konveks parçaya (yüz düzlemi uzaklığının en büyüğü; konveks
+    gövdede dışarı uzaklığın alt sınırı) tolerans içinde kalan payı."""
+    trimesh = _trimesh()
+    P, _ = trimesh.sample.sample_surface(mesh, ornek, seed=0)
+    d = np.full(len(P), np.inf)
+    for h in hulls:
+        n = h.face_normals
+        d = np.minimum(d, np.maximum((P @ n.T - (n * h.triangles[:, 0]).sum(1)).max(1), 0.0))
+    return float((d <= tolerans_m).mean())
 
 
 def parca_kutle_ozellikleri(yol: Path, kutle_kg: float | None = None, yukari: str = "+z",
@@ -619,8 +679,8 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
         uyarilar.append(f"mesh yüzeyinin yalnız %{100 * h['kapali_oran']:.0f}'i kapalı gövde: atalet mesh'ten "
                         "hesaplanmadı, parametrik yaklaşım kullanılır")
     elif sase.koken_of("bos_kutle_kg") == Koken.TAHMIN:
-        uyarilar.append("şase kütlesi tahmini: malzemeden hesaplanan kütle "
-                        f"{h['kutle_hesap_kg']:.3f} kg ile karşılaştırma anlamsız, atalet önerilmez")
+        uyarilar.append(f"kayıttaki boş şase kütlesi ({sase.bos_kutle_kg:.3f} kg) tahmin kökenli: malzemeden "
+                        f"hesaplanan {h['kutle_hesap_kg']:.3f} kg ile karşılaştırılamaz, atalet önerilmez")
     elif not HACIM_OLCEK_ARALIGI[0] <= h["olcek"] <= HACIM_OLCEK_ARALIGI[1]:
         uyarilar.append(f"malzemeden hesaplanan şase kütlesi {h['kutle_hesap_kg']:.3f} kg, beyan {sase.bos_kutle_kg:.3f} "
                         f"kg (oran {h['olcek']:.2f}): mesh dolu/boş gövde ayrımı veya malzeme tutmuyor, atalet önerilmez")
@@ -649,6 +709,20 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
     hedef_dizin.mkdir(parents=True, exist_ok=True)
     gorsel = hedef_dizin / f"{sase.id}.dae"
     renkli_disa_aktar(mesh, gorsel)
+    carpisma_parcalari = None
+    if mk.carpisma == "konveks":
+        hulls = konveks_ayristir(mesh, mk.max_konveks)
+        carpisma_parcalari = zemin_temasini_kutula(hulls)
+        for i, c in enumerate(carpisma_parcalari):
+            if c["tur"] == "mesh":
+                c["dosya"] = f"{sase.id}_carpisma_{i:02d}.stl"
+                c.pop("hull").export(hedef_dizin / c["dosya"])
+        (hedef_dizin / f"{sase.id}_carpisma.json").write_text(json.dumps(carpisma_parcalari, indent=1), encoding="utf-8")
+        kutu_hacmi = float(np.prod(boyut))
+        n_kutu = sum(c["tur"] == "kutu" for c in carpisma_parcalari)
+        uyarilar.append(f"çarpışma: {len(hulls)} konveks parça (zemine değen {n_kutu} parça ortak tabanlı kutu), "
+                        f"toplam hacim {sum(p.volume for p in hulls) * 1e6:.0f} cm³ (sınır kutusu {kutu_hacmi * 1e6:.0f} "
+                        f"cm³), görsel yüzeyin %{100 * konveks_kapsama(mesh, hulls):.0f}'i parçalara 1 cm içinde")
     return MeshRaporu(
         kaynak=mk.yol_veya_url, ucgen_once=once, ucgen_sonra=len(mesh.faces), birim_olcegi=birim_olcegi,
         olcek_yontemi=yontem, yaw_derece=yaw, boyut_m=tuple(float(x) for x in boyut),
@@ -661,4 +735,4 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
         hacim_kutle_olcegi=None if h["olcek"] is None else float(h["olcek"]),
         kapali_govde_orani=float(h["kapali_oran"]), malzeme_kutle_kg={k: float(v) for k, v in h["malzeme_kutle"].items()},
         motor_tespit=[{"xyz_m": [round(c, 5) for c in t.xyz_m], "guven": t.guven} for t in tespit],
-        motor_tespit_sapma_m=tespit_sapma)
+        motor_tespit_sapma_m=tespit_sapma, carpisma_parcalari=carpisma_parcalari)

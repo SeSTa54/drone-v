@@ -289,3 +289,19 @@ def test_renkli_mesh_sdf_malzemesi_basmaz(f450):
         kok = ET.fromstring(ortam(yollar.SABLONLAR).get_template("model.sdf.j2").render(**bag))
         mat = kok.find(".//visual[@name='govde_gorsel']/material/diffuse")
         assert (mat.text if mat is not None else None) == beklenen
+
+
+def test_konveks_carpisma_sdf(f450):
+    """K62: konveks çarpışma parçaları varsa kutu yerine her parça ayrı mesh <collision> olur."""
+    from dronev.sdf.paket import baglam, ortam
+    bag = baglam(f450, fizik_hesapla(f450))
+    bag["m"] |= {"gorsel_mesh": "g.dae", "pervane_mesh": None, "mesh_uyarilari": [], "gorsel_renkli": True}
+    kok = ET.fromstring(ortam(yollar.SABLONLAR).get_template("model.sdf.j2").render(**bag))
+    assert kok.find(".//collision[@name='govde_carpisma']/geometry/box") is not None
+    bag["m"]["carpisma_mesh"] = [{"tur": "mesh", "dosya": "a_carpisma_00.stl"},
+                                 {"tur": "kutu", "boyut": [0.1, 0.02, 0.03], "merkez": [0.05, 0.1, -0.2]}]
+    kok = ET.fromstring(ortam(yollar.SABLONLAR).get_template("model.sdf.j2").render(**bag))
+    govde = [c for c in kok.iter("collision") if c.get("name", "").startswith("govde")]
+    assert [c.get("name") for c in govde] == ["govde_konveks_0", "govde_konveks_1"]
+    assert govde[0].find("geometry/mesh/uri").text.endswith("/meshes/a_carpisma_00.stl")
+    assert govde[1].find("geometry/box/size") is not None and govde[1].find("pose") is not None

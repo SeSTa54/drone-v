@@ -110,7 +110,9 @@
     ],
     "max_ucgen": 250000,
     "lisans": "MIT",
-    "kaynak": "https://github.com/Open-UAV/sitl_gazebo/tree/master/models/f450-1 (MIT, Copyright (c) 2016 Jnaneshwar Das); CAD değerlendirmesi: veri/katalog/cad/dji_f450.json"
+    "kaynak": "https://github.com/Open-UAV/sitl_gazebo/tree/master/models/f450-1 (MIT, Copyright (c) 2016 Jnaneshwar Das); CAD değerlendirmesi: veri/katalog/cad/dji_f450.json",
+    "carpisma": "konveks",
+    "max_konveks": 16
   },
   "koken": {
     "batarya_montaj": "tahmin",

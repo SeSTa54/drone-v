@@ -80,11 +80,13 @@ def sdf_uret(cb: CozulmusBuild, fs: FizikSonucu, sablon_dizini: Path, gorsel_mes
     bag["m"]["gorsel_mesh"] = gorsel_mesh
     bag["m"]["pervane_mesh"] = None
     bag["m"]["gorsel_renkli"] = False
+    bag["m"]["carpisma_mesh"] = []
     return ortam(sablon_dizini).get_template("model.sdf.j2").render(**bag)
 
 
 def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tuple[str | None, list[str], bool]:
-    """meshes/<sase_id>.dae üretir. Döner: (dosya adı veya None, uyarılar, renkli). trimesh yoksa kutu görsele düşer."""
+    """meshes/<sase_id>.dae üretir. Döner: (dosya adı veya None, uyarılar, renkli). trimesh yoksa kutu görsele düşer.
+    K62: konveks çarpışma parçaları (varsa) aynı dizine yazılır; adları `carpisma_parcalari(mesh_dizini, sase_id)`."""
     try:
         from ..mesh import kaynak_mesh, mesh_isle, parametrik_yaz
     except ImportError:
@@ -109,6 +111,12 @@ def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tu
         shutil.copy2(f, mesh_dizini / f.name)
     r = json.loads(rapor_yolu.read_text(encoding="utf-8"))
     return r["gorsel_dosya"], r["uyarilar"], bool(r.get("renkli"))
+
+
+def carpisma_parcalari(mesh_dizini: Path, sase_id: str) -> list[dict]:
+    """K62: mesh hattının yazdığı çarpışma parçaları ({"tur": "mesh", "dosya"} | {"tur": "kutu", "boyut", "merkez"})."""
+    yol = Path(mesh_dizini) / f"{sase_id}_carpisma.json"
+    return json.loads(yol.read_text(encoding="utf-8")) if yol.is_file() else []
 
 
 def pervane_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path) -> dict | None:
@@ -151,6 +159,7 @@ def paket_yaz(cb: CozulmusBuild, fs: FizikSonucu, cikti_kok: Path, sablon_dizini
     bag["m"]["gorsel_mesh"] = gorsel
     bag["m"]["mesh_uyarilari"] = mesh_uyarilari
     bag["m"]["gorsel_renkli"] = renkli
+    bag["m"]["carpisma_mesh"] = carpisma_parcalari(hedef / "meshes", cb.sase.id) if gorsel else []
     bag["m"]["pervane_mesh"] = pervane_mesh_yaz(cb, hedef / "meshes")
     for dosya, sablon in DOSYALAR[cb.build.otopilot.value].items():
         (hedef / dosya).write_text(env.get_template(sablon).render(**bag), encoding="utf-8")

@@ -148,6 +148,10 @@ class MeshKaynagi(BaseModel):
     lisans: str = Field(min_length=1)
     kaynak: str = Field(min_length=1)
     parcalar: list[MeshParcasi] = []
+    # K62: çarpışma geometrisi. "kutu": sınır kutusu (varsayılan); "konveks": CoACD ile en çok max_konveks konveks
+    # parçaya ayrıştırılmış mesh (her parça ayrı <collision>, STL)
+    carpisma: Literal["kutu", "konveks"] = "kutu"
+    max_konveks: int = Field(default=16, ge=1, le=64)
 
 
 class Sase(KokenliKayit):
