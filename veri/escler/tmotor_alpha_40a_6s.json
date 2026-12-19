@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_alpha_40a_6s",
+  "uretici": "tmotor",
+  "model": "T-Motor ALPHA 40A 6S",
+  "hucre_min": 6,
+  "hucre_max": 6,
+  "surekli_akim_a": 20.0,
+  "kutle_kg": 0.0545,
+  "kablo_dahil": true,
+  "kaynak": "https://uav-en.tmotor.com/2018/alpha_0502/159.html: 'Weight(Incl. cables) 54.5g ... Support Voltage(6S) 18-25.2V ... Con. Current 20A ... Peak Current(10s) 40A'; uyumluluk tablosunda MN4004 KV300 6S P15*5 var; kayıtlı kopya veri/ham/kaynak/esc/tmotor-alpha-40a-6s.html; erişim 2026-12-19 (K83)",
+  "koken": {
+    "hucre_min": "beyan",
+    "hucre_max": "beyan",
+    "surekli_akim_a": "beyan",
+    "kutle_kg": "beyan"
+  }
+}

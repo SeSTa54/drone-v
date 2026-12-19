@@ -92,7 +92,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://store.foxtech.com/hover-1-quadcopter | CAD araştırması 2026-12-12: veri/katalog/cad/foxtech_hover1.json, docs/arastirma/govde/foxtech_hover1.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
+  "kaynak": "dronev kesfet: https://store.foxtech.com/hover-1-quadcopter | CAD araştırması 2026-12-12: veri/katalog/cad/foxtech_hover1.json, docs/arastirma/govde/foxtech_hover1.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi); K80: kit pervanesi 15 inç (Foxtech 1552 / Supreme C/F 15x5.0 V2, https://store.foxtech.com/hover-1-quadcopter; veri/oneri_bilesen/foxtech_hover1.json)",
   "koken": {
     "batarya_montaj": "tahmin",
     "bos_kutle_kg": "tahmin",
@@ -102,7 +102,7 @@
     "hardpointler": "hesap",
     "hardpointler.z": "tahmin",
     "kol_kutle_orani": "tahmin",
-    "max_pervane_inc": "tahmin",
+    "max_pervane_inc": "beyan",
     "motor_vida_araligi_mm": "tahmin",
     "mtow_kg": "tahmin",
     "otopilot_montaj": "tahmin",

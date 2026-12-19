@@ -9,6 +9,7 @@
   "km": 8.449e-08,
   "omega_max_rad_s": 1180.92,
   "omega_min_olculmus_rad_s": 400.97,
+  "akim_max_a": 24,
   "motor_kutle_kg": 0.059,
   "pervane_kutle_kg": 0.0073,
   "esc_kutle_kg": 0.024,
@@ -17,6 +18,7 @@
   "zaman_sabiti_asagi_s": 0.025,
   "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/38.html (X2212 KV1250 + APC8060, 11.1 V; motor 59 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 9 nokta, kf R²=0.997, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (11277). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
   "koken": {
+    "akim_max_a": "beyan",
     "esc_kutle_kg": "tahmin",
     "kf": "hesap",
     "km": "tahmin",

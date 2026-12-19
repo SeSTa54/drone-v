@@ -70,7 +70,8 @@ def manifest_olustur(dizin: Path, cb: CozulmusBuild, veri_koku: Path | None = No
         "itki_raporu": itki_rapor_ozeti(cb.itki.id, veri_koku or yollar.VERI),
         "airframe_id_otomatik": cb.build.airframe_id is None,  # K56: kur çakışmada boş id seçebilir
         "girdiler": {"build": _kayit_ozeti(cb.build), "sase": [cb.sase.id, _kayit_ozeti(cb.sase)],
-                     "itki": [cb.itki.id, _kayit_ozeti(cb.itki)], "batarya": [cb.batarya.id, _kayit_ozeti(cb.batarya)]},
+                     "itki": [cb.itki.id, _kayit_ozeti(cb.itki)], "batarya": [cb.batarya.id, _kayit_ozeti(cb.batarya)]}
+        | ({"esc": [cb.esc.id, _kayit_ozeti(cb.esc)]} if cb.esc else {}),   # K83
         "dosyalar": dosyalar,
     }
 

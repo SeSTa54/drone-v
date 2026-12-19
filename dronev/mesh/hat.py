@@ -223,6 +223,13 @@ def hacim_ataleti(govdeler, kutle: float) -> dict:
     return sonuc
 
 
+def yogunluk_dayanagi(malzeme_kutle: dict) -> list[str]:
+    """K81: beyan kütleye ölçeklenen dağılım (atalet, CoG, kütle oranı) yalnız malzemeler arası yoğunluk ORANINA
+    bağlıdır; tek malzemeli gövdede ρ sadeleşir (I = M_beyan/(ρV)·ρ∫r²dV). Bu yüzden YOGUNLUK dayanağı yalnız
+    birden çok malzeme sınıfı kütle taşıdığında yazılır. Mutlak kütle hesabında (beyan yokken) ρ her zaman dayanaktır."""
+    return ["sabit:YOGUNLUK"] if sum(1 for v in malzeme_kutle.values() if v > 0) > 1 else []
+
+
 KONVEKS_UCGEN_SINIRI = 25000  # CoACD girdi mesh'i bu üçgen sayısına sadeleştirilir (süre ~10 s)
 
 
@@ -551,7 +558,7 @@ def montaj_yuksekligi(mesh, sase: Sase, yaricap_m: float = 0.02, ornek: int = 40
 
 
 def yuva_yuksekligi(mesh, sase: Sase, en_cok_m: float = 0.02) -> float | None:
-    """K80: hardpoint'lerin yakınında (≤ 2 cm) K61 ile bulunan yüksek güvenli motor yuvalarının z medyanı. Her
+    """K84: hardpoint'lerin yakınında (≤ 2 cm) K61 ile bulunan yüksek güvenli motor yuvalarının z medyanı. Her
     hardpoint için bir yuva bulunamazsa None."""
     from .motor_tespit import motor_noktalari
     vida = max(sase.motor_vida_araligi_mm) / 1000 if sase.motor_vida_araligi_mm else 0.019
@@ -677,7 +684,7 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
         if ikinci - en_iyi < 1e-3:
             uyarilar.append("ileri yön simetri nedeniyle belirsiz (X şasede normal); burun +X kabul edildi")
 
-    # 5) Düşey ince ayar: mesh üstü yerine hardpoint düzlemine oturacak yüzey. K80: hardpoint z kayıtta motor yuvası
+    # 5) Düşey ince ayar: mesh üstü yerine hardpoint düzlemine oturacak yüzey. K84: hardpoint z kayıtta motor yuvası
     # yüzeyidir (K45); mesh motorları içeriyorsa (motor_dahil, K65) motor tepesidir. Yuva yüzeyi K61 tespitinden (yuva
     # katmanının alan merkezi; vida başı/çıkıntı gibi küçük tepeler elenir), bulunamazsa çevredeki en üst nokta.
     if not any(mk.ofset_m):

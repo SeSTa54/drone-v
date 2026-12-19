@@ -9,6 +9,7 @@
   "km": 1.223e-06,
   "omega_max_rad_s": 577.63,
   "omega_min_olculmus_rad_s": 226.51,
+  "akim_max_a": 13.7,
   "motor_kutle_kg": 0.072,
   "pervane_kutle_kg": 0.0337,
   "esc_kutle_kg": 0.016,
@@ -17,6 +18,7 @@
   "zaman_sabiti_asagi_s": 0.025,
   "kaynak": "https://www.hobbywing.com/en/uploads/file/20260728/346a478ea7aa421938ca9eb33830a3cc.pdf (Hobbywing M4006 HighProt 330KV + MSC 16x5.4, 23 V 6S; motor 72 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/m4006highprot.txt). Erişim 2026-12-12. | dronev katsayi: 22 nokta, kf R²=0.999, km tork tablosu, R²=0.999, ω_max = tablodaki en yüksek rpm (5516). Tahmini: esc_kutle_kg, pervane_kutle_kg, zaman_sabitleri",
   "koken": {
+    "akim_max_a": "beyan",
     "esc_kutle_kg": "tahmin",
     "kf": "hesap",
     "km": "hesap",

@@ -9,6 +9,7 @@
   "km": 1.002e-06,
   "omega_max_rad_s": 709.27,
   "omega_min_olculmus_rad_s": 321.91,
+  "akim_max_a": 22.8,
   "motor_kutle_kg": 0.166,
   "pervane_kutle_kg": 0.0293,
   "esc_kutle_kg": 0.023,
@@ -17,6 +18,7 @@
   "zaman_sabiti_asagi_s": 0.025,
   "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1083.html (V4014 KV400 + EOLO CN15*5.5, 22.2 V; motor 166 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 10 nokta, kf R²=0.996, km oran (C_P/C_T=0.31, K16/K35), ω_max = tablodaki en yüksek rpm (6773). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
   "koken": {
+    "akim_max_a": "beyan",
     "esc_kutle_kg": "tahmin",
     "kf": "hesap",
     "km": "tahmin",

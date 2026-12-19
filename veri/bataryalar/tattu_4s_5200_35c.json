@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tattu_4s_5200_35c",
+  "hucre": "4S",
+  "kapasite_mah": 5200,
+  "kutle_kg": 0.4365,
+  "boyut_m": [
+    0.133,
+    0.045,
+    0.0335
+  ],
+  "kaynak": "https://www.grepow.com/uav-battery/tattu-g-tech-4s-5200mah-14-8v-35c-lipo-drone-battery.html (Tattu G-Tech TAA52004S35X6, üretici Grepow; liste https://grepow.com/uav-battery/tattu-4s-lipo-drone-battery.html): 5200mAh 35C, 436.5 g, 133×45×33.5 mm; erişim 2026-12-19 (K81)",
+  "koken": {
+    "boyut_m": "beyan",
+    "kapasite_mah": "beyan",
+    "kutle_kg": "beyan"
+  }
+}

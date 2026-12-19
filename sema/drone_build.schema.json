@@ -58,6 +58,18 @@
       ],
       "default": null
     },
+    "esc_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Esc Id"
+    },
     "itki_cifti_id": {
       "title": "Itki Cifti Id",
       "type": "string"

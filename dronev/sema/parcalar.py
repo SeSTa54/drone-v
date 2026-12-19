@@ -216,6 +216,10 @@ class Sase(KokenliKayit):
     # K79: ESC'nin konumu. Varsayılan hardpoint (bugünkü model: motorla aynı nokta). Ölçüm/fotoğrafla kol_ortasi
     # (hardpoint'in yarısı) veya govde (orijin) yazılabilir; atalet farkı F450'de %13 (denetim §3.2 F4).
     esc_konumu: Literal["hardpoint", "kol_ortasi", "govde"] = "hardpoint"
+    # K80: beyan boş kütle motor+pervane+ESC dahil ARF/kit kütlesi mi (ör. Hexsoon EDU450 "870 g without battery").
+    # True ise fizik, şase kütlesinden seçilen itki çiftinin n·(motor+pervane+ESC) kütlesini düşer ve bileşenleri
+    # hardpoint'e koyar: toplam kütle beyan kalır, dağılım için kit bileşenlerinin yerine çiftin kütlesi kullanılır.
+    itki_bos_kutlede: bool = False
     kaynak: str = Field(min_length=1)
     # K78: hesap alanlarının girdileri (alan:<ad>, sabit:<AD>, varsayim:<ad>); dronev/sema/dayanak.py
     dayanak: dict[str, list[str]] = {}
@@ -244,6 +248,8 @@ class Sase(KokenliKayit):
         n = duzen_motor_sayisi(self.frame_duzeni.value)
         if len(self.hardpointler) != n:
             raise ValueError(f"{self.frame_duzeni.value} {n} hardpoint ister, gelen {len(self.hardpointler)}")
+        if self.itki_bos_kutlede and self.esc_bos_kutlede:
+            raise ValueError("itki_bos_kutlede ESC'yi de kapsar; esc_bos_kutlede ile birlikte verilmez (K80)")
         return self
 
 
@@ -251,7 +257,7 @@ class ItkiCifti(KokenliKayit):
     KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = (
         "pervane_inc", "pervane_adim_inc", "kf", "km", "omega_max_rad_s", "omega_min_olculmus_rad_s",
         "motor_kutle_kg", "pervane_kutle_kg", "esc_kutle_kg", "motor_vida_araligi_mm",
-        "zaman_sabiti_yukari_s", "zaman_sabiti_asagi_s")
+        "zaman_sabiti_yukari_s", "zaman_sabiti_asagi_s", "akim_max_a")
     sema_surumu: SemaSurumu
     id: str = Field(pattern=ID_DESENI)
     motor_id: str
@@ -263,6 +269,8 @@ class ItkiCifti(KokenliKayit):
     omega_max_rad_s: float = Pozitif
     # K41: tablodaki en düşük ölçülmüş devir; None = tablo yok (tahmini kayıt). Hover bunun altındaysa dışdeğerleme
     omega_min_olculmus_rad_s: float | None = Field(default=None, gt=0)
+    # K83: üretici itki tablosundaki en yüksek akım (A, tek motor); ESC uyumu bununla denetlenir. None = tablo yok
+    akim_max_a: float | None = Field(default=None, gt=0)
     motor_kutle_kg: float = Pozitif
     pervane_kutle_kg: float = Pozitif
     esc_kutle_kg: float = Field(ge=0)
@@ -303,6 +311,46 @@ class Motor(KokenliKayit):
     @classmethod
     def goc_1_0(cls, d: dict) -> dict:
         raise ValueError("motor kayıtları 1.1 ile başladı (K43), 1.0 motor kaydı yok")
+
+
+class Esc(KokenliKayit):
+    """K83: ESC ürün kaydı (motor kaydı gibi; itki çiftinden ayrı). Tek motor kanalı; kütle bir ESC'nin kütlesi.
+    Build `esc_id` verirse itki çiftinin `esc_kutle_kg` tahmini yerine bu kayıt kullanılır."""
+    KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = ("hucre_min", "hucre_max", "surekli_akim_a", "kutle_kg")
+    sema_surumu: SemaSurumu
+    id: str = Field(pattern=ID_DESENI)
+    uretici: str = Field(pattern=ID_DESENI)
+    model: str = Field(min_length=1)
+    hucre_min: int = Field(ge=1, le=14)
+    hucre_max: int = Field(ge=1, le=14)
+    surekli_akim_a: float = Pozitif
+    kutle_kg: float = Pozitif
+    kablo_dahil: bool                     # beyan kütle güç/motor kablolarını içeriyor mu
+    kaynak: str = Field(min_length=1)
+    koken: dict[str, Koken] = {}
+
+    @classmethod
+    def goc_1_0(cls, d: dict) -> dict:
+        raise ValueError("ESC kayıtları 1.1 ile başladı (K83), 1.0 ESC kaydı yok")
+
+    @model_validator(mode="after")
+    def _hucre_araligi(self):
+        if self.hucre_min > self.hucre_max:
+            raise ValueError(f"hucre_min {self.hucre_min} > hucre_max {self.hucre_max}")
+        return self
+
+    def uyumlu_mu(self, itki: "ItkiCifti") -> str | None:
+        """Uyumsuzluk nedeni; uyumluysa None. Hücre aralığı ve sürekli akım ≥ tablodaki en yüksek akım.
+        Akımı bilinmeyen çiftte uyum kanıtlanamaz: ret (tahmini ESC kütlesiyle kalır)."""
+        n = int(itki.hucre.value.rstrip("S"))
+        if not self.hucre_min <= n <= self.hucre_max:
+            return f"ESC '{self.id}' {self.hucre_min}–{self.hucre_max}S, itki çifti {itki.hucre.value}"
+        if itki.akim_max_a is None:
+            return f"itki çifti '{itki.id}' en yüksek akımı bilinmiyor; ESC uyumu denetlenemez"
+        if itki.akim_max_a > self.surekli_akim_a:
+            return (f"itki çifti '{itki.id}' en yüksek akımı {itki.akim_max_a} A > ESC '{self.id}' sürekli akımı "
+                    f"{self.surekli_akim_a} A")
+        return None
 
 
 class BataryaProfili(KokenliKayit):

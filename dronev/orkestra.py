@@ -82,7 +82,43 @@ def mtow_itki_orani(itki_orani: float, toplam_kutle_kg: float, sase) -> float | 
     return itki_orani * sase.mtow_kg / toplam_kutle_kg
 
 
-def secim_puani(itki_orani: float, itki, sase=None, toplam_kutle_kg: float | None = None) -> float:
+BATARYA_TAHMIN_CEZASI = 0.05  # K81: kütlesi tahmin olan genel batarya, beyanlı ürün kaydına göre geri düşer
+
+
+def esc_sirasi(katalog, sase, itki) -> list[str]:
+    """K83: itki çiftine uyan ESC ürün kayıtları, denenme sırasıyla. Gövde üreticisinin önerdiği ESC
+    (veri/oneri_bilesen `esc.katalog_esc_id`) önce; sonra sürekli akımı en az aşan (tasarım pratiği: çiftin
+    akımını karşılayan en küçük sınıf), eşitlikte hafif olan. ESC şase boş kütlesine dahilse boş liste."""
+    if sase.esc_bos_kutlede:
+        return []
+    uyanlar = sorted(katalog.uyumlu_escler(itki), key=lambda e: (e.surekli_akim_a, e.kutle_kg, e.id))
+    oneri = katalog.onerilen_esc(sase.id)
+    return sorted((e.id for e in uyanlar), key=lambda i: i != oneri)
+
+
+def esc_ekle(katalog, build, mod=None):
+    """K83: seçilmiş build'e ESC ürün kaydı ekler. Parça seçimi (çift, batarya) ESC'den önce ve çiftin ESC
+    tahminiyle yapılır, ESC seçimi bileşimi değiştirmez. Fizik kapısından geçen ilk ESC alınır; hiçbiri uymazsa
+    ya da geçmezse build olduğu gibi kalır (ESC kütlesi çiftin tahmini). Dönüş (build, cb, fs) ya da None."""
+    from .fizik.hesapla import fizik_hesapla
+
+    if build.esc_id is not None:
+        return None
+    k_ = katalog
+    sase, itki = k_.sase(build.sase_id), k_.itki_cifti(build.itki_cifti_id)
+    for esc_id in esc_sirasi(k_, sase, itki):
+        b = build.model_copy(update={"esc_id": esc_id})
+        try:
+            cb = k_.coz(b)
+            fs = fizik_hesapla(cb, kati=False, mod=mod)
+        except DronevHatasi:
+            continue
+        if fs.gecti:
+            return b, cb, fs
+    return None
+
+
+def secim_puani(itki_orani: float, itki, sase=None, toplam_kutle_kg: float | None = None, batarya=None) -> float:
     """Küçük daha iyi. Hedef itki oranı 0.45. Ceza alan bazlı kökenden (K34, K44): kf tahminse 0.1 (datasheet'e
     dayanmayan kayıt), km ve ω_max'ın her biri tahminse 0.02 (tork ölçümü yok / tam gaz satırı yok).
     K58: şasenin beyan MTOW'unda itki oranı 0.70'i aşıyorsa aşım kadar ceza (gövde sınıfının taşıyamayacağı
@@ -93,6 +129,8 @@ def secim_puani(itki_orani: float, itki, sase=None, toplam_kutle_kg: float | Non
     ceza += sum(0.02 for a in ("km", "omega_max_rad_s") if itki.koken_of(a) is Koken.TAHMIN)
     if toplam_kutle_kg and (mr := mtow_itki_orani(itki_orani, toplam_kutle_kg, sase)) is not None:
         ceza += max(0.0, mr - MTOW_ITKI_ORANI_MAX)
+    if batarya is not None and batarya.koken_of("kutle_kg") is Koken.TAHMIN:
+        ceza += BATARYA_TAHMIN_CEZASI
     return abs(itki_orani - 0.45) + ceza
 
 
@@ -108,8 +146,13 @@ def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):
             except DronevHatasi:
                 continue
             if fs.gecti:
-                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg), b, fs))
-    return min(adaylar, key=lambda x: x[0]) if adaylar else None
+                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg, bat), b, fs))
+    if not adaylar:
+        return None
+    puan, b, fs = min(adaylar, key=lambda x: x[0])
+    if (e := esc_ekle(katalog, b)) is not None:   # K83
+        b, _, fs = e
+    return puan, b, fs
 
 
 def durum_hesapla(hedef: str, *, veri: Path = yollar.VERI, cikti: Path = yollar.CIKTILAR,

@@ -7,7 +7,7 @@ from dronev import yollar
 from dronev.fizik import fizik_hesapla
 from dronev.fizik.dogruluk import kritik_tahminler
 from dronev.orkestra import en_iyi_build
-from dronev.sema import Katalog, build_oku
+from dronev.sema import DroneBuild, Katalog, build_oku
 from dronev.sema.ortak import DogrulukModu
 
 
@@ -35,7 +35,7 @@ def test_strict_tahmini_kritik_alanda_durur(kat):
     fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.STRICT)
     k = fs.kontroller[-1]
     assert k.ad == "dogruluk_strict" and not k.gecti and not fs.gecti
-    assert "batarya.kutle_kg" in k.mesaj and "şase.kol_kutle_orani" in k.mesaj
+    assert "batarya.kutle_kg" not in k.mesaj and "şase.kol_kutle_orani" in k.mesaj  # K81: Tattu beyanı
     assert any("aviyonik" in u for u in fs.uyarilar)
     # kayıtta atalet varsa kol oranı kritik değildir, atalet ve CoG kritiktir (X500: yoğunluktan, hesap←tahmin)
     t = kritik_tahminler(_cb(kat, "holybro_x500_v2"))
@@ -53,9 +53,14 @@ def test_engineering_olasilik_kapisi(kat):
     fs = fizik_hesapla(_cb(kat, "dji_f450"), kati=False, mod="engineering")
     k = fs.kontroller[-1]
     assert k.ad == "dogruluk_engineering" and k.gecti and k.deger >= 0.95
-    # F550 seçimi hover kapısının alt sınırına yakın (0.26): örneklerin bir kısmı kapı dışı
-    k = fizik_hesapla(_cb(kat, "dji_f550"), kati=False, mod="engineering").kontroller[-1]
-    assert not k.gecti and "hover_kapisi" in k.mesaj
+    # K81 öncesi F550 seçimi (AIR2216 II + 4S 10000, oran 0.26) hover kapısının alt sınırına yakın: örneklerin bir
+    # kısmı kapı dışı. Vida aralığı CAD ile düzeltilince bu bileşim seçilmiyor ama kapı aynı davranmalı.
+    eski = Katalog(dict(kat._sase), kat._itki, kat._batarya, kat._motor)
+    eski._sase["dji_f550"] = kat.sase("dji_f550").model_copy(update={"motor_vida_araligi_mm": [19.0, 25.0]})
+    b = DroneBuild(sema_surumu="1.1", model_adi="f550_eski", sase_id="dji_f550",
+                   itki_cifti_id="tmotor_air2216ii_920kv_t1045_4s", batarya_id="lipo_4s_10000", otopilot="px4")
+    k = fizik_hesapla(eski.coz(b), kati=False, mod="engineering").kontroller[-1]
+    assert not k.gecti and "hover_kapisi" in k.mesaj and "Wilson" in k.mesaj
 
 
 def test_esc_bos_kutlede_cift_sayilmaz(kat):

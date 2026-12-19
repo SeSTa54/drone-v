@@ -9,6 +9,7 @@
   "km": 3.31e-06,
   "omega_max_rad_s": 637.43,
   "omega_min_olculmus_rad_s": 269.23,
+  "akim_max_a": 44.8,
   "motor_kutle_kg": 0.35,
   "pervane_kutle_kg": 0.0551,
   "esc_kutle_kg": 0.041,
@@ -17,6 +18,7 @@
   "zaman_sabiti_asagi_s": 0.025,
   "kaynak": "https://www.rcsunnysky.com/xs-multi-rotorpowered/1091.html (X6215S KV350 + EOLO C20*6.2, 22.2 V; motor 350 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 9 nokta, kf R²=0.999, km oran (C_P/C_T=0.3, K16/K35), ω_max = tablodaki en yüksek rpm (6087). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
   "koken": {
+    "akim_max_a": "beyan",
     "esc_kutle_kg": "tahmin",
     "kf": "hesap",
     "km": "tahmin",

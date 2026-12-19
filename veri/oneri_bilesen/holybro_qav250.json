@@ -1,0 +1,86 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "holybro_qav250",
+  "koken": "beyan",
+  "kit_tipi": "combo",
+  "kit_notu": "combo",
+  "motor": {
+    "model": "2207 KV1950",
+    "kv": 1950,
+    "kutle_g": null,
+    "stator": "22x07 mm (model adından; sayfada ayrıca yazmıyor)",
+    "vida_araligi_mm": null,
+    "kaynak": "https://holybro.com/products/qav250-kit",
+    "alinti": "Motors - 2207 KV1950"
+  },
+  "esc": {
+    "model": "BLHeli S ESC 20A",
+    "surekli_akim_a": 20,
+    "kutle_g": null,
+    "konum": "gövde",
+    "kaynak": "https://holybro.com/products/qav250-kit",
+    "alinti": "Fully assembled Power Management Board with ESCs(BLHeli S ESC 20A)"
+  },
+  "pervane": {
+    "model": null,
+    "cap_inc": 5,
+    "adim_inc": null,
+    "kutle_g": null,
+    "kaynak": "https://holybro.com/products/qav250-kit",
+    "alinti": "5” Plastic Props"
+  },
+  "batarya": {
+    "hucre": "4S",
+    "kapasite_mah": [
+      2200,
+      3000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://holybro.com/products/qav250-kit",
+    "alinti": "Recommended Battery Specification: 4S 2200~3000mAh Lipo"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "Complete Kit (içerik ayrıntısı belirsiz)",
+      "kutle_g": 456,
+      "kaynak": "https://holybro.com/products/qav250-kit",
+      "alinti": "Weight:456g"
+    },
+    {
+      "ne": "Basic Kit",
+      "kutle_g": 440,
+      "kaynak": "https://holybro.com/products/qav250-kit",
+      "alinti": "Weight:440g"
+    },
+    {
+      "ne": "ARF Kit",
+      "kutle_g": 347.2,
+      "kaynak": "https://holybro.com/products/qav250-kit",
+      "alinti": "Weight:347.2g"
+    },
+    {
+      "ne": "yalnız çerçeve kiti",
+      "kutle_g": 148,
+      "kaynak": "https://holybro.com/products/spare-parts-qav250-kit",
+      "alinti": "QAV250 Frame Kit ... Weight:148g"
+    },
+    {
+      "ne": "faydalı yük (4S 3000 mAh ile)",
+      "kutle_g": 500,
+      "kaynak": "https://holybro.com/products/qav250-kit",
+      "alinti": "Max payload: up to 500g (With 4S 3000 mAh battery)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.kutle_g",
+    "pervane.model",
+    "pervane.adim_inc",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "ESC'ler güç yönetim kartına monte (merkez gövde, tek kart; 4in1 olup olmadığı yazmıyor). Kit varyant kütlelerinin neyi içerdiği (FC, GPS, alıcı) sayfada açık değil; ARF 347.2 g - çerçeve 148 g = ~199 g motor+ESC/PMB+pervane+... (aritmetik, beyan değil). Frame Kit varyantında birimsiz '180' alanı var, 148 g ile çelişiyor. Motor spec görseli okunamadı."
+}

@@ -1127,7 +1127,83 @@ kadar değişmez.
 **Bugünkü katalog:** strict hiçbir gövdede geçmez (batarya, ESC, pervane kütlesi tahmin); engineering F450, X500,
 S900, S1000'de P = 1.00, F550'de 0.83 (hover alt sınırı).
 
-## K80 – Hardpoint z tek tanım: motor yuvası yüzeyi (2026-12-19)
+## K80 – Gövdelerin önerilen/kit bileşenleri ve ARF boş kütlesinin çift sayımı (2026-12-19)
+**Durum:** Kabul (birim test); EDU450, EDU650, S500 V2 VM SITL tekrarı açık
+**Bağlam:** sercan: her gövdenin üreticisinin önerdiği veya kitle gelen motor/ESC/pervane/batarya listeleri var.
+22 gövdenin üretici, kılavuz ve satıcı sayfaları tarandı; değer uydurulmadı, bulunamayan null.
+**Karar:**
+- `veri/oneri_bilesen/<sase_id>.json` (köken beyan; her bileşende `kaynak` https URL ve sayfa alıntısı zorunlu,
+  `dronev/oneri.py`). `dronev oneri-ozeti` öneriyi bugünkü seçimle karşılaştırır (hücre, pervane ±0.5", KV ±%15) →
+  `docs/katalog/oneri-bilesen.md`. Seçim ölçütü değişmedi: 58 karşılaştırmada 33 uyumlu, 25 uyumsuz, 2 öneri yok.
+- `Sase.itki_bos_kutlede` (varsayılan false): beyan boş kütle motor+pervane+ESC dahil ARF kütlesiyse şase kütlesinden
+  n·(çiftin motor+pervane+ESC) düşülür, bileşenler hardpoint'e konur; toplam = beyan + batarya + aviyonik. Kalan pay
+  %25'in altındaysa bileşim reddedilir. Hexsoon EDU450 (870 g), EDU650 (1595 g) true; Holybro S500 V2 boş kütlesi
+  0.311 kg tahmin → 0.782 kg beyan ARF + true. Aynı bileşimde EDU450 2.169 → 1.880 kg, EDU650 2.399 → 1.995 kg.
+- Kapanan tahminler (5 alan): S500 V2 bos_kutle_kg; EDU450 ve Foxtech Hover 1 max_pervane_inc (kit pervanesi);
+  koken-ozeti beyan %41 → %42.
+**Kapanmayanlar:** itki çiftlerindeki ESC kütlesi (kit ESC'leri katalog çiftleriyle aynı ürün değil; beyanlı olanlar
+DJI E305 27 g, S900/S1000 35 g, XRotor 40A 15/18.5 g); batarya kayıtları (boyut beyanı yok; EDU650 6S 12000 1545 g
+var); DJI E300 2212 50 g beyanı katalogdaki `e2212` referans çiftine işlenmedi (faz-1 elle hesap testinin sabiti).
+Hiçbir gövdede üretici itki tablosu yok (Foxtech için T-Motor MN3508 tablosu).
+
+## K81 – Strict veri eksikleri: onaylanan veri ve yöntem düzeltmeleri (2026-12-19)
+**Durum:** Kabul; VM SITL 18/20 geçti, EDU450 ve S500 V2 üretimde durdu → K82
+**Bağlam:** `docs/arastirma/strict-mod-veri-eksikleri.md`. sercan önerilen seçeneği seçti (Ö1, Ö2, Ö3, Ö5, Ö6, Ö7).
+Kabul kriteri gevşetilmedi; hiçbir tahmin yeniden etiketlenmedi.
+**Karar:**
+- Ö1: F550 motor vida aralığı [16] mm (kendi CAD ölçümü; eski [19,25] tahmini 2212 sınıfını dışlıyordu). F550
+  engineering 0.83 → 1.00, seçim MN2212 V2 + Tattu 3S 5300.
+- Ö2: 6 Tattu ürün bataryası (beyan kütle+ölçü). Seçimde kütlesi tahmin olan bataryaya 0.05 ceza (K44 kökeni cezası
+  gibi): 20/20 gövde beyanlı batarya seçiyor.
+- Ö3: yoğunluk dayanağı yalnız çok malzemeli gövdede (tek malzemede ρ ölçekte sadeleşir).
+- Ö5: T1045 13 g ve AIR 20A ESC 21 g (aynı takım sayfası; ham `esc_beyan`). Diğer pervanelerin kütlesi kaynakta yok.
+- Ö6: Monte Carlo batarya tahmini ±%25, beyan ±%2.5; kol oranı 0.30–0.80; engineering kararı Wilson %95 alt sınırı.
+- Ö7: F330 kol oranı 0.743 (parametrik atalet +%3), F550 0.614 (atalet kayıtta, etkisiz).
+**Sonuç:** strict hâlâ geçmez; kalan 4–7 alan montaj noktaları, pervane/ESC kütlesi, kol oranı, gövde kutusu, km.
+Ö4 (ESC ayrı ürün kaydı) ve Ö8 (montaj ölçümü) açık.
+
+## K82 – Kit kütlesine sığmayan çift seçimde elenir (2026-12-19)
+**Durum:** Kabul; iki gövde VM'de GUI açık uçtu ve geçti (K81+K82 ile 20/20)
+**Bağlam:** K81 VM kabulünde Hexsoon EDU450 ve Holybro S500 V2 `dronev olustur`da durdu: K80'in `kit_disi_sase`
+denetimi (kit kütlesinden çift düşülünce şaseye < %25 kalıyorsa ret) `fizik_hesapla` içinde hata fırlatıyor, ama
+`olustur`'un aday döngüsü yalnız `Katalog.coz` hatasını yakalıyordu. Seçici kit kütlesine sığmayan ağır 6S çifti
+(EDU450: XRotor 3115, 0.792 kg; S500 V2: XRotor 2812, 0.603 kg) en iyi aday sanıp üretimi durduruyordu.
+`orkestra.en_iyi_build` aynı hatayı zaten yakalıyordu; iki seçim yolu farklıydı.
+**Karar:** `olustur` döngüsünde `fizik_hesapla` da `try` içinde; reddedilen bileşim aday olmaz, sıradaki adaya
+geçilir. Eşik (%25) değişmedi.
+**Sonuç:** EDU450 → SunnySky X2212 980KV + APC 9045 + Tattu 3S 5300 (1.445 kg, itki oranı 0.460); S500 V2 → aynı
+çift (1.357 kg, 0.432).
+
+## K83 – ESC ayrı ürün kaydı (strict raporu Ö4) (2026-12-19)
+**Durum:** Kabul (birim test); ESC'si değişen gövdelerin VM SITL kabulü açık
+**Bağlam:** ESC kütlesi itki çiftinin alanıydı ve 61 çiftin 60'ında `5 g + 0.8 g/A × en yüksek akım` tahminiydi
+(strict'te 17/20 gövdede kalan alan). ESC motor+pervane çiftinin parçası değil, ayrı bir üründür. Koordinatör kararı
+(sercan kararı ona bıraktı): Ö4 uygulanır, Ö8 (montaj ölçümü) kullanıcı ölçümüne bağlı olduğu için açık kalır.
+**Karar:**
+- `veri/escler/` + `Esc` şeması (`sema/esc.schema.json`): hücre aralığı, sürekli akım, kütle (bir ESC), kablo dahil
+  mi, kaynak alıntısı, alan kökeni. 5 üretici beyanlı kayıt: T-Motor AIR 20A (21 g, 3–4S, 20 A), T-Motor ALPHA 40A 6S
+  (54.5 g, 6S, 20 A sürekli), Hobbywing XRotor 40A (18.5 g, 2–6S, 40 A), DJI E305 ESC (27 g, 3–4S, 20 A), DJI E310 ESC
+  (43 g, 2–4S, 20 A). Kütleler kablo dahil.
+- İtki çiftine `akim_max_a` (üretici tablosundaki en yüksek akım, beyan; `dronev katsayi` yazar, 56/61 çift).
+  Uyum: hücre sayısı ESC aralığında ve sürekli akım ≥ `akim_max_a`. Akımı bilinmeyen çiftte uyum kanıtlanamaz:
+  ESC eklenmez, çiftin tahmini kalır. Ek güvenlik payı uydurulmadı (üretici sürekli akımı sınırdır).
+- `DroneBuild.esc_id` seçimlik. None = eski davranış (çiftin `esc_kutle_kg`); eski build dosyaları aynen çalışır,
+  göç gerekmez. Verilirse `Katalog.coz` etkin çifti üretir: `esc_kutle_kg` ve kökeni ESC kaydından. Fizik, Monte
+  Carlo ve strict kapısı aynı alanı okumaya devam eder. Manifestte `girdiler.esc`.
+- Seçim: çift ve batarya önce, ESC'siz ölçütle (değişmedi). Sonra ESC eklenir: gövde üreticisinin önerdiği ESC
+  (`oneri_bilesen` `esc.katalog_esc_id`; şimdilik Hover 1 → XRotor 40A), yoksa akımı karşılayan en küçük akım
+  sınıfı, eşitlikte hafif olan. Fizik kapısından geçen ilk ESC alınır. ESC şase boş kütlesine dahilse (S1000/S900)
+  ESC seçilmez. `olustur --esc` ile açıkça verilebilir.
+- Alınmayanlar: Hobbywing XRotor 20A sayfası 40A ile birebir aynı ölçü/kütle tablosunu veriyor (sayfa hatası
+  olası, kayda girmedi). XRotor Pro 40A sayfasında iki sürümün kütlesi (50/45 g) sürümle eşleştirilemedi. Holybro
+  BLHeli S 20A (X500 V2/S500 V2 kiti) kütlesi üretici sayfasında yok. T-Motor MF9545 pervane sayfasında "3.36 g"
+  9.5" plastik pervane için akla yatkın değil, kayda girmedi.
+**Sonuç:** 16/20 gövdede ESC kütlesi beyan; strict'te ESC alanı 17 → 2 gövde (F550 MN2212 V2 ve Tarot 650 Sport
+MN3508: akım tablosu yok). Çift ve batarya seçimi 20/20 aynı; toplam kütle 0–0.27 kg arttı (6S'de ALPHA 40A),
+itki oranı 0.297–0.527 (kapı içinde). Engineering 20/20 geçiyor.
+
+
+## K84 – Hardpoint z tek tanım: motor yuvası yüzeyi (2026-12-19)
 **Durum:** Kabul
 **Bağlam:** K76 çapraz denetiminde taslak ile kayıt arasında 25–31 mm hardpoint z farkı çıktı. İnceleme: (1) mesh hattı
 hizalamada hardpoint çevresindeki (2 cm) en üst noktayı kullanıyordu; motor içeren mesh'te bu motor tepesi, vida başı

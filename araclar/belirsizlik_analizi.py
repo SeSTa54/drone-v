@@ -19,7 +19,15 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from dronev import yollar
-from dronev.fizik.belirsizlik import BATARYA_Z_M, BELIRSIZLIK, BOS_KUTLE_TAHMIN, KOL_ORANI_ARALIGI, monte_carlo, oat
+from dronev.fizik.belirsizlik import (
+    BATARYA_TAHMIN,
+    BATARYA_Z_M,
+    BELIRSIZLIK,
+    BOS_KUTLE_TAHMIN,
+    KOL_ORANI_ARALIGI,
+    monte_carlo,
+    oat,
+)
 from dronev.orkestra import en_iyi_build
 from dronev.sema import Katalog
 
@@ -68,7 +76,7 @@ def main():
           "göre (K78) "
           f"düzgün dağılımla bozulur: beyan ±%{BELIRSIZLIK['beyan']*100:.0f}, hesap ±%{BELIRSIZLIK['hesap']*100:.0f}, "
          f"tahmin ±%{BELIRSIZLIK['tahmin']*100:.0f} (boş kütle tahminse ±%{BOS_KUTLE_TAHMIN*100:.0f}); kol kütle oranı tahminse {KOL_ORANI_ARALIGI}; batarya kütlesi "
-         f"±%15, ESC ±%50, batarya z ±{BATARYA_Z_M*100:.0f} cm, kf (hesap) ±%5. Aralıklar varsayımdır (rapor §6)."), ""]
+         f"tahminse ±%{BATARYA_TAHMIN*100:.0f}, beyansa ±%{BELIRSIZLIK['beyan']*50:.1f} (K81), ESC ±%50, batarya z ±{BATARYA_Z_M*100:.0f} cm, kf (hesap) ±%5. Aralıklar varsayımdır (rapor §6)."), ""]
     ozet, oat_satir, sobol_satir = [], [], []
     for sid, s in sorted(kat._sase.items()):
         sec = en_iyi_build(kat, s)

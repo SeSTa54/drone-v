@@ -85,7 +85,7 @@ def _fizik_dene(sase, veri: Path) -> dict:
         return {"durum": "gecmedi", "mesaj": "uyumlu itki çiftleri var ama fizik kapısından geçen bileşim yok",
                 "uyumlu_itki": [i.id for i in uyumlu]}
     _, b, fs = secim
-    return {"durum": "gecti", "itki": b.itki_cifti_id, "batarya": b.batarya_id,
+    return {"durum": "gecti", "itki": b.itki_cifti_id, "batarya": b.batarya_id, "esc": b.esc_id,
             "toplam_kutle_kg": round(fs.toplam_kutle_kg, 3), "itki_orani": round(fs.itki_orani, 3)}
 
 

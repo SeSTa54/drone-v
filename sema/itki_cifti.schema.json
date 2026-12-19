@@ -23,6 +23,19 @@
   },
   "additionalProperties": false,
   "properties": {
+    "akim_max_a": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Akim Max A"
+    },
     "dayanak": {
       "additionalProperties": {
         "items": {

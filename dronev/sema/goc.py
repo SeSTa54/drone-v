@@ -8,7 +8,7 @@ from ..hatalar import SemaHatasi
 from .ortak import SEMA_SURUMU, Koken
 from .parcalar import BataryaProfili, ItkiCifti, Sase
 
-KLASORLER = {"saseler": Sase, "itki": ItkiCifti, "bataryalar": BataryaProfili}
+KLASORLER = {"saseler": Sase, "itki": ItkiCifti, "bataryalar": BataryaProfili}  # escler 1.1 ile başladı (K83)
 
 
 def _yaz(yol: Path, d: dict) -> None:
@@ -54,7 +54,8 @@ def koken_ozeti(katalog) -> str:
                  "sayar (bunlar `hesap` sütununda da sayılır; etkin belirsizlikleri tahmin düzeyindedir)."), ""]
     toplam = Counter()
     for baslik, kayitlar in (("Şaseler", katalog._sase), ("İtki çiftleri", katalog._itki),
-                             ("Motorlar", katalog._motor), ("Bataryalar", katalog._batarya)):
+                             ("Motorlar", katalog._motor), ("Bataryalar", katalog._batarya),
+                             ("ESC'ler (K83)", katalog._esc)):
         satirlar += [f"## {baslik}", "", "| Kayıt | " + " | ".join(k.value for k in sira)
                      + " | hesap←tahmin | Tahmin alanları |", "|---|" + "---:|" * (len(sira) + 1) + "---|"]
         for id_, k in sorted(kayitlar.items()):

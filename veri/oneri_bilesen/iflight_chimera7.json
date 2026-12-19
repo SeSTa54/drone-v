@@ -1,0 +1,67 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "iflight_chimera7",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase (iFlight aynı gövdeyi BNF/RTF olarak da satıyor)",
+  "motor": {
+    "model": "iFlight XING2 2809 1250KV (iFlight BNF ve ArduPilot referans yapısı)",
+    "kv": 1250,
+    "kutle_g": 60.7,
+    "stator": "2809",
+    "vida_araligi_mm": [
+      19,
+      19
+    ],
+    "kaynak": "https://shop.iflight.com/XING2-2809-FPV-Motor-Unibell-Pro1673",
+    "alinti": "Weight(including wire): 61.4g/ 60.7g/59.9g; Mounting Holes: 19*19 φ3mm",
+    "gövde_sayfasi": "https://shop.iflight.com/Chimera7-Pro-V2-6S-Pro1947",
+    "gövde_alinti": "XING2 2809 1250KV motors"
+  },
+  "esc": {
+    "model": "iFlight BLITZ E55 4-in-1 55A 2-6S (BNF); ArduPilot referansı T-Motor F55A F3 Pro II 4-in-1",
+    "surekli_akim_a": 55,
+    "kutle_g": null,
+    "konum": "4in1",
+    "kaynak": "https://shop.iflight.com/Chimera7-Pro-V2-6S-Pro1947",
+    "alinti": "BLITZ E55 4-IN-1 2-6S 55A ESC"
+  },
+  "pervane": {
+    "model": "HQ 7.5x3.7x3 (BNF); ArduPilot referansı Gemfan 7040",
+    "cap_inc": 7.5,
+    "adim_inc": 3.7,
+    "kutle_g": null,
+    "kaynak": "https://shop.iflight.com/Chimera7-Pro-V2-6S-Pro1947",
+    "alinti": "HQ 7.5X3.7X3 Propeller(Pairs)"
+  },
+  "batarya": {
+    "hucre": "6S",
+    "kapasite_mah": 3000,
+    "kutle_g": null,
+    "kaynak": "https://ardupilot.org/copter/docs/reference-frames-iflight-chimera7.html",
+    "alinti": "Turnigy Graphene Panther 3000mAh 6S 75C battery or similar"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "BNF (Chimera7 Pro V2 6S), batarya hariç",
+      "kutle_g": 705,
+      "kaynak": "https://shop.iflight.com/Chimera7-Pro-V2-6S-Pro1947",
+      "alinti": "705g(Without Battery)"
+    },
+    {
+      "ne": "yalnız şase kiti (TPU parçalar hariç)",
+      "kutle_g": 175,
+      "kaynak": "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
+      "alinti": "Weight: 175grams (not including TPU parts)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "esc.kutle_g",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "motor stator çapı/yüksekliği sayısal"
+  ],
+  "notlar": "Motor kütlesi kablo dahil; 1250KV değeri 800/1250/1600 sıralı listeden okundu. iFlight BNF sayfası batarya önermiyor ('LiPo or Li-ion'); 3000mAh 6S ArduPilot referans yapısından. ArduPilot alternatif motorlar: XING 2806.5 1300KV, T-Motor F90 1300KV. getfpv şase kütlesi 355 g (±5) farklı sürüm olabilir. itki: iFlight motor sayfasındaki test raporu yalnız görsel, metin yok."
+}

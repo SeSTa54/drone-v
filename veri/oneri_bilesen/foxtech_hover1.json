@@ -1,0 +1,59 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "foxtech_hover1",
+  "koken": "beyan",
+  "kit_tipi": "combo",
+  "kit_notu": "combo (RTF; Pixhawk Cube Orange RTF Combo seçeneği)",
+  "motor": {
+    "model": "T-Motor MN3508 KV380",
+    "kv": 380,
+    "kutle_g": 82,
+    "stator": "35x8 mm",
+    "vida_araligi_mm": null,
+    "kaynak": "https://store.tmotor.com/goods-354-MN3508.html",
+    "alinti": "Weight Excluding Cables 82g; Weight Including Cables 103g; Stator Diameter 35mm, Stator Height 8mm",
+    "kutle_kablolu_g": 103,
+    "gövde_sayfasi": "https://store.foxtech.com/hover-1-quadcopter",
+    "gövde_alinti": "4x T-Motor MN 3508 KV380 Motor"
+  },
+  "esc": {
+    "model": "Hobbywing XRotor 40A (BEC yok)",
+    "katalog_esc_id": "hobbywing_xrotor_40a",
+    "surekli_akim_a": 40,
+    "kutle_g": [
+      15,
+      18.5
+    ],
+    "konum": "bilinmiyor",
+    "kaynak": "https://hobbywing.com/en/products/xrotor-40a122",
+    "alinti": "40A/60A; 2-6S LiPo; 42.0x21.6x12.0mm 18.5g / 50.0x21.6x12.0mm 15g",
+    "gövde_sayfasi": "https://store.foxtech.com/hover-1-quadcopter",
+    "gövde_alinti": "4x Hobbywing XRotor 40A ESC (no BEC)"
+  },
+  "pervane": {
+    "model": "Foxtech 1552 katlanır (2 adet) ve Foxtech Supreme C/F 15x5.0 V2",
+    "cap_inc": 15,
+    "adim_inc": 5.0,
+    "kutle_g": null,
+    "kaynak": "https://store.foxtech.com/hover-1-quadcopter",
+    "alinti": "2x Foxtech 1552 Folding Propeller; Foxtech Supreme C/F Propeller (15x5.0) V2"
+  },
+  "batarya": null,
+  "toplam_kutleler": [
+    {
+      "ne": "kalkış kütlesi, batarya hariç",
+      "kutle_g": 1400,
+      "kaynak": "https://store.foxtech.com/hover-1-quadcopter",
+      "alinti": "Take-off Weight 1.4 kg (battery excluded)"
+    }
+  ],
+  "itki_verisi": "https://store.tmotor.com/goods-354-MN3508.html (T-Motor itki tablosu; 15*5CF %50 gaz: 1.6 A, 23.68 W, 430 g, 2600 RPM)",
+  "bulunamadi": [
+    "batarya (hücre, kapasite, kütle)",
+    "pervane.kutle_g",
+    "motor.vida_araligi_mm (yalnız çizim görselinde)",
+    "esc.kutle_g hangi sürüm (15 g mı 18.5 g mı) belirsiz",
+    "esc.konum"
+  ],
+  "notlar": "Uçuş süresi >50 dk, max 10 m/s (Foxtech). MN3508 KV380 için T-Motor önerisi P15*5, 3-6S. XRotor 40A iki boyut/kütle sürümü var; Foxtech hangisini kullandığını yazmıyor. Kit 1552 ve 15x5 pervane adları çelişkili/iki seçenek gibi."
+}

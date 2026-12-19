@@ -1,0 +1,74 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "holybro_x500_v2",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": "Holybro 2216 KV920",
+    "kv": 920,
+    "kutle_g": null,
+    "stator": "22x16 mm (model adından; sayfada ayrıca yazmıyor)",
+    "vida_araligi_mm": [
+      16,
+      19
+    ],
+    "kaynak": "https://holybro.com/products/x500-v2-kits",
+    "alinti": "Holybro 2216 KV920 Motor (4 pcs) with XT30 Plug; Motor mount pattern: 16x16mm & 19x19mm"
+  },
+  "esc": {
+    "model": "BLHeli S ESC 20A",
+    "surekli_akim_a": 20,
+    "kutle_g": null,
+    "konum": "kol",
+    "kaynak": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2.md",
+    "alinti": "BLHeli S ESC 20A (4 pcs) with XT30 Plugs; arms come with motors and ESCs pre-installed"
+  },
+  "pervane": {
+    "model": "Holybro 1045",
+    "cap_inc": 10,
+    "adim_inc": 4.5,
+    "kutle_g": null,
+    "kaynak": "https://holybro.com/products/x500-v2-kits",
+    "alinti": "1045 Propellers (6 pcs) with retainer"
+  },
+  "batarya": {
+    "hucre": "4S",
+    "kapasite_mah": [
+      3000,
+      5000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://holybro.com/products/x500-v2-kits",
+    "alinti": "4S 3000-5000mAh 20C+ with XT60 Lipo Battery (Not Included)"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "çerçeve (sayfa hangi varyant olduğunu belirtmiyor)",
+      "kutle_g": 610,
+      "kaynak": "https://holybro.com/products/x500-v2-kits",
+      "alinti": "Weight: 610g"
+    },
+    {
+      "ne": "faydalı yük (bataryasız, %70 gaz)",
+      "kutle_g": 1500,
+      "kaynak": "https://holybro.com/products/x500-v2-kits",
+      "alinti": "Payload: 1500g (without Battery, 70% Throttle)"
+    },
+    {
+      "ne": "faydalı yük (docs; 4S 5000 mAh ile %70 gaz)",
+      "kutle_g": 1000,
+      "kaynak": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2.md",
+      "alinti": "Max payload: ~1kg (w/ 4S 5000 mAh battery @70% Throttle)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "esc.kutle_g",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "Çelişkiler: vida deseni mağaza '16x16 & 19x19', docs '16x16mm'; batarya mağaza 3000-5000, docs 2000-5000 mAh; yük mağaza 1500 g, docs ~1 kg. Hover ~18 dk (5000 mAh, yüksüz). Motor 'Ideal to 1500g to 2000g quadcopter', 10x4.5 pervane ile eşleşik (https://www.flyingtech.co.uk/product/holybro-brushless-motor-2216-920kv-cw-ccw). Pervane adımı 4.5 '1045' adından."
+}

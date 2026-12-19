@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_air_20a",
+  "uretici": "tmotor",
+  "model": "T-Motor AIR 20A",
+  "hucre_min": 3,
+  "hucre_max": 4,
+  "surekli_akim_a": 20.0,
+  "kutle_kg": 0.021,
+  "kablo_dahil": true,
+  "kaynak": "https://uav-en.tmotor.com/2023/Air-Gear_0328/858.html (Air Gear 355 takımı; aynı ESC Air Gear 450II sayfasında da): 'AIR 20A-Specifications ... Rated Voltage(Lipo) 3-4s Con.Current 20A ... Peak Current(10s) 30A Weight (Incl. Cable) 21g'; kayıtlı kopya veri/ham/kaynak/tmotor/air-gear-355-combo-set.html; erişim 2026-12-19 (K83)",
+  "koken": {
+    "hucre_min": "beyan",
+    "hucre_max": "beyan",
+    "surekli_akim_a": "beyan",
+    "kutle_kg": "beyan"
+  }
+}

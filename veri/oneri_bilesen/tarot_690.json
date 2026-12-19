@@ -1,0 +1,79 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "tarot_690",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase",
+  "motor": {
+    "model": "700KV 2814 - 550KV 4006 serisi (aralık; tek model yok)",
+    "kv": [
+      550,
+      700
+    ],
+    "kutle_g": null,
+    "stator": "2814 / 4006 (aralık)",
+    "vida_araligi_mm": null,
+    "kaynak": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+    "alinti": "Motors: 700KV 2814-550KV 4006 Series"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": [
+      20,
+      30
+    ],
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+    "alinti": "ESC: 20-30A brushless"
+  },
+  "pervane": {
+    "model": "carbon fiber",
+    "cap_inc": [
+      11,
+      13
+    ],
+    "adim_inc": null,
+    "kutle_g": null,
+    "kaynak": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+    "alinti": "Propellers: 11-13 inch carbon fiber"
+  },
+  "batarya": {
+    "hucre": "3S-4S",
+    "kapasite_mah": [
+      2000,
+      3000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+    "alinti": "Battery: 11.1-14.8V 2000-3000MHA 15C"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "şase",
+      "kutle_g": 600,
+      "kaynak": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+      "alinti": "the entire chassis weighs only 600 grams"
+    },
+    {
+      "ne": "şase (rcdrone)",
+      "kutle_g": 600,
+      "kaynak": "https://rcdrone.top/products/tarot-fy690s-hexacopter-drone-tl68c01",
+      "alinti": "Weight 600g"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.model (tek)",
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "esc.kutle_g",
+    "pervane.adim_inc",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "üretici kılavuzu (manuals.plus erişilemedi önceki araştırmada)"
+  ],
+  "notlar": "Yalnız satıcı (qwinout) önerisi; aralıklar geniş. Robotshop sayfasında bileşen önerisi yok. 2000-3000 mAh 3-4S, hexa 690 mm için düşük görünüyor ama beyan bu; değiştirilmedi."
+}

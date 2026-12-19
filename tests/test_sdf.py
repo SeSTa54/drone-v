@@ -288,7 +288,7 @@ def test_motor_gorsel_boyutu(motor_id, beklenen):
 
 
 def test_pakette_motor_ve_pervane_gorseli(f450, tmp_path):
-    """K51: her rotor için gövdede motor çanı, rotor link'inde çanın üstünde yöne göre pervane mesh'i. K80: F450
+    """K51: her rotor için gövdede motor çanı, rotor link'inde çanın üstünde yöne göre pervane mesh'i. K84: F450
     mesh'i motorları içerdiği için (motor_dahil) çan yalnız mesh'siz kayıtta çizilir."""
     pytest.importorskip("trimesh")
     for cb, can in ((f450, 0), (f450.model_copy(update={"sase": f450.sase.model_copy(update={"mesh": None})}), 4)):

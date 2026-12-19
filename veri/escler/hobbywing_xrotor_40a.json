@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "hobbywing_xrotor_40a",
+  "uretici": "hobbywing",
+  "model": "Hobbywing XRotor 40A (çıkış kablolu, 30901013)",
+  "hucre_min": 2,
+  "hucre_max": 6,
+  "surekli_akim_a": 40.0,
+  "kutle_kg": 0.0185,
+  "kablo_dahil": true,
+  "kaynak": "https://www.hobbywing.com/en/products/xrotor-40a122: 'Cont./Peak Current 40A/60A; LiPo Cells 2-6S LiPo; Output Wires Black-16AWG-75mm*3; Size 42.0x21.6x12.0mm Weight 18.5g' (çıkış kablosuz sürüm 50.0x21.6x12.0mm 15g); Foxtech Hover 1 kitinin ESC'si; kayıtlı kopya veri/ham/kaynak/esc/hobbywing-xrotor-40a.html; erişim 2026-12-19 (K83)",
+  "koken": {
+    "hucre_min": "beyan",
+    "hucre_max": "beyan",
+    "surekli_akim_a": "beyan",
+    "kutle_kg": "beyan"
+  }
+}

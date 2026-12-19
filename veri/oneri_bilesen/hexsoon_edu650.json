@@ -1,0 +1,79 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "hexsoon_edu650",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": "Hexsoon/T-MOTOR HS4012 (paket listesinde HS4010)",
+    "kv": 370,
+    "kutle_g": null,
+    "stator": "4012 (model adından; HS4010 çatışması)",
+    "vida_araligi_mm": null,
+    "kaynak": "https://irlock.com/products/hexsoon-edu-650-teardrop-energy-saving-aerodynamic-rotorcraft-v2",
+    "alinti": "Motor: T-MOTOR HS4012 KV370 ... T-MOTOR HS4010 370KV Motor: 2 pairs"
+  },
+  "esc": {
+    "model": "Hexsoon 40A",
+    "surekli_akim_a": 40,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://irlock.com/products/hexsoon-edu-650-teardrop-energy-saving-aerodynamic-rotorcraft-v2",
+    "alinti": "Hexsoon 40A ESC: 4 pcs"
+  },
+  "pervane": {
+    "model": "T-MOTOR MF1503 (polimer katlanır)",
+    "cap_inc": 15,
+    "adim_inc": 5.4,
+    "kutle_g": 24,
+    "kaynak": "https://store.tmotor.com/product/mf1503-polymer-folding-prop.html",
+    "alinti": "15inch(381mm) ... 5.4 (136.1mm) ... Weight (single blade): 24g",
+    "not": "24 g tek kanat; pervane başına kütle (2 kanat + göbek) sayfada yok"
+  },
+  "batarya": {
+    "hucre": "6S",
+    "kapasite_mah": [
+      8000,
+      12000
+    ],
+    "kutle_g": 1545,
+    "kaynak": "https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2",
+    "alinti": "Battery: 6s 12000mah (weight:1545g); ArduPilot: '8000mAh to 12000mAh 6S battery'"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "ARF (motor+ESC+pervane dahil, GPS/otopilot hariç), bataryasız",
+      "kutle_g": 1595,
+      "kaynak": "https://irlock.com/products/hexsoon-edu-650-teardrop-energy-saving-aerodynamic-rotorcraft-v2",
+      "alinti": "Empty weight: 1595 g (without battery) ... GPS and Autopilot are not included"
+    },
+    {
+      "ne": "bataryasız (Altigator)",
+      "kutle_g": 1600,
+      "kaynak": "https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html",
+      "alinti": "Weight (without battery): 1.6 Kg"
+    },
+    {
+      "ne": "önerilen batarya 6S 12000",
+      "kutle_g": 1545,
+      "kaynak": "https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2",
+      "alinti": "Battery: 6s 12000mah (weight:1545g)"
+    },
+    {
+      "ne": "maks faydalı yük",
+      "kutle_g": 1000,
+      "kaynak": "https://irlock.com/products/hexsoon-edu-650-teardrop-energy-saving-aerodynamic-rotorcraft-v2",
+      "alinti": "Max payload: 1000 g (without battery)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.kutle_g",
+    "esc.konum",
+    "pervane.kutle_g (tam pervane)",
+    "itki_verisi"
+  ],
+  "notlar": "Motor kimliği çatışmalı: HS4012 (ArduPilot, IRLock spec, unmannedtech) / HS4010 (IRLock paket) / 'T-Motor 4010 370KV' + 'APC 1455' pervane (Altigator, muhtemelen V1). Altigator süresi: 'up to 37 min' bataryalı yüksüz. Paket PDB içeriyor."
+}

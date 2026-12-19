@@ -1,0 +1,81 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "tarot_680pro",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase",
+  "motor": {
+    "model": "Tarot 4006 620KV (TL68P02)",
+    "kv": 620,
+    "kutle_g": 82,
+    "stator": "40.6 çap (sayfada 'm' yazıyor, yükseklik yok)",
+    "vida_araligi_mm": "27 mm eşkenar üçgen",
+    "kaynak": "https://www.flyingtech.co.uk/product/tarot-4006-620kv-4s-multirotor-brushless-disc-motor-tl68p02",
+    "alinti": "Weight: 82g ... Motor mounting specifications: 27mm equilateral triangle",
+    "alinti_oneri": "Recommended Motor: 4S/620KV 4006 brushless motor (TL68P02)",
+    "kaynak_oneri": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": [
+      20,
+      30
+    ],
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+    "alinti": "ESC Compatibility: 20-30A"
+  },
+  "pervane": {
+    "model": "TL2829 (carbon fiber)",
+    "cap_inc": [
+      12,
+      13
+    ],
+    "adim_inc": null,
+    "kutle_g": null,
+    "kaynak": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+    "alinti": "Propeller Compatibility: 12-13 inch carbon fiber propeller (TL2829)"
+  },
+  "batarya": {
+    "hucre": "4S",
+    "kapasite_mah": [
+      4000,
+      5000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+    "alinti": "Power Requirements: 14.8V 4000-5000mAh battery"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "şase net",
+      "kutle_g": 810,
+      "kaynak": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+      "alinti": "Net Weight: 0.81kg"
+    },
+    {
+      "ne": "şase 'full weight' (paketli/aksesuarlı olabilir, belirsiz)",
+      "kutle_g": 1050,
+      "kaynak": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+      "alinti": "Full Weight: 1.05kg"
+    },
+    {
+      "ne": "şase (HobbyKing)",
+      "kutle_g": 780,
+      "kaynak": "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+      "alinti": "Weight: 780g"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "esc.model",
+    "esc.kutle_g",
+    "pervane.adim_inc",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "resmi combo kiti"
+  ],
+  "notlar": "HobbyKing motor/ESC/pervane/bataryayı 'Required' altında listeliyor (dahil değil). Üretici combo sayfası bulunamadı. Motor sayfası: 'Max thrust (1355 Prop): 1.58kg' ama önerilen pervane 12-13 inç. Şase kütlesi 780/810 g çatışıyor."
+}

@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tattu_3s_5300_35c",
+  "hucre": "3S",
+  "kapasite_mah": 5300,
+  "kutle_kg": 0.415,
+  "boyut_m": [
+    0.135,
+    0.041,
+    0.031
+  ],
+  "kaynak": "https://www.getfpv.com/tattu-5300mah-3s-35c-lipo-battery.html (yetkili bayi): 'Weight 415g', 'Dimensions 135*41*31 mm'; erişim 2026-12-19 (K81)",
+  "koken": {
+    "boyut_m": "beyan",
+    "kapasite_mah": "beyan",
+    "kutle_kg": "beyan"
+  }
+}

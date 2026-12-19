@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .build import DroneBuild
-from .parcalar import BataryaProfili, ItkiCifti, Motor, Sase
+from .parcalar import BataryaProfili, Esc, ItkiCifti, Motor, Sase
 from .sonuc import FizikSonucu
 
 SEMALAR = {
@@ -12,6 +12,7 @@ SEMALAR = {
     "itki_cifti": ItkiCifti,
     "batarya_profili": BataryaProfili,
     "motor": Motor,
+    "esc": Esc,
     "drone_build": DroneBuild,
     "fizik_sonucu": FizikSonucu,
 }

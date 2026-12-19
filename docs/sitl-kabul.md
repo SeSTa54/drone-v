@@ -98,3 +98,39 @@ girdisine göre doğru; Holybro'nun beyan ettiği bir MTOW bulunmadıkça katalo
 
 Seçim aynı (MN2212 920KV 9.5" + 3S 3300). Taslak orijini katalogdan 2.49 cm aşağıda (plaka orta düzlemi); yerde
 Gazebo z farkı da 2.49 cm, kayıt kendi içinde tutarlı. Yerde ivme std 0.0045, temas kopması 0, iniş sonrası aynı.
+
+## K81 seçimleriyle toplu kabul (2026-12-19, main 0901bb1)
+Senaryo `kabul_20` ile aynı (kalkış, 2.5 m, 20 s hover, iniş), GUI açık. K81 ile 20 gövdenin hepsinde seçim değişti
+(çoğu batarya: Tattu ürün kayıtları). Model adları bataryayla değiştiği için hepsi yeni airframe id'si aldı.
+
+| Gövde | İtki çifti | Batarya | Kütle kg | İtki oranı | Hover üretim / PX4 | Sonuç |
+|---|---|---|---|---|---|---|
+| dji_f330 | X2216III 1250KV + 8060 | Tattu 3S 5300 | 1.132 | 0.302 | 0.3045 / 0.3039 | geçti |
+| dji_f450 | X2216III 880KV + 9045 | Tattu 3S 5300 | 1.217 | 0.426 | 0.4299 / 0.4297 | geçti |
+| dji_f550 | MN2212 V2 920KV + 9545 | Tattu 3S 5300 | 1.623 | 0.454 | 0.4591 / 0.4583 | geçti |
+| dji_s1000 | V4008 600KV + 15x5.5 | Tattu 4S 10000 | 4.998 | 0.319 | 0.3213 / 0.3213 | geçti |
+| dji_s900 | V4008 600KV + 15x5.5 | Tattu 4S 10000 | 4.174 | 0.355 | 0.3582 / 0.3582 | geçti |
+| foxtech_hover1 | MN4004 300KV + 15x5 | Tattu 6S 10000 | 2.385 | 0.460 | 0.4652 / 0.4654 | geçti |
+| hexsoon_edu650 | MN2806 650KV + 13x4.4 | Tattu 4S 3700 | 2.116 | 0.467 | 0.4715 / 0.4709 | geçti |
+| hobbyking_q680_v3 | MN2806 650KV + 13x4.4 | Tattu 4S 10000 | 1.990 | 0.439 | 0.4434 / 0.4429 | geçti |
+| holybro_x500_v2 | X2220 980KV + 9047 | Tattu 3S 5300 | 1.635 | 0.435 | 0.4390 / 0.4389 | geçti |
+| readytosky_s500 | MN2806 400KV + 12x4 | Tattu 6S 6000 | 1.746 | 0.455 | 0.4597 / 0.4592 | geçti |
+| readytosky_zd550 | MN2806 650KV + 13x4.4 | Tattu 4S 10000 | 2.060 | 0.454 | 0.4590 / 0.4584 | geçti |
+| readytosky_zd680 | MN2806 650KV + 13x4.4 | Tattu 4S 10000 | 2.030 | 0.448 | 0.4523 / 0.4517 | geçti |
+| tarot_650_sport | MN3508 380KV + 15x5 | Tattu 4S 5200 | 2.038 | 0.447 | 0.4519 / 0.4516 | geçti |
+| tarot_680pro | MN2806 400KV + 12x4 | Tattu 6S 10000 | 2.763 | 0.480 | 0.4851 / 0.4846 | geçti |
+| tarot_690 | MN2806 400KV + 12x4 | Tattu 6S 10000 | 2.553 | 0.444 | 0.4483 / 0.4479 | geçti |
+| tarot_fy650_ironman | Air2216 II 920KV + T1045 | Tattu 4S 10000 | 1.968 | 0.370 | 0.3733 / 0.3730 | geçti |
+| tarot_xs690 | MN2806 650KV + 13x4.4 | Tattu 4S 10000 | 2.105 | 0.464 | 0.4690 / 0.4684 | geçti |
+| zd850_hexa | MN2806 400KV + 12x4 | Tattu 6S 6000 | 2.698 | 0.469 | 0.4737 / 0.4732 | geçti |
+| hexsoon_edu450 | X2212 980KV + 9045 (K82) | Tattu 3S 5300 | 1.445 | 0.460 | 0.4649 / 0.4644 | geçti |
+| holybro_s500_v2 | X2212 980KV + 9045 (K82) | Tattu 3S 5300 | 1.357 | 0.432 | 0.4367 / 0.4362 | geçti |
+
+- Hover gazı üretim/PX4 farkı en fazla %0.21; ULog'da hata/uyarı yok. Hover z std ≤ 0.0094 m, xy sapma ≤ 0.063 m.
+  RTF ortalaması 0.95–1.01, anlık en düşük 0.73.
+- F550 (K81 Ö1): itki oranı 0.263 → 0.454, itki/ağırlık 2.20.
+- S1000/S900 K79 kütleleriyle, EDU650 K80 kit düzeltmesiyle uçtu.
+- EDU450 ve S500 V2 ilk koşuda üretimde durdu: seçici kit kütlesine sığmayan 6S çifti seçiyordu. K82 (main f2a2dff)
+  sonrası ikisi de uçtu ve geçti (z std 0.0087 / 0.0095 m, xy maks 0.054 / 0.046 m, RTF 0.99/0.78 ve 1.01/0.84).
+  **Sonuç: 20/20 gövde geçti.**
+

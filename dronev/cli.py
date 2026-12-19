@@ -70,7 +70,7 @@ def _katalog(a):
 
 def _olustur(a):
     """Ürün adından (şase id) uçtan uca: uyumlu itki + batarya seç, fizikten geçir, build yaz, paketi üret."""
-    from .orkestra import secim_puani
+    from .orkestra import esc_ekle, secim_puani
 
     k = Katalog.yukle(a.veri)
     sase = k.sase(a.sase_id)
@@ -84,19 +84,27 @@ def _olustur(a):
                                dogruluk_modu=a.dogruluk)
             try:
                 cb = k.coz(build)
+                # seçim prototype, son build kendi modunda; K82: kit kütlesine sığmayan çift (K80) burada elenir
+                fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.PROTOTYPE)
             except DronevHatasi:
                 continue
-            fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.PROTOTYPE)   # seçim prototype, son build kendi modunda
             if fs.gecti:
-                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg), build, cb, fs))
+                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg, bat), build, cb, fs))
     if not adaylar:
         raise KatalogHatasi(f"'{sase.id}' için fizik kapısından geçen motor/pervane/batarya bileşimi yok")
     _, build, cb, fs = min(adaylar, key=lambda x: x[0])
+    if a.esc:   # K83: ESC açıkça verildi
+        build = build.model_copy(update={"esc_id": a.esc})
+        cb = k.coz(build)
+        fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.PROTOTYPE)
+    elif (e := esc_ekle(k, build, mod=DogrulukModu.PROTOTYPE)) is not None:
+        build, cb, fs = e
     yol = a.build_dizini / f"{build.model_adi}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text(json.dumps(build.model_dump(mode="json", exclude_none=True), ensure_ascii=False, indent=2) + "\n",
                    encoding="utf-8")
-    print(f"seçilen: {cb.itki.id} + {cb.batarya.id} (itki oranı {fs.itki_orani:.2f}, {len(adaylar)} aday içinden)")
+    esc = f" + ESC {cb.esc.id}" if cb.esc else " + ESC (çiftin tahmini)"
+    print(f"seçilen: {cb.itki.id} + {cb.batarya.id}{esc} (itki oranı {fs.itki_orani:.2f}, {len(adaylar)} aday içinden)")
     print(f"build:   {yol}")
     a.build = yol
     a.motor_modeli = None
@@ -259,6 +267,14 @@ def _koken_ozeti(a):
     print(a.cikis)
 
 
+def _oneri_ozeti(a):
+    from .oneri import oneri_ozeti
+
+    a.cikis.parent.mkdir(parents=True, exist_ok=True)
+    a.cikis.write_text(oneri_ozeti(a.veri), encoding="utf-8")
+    print(a.cikis)
+
+
 def _katsayi_denetim(a):
     import datetime
 
@@ -383,7 +399,10 @@ def _mesh(a):
         oneri["atalet_3x3"] = [[float(f"{v:.6g}") for v in satir] for satir in r.atalet_3x3]
         oneri["atalet_cog_m"] = [round(x, 4) for x in r.cog_m]
         # K78: hacim ataleti tahmini yoğunluklardan; "hesap" etiketi belirsizliği kaybetmesin
-        oneri["dayanak"] = {a: ["alan:bos_kutle_kg", "sabit:YOGUNLUK"] for a in ("atalet_3x3", "atalet_cog_m")}
+        # K81: tek malzemede yoğunluk sadeleşir, dayanak yalnız beyan kütle
+        from .mesh.hat import yogunluk_dayanagi
+        yd = yogunluk_dayanagi(r.malzeme_kutle_kg or {})
+        oneri["dayanak"] = {a: ["alan:bos_kutle_kg", *yd] for a in ("atalet_3x3", "atalet_cog_m")}
     print(json.dumps(oneri, ensure_ascii=False), file=sys.stderr)
 
 
@@ -424,6 +443,7 @@ def main(argv=None) -> int:
     s.add_argument("sase_id")
     s.add_argument("--itki")
     s.add_argument("--batarya")
+    s.add_argument("--esc", help="ESC ürün kaydı (veri/escler, K83); verilmezse uyumlu ilk kayıt seçilir")
     s.add_argument("--ad", help="model adı (varsayılan <sase>_<batarya>)")
     s.add_argument("--otopilot", choices=["px4", "ardupilot"], default="px4")
     s.add_argument("--dogruluk", choices=[m.value for m in DogrulukModu], help="K79 doğruluk modu (varsayılan prototype)")
@@ -496,6 +516,11 @@ def main(argv=None) -> int:
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "koken-ozeti.md")
     s.set_defaults(f=_koken_ozeti)
+
+    s = alt.add_parser("oneri-ozeti", help="gövdelerin önerilen/kit bileşenlerini bugünkü seçimle karşılaştır (K80)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "oneri-bilesen.md")
+    s.set_defaults(f=_oneri_ozeti)
     s = alt.add_parser("katsayi-denetim", help="bütün ham itki tablolarının uydurma artık denetimi (K37)")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "itki-fit-denetimi.md")

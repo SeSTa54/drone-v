@@ -1,0 +1,62 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "readytosky_zd550",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase (bayi ayrıca motor+ESC+FC içeren tam kit satıyor; tükenmiş)",
+  "motor": {
+    "model": "5010 750KV (bayi kitinde, marka yok); öneri: 3508",
+    "kv": 750,
+    "kutle_g": null,
+    "stator": "5010",
+    "vida_araligi_mm": null,
+    "kaynak": "https://rcdrone.top/products/zd550-zd680-kit",
+    "alinti": "5010 750KV motor x 4 / Motor:  3508"
+  },
+  "esc": {
+    "model": "Hobbywing 40A 2-6S (bayi kitinde); öneri 30A(2-6S) veya 40A(2-4S)",
+    "surekli_akim_a": 40,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://rcdrone.top/products/zd550-zd680-kit",
+    "alinti": "Hobbywing 40A 2-6S ESC x 4 / ESC: 30A(2-6s) ; 40A (2-4S)"
+  },
+  "pervane": {
+    "model": "1245 (bayi kitinde); öneri 12-15 inç",
+    "cap_inc": 12,
+    "adim_inc": 4.5,
+    "kutle_g": null,
+    "kaynak": "https://rcdrone.top/products/zd550-zd680-kit",
+    "alinti": "1245 propeller x 4 pair (...for ZD550 frame) / Prop: 12-15 inch CW CCW"
+  },
+  "batarya": {
+    "hucre": "4S-6S",
+    "kapasite_mah": null,
+    "kutle_g": null,
+    "kaynak": "https://rcdrone.top/products/zd550-zd680-kit",
+    "alinti": "Battery: 4-6S Lipo"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "yalnız şase",
+      "kutle_g": 630,
+      "kaynak": "https://rcdrone.top/products/zd550-zd680-kit",
+      "alinti": "Weight: 630 ±2 g"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "motor marka/üretici",
+    "esc.kutle_g",
+    "esc.konum",
+    "esc tam model adı",
+    "pervane.kutle_g",
+    "batarya.kapasite_mah",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "tam kit toplam kütlesi"
+  ],
+  "notlar": "rcdrone.top bayi; yetkili olup olmadığı belirsiz. Kitte batarya yok. Sayfa öneride 3508 motor, kitte 5010 750KV veriyor (çelişkili). Hobbywing 40A modelinin XRotor mu Skywalker mı olduğu yazmıyor. 1245 adımı isimlendirmeden okundu."
+}

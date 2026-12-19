@@ -1,0 +1,72 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "tarot_fy650_ironman",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase",
+  "motor": {
+    "model": "620~980KV 2212~4006 brushless (aralık)",
+    "kv": [
+      620,
+      980
+    ],
+    "kutle_g": null,
+    "stator": "2212~4006",
+    "vida_araligi_mm": null,
+    "kaynak": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+    "alinti": "Motor: 620~980KV 2212~4006 brushless motor"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": [
+      20,
+      30
+    ],
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+    "alinti": "Brushless ESC: 20~30A"
+  },
+  "pervane": {
+    "model": "carbon fiber",
+    "cap_inc": [
+      10,
+      11
+    ],
+    "adim_inc": null,
+    "kutle_g": null,
+    "kaynak": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+    "alinti": "Propeller size: 10~11 inch carbon fiber propeller"
+  },
+  "batarya": {
+    "hucre": "3S-4S",
+    "kapasite_mah": [
+      3000,
+      5000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+    "alinti": "Battery specifications: 11.1~14.8V 3000~5000mAh"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "şase",
+      "kutle_g": 476,
+      "kaynak": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "alinti": "Weight: 476g"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.model (tek)",
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "esc.kutle_g",
+    "pervane.adim_inc",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "HobbyKing bileşenleri 'Required' altında listeliyor (dahil değil). Yalnız aralık beyanı; tek kit konfigürasyonu yok. Flyingtech TL68P02 sayfası 4006'nın 'FY650~FY690 Tarot frames' için uygun olduğunu söylüyor (82 g) ama bu Iron Man için özel öneri değil, kayda aktarılmadı."
+}

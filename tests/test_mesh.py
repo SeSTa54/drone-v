@@ -684,7 +684,7 @@ def test_pervane_ust_siniri_ve_beyan(tmp_path):
 
 
 def test_hizalama_motor_yuvasi_yuzeyine(f450, tmp_path):
-    """K80: hardpoint yanındaki küçük çıkıntı (vida başı) hizalamayı bozmaz; yuva yüzeyi hardpoint z'sine oturur."""
+    """K84: hardpoint yanındaki küçük çıkıntı (vida başı) hizalamayı bozmaz; yuva yüzeyi hardpoint z'sine oturur."""
     from dronev.mesh.hat import yuva_yuksekligi
     parcalar = [trimesh.creation.box((0.14, 0.14, 0.002)).apply_translation((0, 0, z)) for z in (0.0, 0.03)]
     for i in range(4):

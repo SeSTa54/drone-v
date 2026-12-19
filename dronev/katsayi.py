@@ -62,13 +62,19 @@ def artik_denetimi(w: np.ndarray, y: np.ndarray, k: float, dilim: int = 3) -> di
             "omega_araligi_rad_s": [float(w.min()), float(w.max())], "dilimler": dilimler, "uyarilar": uyarilar}
 
 
-def itki_kokeni(tahmini: list[str]) -> dict[str, str]:
+ESC_BEYAN_ALANI = "esc_kutle_kg"
+
+
+def itki_kokeni(tahmini: list[str], esc_beyan: bool = False) -> dict[str, str]:
     """K42: katsayi kaydının alan kökenleri. Tablodaki devir ve parça ölçüleri üretici beyanı; kf/km tablodan
-    eğri uydurma (hesap); zaman sabitleri ve ESC kütlesi her zaman tahmin. Ham tablonun tahmini_alanlar'ı önce gelir."""
+    eğri uydurma (hesap); zaman sabitleri her zaman, ESC kütlesi üretici aynı takımda ESC'yi kütlesiyle beyan
+    etmedikçe (ham `esc_beyan`, K81) tahmin. Ham tablonun tahmini_alanlar'ı önce gelir."""
     k = {a: Koken.BEYAN for a in ("pervane_inc", "pervane_adim_inc", "omega_max_rad_s", "omega_min_olculmus_rad_s",
                                   "motor_kutle_kg", "pervane_kutle_kg", "motor_vida_araligi_mm")}
     k |= {"kf": Koken.HESAP, "km": Koken.HESAP}
     k |= {a: Koken.TAHMIN for a in ("esc_kutle_kg", "zaman_sabiti_yukari_s", "zaman_sabiti_asagi_s")}
+    if esc_beyan:
+        k[ESC_BEYAN_ALANI] = Koken.BEYAN
     for a in tahmini:
         if a not in k:
             raise SemaHatasi(f"ham tahmini_alanlar bilinmeyen alan içeriyor: {a!r}")
@@ -94,6 +100,7 @@ def uydur(ham: dict) -> tuple[dict, dict]:
     D = ham["pervane_inc"] * 0.0254
     torklar = [s.get("tork_nm") for s in satirlar]
     tahmini = list(ham.get("tahmini_alanlar", []))
+    esc_beyan = bool(ham.get("esc_beyan", False))
     if sum(t is not None for t in torklar) >= 4:
         sec = [i for i, t in enumerate(torklar) if t is not None]
         km_ortak, r2_km = _orijinden_uydur(w[sec] ** 2, np.array([torklar[i] for i in sec], float))
@@ -107,19 +114,22 @@ def uydur(ham: dict) -> tuple[dict, dict]:
         km = kf * cp_ct * D / (2 * math.pi)
         km_yontemi = f"oran (C_P/C_T={cp_ct}, K16/K35)"
         tahmini.append("km")
+    # K83: tablodaki en yüksek akım (ESC uyumu); akım sütunu yoksa ya da hepsi 0 ise alan yazılmaz
+    akim_max = round(max((s.get("akim_a") or 0.0 for s in satirlar), default=0.0), 1) or None
     kayit = {
         "sema_surumu": SEMA_SURUMU, "id": ham["id"], "motor_id": ham["motor_id"], "pervane_inc": ham["pervane_inc"],
         "pervane_adim_inc": ham["pervane_adim_inc"], "hucre": ham["hucre"],
         "kf": float(f"{kf:.4g}"), "km": float(f"{km:.4g}"), "omega_max_rad_s": round(float(w.max()), 2),
         "omega_min_olculmus_rad_s": round(float(w.min()), 2),
+        **({"akim_max_a": akim_max} if akim_max else {}),
         "motor_kutle_kg": ham["motor_kutle_kg"], "pervane_kutle_kg": ham["pervane_kutle_kg"],
         "esc_kutle_kg": ham["esc_kutle_kg"], "motor_vida_araligi_mm": ham["motor_vida_araligi_mm"],
         "zaman_sabiti_yukari_s": ham.get("zaman_sabiti_yukari_s", 0.0125),
         "zaman_sabiti_asagi_s": ham.get("zaman_sabiti_asagi_s", 0.025),
         "kaynak": f"{ham['kaynak']} | dronev katsayi: {len(satirlar)} nokta, kf R²={r2:.3f}, km {km_yontemi}, "
                   f"ω_max = tablodaki en yüksek rpm ({rpm.max():.0f}). Tahmini: "
-                  + ", ".join(sorted(set(tahmini + ["zaman_sabitleri", "esc_kutle_kg"]))),
-        "koken": itki_kokeni(tahmini),
+                  + ", ".join(sorted(set(tahmini + ["zaman_sabitleri"] + ([] if esc_beyan else ["esc_kutle_kg"])))),
+        "koken": dict(sorted((itki_kokeni(tahmini, esc_beyan) | ({"akim_max_a": "beyan"} if akim_max else {})).items())),
     }
     ItkiCifti.model_validate(kayit)
     rpm_dayanagi = ham.get("rpm_dayanagi", "bilinmiyor")
