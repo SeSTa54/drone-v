@@ -45,6 +45,7 @@ dronev katalog-goc                                           # 1.0 katalog kayı
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
 dronev olustur dji_f450 --esc tmotor_air_20a                 # ESC ürün kaydını açıkça seç (veri/escler, K83)
 dronev itki-rapor --hepsi --cikti /tmp/rapor                 # CAD-to-SIM static_run raporları ve durum özeti (K69)
+python3 -m dronev_e2e run --px4 ~/src/PX4-Autopilot --model gz_x500 --airframe 4001 --out runs/x500   # ROS 2 uçtan uca (K85; PYTHONPATH=e2e, ROS source)
 pytest                                                       # 469 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
@@ -52,6 +53,7 @@ x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan 
 ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 
 ## Depo yapısı
+- `e2e/`: ROS 2 + PX4 SITL uçtan uca entegrasyon testleri (`dronev_e2e`, çekirdekten ayrı; K85, `INTEGRATION_TEST_REPORT.md`).
 - `CLAUDE.md`: tüm ajanların uyduğu proje kuralları (hedef ortam, yasaklar, fizik kuralları, çekirdek koruma, gizlilik).
 - `.claude/agents/`: 7 ajan tanımı (mimar, sema, fizik, sdf-uretici, test-ucus, katsayi, mesh).
 - `docs/ajanlar.md`: ajanların genel bakışı, veri akışı, fazlar, hedef ortam.
@@ -178,3 +180,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: ESC artık motor ve pervane çiftinden ayrı bir ürün kaydı (K83, `veri/escler/`). Üretici sayfasından kütlesi, akımı ve hücre aralığı alınan 5 ESC eklendi (T-Motor AIR 20A ve ALPHA 40A 6S, Hobbywing XRotor 40A, DJI E305 ve E310 ESC'leri). Her itki çiftine üretici tablosundaki en yüksek akım yazıldı; ESC bu akımı ve pil hücre sayısını karşılıyorsa kullanılabiliyor. Model üretimi motor, pervane ve bataryayı eskisi gibi seçiyor, ardından uygun ESC'yi ekliyor; Foxtech Hover 1'de üreticinin kitteki ESC'si seçiliyor. 20 gövdenin 16'sında ESC kütlesi artık tahmin değil üretici beyanı. Eski build dosyaları ESC belirtmeden aynen çalışıyor. 462 test geçiyor, 8 atlandı.
 - 2026-12-19: K83'ten sonra ESC'si değişen 15 gövde VM'de GUI açık uçtu ve hepsi geçti (hover gazı PX4 tahmininden en fazla %0.23 farklı). 6S gövdelerde T-Motor ALPHA 40A ESC'si kütleyi 0.18–0.27 kg artırdı; itki oranı 0.53'e kadar çıktı, sınır içinde. Tablo `docs/sitl-kabul.md`.
 - 2026-12-19: drone-v'nin X500 V2 ve F450 değerleri bağımsız referanslarla karşılaştırıldı (`docs/arastirma/bagimsiz-capraz-dogrulama.md`, yalnız rapor, değer değişmedi). PX4'ün kendi x500 modeli X500 V2'nin ölçümü değil: motor sabitleri başka bir araçtan (RotorS AscTec Firefly) birebir alınmış, gövde ataleti 2 kg'lık düz kutu formülü. Yayımlanmış bir 450 sınıfı ölçümüyle Izz %2, itki sabiti %1 içinde uyuşuyor. Ixx/Iyy ölçümü %9–18 büyük; aynı makalenin CAD değeri ise drone-v ile aynı. Tork/itki oranındaki 1.7 katlık fark çözülmedi.
+- 2026-12-19: Uçtan uca ROS 2 entegrasyon testleri eklendi (K85, `e2e/dronev_e2e`, rapor `INTEGRATION_TEST_REPORT.md`). Önce mevcut kapsam denetlendi: uçuş testleri yalnız MAVLink ile yapılmıştı; ROS 2, Micro XRCE-DDS köprüsü, px4_msgs, QoS ve QGroundControl kurulu ama hiç çalıştırılmamıştı. Yeni paket tek komutla PX4 SITL + Gazebo (arayüz açık) + Agent başlatıp ROS 2 keşfini, PX4↔ROS 2 haberleşmesini, px4_msgs sürüm uyumunu, IMU/GPS/odometri/durum verisini, frekans/QoS/zaman senkronu/kaybı, ENU/NED dönüşümünü (Gazebo gerçeğiyle), ROS 2 Offboard uçuşunu, QGC bağlantısını ve CPU/RAM/RTF/gecikmeyi ölçüp her testi komut, beklenen, gerçek ve geçti/kaldı/atlandı olarak kaydediyor. ROS 2 bağımlılığı çekirdekte yok. VM'de referans X500 V2 ve PX4 x500 ile, ardından katalogdaki 20 gövdeyle koşuldu: 506 sonuçtan 437 geçti, 24 kaldı, 45 atlandı. Komut gidiş-dönüşü 12–17 ms, offboard tutma hatası 14 cm altında, RTF 0.94–1.02. Bulgular: PX4 v1.18 barometreyi ROS 2'ye yayınlamıyor; EKF yönü yerde Gazebo gerçeğinden ~7° sapıyor (dönüşüm hatası değil); Python ROS 2 alıcılarında EventsExecutor gerekiyor.

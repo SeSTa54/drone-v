@@ -598,9 +598,9 @@ class Runner:
         ok = pos_err < POS_TOL and north_ok and dyaw_ok
         self.add(id="T06b", group="cerceve", name="ENU/NED + FLU/FRD canlı: Gazebo yer gerçeği vs PX4 odometri",
                  command="A->B yer değiştirmesi ve yaw değişimi: ned_to_enu / q_ned_frd_to_enu_flu(odom) ile gz pose",
-                 expected=(f"|Δp_odom→ENU − Δp_gz| < {POS_TOL} m; kuzeye {WAYPOINT_NORTH} m = gz +y; NED'de +90° yaw "
-                           f"komutu = gz'de −90° yaw değişimi (±{math.degrees(YAW_TOL):.0f}°); dönüştürülmüş odometri "
-                           "yaw değişimi gz ile aynı"),
+                 expected=(f"|Δp_odom→ENU − Δp_gz| < {POS_TOL} m; kuzeye {WAYPOINT_NORTH} m = gz +y; odometrinin NED'deki "
+                           f"+90° yaw değişimi ENU'ya çevrilince −90° (±{math.degrees(YAW_TOL):.0f}°); gz'deki gerçek "
+                           f"yaw değişimi bundan < {math.degrees(YAW_TOL):.0f}° farklı"),
                  actual=(f"Δodom→ENU={np.round(d_odom_enu, 3).tolist()} Δgz={np.round(d_gz, 3).tolist()} "
                          f"hata={pos_err:.3f} m; Δyaw gz={math.degrees(dyaw_gz):.2f}°, Δyaw odom→ENU="
                          f"{math.degrees(dyaw_odom):.2f}°"),

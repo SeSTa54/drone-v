@@ -1227,3 +1227,20 @@ aynı (F450 0.4634, Tarot 0.4656, S500 0.465), z std 7.6–10.4 mm, xy maks 3.7�
 temas kopması 0. Görsel: F450'de yalnız mesh motoru + hemen üstünde pervane (ikinci çan yok); Tarot/S500'de temsili
 çan yuva üst yüzünde, gömülme yok. Not: F450 iniş sonrası gyro tepesi 0.14 → 0.47 (tek tepe, ivme std ve temas
 değişmedi; S500 K66'da da 0.46).
+
+## K85 – ROS 2 + PX4 SITL uçtan uca entegrasyon test paketi, çekirdekten ayrı (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** sercan uçtan uca entegrasyon testi istedi (ROS 2 keşfi, DDS, px4_msgs, sensörler, QoS/zaman/kayıp,
+ENU/NED, Offboard, QGC, performans). Denetim: önceki SITL testleri yalnız MAVLink ile; Micro XRCE-DDS, ROS 2,
+px4_msgs, QoS ve QGC VM'de kurulu ama hiç çalıştırılmamış; `tests/sim`'deki SITL testi yalnız `skip` taslağı.
+**Karar:** `e2e/dronev_e2e` ayrı paket (setuptools `dronev*` bulmaz; rclpy/px4_msgs yalnız `ros_probe`/`offboard`'da).
+Tek komut (`python -m dronev_e2e run`) bir SITL oturumu açar (ortam meşgulse açmaz, yalnız kendi süreç gruplarını
+kapatır, PX4 kaynaklarına dokunmaz), T00–T10 testlerini koşar, sonuçları `results.json`'a yazar; çalıştırılmayan
+test `gecti` olamaz (kodla). Alıcı rclpy `EventsExecutor` (MultiThreaded alıcıda %50–60 sahte kayıp üretti).
+`PX4_PARAM_NAV_DLL_ACT=0` varsayılan (airframe'ler 2 ayarlıyor, GCS'siz hazır olmuyor). QGC testi çalışma zamanında
+`mavlink start -t <QGC ip>` ile. Katalog: `e2e/kos_katalog.sh`. pytest: `-m ros2_sitl`, `DRONEV_E2E=1` ile.
+**Sonuç (VM, GUI açık, 3 referans + 20 gövde):** 506 sonuç, 437 geçti, 24 kaldı, 45 atlandı. Keşif, DDS (gidiş-dönüş
+p95 12–17 ms), px4_msgs, sensörler, QoS, frekans/kayıp, ENU/NED eksen kuralı, Offboard (tutma xy ≤ 0.14 m) ve
+performans (RTF ort 0.94–1.02) her koşuda geçti; QGC referansta geçti. Kalanlar: EKF yaw yerde Gazebo'dan ~7° sapıyor
+(T06c, 23/23; dönüşüm hatası değil), bir koşuda senkron ofseti 573 ms (T05c). Barometre PX4 v1.18'de ROS 2'ye
+yayınlanmıyor (atlandı; MAVLink ile doğrulandı). Rapor `INTEGRATION_TEST_REPORT.md`.
