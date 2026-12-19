@@ -879,3 +879,11 @@ otopilot/batarya yeri, beyan yoksa vida/MTOW) tahmin, verilen değerler beyan. T
 kaydın üzerine yazılmaz. Sentetik STEP'ten paket üretimi testte; motor yuvası çizilmemiş montajda yuva boru ucunun üst
 yüzüne düşer (not edilir).
 
+
+**K64 ek (2026-12-19, VM bulgusu):** Holybro X500 V2 STEP'inde taslak hardpoint'leri ±0.1587 m çıktı (katalog ±0.1784,
+`olustur`'un mesh tespiti ±0.177). Neden: "haric" sınıfına düşen motor ve motor plakaları (BAN-DJ-DIAN) yuva aramasından
+çıkarılınca arama kol borusunun ucuna kaydı; yanlış yarıçap 7" pervane/6S seçimine yol açtı. Düzeltme: (1) adı motor
+deseni (motor, KV/stator kodu) taşıyan parçalar XY'de 3 cm ile kümelenir; 4/6/8 küme çıkarsa motor ekseni = küme
+merkezi, yuva z = motor alt yüzü (koken hesap). (2) Geometrik tespit artık bütün montajda (haric dahil) yapılır ve
+çapraz kontrol olarak çalışır; iki yöntem 1 cm'den fazla ayrışırsa uyarı yazılır. (3) Motor parçası yoksa geometrik
+tespit esas, notta "düşük güven". Sentetik STEP testinde eksen r = 0.256 m ve z = 0 doğrulanır.

@@ -1,3 +1,4 @@
+import math
 import json
 
 import numpy as np
@@ -518,9 +519,11 @@ def test_cad_taslagi_uctan_uca(tmp_path):
     assert s["koken"]["bos_kutle_kg"] == "beyan" and s["koken"]["hardpointler"] == "hesap"
     assert s["govde_kutu_m"][:2] == pytest.approx([0.14, 0.14], abs=1e-3)
     assert s["atalet_3x3"] is not None and s["kol_kutle_orani"] == pytest.approx(0.356, abs=0.01)
-    # motor yuvası çizilmemiş montajda yuva, boru ucunun üst yüzü: kol ekseninde
+    # K64 ek: adlandırılmış motor parçaları esas; eksen r = 0.256 m, z = motor alt yüzü (yuva düzlemi = 0)
     for h in s["hardpointler"]:
         assert abs(abs(h["xyz_m"][0]) - abs(h["xyz_m"][1])) < 1e-3
+        assert math.hypot(h["xyz_m"][0], h["xyz_m"][1]) == pytest.approx(0.256, abs=2e-3)
+        assert h["xyz_m"][2] == pytest.approx(0.0, abs=1e-3)
     veri = tmp_path / "veri"
     shutil.copytree(yollar.VERI, veri)
     main(["cad-taslak", str(step), "--id", "ornek_quad", "--ad", "Örnek quad", "--lisans", "MIT", "--kaynak", "test",
