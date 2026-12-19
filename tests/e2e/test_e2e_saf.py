@@ -97,3 +97,16 @@ def test_calistirilmayan_test_gecti_olamaz(tmp_path):
     assert "**GEÇTİ**" in md and "**ATLANDI**" in md and "**KALDI**" in md
     assert "✓ | – | ✗" in catalog_matrix([data])
     json.dumps(data)
+
+
+def test_damga_sicramasi_kayip_sayilmaz():
+    # Mesajlar aralıksız gelir (alış 4 ms), ama senkron düzeltmesi damgayı 40 ms ileri atar
+    recv = np.arange(0, 1.0, 0.004)
+    st = (recv * 1e6).astype(np.int64)
+    st[100:] += 40_000
+    rs = stats.rate_stats(recv, st)
+    assert rs.est_missing == 0 and rs.stamp_jumps == 1
+    # Gerçek kayıp: hem alışta hem damgada 3 örnek yok
+    keep = np.r_[0:100, 103:250]
+    rs2 = stats.rate_stats(recv[keep], (recv[keep] * 1e6).astype(np.int64))
+    assert rs2.est_missing == 3

@@ -31,7 +31,8 @@ TOPIC_EXPECTATIONS = [
     ("/fmu/out/vehicle_global_position", "VehicleGlobalPosition", 20.0, True),
     ("/fmu/out/vehicle_gps_position", "SensorGps", 4.0, True),
     ("/fmu/out/battery_status", "BatteryStatus", 0.5, True),
-    ("/fmu/out/timesync_status", "TimesyncStatus", 0.5, True),
+    # timesync_status her senkron oturumunda yayınlanır (VM'de 1–1.9 Hz, düzensiz): periyodik sayılmaz
+    ("/fmu/out/timesync_status", "TimesyncStatus", 0.5, False),
     ("/fmu/out/vehicle_status", "VehicleStatus", 1.0, False),
     ("/fmu/out/vehicle_land_detected", "VehicleLandDetected", 0.2, False),
     ("/fmu/out/vehicle_control_mode", "VehicleControlMode", 0.5, False),
@@ -439,11 +440,13 @@ class Runner:
             if rs.non_monotonic:
                 fails.append(f"{base}: geri giden zaman {rs.non_monotonic}")
         txt = "; ".join(f"{k.split('/')[-1]} {v['stamp_hz']:.1f} Hz (duvar {v['wall_hz']:.1f}) kayıp~{v['est_loss_ratio']:.2%}"
+                        f"{' damga sıçraması ' + str(v['stamp_jumps']) if v['stamp_jumps'] else ''}"
                         for k, v in rows.items() if v["count"])
         self.add(id="T05a", group="qos", name="Topic frekansları ve veri kaybı (yerde)",
                  command=f"rclpy BEST_EFFORT abonelik, {self.a.rest_s:.0f} s",
                  expected=f"her topic eşik frekansın üstünde; periyodik topic'lerde tahmini kayıp < {LOSS_MAX:.0%} "
-                          "(boşluk eşiği 1.5x medyan periyot, rate_limit'li topic'lerde 2.5x); "
+                          "(boşluk eşiği 1.5x medyan periyot, rate_limit'li topic'lerde 2.5x; boşluk alış zamanında da görülmeli, "
+                          "yalnız damgadaki sıçrama zaman senkronu düzeltmesi olarak ayrı sayılır); "
                           "zaman damgası geri gitmez",
                  actual=(txt + (f" | HATALAR: {fails}" if fails else "")), status=FAIL if fails else PASS,
                  executed=True, metrics={"rates": rows, "stamp_latency_ms": lat_rows})
@@ -564,7 +567,9 @@ class Runner:
         if not all(k in by and by[k]["gz_p_enu"] and by[k]["odom_p_ned"] for k in need):
             self.add(id="T06b", group="cerceve", name="ENU/NED canlı: Gazebo yer gerçeği vs PX4 odometri",
                      command="gz /world/<w>/pose/info + /fmu/out/vehicle_odometry anlık görüntü",
-                     expected="A ve B anlık görüntüleri", actual=f"eksik görüntü: {[k for k in need if k not in by]}",
+                     expected="A ve B anlık görüntüleri", actual=("eksik görüntü: " + str([k for k in need if k not in by or not by[k]["gz_p_enu"]
+                                                     or not by[k]["odom_p_ned"]])
+                             + f"; gz poz arka ucu: {self.pose.backend} {self.pose.error}"),
                      status=FAIL, executed=True, metrics={"snapshots": snaps})
             return
         a, b = by["A"], by["B"]
@@ -586,7 +591,10 @@ class Runner:
         qb = frames.q_ned_frd_to_enu_flu(b["odom_q_ned_frd"])
         dyaw_odom = frames.wrap_pi(frames.yaw_from_quat(qb) - frames.yaw_from_quat(qa))
         north_ok = d_gz[1] > WAYPOINT_NORTH * 0.8 and abs(d_gz[0]) < 0.5  # kuzey = ENU +y
-        dyaw_ok = abs(frames.wrap_pi(dyaw_gz + math.pi / 2)) < YAW_TOL and abs(frames.wrap_pi(dyaw_odom - dyaw_gz)) < YAW_TOL
+        # (1) dönüşüm: NED'de +90° olan odometri yaw değişimi ENU'da −90° olmalı (EKF hatasından bağımsız);
+        # (2) tutarlılık: gerçek (gz) yaw değişimi aynı yönde ve odometriden < 5° farklı (fark EKF yaw kaymasıdır,
+        # VM katalog koşusu zd850: gz −95.5°, odometri −91.1°).
+        dyaw_ok = abs(frames.wrap_pi(dyaw_odom + math.pi / 2)) < YAW_TOL and abs(frames.wrap_pi(dyaw_odom - dyaw_gz)) < YAW_TOL
         ok = pos_err < POS_TOL and north_ok and dyaw_ok
         self.add(id="T06b", group="cerceve", name="ENU/NED + FLU/FRD canlı: Gazebo yer gerçeği vs PX4 odometri",
                  command="A->B yer değiştirmesi ve yaw değişimi: ned_to_enu / q_ned_frd_to_enu_flu(odom) ile gz pose",

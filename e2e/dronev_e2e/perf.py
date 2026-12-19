@@ -163,17 +163,28 @@ class GzPoseProbe:
         self.model = model
         self.latest = None  # (wall, pos[3], q[w,x,y,z])
         self.backend = ""
+        self.error = ""
+        self.cb_errors = 0
         self._node = None
 
     def start(self) -> bool:
         try:
+            # Pose_V içindeki Pose tipinin kaydı için açık içe aktarma (VM tarot_xs690 koşusunda
+            # "No message class registered for 'gz.msgs.Pose'" görüldü)
+            from gz.msgs10 import pose_pb2  # noqa: F401
             from gz.msgs10.pose_v_pb2 import Pose_V
             from gz.transport13 import Node
 
             self._node = Node()
 
             def cb(msg):
-                for p in msg.pose:
+                try:
+                    poses = list(msg.pose)
+                except TypeError as e:
+                    self.cb_errors += 1
+                    self.error = f"{e} ({self.cb_errors} kez)"
+                    return
+                for p in poses:
                     if p.name == self.model:
                         self.latest = (
                             time.time(),

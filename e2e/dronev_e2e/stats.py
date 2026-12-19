@@ -22,7 +22,8 @@ class RateStats:
     median_period_s: float
     jitter_s: float  # periyot standart sapması
     max_gap_s: float
-    gaps: int  # 1.5 x medyan periyodu aşan boşluk sayısı
+    gaps: int  # eşiği aşan ve alışta da görülen boşluk sayısı
+    stamp_jumps: int  # yalnız damgada görülen boşluk (zaman senkronu ofset düzeltmesi)
     est_missing: int  # boşluklardan tahmini eksik örnek
     est_loss_ratio: float  # est_missing / (count + est_missing)
     duplicates: int  # aynı zaman damgasıyla tekrar gelen örnek
@@ -41,15 +42,24 @@ def rate_stats(recv_wall_s, stamps_us, gap_factor: float = 1.5) -> RateStats:
     st = np.asarray(stamps_us, dtype=np.int64)
     n = len(st)
     if n < 3:
-        return RateStats(n, 0.0, 0.0, float("nan"), float("nan"), float("nan"), 0, 0, 0.0, 0, 0)
+        return RateStats(n, 0.0, 0.0, float("nan"), float("nan"), float("nan"), 0, 0, 0, 0.0, 0, 0)
     d = np.diff(st).astype(float) * 1e-6
     duplicates = int(np.sum(d == 0))
     non_mono = int(np.sum(d < 0))
+    dr = np.diff(rw)
     pos = d[d > 0]
     if len(pos) == 0:
-        return RateStats(n, 0.0, 0.0, float("nan"), float("nan"), float("nan"), 0, 0, 0.0, duplicates, non_mono)
+        return RateStats(n, 0.0, 0.0, float("nan"), float("nan"), float("nan"), 0, 0, 0, 0.0, duplicates, non_mono)
     med = float(np.median(pos))
-    big = pos[pos > gap_factor * med]
+    # Boşluk yalnız alış zaman çizelgesinde de görünüyorsa kayıp sayılır. uXRCE zaman senkronu ofseti
+    # düzelttiğinde damgalar sıçrar ama mesajlar aralıksız gelir (VM katalog koşusu, 2026-12-19): bu "damga
+    # sıçraması" olarak ayrı sayılır. DDS mesajları toplu teslim edebildiğinden gerçek bir kayıp nadiren
+    # sıçrama sanılabilir (alt tahmin yönünde hata).
+    big_mask = d > gap_factor * med
+    recv_also = dr > 0.5 * d
+    loss_mask = big_mask & recv_also
+    jumps = int(np.sum(big_mask & ~recv_also))
+    big = d[loss_mask]
     missing = int(np.sum(np.round(big / med) - 1))
     wall_span = float(rw[-1] - rw[0])
     stamp_span = float((st[-1] - st[0]) * 1e-6)
@@ -61,6 +71,7 @@ def rate_stats(recv_wall_s, stamps_us, gap_factor: float = 1.5) -> RateStats:
         jitter_s=float(np.std(pos)),
         max_gap_s=float(np.max(pos)),
         gaps=len(big),
+        stamp_jumps=jumps,
         est_missing=missing,
         est_loss_ratio=missing / (n + missing) if (n + missing) else 0.0,
         duplicates=duplicates,
