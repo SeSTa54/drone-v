@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.2.0",
+  "profile_id": "static-si-v1",
+  "run_id": "s01",
+  "source_kind": "synthetic",
+  "source_revision": "1",
+  "motor_id": "m-demo",
+  "propeller_id": "p-demo",
+  "esc_id": null,
+  "stand_id": null,
+  "scope": "single_rotor",
+  "flow": "static",
+  "rpm_basis": "mechanical",
+  "torque_basis": "shaft_magnitude",
+  "calibration_ref": null,
+  "direction": "ccw",
+  "speed_evidence": "Algebraic mechanical speed fixture",
+  "license_status": "redistributable"
+}

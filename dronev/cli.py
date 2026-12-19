@@ -189,6 +189,37 @@ def _katsayi(a):
             print(f"  uyarı: {u}", file=sys.stderr)
 
 
+def _itki_rapor(a):
+    """K69: CAD-to-SIM static_run raporu: CSV+profil ya da drone-v ham tabloları (--hepsi)."""
+    import json
+
+    from .itki_rapor import csv_raporu, ham_raporu
+
+    if a.hepsi:
+        a.cikti.mkdir(parents=True, exist_ok=True)
+        sayac: dict[str, int] = {}
+        for yol in sorted((a.veri / "ham").glob("*.json")):
+            r = ham_raporu(yol)
+            (a.cikti / f"{yol.stem}.rapor.json").write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n",
+                                                           encoding="utf-8")
+            anahtar = " ".join(f"{u}={r['status_by_use'][u]}" for u in ("thrust_fit", "torque_fit", "gazebo_mapping"))
+            sayac[anahtar] = sayac.get(anahtar, 0) + 1
+            for b in r["issues"]:
+                sayac[b["code"]] = sayac.get(b["code"], 0) + 1
+        for k, n in sorted(sayac.items()):
+            print(f"{n:4d}  {k}")
+        return
+    if a.girdi is None:
+        raise SystemExit("girdi dosyası ya da --hepsi gerekli")
+    r = csv_raporu(a.girdi, a.profil) if a.girdi.suffix.lower() == ".csv" else ham_raporu(a.girdi)
+    metin = json.dumps(r, ensure_ascii=False, indent=1) + "\n"
+    if a.cikti:
+        a.cikti.write_text(metin, encoding="utf-8")
+    else:
+        print(metin, end="")
+    print("durum: " + ", ".join(f"{k}={v}" for k, v in r["status_by_use"].items()), file=sys.stderr)
+
+
 def _paket_dogrula(a):
     from .sdf.paket import paket_dogrula
 
@@ -381,6 +412,13 @@ def main(argv=None) -> int:
     s.add_argument("ham", type=Path, nargs="+")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.set_defaults(f=_katsayi)
+    s = alt.add_parser("itki-rapor", help="CAD-to-SIM static_run itki raporu: CSV+--profil ya da ham tablo (K69)")
+    s.add_argument("girdi", type=Path, nargs="?", help="static-si-v1 CSV ya da veri/ham/<id>.json")
+    s.add_argument("--profil", type=Path, help="CSV için CAD-to-SIM profil JSON")
+    s.add_argument("--hepsi", action="store_true", help="veri/ham altındaki bütün tabloların raporu (--cikti dizin)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikti", type=Path, help="rapor dosyası (--hepsi ile dizin)")
+    s.set_defaults(f=_itki_rapor)
     s = alt.add_parser("paket-dogrula", help="üretilmiş paketin dosyalarını dronev_manifest.json ile karşılaştır (K39)")
     s.add_argument("paket", type=Path)
     s.set_defaults(f=_paket_dogrula)

@@ -43,7 +43,8 @@ dronev paket-dogrula ciktilar/f450_3s                        # paketi dronev_man
 dronev koken-ozeti                                           # kataloğun alan kökeni dağılımı → docs/katalog/koken-ozeti.md (K42)
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
-pytest                                                       # 367 test; Gazebo/SITL testleri kurulum yoksa atlanır
+dronev itki-rapor --hepsi --cikti /tmp/rapor                 # CAD-to-SIM static_run raporları ve durum özeti (K69)
+pytest                                                       # 381 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -154,3 +155,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: Yere değen bacakların çarpışma kutuları inceltildi (K66, `zemin-taban-dilimi` dalı). Önceden bacağın tamamı tek kutuya çevriliyordu; S500 gibi eğri bacaklarda bu kutu bacakla gövde arasını da dolduruyordu. Artık yalnız bacağın yere değen alt 2 cm'si kutu, üstü gerçek biçimini koruyor. Yerde titreşimi önleyen kutu teması aynen duruyor. 367 test geçiyor, 2 atlandı.
 - 2026-12-19: PX4 otomatik ayarının yaw adımındaki zaman aşımının nedeni bulundu (K67): yaw uyarımı zayıf. Genlik 3.0'da tamamlanıyor ama motorlar doyuyor, gerçek araç için önerilmiyor. Yeni X500 ataleti uçuşta %0,3 içinde doğru tanındı.
 - 2026-12-19: CAD-to-SIM şartnamesi ile drone-v karşılaştırıldı (K68, `docs/arastirma/cad-to-sim-entegrasyon.md`): veri dönüşümü, fizik, mesh, JSON sözleşmeleri; çakışmalar, yeniden kullanım, eksikler. 367 test geçiyor, 2 atlandı.
+- 2026-12-19: İtki tablolarına CAD-to-SIM biçiminde rapor eklendi (K69, `itki-raporu` dalı). `dronev itki-rapor` her tablo için satır kimliklerini, kaynak dosya özetini, hesap artıklarını ve her kullanım için hazır/inceleme/eksik/reddedildi durumunu yazıyor. CAD-to-SIM'in örnek dosyası birebir aynı sonucu veriyor. Bulgu: elimizdeki 60 üretici tablosunun hiçbirinde devrin nasıl ölçüldüğü belgelenmemiş, bu yüzden hepsi CAD-to-SIM kurallarına göre "eksik" çıkıyor. 381 test geçiyor, 2 atlandı.
