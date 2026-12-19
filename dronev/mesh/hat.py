@@ -720,7 +720,7 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
         (hedef_dizin / f"{sase.id}_carpisma.json").write_text(json.dumps(carpisma_parcalari, indent=1), encoding="utf-8")
         kutu_hacmi = float(np.prod(boyut))
         n_kutu = sum(c["tur"] == "kutu" for c in carpisma_parcalari)
-        uyarilar.append(f"çarpışma: {len(hulls)} konveks parça ({n_kutu}'i zemine değdiği için ortak tabanlı kutu), "
+        uyarilar.append(f"çarpışma: {len(hulls)} konveks parça (zemine değen {n_kutu} parça ortak tabanlı kutu), "
                         f"toplam hacim {sum(p.volume for p in hulls) * 1e6:.0f} cm³ (sınır kutusu {kutu_hacmi * 1e6:.0f} "
                         f"cm³), görsel yüzeyin %{100 * konveks_kapsama(mesh, hulls):.0f}'i parçalara 1 cm içinde")
     return MeshRaporu(
