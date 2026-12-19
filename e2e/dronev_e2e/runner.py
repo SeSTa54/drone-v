@@ -605,7 +605,9 @@ class Runner:
                          f"hata={pos_err:.3f} m; Δyaw gz={math.degrees(dyaw_gz):.2f}°, Δyaw odom→ENU="
                          f"{math.degrees(dyaw_odom):.2f}°"),
                  status=PASS if ok else FAIL, executed=True,
-                 metrics={"pos_err_m": pos_err, "dyaw_gz_deg": math.degrees(dyaw_gz),
+                 metrics={"gz_pose_backend": self.pose.backend, "gz_pose_cli_fallback": self.pose.fallback_used,
+                          "gz_pose_cb_errors": self.pose.cb_errors,
+                          "pos_err_m": pos_err, "dyaw_gz_deg": math.degrees(dyaw_gz),
                           "dyaw_odom_deg": math.degrees(dyaw_odom), "snapshots": snaps})
         att_deg = {k: round(math.degrees(v), 2) for k, v in att_errs.items()}
         ok_c = max(att_errs.values(), default=9) < YAW_TOL

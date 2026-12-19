@@ -165,6 +165,7 @@ class GzPoseProbe:
         self.backend = ""
         self.error = ""
         self.cb_errors = 0
+        self.fallback_used = 0
         self._node = None
 
     def start(self) -> bool:
@@ -203,11 +204,16 @@ class GzPoseProbe:
     def get(self, timeout: float = 5.0):
         if self.backend == "gz.transport13":
             t0 = time.time()
-            while time.time() - t0 < timeout:
+            while time.time() - t0 < min(timeout, 2.0):
                 if self.latest and time.time() - self.latest[0] < 1.0:
                     return self.latest
                 time.sleep(0.05)
-            return None
+            # Python bağlarında aralıklı "No message class registered for 'gz.msgs.Pose'" hatası (VM katalog
+            # koşuları: 23 koşuda 1–2 gövde): yer gerçeği `gz topic` CLI ile alınır
+            self.fallback_used += 1
+        return self._get_cli(timeout)
+
+    def _get_cli(self, timeout: float):
         try:
             p = subprocess.run(
                 ["gz", "topic", "-e", "-t", self.topic, "-n", "1", "--json-output"],
