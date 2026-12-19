@@ -547,7 +547,7 @@ kenarlarda köşeyi her normal için ayrı yazmış, `merge_vertices()` normali 
   yüzler veya sadeleştirme, belirsiz).
 
 ## K49 – Parçalı mesh birleştirme ve kaydırılmış çarpışma kutusu (2026-12-19)
-**Durum:** Kabul (SITL teyidi bekliyor)
+**Durum:** Kabul (SITL teyitli)
 **Bağlam:** Tarot 650 Sport için tek açık lisanslı model ctu-mrs/mrs_uav_gazebo_simulator'daki parçalı DAE'ler (BSD-3).
 Parçalar ayrı dosyalar; montaj pozları depo içindeki `t650.sdf.jinja` şablonunda. Ayrıca iniş takımı gövdenin altına
 ~20 cm indiği için base_link merkezli çarpışma kutusu ayakları zemine gömüyordu.
@@ -565,3 +565,10 @@ Parçalar ayrı dosyalar; montaj pozları depo içindeki `t650.sdf.jinja` şablo
   Tarot: kutu 0.502 × 0.502 × 0.245 m, merkez z −0.078 m.
 - Mesh su geçirmez değil: atalet yine parametrik. `bos_kutle_kg` (0.75 kg, beyan) iniş takımını içerip içermediği
   kaynakta açık değil; değiştirilmedi.
+- SITL teyidi (sercan'ın VM'i, GUI açık, n=1; tmotor_mn2806_650kv_13x4_4_4s + lipo_4s_10000, 2.090 kg, airframe
+  4912): yükleme, arming, 2.5 m kalkış, 30 s hover, +1 m adım ve iniş başarılı; ULog'da uyarı/hata yok. Hover gazı
+  0.4650 (PX4 tahmini ve motor komutu ortalaması), MPC_THR_HOVER 0.4656, statik oran 0.461. Hover z std 9.6 mm, adımda
+  aşma %1.1, RTF ort./min. 0.99/0.88. Kalkışta zıplama/devrilme yok (en büyük roll 0.59°); GUI'de plakalar, kollar ve
+  ayaklar tam, ayak uçları zeminde, gömülme yok.
+- Dingil 600 mm (merkez–rotor 0.30 m): ad "650" olsa da satıcı ölçüsü ve iki bağımsız CAD 600 mm veriyor
+  (docs/arastirma/govde/tarot_650_sport.md); hardpoint'ler değiştirilmedi.
