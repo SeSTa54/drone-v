@@ -68,3 +68,23 @@ S1000 kurulumunda otomatik id 4950 doluydu, K56 kuralıyla 4951 seçildi.
 3. F550'de tek aday var (itki oranı 0.26, T/W 3.8), F330'da itki oranı 0.30: alt sınıra yakın, kapıdan geçiyor.
 4. Görünüm kontrolü kilit kapatıldıktan sonra yapıldı: bozulma/eksik parça/gömülme yok; parametrik gövdeler havada
    asılı görünüyordu → K57 kızak.
+
+## CAD montajından doğrudan model (K64–K65, 2026-12-19)
+Holybro X500 V2 STEP montajı (lisans belirsiz, yalnız ölçü; depo dışında) → `dronev cad-taslak` → `olustur` → `kur`,
+GUI açık kabul uçuşu. Geçici veri kopyasında yapıldı, kataloğa girmedi.
+
+| Aşama | Hardpoint xy (m) | Gövde kutusu (m) | Toplam (kg) | Hover (üretim / PX4) | z std (m) | xy maks (m) | RTF ort / min | Sonuç |
+|---|---|---|---|---|---|---|---|---|
+| K64 (ilk) | ±0.1587 | 0.25×0.145×0.081 | 2.37 (7", 6S) | – | – | – | – | uçtu, ölçü hatalı |
+| K64 ek | ±0.1774 | 0.25×0.249×0.232 | 2.018 | 0.3934 / 0.3932 | 0.0073 | 0.048 | 0.99 / 0.87 | geçti |
+| K64 ek 2 | ±0.1774 | 0.145×0.145×0.037 | 1.909 | 0.3939 / 0.3935 | 0.0094 | 0.043 | 0.99 / 0.87 | geçti |
+| K65 | ±0.1774 | 0.145×0.145×0.037 | 1.909 | 0.3939 / 0.3935 | 0.0068 | 0.045 | 0.97 / 0.89 | geçti |
+
+Katalog kaydı: hardpoint ±0.1784, gövde 0.144×0.144×0.032. K64 ek 2'den sonra atalet ve CoG katalogla birebir
+(K60b ile aynı STEP), otopilot/batarya yüksekliği 5 mm içinde. Yerde ivme std 0.0045 m/s², temas kopması yok.
+Mesh motor tespiti taslaktan 0.7 mm sapıyor.
+
+Taslak seçimi (T-Motor Air2213 + 4S 10000 mAh, 1.91 kg) katalog seçiminden (SunnySky X2212 + 4S 5000, 1.62 kg)
+farklı. Neden: taslağa `--mtow 3.35` beyan olarak verildi; katalogda aynı değer `tahmin` olduğu için K58 MTOW cezası
+uygulanmıyor. X2212 seçimi 3.35 kg'da itki oranı ≈0.93 verdiğinden taslakta cezalanıyor. İki seçim de kendi
+girdisine göre doğru; Holybro'nun beyan ettiği bir MTOW bulunmadıkça katalog kaydı değişmez.
