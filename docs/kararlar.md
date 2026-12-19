@@ -648,7 +648,7 @@ renkleri kayboluyordu), pervane kanadı 12 kutu kesitten oluştuğu için kenarl
   koyu (DAE'de yalnız diffuse yazılıyor, ambient/specular yok); görsel önem düşük.
 
 ## K53 – Parça malzemesine göre hacim ataleti; X500 V2 kaydına yazıldı (2026-12-19)
-**Durum:** Kabul (SITL teyidi bekliyor)
+**Durum:** Kabul (SITL teyitli)
 **Bağlam:** K50: kabuk ve parametrik şase ataleti 1.2–3 kat ayrışıyordu, ikisi de doğrulanamıyordu. İnceleme:
 mesh'ler bütün olarak su geçirmez değil, ama parçalar (bağlı bileşenler) tek tek kapalı. Bütünü birleştirince birbirine
 değen parçalar ortak köşe alıp kapalılığı bozuyordu (X500 kapalı yüzey payı birleştirilmiş mesh'te %82, parça içinde %100).
@@ -670,3 +670,10 @@ değen parçalar ortak köşe alıp kapalılığı bozuyordu (X500 kapalı yüze
   - Tarot 650: %100 kapalı ama 1.089 kg vs beyan 0.75 (oran 0.69): borular dolu modellenmiş, önerilmedi; parametrik kalır.
   - F450 (Open-UAV): kapalı yüzey payı %24, önerilmedi.
 - Doğrulama sınırı: kütle tutarlılığı (%12) dağılımı dolaylı destekler, doğrudan ölçüm değildir.
+- SITL (GUI açık, n=1 her biri; x500_x2212, 1.624 kg): yeni atalet (base_link ×1.52/1.42/1.12) ile parametrik kıyas
+  modeli aynı betikle: hover, +1 m irtifa, ±2 m yatay adım, offboard 15° roll ve pitch adımı. İkisi de kararlı, açı
+  adımlarında aşma %0, ±1°'ye yerleşme 0.55–0.58 s, yükselme 0.40–0.44 s; farklar uçuşlar arası gürültü düzeyinde, motor
+  doyumu yok. Sonuç: PX4 varsayılan kazançlarıyla bu manevralar %50 atalet farkını ayırt etmiyor; atalet doğruluğu
+  burada kararlılık için kritik değil ama kontrolcü ayarı ve agresif manevra için önemli. Ayırt etmek için rate döngüsü
+  frekans taraması veya doyuma yakın manevra gerekir (açık iş). Yeni modelin uçuşunda RTF min 0.76 (tek koşu, ekran
+  görüntüsü alınırken), tekrarlanmadı.
