@@ -35,27 +35,49 @@ def parametrik_yaz(sase: Sase, hedef_dizin: Path) -> Path:
     return yol
 
 
-def pervane_mesh(cap_m: float, yon: str, kanat: int = 2, bolum: int = 12):
-    """K51: görsel pervane. Kanat, kökten uca daralan ince kesitlerden oluşur; her kesit yerel hatve açısı
-    atan(p / 2πr) ile döner (p = 0.45·D, tipik çok rotorlu pervane oranı; yalnız görüntü, fiziğe girmez).
-    CCW (üstten bakınca saat yönü tersi) pervane için üretilir; CW aynadır."""
+def _kanat(R: float, p: float, r_kok: float, istasyon: int = 28, kesit: int = 16) -> np.ndarray:
+    """Tek kanat yüzeyi için (istasyon × kesit × 3) nokta ızgarası, +X boyunca. Veter dağılımı kökten ~%35R'ye
+    genişleyip uçta yuvarlanır; kesit mercek profili (kalınlık veterin %8'i); her istasyon yerel hatve açısıyla döner."""
+    x = 1 - (1 - np.linspace(0, 1, istasyon)) ** 1.5          # uca doğru sıklaşan istasyonlar (yuvarlak uç)
+    r = r_kok + x * (R - r_kok)
+    veter = R * (0.09 + 0.08 * np.sin(np.pi / 2 * np.clip(x / 0.35, 0, 1))) * np.sqrt(np.clip(1 - x ** 6, 0.004, 1))
+    u = np.cos(np.linspace(0, 2 * np.pi, kesit, endpoint=False))   # -1..1 veter boyunca (kapalı halka)
+    ust = np.sin(np.linspace(0, 2 * np.pi, kesit, endpoint=False)) >= 0
+    nokta = np.empty((istasyon, kesit, 3))
+    for k in range(istasyon):
+        y = 0.5 * veter[k] * u
+        z = 0.04 * veter[k] * (1 - u ** 2) * np.where(ust, 1, -1)
+        a = np.arctan2(p, 2 * np.pi * r[k])
+        nokta[k, :, 0] = r[k]
+        nokta[k, :, 1] = y * np.cos(a) - z * np.sin(a)
+        nokta[k, :, 2] = y * np.sin(a) + z * np.cos(a)
+    return nokta
+
+
+def pervane_mesh(cap_m: float, yon: str, kanat: int = 2):
+    """K51/K52: görsel pervane. Kanat kesitlerden düzgün bir yüzey olarak örülür (K51'in kutu kesitleri kenarda
+    basamak bırakıyordu); hatve açısı atan(p / 2πr), p = 0.45·D (tipik çok rotorlu oranı; yalnız görüntü, fiziğe
+    girmez). CCW (üstten bakınca saat yönü tersi) pervane üretilir; CW aynadır."""
     trimesh = _trimesh()
     R = cap_m / 2
-    p = 0.45 * cap_m
-    r_kok = 0.12 * R
-    parcalar = [trimesh.creation.cylinder(radius=0.06 * R + 0.004, height=0.012, sections=24)]
-    sinirlar = np.linspace(r_kok, R, bolum + 1)
+    nokta = _kanat(R, 0.45 * cap_m, 0.10 * R)
+    n_i, n_k, _ = nokta.shape
+    yuz = []
+    for k in range(n_i - 1):
+        for j in range(n_k):
+            a, b = k * n_k + j, k * n_k + (j + 1) % n_k
+            yuz += [(a, b, b + n_k), (a, b + n_k, a + n_k)]
+    v = nokta.reshape(-1, 3)
+    kok_m, uc_m = len(v), len(v) + 1
+    v = np.vstack([v, nokta[0].mean(axis=0), nokta[-1].mean(axis=0)])
+    for j in range(n_k):  # kök ve uç kapakları
+        yuz += [(kok_m, (j + 1) % n_k, j), (uc_m, (n_i - 1) * n_k + j, (n_i - 1) * n_k + (j + 1) % n_k)]
+    tek = trimesh.Trimesh(v, np.array(yuz), process=True)
+    tek.fix_normals()
+    parcalar = [trimesh.creation.cylinder(radius=0.06 * R + 0.004, height=0.012, sections=32)]
     for k in range(kanat):
-        for r0, r1 in zip(sinirlar[:-1], sinirlar[1:]):
-            r = (r0 + r1) / 2
-            veter = 0.12 * R * (1.25 - 0.75 * (r - r_kok) / (R - r_kok))
-            kesit = trimesh.creation.box(extents=(r1 - r0 + 1e-4, veter, 0.0025))
-            aci = np.arctan2(p, 2 * np.pi * r)
-            T = trimesh.transformations.rotation_matrix(-aci, (1, 0, 0))   # radyal eksen etrafında hatve
-            T[:3, 3] = (r, 0, 0)
-            kesit.apply_transform(T)
-            kesit.apply_transform(trimesh.transformations.rotation_matrix(2 * np.pi * k / kanat, (0, 0, 1)))
-            parcalar.append(kesit)
+        parcalar.append(tek.copy().apply_transform(
+            trimesh.transformations.rotation_matrix(2 * np.pi * k / kanat, (0, 0, 1))))
     m = trimesh.util.concatenate(parcalar)
     if yon == "CW":
         m.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))  # trimesh negatif determinantta sarımı kendisi çevirir

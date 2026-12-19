@@ -78,18 +78,19 @@ def sdf_uret(cb: CozulmusBuild, fs: FizikSonucu, sablon_dizini: Path, gorsel_mes
     bag = baglam(cb, fs)
     bag["m"]["gorsel_mesh"] = gorsel_mesh
     bag["m"]["pervane_mesh"] = None
+    bag["m"]["gorsel_renkli"] = False
     return ortam(sablon_dizini).get_template("model.sdf.j2").render(**bag)
 
 
-def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tuple[str | None, list[str]]:
-    """meshes/<sase_id>.dae üretir. Döner: (dosya adı veya None, uyarılar). trimesh yoksa kutu görsele düşer."""
+def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tuple[str | None, list[str], bool]:
+    """meshes/<sase_id>.dae üretir. Döner: (dosya adı veya None, uyarılar, renkli). trimesh yoksa kutu görsele düşer."""
     try:
         from ..mesh import kaynak_mesh, mesh_isle, parametrik_yaz
     except ImportError:
-        return None, ["mesh paketi kurulu değil (pip install -e .[mesh]); görsel basit kutu"]
+        return None, ["mesh paketi kurulu değil (pip install -e .[mesh]); görsel basit kutu"], False
     sase = cb.sase
     if sase.mesh is None:
-        return parametrik_yaz(sase, mesh_dizini).name, []
+        return parametrik_yaz(sase, mesh_dizini).name, [], False
     kaynak = kaynak_mesh(sase.mesh, veri_koku)
     onbellek = _islenmis_mesh_dizini(kaynak, sase)
     rapor_yolu = onbellek / f"{sase.id}_rapor.json"
@@ -106,7 +107,7 @@ def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tu
     for f in onbellek.iterdir():
         shutil.copy2(f, mesh_dizini / f.name)
     r = json.loads(rapor_yolu.read_text(encoding="utf-8"))
-    return r["gorsel_dosya"], r["uyarilar"]
+    return r["gorsel_dosya"], r["uyarilar"], bool(r.get("renkli"))
 
 
 def pervane_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path) -> dict | None:
@@ -144,10 +145,11 @@ def paket_yaz(cb: CozulmusBuild, fs: FizikSonucu, cikti_kok: Path, sablon_dizini
         shutil.rmtree(hedef)
     (hedef / "meshes").mkdir(parents=True)
     from .. import yollar
-    gorsel, mesh_uyarilari = gorsel_mesh_yaz(cb, hedef / "meshes", veri_koku or yollar.VERI)
+    gorsel, mesh_uyarilari, renkli = gorsel_mesh_yaz(cb, hedef / "meshes", veri_koku or yollar.VERI)
     env, bag = ortam(sablon_dizini), baglam(cb, fs)
     bag["m"]["gorsel_mesh"] = gorsel
     bag["m"]["mesh_uyarilari"] = mesh_uyarilari
+    bag["m"]["gorsel_renkli"] = renkli
     bag["m"]["pervane_mesh"] = pervane_mesh_yaz(cb, hedef / "meshes")
     for dosya, sablon in DOSYALAR[cb.build.otopilot.value].items():
         (hedef / dosya).write_text(env.get_template(sablon).render(**bag), encoding="utf-8")
