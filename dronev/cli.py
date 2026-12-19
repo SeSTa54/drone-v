@@ -290,6 +290,9 @@ def _kutle_ozellikleri(a):
     from .mesh.hat import parca_kutle_ozellikleri
 
     r = parca_kutle_ozellikleri(a.dosya, a.kutle, a.yukari, a.ileri)
+    if a.brep:
+        from .mesh.brep import brep_karsilastir
+        r["brep_kontrol"] = brep_karsilastir(a.dosya, a.yukari, a.ileri)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
         return
@@ -307,6 +310,14 @@ def _kutle_ozellikleri(a):
         olcek = f", {a.kutle} kg'a ölçekli (×{t['olcek']:.3f})" if t["olcek"] else ""
         print(f"CoG {[round(c, 4) for c in t['cog_m']]} m; Ixx/Iyy/Izz {I[0][0]:.6g} / {I[1][1]:.6g} / {I[2][2]:.6g} "
               f"kg·m²{olcek}")
+    if a.brep:
+        b = r["brep_kontrol"]
+        print(f"B-rep kontrolü (K71): {b['brep_kati']} katı, {b['eslesen']} eşleşti; toplam hacim B-rep "
+              f"{b['brep_hacim_m3'] * 1e6:.2f} cm³, ağ {b['ag_hacim_m3'] * 1e6:.2f} cm³ "
+              f"(fark %{100 * (b['toplam_goreli_fark'] or 0):+.3f})")
+        if b["en_buyuk_parca_farki"]:
+            e = b["en_buyuk_parca_farki"]
+            print(f"  en büyük parça farkı: {e['ad']} %{100 * e['goreli']:+.3f}")
 
 
 def _mesh(a):
@@ -448,6 +459,7 @@ def main(argv=None) -> int:
     s.add_argument("--yukari", default="+z", help="kaynağın yukarı ekseni (+z, +y, ...) veya 'otomatik' (en kısa eksen); eksi işaretli değerde = kullanın: --yukari=-z")
     s.add_argument("--ileri", default="+x", help="kaynağın ileri ekseni; eksi işaretli değerde --ileri=-x")
     s.add_argument("--json", action="store_true")
+    s.add_argument("--brep", action="store_true", help="STEP: B-rep (OCP BRepGProp) kesin hacimle karşılaştır (K71)")
     s.set_defaults(f=_kutle_ozellikleri)
     s = alt.add_parser("cad-taslak", help="üretici CAD montajından (STEP/GLB/DAE) şase kaydı taslağı (K64)")
     s.add_argument("dosya", type=Path)
