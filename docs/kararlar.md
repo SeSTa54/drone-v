@@ -1163,7 +1163,7 @@ Kabul kriteri gevşetilmedi; hiçbir tahmin yeniden etiketlenmedi.
 Ö4 (ESC ayrı ürün kaydı) ve Ö8 (montaj ölçümü) açık.
 
 ## K82 – Kit kütlesine sığmayan çift seçimde elenir (2026-12-19)
-**Durum:** Kabul (birim test); iki gövdenin VM SITL'i bu düzeltmeyle tekrar
+**Durum:** Kabul; iki gövde VM'de GUI açık uçtu ve geçti (K81+K82 ile 20/20)
 **Bağlam:** K81 VM kabulünde Hexsoon EDU450 ve Holybro S500 V2 `dronev olustur`da durdu: K80'in `kit_disi_sase`
 denetimi (kit kütlesinden çift düşülünce şaseye < %25 kalıyorsa ret) `fizik_hesapla` içinde hata fırlatıyor, ama
 `olustur`'un aday döngüsü yalnız `Katalog.coz` hatasını yakalıyordu. Seçici kit kütlesine sığmayan ağır 6S çifti

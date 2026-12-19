@@ -123,12 +123,14 @@ Senaryo `kabul_20` ile aynı (kalkış, 2.5 m, 20 s hover, iniş), GUI açık. K
 | tarot_fy650_ironman | Air2216 II 920KV + T1045 | Tattu 4S 10000 | 1.968 | 0.370 | 0.3733 / 0.3730 | geçti |
 | tarot_xs690 | MN2806 650KV + 13x4.4 | Tattu 4S 10000 | 2.105 | 0.464 | 0.4690 / 0.4684 | geçti |
 | zd850_hexa | MN2806 400KV + 12x4 | Tattu 6S 6000 | 2.698 | 0.469 | 0.4737 / 0.4732 | geçti |
-| hexsoon_edu450 | – | – | – | – | – | üretimde durdu → K82 |
-| holybro_s500_v2 | – | – | – | – | – | üretimde durdu → K82 |
+| hexsoon_edu450 | X2212 980KV + 9045 (K82) | Tattu 3S 5300 | 1.445 | 0.460 | 0.4649 / 0.4644 | geçti |
+| holybro_s500_v2 | X2212 980KV + 9045 (K82) | Tattu 3S 5300 | 1.357 | 0.432 | 0.4367 / 0.4362 | geçti |
 
 - Hover gazı üretim/PX4 farkı en fazla %0.21; ULog'da hata/uyarı yok. Hover z std ≤ 0.0094 m, xy sapma ≤ 0.063 m.
   RTF ortalaması 0.95–1.01, anlık en düşük 0.73.
 - F550 (K81 Ö1): itki oranı 0.263 → 0.454, itki/ağırlık 2.20.
 - S1000/S900 K79 kütleleriyle, EDU650 K80 kit düzeltmesiyle uçtu.
-- EDU450 ve S500 V2: seçici kit kütlesine sığmayan 6S çifti seçiyordu (K82 ile düzeltildi; yeniden uçuş aşağıda).
+- EDU450 ve S500 V2 ilk koşuda üretimde durdu: seçici kit kütlesine sığmayan 6S çifti seçiyordu. K82 (main f2a2dff)
+  sonrası ikisi de uçtu ve geçti (z std 0.0087 / 0.0095 m, xy maks 0.054 / 0.046 m, RTF 0.99/0.78 ve 1.01/0.84).
+  **Sonuç: 20/20 gövde geçti.**
 
