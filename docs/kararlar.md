@@ -919,3 +919,21 @@ köşeleri ile kenarların kesit düzlemini deldiği noktaların konveks zarfı 
 gerekmez; trimesh'in slice_plane kapaması shapely istiyor). Parça 2 cm'den kısaysa ya da üst kısım dejenere ise eski
 davranış (bütün parça kutu).
 
+## K67 – PX4 autotune yaw evresi zaman aşımı: zayıf uyarım (2026-12-19)
+**Durum:** Kabul (VM deneyi, X500 STEP ataletli katalog modeli, MC_AT_APPLY=0, GUI açık)
+**Bağlam:** K59'da autotune yaw evresi 20 s zaman aşımıyla FAIL oluyordu. PX4 yaw evresi 5 sys-id katsayı varyansının
+hepsi < 50 olunca biter; uyarım MC_AT_SYSID_AMP × 1/(MC_YAWRATE_P·MC_YAWRATE_K) (mc_autotune_attitude_control.cpp).
+**Bulgu:** AMP 0.7 ve 1.5'te yaw FAIL (20 s sonunda en büyük varyans 1217 / 391), 3.0'da 7.5 s'de bitti ve COMPLETE.
+3.0'da yaw ±30°, motor komutu 0'a doyuyor (SITL'de kararlı, gerçek araçta güvenli değil). Roll/pitch tanımlaması
+genlikten bağımsız (%1). Yeni STEP ataleti ölçülen |H| oranlarıyla %0.3 içinde (roll 1.118/1.115, pitch 1.065/1.064,
+yaw 0.997/0.997).
+**Karar:** Varsayılan 0.7 değişmez. Yaw tanımlaması gerekirse yalnız SITL'de AMP 2.0–3.0 ya da uçuş log'undan en küçük
+kareler (K59'da R² 0.99). Gerçek araçta yüksek genlik kullanılmaz.
+
+## K68 – CAD-to-SIM v0.3 ile drone-v tamamlayıcı mimari (2026-12-19)
+**Durum:** Öneri (inceleme; yeni modül kodlaması kullanıcı onayıyla)
+**Karar:** `docs/arastirma/cad-to-sim-entegrasyon.md`. CAD-to-SIM şartnamesi drone-v'nin veri dönüşüm katmanına kabul
+ölçütü olarak uygulanır; araç üretimi drone-v'de kalır. Pydantic tek şema kaynağı; CAD-to-SIM şemaları dış sözleşme
+olarak dışa aktarılır. Eksikler: itki fit raporu (row_id, input_sha256, status_by_use, bulgu kodları), profil alanları,
+manifest revizyon/yayın durumu, STEP için BRepGProp çapraz kontrolü.
+
