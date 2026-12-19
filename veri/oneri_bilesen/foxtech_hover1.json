@@ -18,6 +18,7 @@
   },
   "esc": {
     "model": "Hobbywing XRotor 40A (BEC yok)",
+    "katalog_esc_id": "hobbywing_xrotor_40a",
     "surekli_akim_a": 40,
     "kutle_g": [
       15,

@@ -1173,3 +1173,32 @@ denetimi (kit kütlesinden çift düşülünce şaseye < %25 kalıyorsa ret) `fi
 geçilir. Eşik (%25) değişmedi.
 **Sonuç:** EDU450 → SunnySky X2212 980KV + APC 9045 + Tattu 3S 5300 (1.445 kg, itki oranı 0.460); S500 V2 → aynı
 çift (1.357 kg, 0.432).
+
+## K83 – ESC ayrı ürün kaydı (strict raporu Ö4) (2026-12-19)
+**Durum:** Kabul (birim test); ESC'si değişen gövdelerin VM SITL kabulü açık
+**Bağlam:** ESC kütlesi itki çiftinin alanıydı ve 61 çiftin 60'ında `5 g + 0.8 g/A × en yüksek akım` tahminiydi
+(strict'te 17/20 gövdede kalan alan). ESC motor+pervane çiftinin parçası değil, ayrı bir üründür. Koordinatör kararı
+(sercan kararı ona bıraktı): Ö4 uygulanır, Ö8 (montaj ölçümü) kullanıcı ölçümüne bağlı olduğu için açık kalır.
+**Karar:**
+- `veri/escler/` + `Esc` şeması (`sema/esc.schema.json`): hücre aralığı, sürekli akım, kütle (bir ESC), kablo dahil
+  mi, kaynak alıntısı, alan kökeni. 5 üretici beyanlı kayıt: T-Motor AIR 20A (21 g, 3–4S, 20 A), T-Motor ALPHA 40A 6S
+  (54.5 g, 6S, 20 A sürekli), Hobbywing XRotor 40A (18.5 g, 2–6S, 40 A), DJI E305 ESC (27 g, 3–4S, 20 A), DJI E310 ESC
+  (43 g, 2–4S, 20 A). Kütleler kablo dahil.
+- İtki çiftine `akim_max_a` (üretici tablosundaki en yüksek akım, beyan; `dronev katsayi` yazar, 56/61 çift).
+  Uyum: hücre sayısı ESC aralığında ve sürekli akım ≥ `akim_max_a`. Akımı bilinmeyen çiftte uyum kanıtlanamaz:
+  ESC eklenmez, çiftin tahmini kalır. Ek güvenlik payı uydurulmadı (üretici sürekli akımı sınırdır).
+- `DroneBuild.esc_id` seçimlik. None = eski davranış (çiftin `esc_kutle_kg`); eski build dosyaları aynen çalışır,
+  göç gerekmez. Verilirse `Katalog.coz` etkin çifti üretir: `esc_kutle_kg` ve kökeni ESC kaydından. Fizik, Monte
+  Carlo ve strict kapısı aynı alanı okumaya devam eder. Manifestte `girdiler.esc`.
+- Seçim: çift ve batarya önce, ESC'siz ölçütle (değişmedi). Sonra ESC eklenir: gövde üreticisinin önerdiği ESC
+  (`oneri_bilesen` `esc.katalog_esc_id`; şimdilik Hover 1 → XRotor 40A), yoksa akımı karşılayan en küçük akım
+  sınıfı, eşitlikte hafif olan. Fizik kapısından geçen ilk ESC alınır. ESC şase boş kütlesine dahilse (S1000/S900)
+  ESC seçilmez. `olustur --esc` ile açıkça verilebilir.
+- Alınmayanlar: Hobbywing XRotor 20A sayfası 40A ile birebir aynı ölçü/kütle tablosunu veriyor (sayfa hatası
+  olası, kayda girmedi). XRotor Pro 40A sayfasında iki sürümün kütlesi (50/45 g) sürümle eşleştirilemedi. Holybro
+  BLHeli S 20A (X500 V2/S500 V2 kiti) kütlesi üretici sayfasında yok. T-Motor MF9545 pervane sayfasında "3.36 g"
+  9.5" plastik pervane için akla yatkın değil, kayda girmedi.
+**Sonuç:** 16/20 gövdede ESC kütlesi beyan; strict'te ESC alanı 17 → 2 gövde (F550 MN2212 V2 ve Tarot 650 Sport
+MN3508: akım tablosu yok). Çift ve batarya seçimi 20/20 aynı; toplam kütle 0–0.27 kg arttı (6S'de ALPHA 40A),
+itki oranı 0.297–0.527 (kapı içinde). Engineering 20/20 geçiyor.
+

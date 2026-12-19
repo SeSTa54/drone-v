@@ -9,6 +9,7 @@
   "km": 3.475e-07,
   "omega_max_rad_s": 675.23,
   "omega_min_olculmus_rad_s": 302.22,
+  "akim_max_a": 12.8,
   "motor_kutle_kg": 0.047,
   "pervane_kutle_kg": 0.0179,
   "esc_kutle_kg": 0.015,
@@ -17,6 +18,7 @@
   "zaman_sabiti_asagi_s": 0.025,
   "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1077.html (V2806 KV650 + EOLO CN12*5, 14.8 V; motor 47 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz olarak işaretli değil; ω_max tablodaki en yüksek rpm. | dronev katsayi: 10 nokta, kf R²=0.997, km oran (C_P/C_T=0.31, K16/K35), ω_max = tablodaki en yüksek rpm (6448). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, omega_max_rad_s, pervane_kutle_kg, zaman_sabitleri",
   "koken": {
+    "akim_max_a": "beyan",
     "esc_kutle_kg": "tahmin",
     "kf": "hesap",
     "km": "tahmin",

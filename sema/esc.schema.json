@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "Koken": {
+      "description": "K42: bir alan değerinin nereden geldiği. Bilinmeyen değer None bırakılır, köken yazılmaz.",
+      "enum": [
+        "olculmus",
+        "beyan",
+        "hesap",
+        "tahmin"
+      ],
+      "title": "Koken",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "K83: ESC ürün kaydı (motor kaydı gibi; itki çiftinden ayrı). Tek motor kanalı; kütle bir ESC'nin kütlesi.\nBuild `esc_id` verirse itki çiftinin `esc_kutle_kg` tahmini yerine bu kayıt kullanılır.",
+  "properties": {
+    "hucre_max": {
+      "maximum": 14,
+      "minimum": 1,
+      "title": "Hucre Max",
+      "type": "integer"
+    },
+    "hucre_min": {
+      "maximum": 14,
+      "minimum": 1,
+      "title": "Hucre Min",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kablo_dahil": {
+      "title": "Kablo Dahil",
+      "type": "boolean"
+    },
+    "kaynak": {
+      "minLength": 1,
+      "title": "Kaynak",
+      "type": "string"
+    },
+    "koken": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Koken"
+      },
+      "default": {},
+      "title": "Koken",
+      "type": "object"
+    },
+    "kutle_kg": {
+      "exclusiveMinimum": 0,
+      "title": "Kutle Kg",
+      "type": "number"
+    },
+    "model": {
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    },
+    "surekli_akim_a": {
+      "exclusiveMinimum": 0,
+      "title": "Surekli Akim A",
+      "type": "number"
+    },
+    "uretici": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Uretici",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "id",
+    "uretici",
+    "model",
+    "hucre_min",
+    "hucre_max",
+    "surekli_akim_a",
+    "kutle_kg",
+    "kablo_dahil",
+    "kaynak"
+  ],
+  "title": "Esc",
+  "type": "object"
+}

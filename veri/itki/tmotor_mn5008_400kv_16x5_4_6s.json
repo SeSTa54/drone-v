@@ -9,6 +9,7 @@
   "km": 1.183e-06,
   "omega_max_rad_s": 750.32,
   "omega_min_olculmus_rad_s": 359.08,
+  "akim_max_a": 28.2,
   "motor_kutle_kg": 0.132,
   "pervane_kutle_kg": 0.0337,
   "esc_kutle_kg": 0.028,
@@ -17,6 +18,7 @@
   "zaman_sabiti_asagi_s": 0.025,
   "kaynak": "https://store.tmotor.com/product/mn5008-kv170-motor-antigravity-type.html (Antigravity MN5008 KV170 UAV Motor - Ultralight & Longer Flight Time: MN5008 KV400 + T-MOTOR P16*5.4” CF, 23.19 V; motor 132 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn5008-kv170-motor-antigravity-type.html). Erişim 2026-12-12. | dronev katsayi: 11 nokta, kf R²=0.999, km tork tablosu, R²=0.998, ω_max = tablodaki en yüksek rpm (7165). Tahmini: esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
   "koken": {
+    "akim_max_a": "beyan",
     "esc_kutle_kg": "tahmin",
     "kf": "hesap",
     "km": "hesap",

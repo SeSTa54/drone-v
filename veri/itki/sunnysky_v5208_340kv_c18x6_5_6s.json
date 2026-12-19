@@ -9,6 +9,7 @@
   "km": 2.127e-06,
   "omega_max_rad_s": 573.76,
   "omega_min_olculmus_rad_s": 228.92,
+  "akim_max_a": 23.6,
   "motor_kutle_kg": 0.175,
   "pervane_kutle_kg": 0.0437,
   "esc_kutle_kg": 0.024,
@@ -17,6 +18,7 @@
   "zaman_sabiti_asagi_s": 0.025,
   "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1084.html (V5208 KV340 + EOLO C18*6.5, 22.2 V; motor 175 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 11 nokta, kf R²=0.999, km oran (C_P/C_T=0.3, K16/K35), ω_max = tablodaki en yüksek rpm (5479). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
   "koken": {
+    "akim_max_a": "beyan",
     "esc_kutle_kg": "tahmin",
     "kf": "hesap",
     "km": "tahmin",

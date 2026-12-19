@@ -340,3 +340,18 @@ noktaları kullanıcı ölçümü) uygulanmadı.
 - Engineering 20/20 geçiyor (Wilson alt sınırıyla).
 - Strict hâlâ hiçbir gövdede geçmiyor. Kalanlar ölçüm (§6) veya Ö4/Ö8 ister.
 - Seçimi değişen gövdelerin SITL kabulü VM'de yeniden koşulmalı.
+
+## 11. Ö4 uygulandı (K83)
+Koordinatör kararıyla (sercan kararı ona bıraktı) ESC ayrı ürün kaydı oldu. Ö8 kullanıcı ölçümü beklediği için açık.
+
+- 5 üretici beyanlı ESC kaydı (`veri/escler/`), itki çiftlerinde `akim_max_a` (56/61).
+- Seçimde çift ve batarya değişmedi; ESC sonradan eklendi (öneri > en küçük yeterli akım sınıfı > hafif).
+- Strict'te `itki.esc_kutle_kg` 17 → 2 gövde. Kalanlar: F550 (MN2212 V2) ve Tarot 650 Sport (MN3508 380KV) çiftlerinin
+  akım tablosu yok; ESC uyumu kanıtlanamadığı için çiftin tahmini kalıyor.
+- K83 sonrası strict eksikleri (20 gövde): batarya montajı 20, otopilot montajı 20, pervane kütlesi 19, kol oranı 16,
+  gövde kutusu 13, km 9, boş kütle 3, atalet 2+2, ESC 2, hardpoint 1. Gövde başına 4–7.
+- Ölçümsüz kapanabilecek kalan alan: pervane kütlesi K81 araştırmasında (§2, Ö5) yalnız T1045 için bulundu. SunnySky
+  tabloları APC pervanenin türünü (MR/E/SF) belirtmiyor, T-Motor P12x4/P13x4.4 ve EOLO CN15x5.5 sayfalarında kütle
+  yok. K83'te bulunan T-Motor MF9545 değeri ("3.36 g") 9.5" plastik pervane için akla yatkın değil. Montaj noktaları,
+  kol oranı ve gövde kutusu ölçüm ya da CAD ister (§6). km için tork tablosu gerekir.
+
