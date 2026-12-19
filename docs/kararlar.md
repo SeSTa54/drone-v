@@ -909,3 +909,13 @@ Görsel mesh kullanılan ve `motor_dahil` olan modelde `motor_N_gorsel` çizilme
 üstünde. Fizik (rotor link'i, itki noktası) değişmez. Mesh hattının "montaj yüzeyi" uyarısı bir kayma değil bilgi
 olduğu için yeniden yazıldı: montaj yüzeyi mesh tepesinin N cm altında, hizalama montaj yüzeyine göre.
 
+## K66 – Zemine değen konveks parçada yalnız alt dilim kutu (2026-12-19)
+**Durum:** Öneri (birim test; VM'de yer/uçuş teyidi bekleniyor)
+**Bağlam:** K62 ek'te zemine değen konveks parçanın tamamı eksen hizalı kutuya çevrilmişti. S500 V2'nin eğri ayaklarında
+bu kutu ayak ile gövde arasındaki boşluğu da dolduruyordu (açık bulgu).
+**Karar:** Zemine değen parça z = zemin + 2 cm düzleminde ikiye ayrılır. Alt dilim, parçanın o dilimdeki kesitinin xy
+sınırlarıyla ortak tabanlı kutu olur (kararlı kutu–düzlem teması korunur). Üst kısım konveks kalır: parçanın üstteki
+köşeleri ile kenarların kesit düzlemini deldiği noktaların konveks zarfı (konveks ∩ yarı uzay konvekstir, ek bağımlılık
+gerekmez; trimesh'in slice_plane kapaması shapely istiyor). Parça 2 cm'den kısaysa ya da üst kısım dejenere ise eski
+davranış (bütün parça kutu).
+

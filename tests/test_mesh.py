@@ -500,9 +500,25 @@ def test_zemine_degen_parcalar_ortak_tabanli_kutu():
     ayak2 = trimesh.creation.box((0.02, 0.02, 0.1)); ayak2.apply_translation((-0.1, 0, -0.147))   # alt -0.197
     govde = trimesh.creation.box((0.2, 0.2, 0.04))
     c = zemin_temasini_kutula([ayak1, ayak2, govde])
-    assert [x["tur"] for x in c] == ["kutu", "kutu", "mesh"]
-    for k in c[:2]:
+    # K66: ayakların alt 2 cm'si kutu, üstü kesilmiş konveks mesh
+    assert [x["tur"] for x in c] == ["mesh", "kutu", "mesh", "kutu", "mesh"]
+    for k in (c[1], c[3]):
         assert k["merkez"][2] - k["boyut"][2] / 2 == pytest.approx(-0.200)
+        assert k["merkez"][2] + k["boyut"][2] / 2 == pytest.approx(-0.180)
+        assert k["boyut"][:2] == pytest.approx([0.02, 0.02], abs=1e-6)
+    assert c[0]["hull"].bounds[0][2] == pytest.approx(-0.180, abs=1e-6)
+    assert c[0]["hull"].is_volume and c[0]["hull"].volume == pytest.approx(0.02 * 0.02 * 0.08, rel=1e-3)
+
+
+def test_zemin_egri_ayak_kutusu_yalniz_alt_dilim():
+    """K66: eğik ayakta kutu yalnız alt dilimin kesitini sarar (bütün parçanın sınır kutusunu değil)."""
+    import trimesh
+    from dronev.mesh.hat import zemin_temasini_kutula
+    ayak = trimesh.creation.box((0.02, 0.02, 0.2))
+    ayak.apply_transform(trimesh.transformations.rotation_matrix(np.radians(30), (0, 1, 0)))
+    c = zemin_temasini_kutula([ayak])
+    kutu = next(x for x in c if x["tur"] == "kutu")
+    assert kutu["boyut"][0] < 0.06 < ayak.extents[0]
 
 
 def test_cad_taslagi_uctan_uca(tmp_path):
