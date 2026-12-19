@@ -36,6 +36,17 @@ def atalet_kontrol(I) -> list[KontrolSonucu]:
     ]
 
 
+def atalet_zarf_kontrol(I, m_kg: float, yaricap_m: float) -> KontrolSonucu:
+    """K74 (CAD-to-SIM T25): bütün kütle CoG'den en çok R uzaklıktaysa tr(I) = 2·Σ m_i |r_i|² ≤ 2·m·R². Aşım,
+    tensörün aracın boyutuyla uyumsuz olduğunu gösterir (PSD ve üçgen eşitsizliği bunu yakalamaz)."""
+    iz = float(np.trace(np.asarray(I, float)))
+    sinir = 2 * m_kg * yaricap_m ** 2
+    return KontrolSonucu(ad="atalet_zarfi", gecti=iz <= sinir * (1 + UCGEN_TOLERANS), deger=iz,
+                         sinir=f"tr(I) ≤ 2·m·R² = {sinir:.4g} kg·m² (R = {yaricap_m:.3f} m)",
+                         mesaj=f"tr(I) = {iz:.4g} kg·m², sınırın %{100 * iz / sinir:.0f}'i" if sinir > 0
+                         else "R = 0")
+
+
 def tork_dengesi_kontrol(sase: Sase, itki: ItkiCifti) -> KontrolSonucu:
     toplam = sum(+1 if h.yon.value == "CCW" else -1 for h in sase.hardpointler)
     tork = toplam * itki.km  # birim ω² başına

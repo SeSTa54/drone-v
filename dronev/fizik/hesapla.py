@@ -6,12 +6,31 @@ from .atalet import ataletleri_topla
 from .hover import hover_hesapla, hover_kapisi
 from .kontroller import (
     atalet_kontrol,
+    atalet_zarf_kontrol,
     motor_sirasi_kontrol,
     mtow_kontrol,
     pervane_cakisma_kontrol,
     tork_dengesi_kontrol,
 )
 from .kutle import bilesenleri_olustur, kutle_ve_cog
+
+
+def zarf_yaricapi(cb: CozulmusBuild, cog, bilesenler) -> float:
+    """K74: CoG'den aracın en uzak noktası: çarpışma kutusu köşeleri, rotor diski kenarı (hardpoint + pervane yarıçapı)
+    ve bileşen konumları. Kutu ve pervane aracın dış zarfıdır; içindeki her kütle bu küre içinde kalır."""
+    import itertools
+
+    import numpy as np
+
+    from ..sabitler import INC_M
+    c = np.asarray(cog, float)
+    kk = np.asarray(cb.sase.carpisma_kutusu_m, float) / 2
+    km = np.asarray(cb.sase.carpisma_merkezi_m or (0.0, 0.0, 0.0), float)
+    koseler = [np.linalg.norm(km + np.array(s) * kk - c) for s in itertools.product((-1, 1), repeat=3)]
+    r_p = cb.itki.pervane_inc * INC_M / 2
+    rotor = [np.linalg.norm(np.asarray(h.xyz_m) - c) + r_p for h in cb.sase.hardpointler]
+    bil = [np.linalg.norm(np.asarray(b.konum_m) - c) for b in bilesenler]
+    return float(max(koseler + rotor + bil))
 
 
 def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
@@ -22,6 +41,7 @@ def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
     h = hover_hesapla(m, cb.itki, n)
     kontroller = [
         *atalet_kontrol(I),
+        atalet_zarf_kontrol(I, m, zarf_yaricapi(cb, cog, bilesenler)),
         tork_dengesi_kontrol(cb.sase, cb.itki),
         motor_sirasi_kontrol(cb.sase),
         *pervane_cakisma_kontrol(cb.sase, cb.itki),

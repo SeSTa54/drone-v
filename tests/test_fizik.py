@@ -126,3 +126,35 @@ def test_hover_tablo_altinda_disdegerleme_uyarisi(f450):
         update={"omega_min_olculmus_rad_s": fs.omega_hover_rad_s * 0.9})})
     assert any("K37" in u and "dışdeğerleme" in u for u in fizik_hesapla(altta).uyarilar)
     assert not any("dışdeğerleme" in u for u in fizik_hesapla(icinde).uyarilar)
+
+
+def test_cad_to_sim_t08_kutu_donme_tasima():
+    """CAD-to-SIM T08: 12 kg kutu (1,2,3) m → diag(13,10,5); +45° Z → Ixx=Iyy=11.5, Ixy=+1.5; d=(1,2,0) taşıma
+    sonucu [[59.5,−22.5,0],[−22.5,23.5,0],[0,0,65]]; geri dönüş kutuyu verir. diag(1,1,3) asal üçgeni ihlal eder."""
+    import numpy as np
+
+    from dronev.fizik.atalet import kutu_ataleti, paralel_eksen
+    from dronev.fizik.kontroller import atalet_kontrol
+    I = kutu_ataleti(12.0, (1, 2, 3))
+    assert np.allclose(I, np.diag([13, 10, 5]), atol=1e-12)
+    c = s = np.sqrt(0.5)
+    R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+    Ir = R @ I @ R.T
+    assert np.allclose(Ir, [[11.5, 1.5, 0], [1.5, 11.5, 0], [0, 0, 5]], atol=1e-12)
+    It = paralel_eksen(Ir, 12.0, (1, 2, 0))
+    assert np.allclose(It, [[59.5, -22.5, 0], [-22.5, 23.5, 0], [0, 0, 65]], atol=1e-12)
+    assert np.allclose(R.T @ paralel_eksen(It, -12.0, (1, 2, 0)) @ R, I, atol=1e-12)
+    assert not next(k for k in atalet_kontrol(np.diag([1.0, 1.0, 3.0])) if k.ad == "atalet_asal_ucgen").gecti
+
+
+def test_cad_to_sim_t25_atalet_zarfi(f450):
+    """CAD-to-SIM T25: 2 kg, R = 0.1 m, I = diag(1,1,1): PSD ama tr(I)=3 > 2·m·R² = 0.04 → zarf ihlali.
+    K74: katalog aracında kontrol geçer ve fizik kapısına girer."""
+    import numpy as np
+
+    from dronev.fizik.kontroller import atalet_zarf_kontrol
+    k = atalet_zarf_kontrol(np.eye(3), 2.0, 0.1)
+    assert not k.gecti and k.deger == pytest.approx(3.0)
+    fs = fizik_hesapla(f450)
+    z = next(k for k in fs.kontroller if k.ad == "atalet_zarfi")
+    assert z.gecti and 0 < z.deger

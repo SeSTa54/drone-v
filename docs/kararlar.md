@@ -992,3 +992,13 @@ DV5 ruff + veri `kaynak` uyarısı, DV6 kanıtsız "testler geçti" iddiası bir
 nesnesidir (commit'ten bağımsız). Skill'ler: dogrulama, kod-inceleme, pr-hazirla, dal-temizlik; alt ajan: denetci.
 **Gerekçe:** Proje ilkesi "ölçülen/hesaplanan/varsayılan ayrımı"nın ajan raporlarına uygulanması; CLAUDE.md'deki
 gizlilik ve "SDF elle düzenlenmez" kurallarının yazılı kural olmaktan çıkıp denetlenmesi.
+
+## K74 – Atalet zarfı kontrolü ve CAD-to-SIM T08/T18/T19/T25 sınamaları (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** CAD-to-SIM TESTLER'de drone-v'de karşılığı olmayan kurallar: T25 (PSD olsa bile aracın boyutuyla uyumsuz
+atalet, "zarf ihlali"), T08 (kutu, döndürme, taşıma kesin örneği), T18/T19 (itki raporu tek hız, hız dayanağı).
+**Karar:** Fizik kapısına `atalet_zarfi`: tr(I) ≤ 2·m·R², R = CoG'den çarpışma kutusu köşeleri, rotor diski kenarı
+(hardpoint + pervane yarıçapı) ve bileşen konumlarının en uzağı (bütün kütle bu kürede olduğundan sınır kesin). Katalogdaki
+20 seçimli gövdenin hepsi geçiyor (sınırın %10–19'u). T08 ve T25 `tests/test_fizik.py`'de; T18, T19 `test_itki_rapor.py`'de.
+İtki raporu profil alanlarını 0.2.0 sayımlarına göre denetler (şema dışı yazım dosya hatası).
+

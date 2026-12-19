@@ -150,3 +150,30 @@ def test_cli_itki_rapor(tmp_path, capsys):
     main(["itki-rapor", "--hepsi", "--cikti", str(tmp_path / "d")])
     assert len(list((tmp_path / "d").glob("*.rapor.json"))) == len(list((yollar.VERI / "ham").glob("*.json")))
     assert "SPEED_UNKNOWN" in capsys.readouterr().out
+
+
+def test_t18_tek_tork_hizi(tmp_path):
+    """T18: b ve d torku boş → yalnız a; tek pozitif devirle tork ve çift incomplete (sıfır hız sayılmaz)."""
+    metin = (V / "girdi.csv").read_text(encoding="utf-8")
+    metin = metin.replace("s01,b,600,4,0.08", "s01,b,600,4,").replace("s01,d,600,4,0.08", "s01,d,600,4,")
+    (tmp_path / "g.csv").write_text(metin, encoding="utf-8")
+    r = csv_raporu(tmp_path / "g.csv", V / "profil.json")
+    _sema_dogrula(r)
+    assert r["torque"] is None and r["paired"] is None
+    assert r["status_by_use"]["torque_fit"] == "incomplete" and r["status_by_use"]["paired_fit"] == "incomplete"
+    assert any(b["code"] == "TOO_FEW_SPEEDS" for b in r["issues"])
+
+
+@pytest.mark.parametrize("degisim,beklenen", [
+    ({"speed_evidence": None}, "SPEED_UNKNOWN"),
+    ({"rpm_basis": "mekanik"}, RaporHatasi),
+])
+def test_t19_hiz_dayanagi(tmp_path, degisim, beklenen):
+    p = json.loads((V / "profil.json").read_text(encoding="utf-8")) | degisim
+    (tmp_path / "p.json").write_text(json.dumps(p), encoding="utf-8")
+    if beklenen is RaporHatasi:
+        with pytest.raises(RaporHatasi):
+            csv_raporu(V / "girdi.csv", tmp_path / "p.json")
+    else:
+        r = csv_raporu(V / "girdi.csv", tmp_path / "p.json")
+        assert all(s["omega_rad_s"] is None for s in r["rows"]) and any(b["code"] == beklenen for b in r["issues"])

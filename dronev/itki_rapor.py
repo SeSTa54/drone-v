@@ -32,6 +32,14 @@ RPM_RAD = math.pi / 30     # FR-03: Ω = π·rpm/30
 ESIT_ATOL = 1e-12          # en kötü satır eşitliği (TESTLER N1, F için mutlak tolerans)
 
 
+PROFIL_SOZLUGU = {   # profil.schema.json 0.2.0 sayımları
+    "source_kind": {"experiment", "synthetic"}, "scope": {"single_rotor", "aggregate", "unknown"},
+    "flow": {"static", "forward", "unknown"}, "rpm_basis": {"mechanical", "electrical", "unknown"},
+    "torque_basis": {"shaft_magnitude", "unknown"}, "direction": {"cw", "ccw", "unknown"},
+    "license_status": {"unknown", "local_only", "redistributable"},
+}
+
+
 class RaporHatasi(ValueError):
     """Dosya düzeyinde hata (FR-02): rapor üretilmez."""
 
@@ -240,6 +248,9 @@ def csv_raporu(csv_yolu: Path, profil_yolu: Path, revision: str = "r1") -> dict:
     profil = json.loads(pb.decode("utf-8"))
     if profil.get("profile_id") != "static-si-v1":
         raise RaporHatasi(f"tanınmayan profile_id {profil.get('profile_id')!r}")
+    for alan, izinli in PROFIL_SOZLUGU.items():          # T19: şema dışı yazım (ör. rpm_basis="mekanik") hata
+        if profil.get(alan) not in izinli:
+            raise RaporHatasi(f"profil {alan}={profil.get(alan)!r}, izinli {sorted(izinli)}")
     metin = girdi.decode("utf-8-sig")
     okuyucu = csv.reader(io.StringIO(metin, newline=""))
     baslik = next(okuyucu)
