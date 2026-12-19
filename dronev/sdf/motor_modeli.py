@@ -48,6 +48,21 @@ MMM_GORSEL_YAVASLATMA = 10
 PX4_EC_MIN_ORANI = 0.15  # x500: SIM_GZ_EC_MIN 150 / MAX 1000
 
 
+def thr_mdl_fac(c: float, n: int = 1001) -> float:
+    """K38: PX4 THR_MDL_FAC (mixer_module FunctionMotors: bağıl itki = f·x² + (1−f)·x).
+
+    gz_bridge çıkışı x∈[0,1] doğrusal olarak ω = ω_min + x(ω_max−ω_min)'e eşlenir (SIM_GZ_EC_MIN/MAX) ve
+    MulticopterMotorModel'de T ∝ ω². Gerçek bağıl itki r(x) = (c + (1−c)x)², c = ω_min/ω_max. f, [0,1] aralığında
+    eşit aralıklı noktalarda en küçük kareler ile bulunur: f = Σ(r−x)(x²−x) / Σ(x²−x)².
+    """
+    if not 0 <= c < 1:
+        raise SdfHatasi(f"ω_min/ω_max oranı [0, 1) dışında: {c}")
+    xs = [i / (n - 1) for i in range(n)]
+    pay = sum(((c + (1 - c) * x) ** 2 - x) * (x * x - x) for x in xs)
+    payda = sum((x * x - x) ** 2 for x in xs)
+    return min(max(pay / payda, 0.0), 1.0)
+
+
 class MmmStratejisi:
     """PX4: gz-sim-multicopter-motor-model-system; PX4 gz_bridge command/motor_speed (Actuators) yayınlar."""
 
@@ -58,13 +73,17 @@ class MmmStratejisi:
         w_max = it.omega_max_rad_s
         w_min = PX4_EC_MIN_ORANI * w_max
         u_hover = (fs.omega_hover_rad_s - w_min) / (w_max - w_min)
+        fac = thr_mdl_fac(PX4_EC_MIN_ORANI)
+        egri = cb.build.px4_itki_egrisi
+        thr_hover = fac * u_hover**2 + (1 - fac) * u_hover if egri else u_hover
         return {"mmm": {
             "motor_sabiti": it.kf, "moment_sabiti": moment_sabiti(it.km, it.kf), "max_hiz": w_max,
             "t_yukari": it.zaman_sabiti_yukari_s, "t_asagi": it.zaman_sabiti_asagi_s,
             "surukleme": MMM_ROTOR_SURUKLEME, "yuvarlanma": MMM_YUVARLANMA_MOMENTI,
             "yavaslatma": MMM_GORSEL_YAVASLATMA,
             "ec_min": round(w_min), "ec_max": round(w_max),
-            "thr_hover": min(max(u_hover, 0.1), 0.8),
+            "thr_hover": min(max(thr_hover, 0.1), 0.8),
+            "thr_mdl_fac": fac, "itki_egrisi": egri,
         }}
 
 

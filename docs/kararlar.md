@@ -362,3 +362,39 @@ Eşleme ve kalan işler: `docs/arastirma/v03-v04-inceleme.md`.
   (km = kf_tüm · km_ortak / kf_ortak). Mevcut 15 torklu tabloda tork her satırda var; kayıtlar değişmedi (test_sema bayt kontrolü).
 **Sonuç:** 267 test geçiyor (+4), mevcut veri kayıtları bayt bayt aynı. Yeni airframe'lerde PZ satırı var; mevcut kurulu
 modeller `dronev kur --uzerine-yaz` ile yenilenmedikçe değişmez.
+
+## K37 – Katsayı uydurmasında artık denetimi (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Kabul yalnız R² ≥ 0.98 idi. v0.3 denetimi (Tyto rwm) R² yüksekken düşük devirde itkinin ~2.7 kat fazla tahmin
+edildiğini gösterdi; orijinden OLS ω⁴ ağırlıkla yüksek devirleri kayırır.
+**Karar:** `uydur` raporuna `denetim` eklenir: satır artıkları (ölçüm − tahmin), MAE, RMSE, yanlılık, en kötü nokta ve ω'ya göre
+sıralı üç eşit dilimde (alt/orta/üst) yanlılık, RMSE ve ortalama göreli hata. Ortalama göreli hatası %10'u aşan dilim uyarıdır
+(red değil; kayıtlar değişmez). `dronev katsayi-denetim` bütün ham tabloları `docs/itki-fit-denetimi.md`ye yazar.
+**Sonuç:** 38 kayıttan 4'ü alt dilimde −10…−18 % (model fazla itki tahmin ediyor): hobbywing xrotor3110, tmotor F90,
+FPV2810, FPV3110. Bunların hiçbiri şu anki toplu raporda seçili değil. Seçilirse hover ω'nın alt dilime düşüp düşmediği kontrol edilmeli.
+
+## K38 – PX4 itki eğrisi THR_MDL_FAC, isteğe bağlı (2026-12-19)
+**Durum:** Kabul (varsayılan kapalı; SITL karşılaştırması bekliyor)
+**Bağlam:** gz_bridge normalize çıktı x'i ω = ω_min + x(ω_max − ω_min) ile doğrusal eşler (SIM_GZ_EC_MIN/MAX), MulticopterMotorModel
+itkiyi ω² ile üretir. PX4 THR_MDL_FAC=0 iken itkiyi x ile doğrusal sanar; kontrol kazancı gazla değişir. PX4 v1.18
+`mixer_module/functions/FunctionMotors.hpp`: bağıl itki = f·x² + (1−f)·x. PX4'ün x500 airframe'i bu parametreyi yazmıyor.
+**Karar:** f, r(x) = (c + (1−c)x)², c = ω_min/ω_max için [0,1] aralığında en küçük kareler ile hesaplanır (c=0.15 → 0.666, model
+hatası ≤ c²). Airframe'de öneri her zaman yorum satırıdır. `drone_build.px4_itki_egrisi: true` ise `THR_MDL_FAC` yazılır ve
+`MPC_THR_HOVER` itki uzayına çevrilir (f·u² + (1−f)·u). Varsayılan kapalı, çünkü uçuşla doğrulanmış mevcut davranışı değiştirir.
+**Doğrulama planı:** VM'de F450 için kapalı/açık iki paket: hover tahmini (MPC_THR_HOVER ile PX4 hover estimator farkı), 1 m adım
+cevabı aşımı, düşük ve yüksek gazda roll/pitch salınımı. İyileşme görülürse varsayılan açılır.
+
+## K39 – Paket manifesti ve atomik yazım (2026-12-19)
+**Durum:** Kabul
+**Karar:** `paket_yaz` önce aynı klasörde gizli geçici dizine yazar, SDF'i doğrular, `dronev_manifest.json` ekler (her dosyanın
+sha256 ve boyutu, dronev sürümü, build/şase/itki/batarya kayıtlarının kanonik JSON sha256'sı), sonra tek `os.replace` ile yerine
+koyar. Hata olursa eski paket aynen kalır, geçici dizin silinir. `dronev paket-dogrula <dizin>` değişmiş, eksik ve fazla dosyayı
+bulur. `dronev kur` manifestle uyuşmayan paketi kurmaz (CLAUDE.md "üretilen SDF elle düzenlenmez" kuralının denetimi); manifest
+PX4 ağacına kopyalanmaz.
+
+## K40 – RPM dayanağı (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Üretici tabloları devrin mekanik takometreden mi ESC elektriksel devrinden mi geldiğini söylemiyor. 2 kat hata kf ve
+km'yi 4 kat değiştirir, oranı değiştirmez (v0.3 ADR-037).
+**Karar:** Ham tabloda isteğe bağlı `rpm_dayanagi`: `mekanik_olcum` | `uretici_beyani` | `bilinmiyor` (varsayılan). Geçersiz değer
+reddedilir. Değer denetim raporunda ve tabloda görünür; itki kayıtları değişmez. Teyit kaynağı bulunan tablolar güncellenir.

@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from . import yollar
 from .fizik import fizik_hesapla
-from .hatalar import DronevHatasi, FizikKapisiHatasi, KatalogHatasi, SemaHatasi
+from .hatalar import DronevHatasi, FizikKapisiHatasi, KatalogHatasi, SdfHatasi, SemaHatasi
 from .kurulum import kur
 from .sdf import paket_yaz
 from .sema import DroneBuild, Katalog, MotorModeli, build_oku
@@ -183,6 +183,30 @@ def _katsayi(a):
     for yol in a.ham:
         hedef, rapor = uydur_ve_yaz(yol, a.veri / "itki")
         print(f"{hedef}: kf R²={rapor['kf_r2']:.3f}, km {rapor['km_yontemi']}, {rapor['nokta']} nokta")
+        for u in rapor["denetim"]["itki"]["uyarilar"]:
+            print(f"  uyarı: {u}", file=sys.stderr)
+
+
+def _paket_dogrula(a):
+    from .sdf.paket import paket_dogrula
+
+    sorunlar = paket_dogrula(a.paket)
+    for s in sorunlar:
+        print(s, file=sys.stderr)
+    print("manifest uyumlu" if not sorunlar else f"{len(sorunlar)} sorun")
+    if sorunlar:
+        raise SdfHatasi(f"{a.paket}: paket manifestle uyuşmuyor")
+
+
+def _katsayi_denetim(a):
+    import datetime
+
+    from .katsayi import denetim_metni
+
+    a.cikis.parent.mkdir(parents=True, exist_ok=True)
+    a.cikis.write_text(denetim_metni(a.veri / "ham", datetime.datetime.now(datetime.UTC).date().isoformat()),
+                       encoding="utf-8")
+    print(a.cikis)
 
 
 def _mesh(a):
@@ -286,6 +310,13 @@ def main(argv=None) -> int:
     s.add_argument("ham", type=Path, nargs="+")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.set_defaults(f=_katsayi)
+    s = alt.add_parser("paket-dogrula", help="üretilmiş paketin dosyalarını dronev_manifest.json ile karşılaştır (K39)")
+    s.add_argument("paket", type=Path)
+    s.set_defaults(f=_paket_dogrula)
+    s = alt.add_parser("katsayi-denetim", help="bütün ham itki tablolarının uydurma artık denetimi (K37)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "itki-fit-denetimi.md")
+    s.set_defaults(f=_katsayi_denetim)
     s = alt.add_parser("mesh", help="şasenin 3D modelini işle, rapor ve atalet önerisi ver")
     s.add_argument("sase_id")
     s.add_argument("--veri", type=Path, default=yollar.VERI)

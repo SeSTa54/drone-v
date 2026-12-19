@@ -74,3 +74,13 @@ def test_cli_kur(px4, tmp_path, capsys):
     assert kod == 0 and "bin/px4" in capsys.readouterr().out
     assert main(["kur", "--build", str(yollar.VERI / "ornekler/f450_3s.json"), "--px4", str(px4),
                  "--cikti", str(tmp_path / "c")]) == 7
+
+
+def test_elle_duzenlenmis_paket_kurulmaz(px4, paket):
+    """K39: manifestle uyuşmayan paket PX4 ağacına kopyalanmaz."""
+    sdf = paket / "model.sdf"
+    sdf.write_text(sdf.read_text() + "<!-- elle -->")
+    once = _anlik(px4)
+    with pytest.raises(KurulumHatasi, match="manifest"):
+        kur(paket, px4)
+    assert _anlik(px4) == once

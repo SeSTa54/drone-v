@@ -38,7 +38,9 @@ dronev kur --build veri/ornekler/f450_3s.json --px4 ~/src/PX4-Autopilot
 # cd ~/src/PX4-Autopilot && PX4_GZ_SIM_RENDER_ENGINE=ogre PX4_SYS_AUTOSTART=4914 PX4_SIM_MODEL=gz_f450_3s ./build/px4_sitl_default/bin/px4
 dronev fizik veri/ornekler/f450_3s.json                      # yalnızca fizik sonucu (JSON)
 dronev mesh <sase_id>                                        # şasenin 3D modelini işle: rapor + atalet/çarpışma önerisi
-pytest                                                       # 267 test; Gazebo/SITL testleri kurulum yoksa atlanır
+dronev katsayi-denetim                                       # bütün itki tablolarının artık denetimi → docs/itki-fit-denetimi.md (K37)
+dronev paket-dogrula ciktilar/f450_3s                        # paketi dronev_manifest.json ile karşılaştır (K39)
+pytest                                                       # 276 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -71,7 +73,7 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 | Aşama 2: 3D model → SDF hattı (K26) | Tamam: sentetik CAD testleriyle; gerçek modelle (x500, AircraftVerse) denenecek |
 | Şase keşif/katalog modülü (`dronev kesfet`, K30) | Tamam: 7 şaseyle denendi; hexa/octo çekirdek desteği bekliyor |
 | İlk PX4 SITL uçuşu (F1-24..F1-27) | Tamam: F450 3S ve X500 V2 kalkış + hover (2026-12-12, K31 düzeltmesiyle) |
-| v0.3/v0.4 inceleme bulgularının taşınması (K36) | Başladı: atalet, CA_ROTOR ve km oranı düzeltildi; kalanlar `docs/arastirma/v03-v04-inceleme.md` |
+| v0.3/v0.4 inceleme bulgularının taşınması (K36–K40) | Kod tamam; THR_MDL_FAC SITL karşılaştırması bekliyor (`docs/arastirma/v03-v04-inceleme.md`) |
 | CI (F2-01), katsayı modülü, şema 2.0, uyum filtresi, veritabanı (Faz 2) | Planlandı (`docs/plan/faz-2.md`) |
 | 3D→SDF dönüşüm yöntemi (mesh ajanı, Faz 3) | Araştırıldı (`docs/arastirma/3d-sdf-donusum.md`), K26 ile karar verildi, uygulama Faz 3 |
 
@@ -111,3 +113,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-12: Aşama 1 raporundaki "sercan'ın makinesinde indirilecek" kaynaklar kontrol edildi: indirilemeyen kaynakların hiçbiri lisans kararında `kullanilabilir` değil (Holybro X500/S500 STEP ve 3D baskı dosyaları, GrabCAD, Thingiverse, Printables, CubePilot: `olcu_referansi`; lisans sayfada yok ya da okunamadı). `kullanilabilir` olanların hepsi zaten indirilmiş. Bu yüzden depoya uygun yeni CAD indirilmedi; lisansı belirsiz dosyalar yalnız ölçü referansı olarak ve sercan'ın onayıyla indirilebilir.
 - 2026-12-12: sercan'ın onayıyla Holybro'nun X500 V2 STEP montajı (24.6 MB, lisans belirsiz) yalnız ölçü için indirildi, depoya girmedi. Ölçümler (`veri/katalog/cad/holybro_x500_v2.json`): motor ekseni ±178.4 mm (dingil 504.6 mm; sayfada 500 mm), motor yuvası üst yüzü plaka orta düzleminden +11 mm, motor üstü +47.5 mm, plakalar 143.7 mm ve 28 mm aralık, iniş takımı 215 mm (sayfa değerleriyle aynı). `veri/saseler/holybro_x500_v2.json` hardpoint'leri ±0.1768/0.012 → ±0.1784/0.011 m yapıldı, `hardpoint_kaynagi: cad_olcum`. PX4 x500_base görsel mesh'iyle sapma 2.6 mm. 264 test geçiyor.
 - 2026-12-19: Codex v0.3 paketi ve Claude'un v0.4 bağımsız incelemesi drone-v ile eşlendi (`docs/arastirma/v03-v04-inceleme.md`). v0.3 drone-v'den habersiz ayrı bir veri katmanı tarif ediyordu; ikinci framework yazılmayacak, bulgular drone-v'ye taşınacak. İlk adım K36 (`fizik-tutarlilik` dalı): atalet kontrolüne asal momentlerde üçgen eşitsizliği (S_C = tr(I)/2·E − I ⪰ 0) eklendi; PX4 `CA_ROTORn_PX/PY/PZ` artık ağırlık merkezine göre yazılıyor (PX4 v1.18 parametre tanımı); kısmi tork tablolarında km/kf oranı ortak satırlardan. Mevcut itki kayıtları değişmedi. 267 test geçiyor, 2 atlandı (Gazebo/SITL bu ortamda yok).
+- 2026-12-19: v0.3 bulgularının kalanı (K37–K40, `fizik-tutarlilik` dalı). K37: `dronev katsayi` artık R²'nin yanında satır artıkları ve alt/orta/üst devir dilimi yanlılığı raporluyor; `dronev katsayi-denetim` 38 tabloyu `docs/itki-fit-denetimi.md`ye yazdı, 4'ünde düşük devirde model itkiyi %10–18 fazla tahmin ediyor (hiçbiri şu an seçili değil). K38: PX4 itki eğrisi `THR_MDL_FAC` hesaplanıyor (150/1000 eşlemesinde 0.666); airframe'e öneri yorum olarak, `drone_build.px4_itki_egrisi: true` ile parametre olarak yazılıyor ve MPC_THR_HOVER itki uzayına çevriliyor. Uçuşla doğrulanana kadar varsayılan kapalı. K39: paket geçici dizinde üretilip tek rename ile yerine geçiyor, `dronev_manifest.json` dosya ve girdi özetlerini taşıyor, `dronev paket-dogrula` elle düzenlemeyi yakalıyor, `dronev kur` manifestle uyuşmayan paketi kurmuyor. K40: ham tabloda `rpm_dayanagi` (varsayılan bilinmiyor). Mevcut itki kayıtları bayt bayt aynı. 276 test geçiyor, 2 atlandı.

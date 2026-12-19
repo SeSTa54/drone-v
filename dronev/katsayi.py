@@ -35,6 +35,32 @@ def _orijinden_uydur(w2: np.ndarray, y: np.ndarray) -> tuple[float, float]:
     return k, 1 - ss_res / ss_tot if ss_tot > 0 else 0.0
 
 
+RPM_DAYANAKLARI = ("mekanik_olcum", "uretici_beyani", "bilinmiyor")  # K40
+DILIM_GORELI_UYARI = 0.10  # K37: dilim ortalama göreli itki hatası bu değeri aşarsa uyarı
+
+
+def artik_denetimi(w: np.ndarray, y: np.ndarray, k: float, dilim: int = 3) -> dict:
+    """K37: F = k·ω² uydurmasının artıkları. R² tek başına yetmez (v0.3 ARASTIRMA, rwm: düşük devirde 0.175 N yerine
+    0.477 N). İşaret ölçüm − tahmin. Satırlar ω'ya göre sıralanıp eşit sayılı dilimlere bölünür (alt/orta/üst)."""
+    tahmin = k * w * w
+    e = y - tahmin
+    sira = np.argsort(w, kind="stable")
+    dilimler = []
+    for parca in np.array_split(sira, min(dilim, len(sira))):
+        ge = e[parca] / np.where(np.abs(y[parca]) > 0, np.abs(y[parca]), np.nan)
+        dilimler.append({
+            "omega_min_rad_s": float(w[parca].min()), "omega_max_rad_s": float(w[parca].max()), "n": len(parca),
+            "yanlilik": float(e[parca].mean()), "rmse": float(np.sqrt((e[parca] ** 2).mean())),
+            "goreli_yanlilik": float(np.nanmean(ge)),
+        })
+    i = int(np.argmax(np.abs(e)))
+    uyarilar = [f"{d['omega_min_rad_s']:.0f}–{d['omega_max_rad_s']:.0f} rad/s diliminde ortalama göreli hata "
+                f"{d['goreli_yanlilik']:+.1%}" for d in dilimler if abs(d["goreli_yanlilik"]) > DILIM_GORELI_UYARI]
+    return {"artiklar": [float(v) for v in e], "mae": float(np.abs(e).mean()), "rmse": float(np.sqrt((e**2).mean())),
+            "yanlilik": float(e.mean()), "en_kotu": {"omega_rad_s": float(w[i]), "artik": float(e[i])},
+            "omega_araligi_rad_s": [float(w.min()), float(w.max())], "dilimler": dilimler, "uyarilar": uyarilar}
+
+
 def uydur(ham: dict) -> tuple[dict, dict]:
     """(itki_kaydi_sozlugu, rapor). Kurallar: ≥4 nokta, ω kapsamı ≥1.4×, R² ≥ 0.98, rpm gazla azalmaz."""
     satirlar = ham["satirlar"]
@@ -80,7 +106,13 @@ def uydur(ham: dict) -> tuple[dict, dict]:
                   + ", ".join(sorted(set(tahmini + ["zaman_sabitleri", "esc_kutle_kg"]))),
     }
     ItkiCifti.model_validate(kayit)
-    return kayit, {"kf_r2": r2, "km_yontemi": km_yontemi, "nokta": len(satirlar)}
+    rpm_dayanagi = ham.get("rpm_dayanagi", "bilinmiyor")
+    if rpm_dayanagi not in RPM_DAYANAKLARI:
+        raise SemaHatasi(f"{ham['id']}: rpm_dayanagi {rpm_dayanagi!r}, beklenen {RPM_DAYANAKLARI}")
+    denetim = {"itki": artik_denetimi(w, itki, kf), "rpm_dayanagi": rpm_dayanagi}
+    if km_yontemi.startswith("tork"):
+        denetim["tork"] = artik_denetimi(w[sec], np.array([torklar[i] for i in sec], float), km_ortak)
+    return kayit, {"kf_r2": r2, "km_yontemi": km_yontemi, "nokta": len(satirlar), "denetim": denetim}
 
 
 def uydur_ve_yaz(ham_yolu: Path, itki_dizini: Path) -> tuple[Path, dict]:
@@ -89,3 +121,32 @@ def uydur_ve_yaz(ham_yolu: Path, itki_dizini: Path) -> tuple[Path, dict]:
     hedef = Path(itki_dizini) / f"{kayit['id']}.json"
     hedef.write_text(json.dumps(kayit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return hedef, rapor
+
+
+def denetim_metni(ham_dizini: Path, tarih: str) -> str:
+    """K37: bütün ham tabloların uydurma denetimi (docs/itki-fit-denetimi.md)."""
+    satirlar = ["# İtki uydurma denetimi", "", f"`dronev katsayi-denetim` tarafından üretildi ({tarih}). Elle düzenlemeyin.",
+                "", ("F = kf·ω² orijinden en küçük kareler (K16, K34). Artık işareti ölçüm − tahmin. Dilimler ω'ya göre "
+                     "sıralı eşit sayılı alt/orta/üst gruplardır. Ortalama göreli hatası %10'u aşan dilim uyarı verir; "
+                     "R² tek başına kabul ölçütü değildir (K37). RPM dayanağı (K40): üretici tablolarında devrin "
+                     "mekanik takometreyle mi, ESC elektriksel devrinden mi geldiği belirtilmez; teyit edilene kadar "
+                     "`bilinmiyor`. Devir 2 kat hatalıysa kf ve km 4 kat değişir, km/kf oranı değişmez."), "",
+                "| İtki çifti | n | ω aralığı (rad/s) | R² | RMSE F (N) | alt / orta / üst göreli yanlılık | km yöntemi | RPM dayanağı | Uyarı |",
+                "|---|---:|---|---:|---:|---|---|---|---|"]
+    uyarili = 0
+    for yol in sorted(Path(ham_dizini).glob("*.json")):
+        ham = json.loads(yol.read_text(encoding="utf-8"))
+        try:
+            _, r = uydur(ham)
+        except SemaHatasi as h:
+            satirlar.append(f"| `{ham.get('id', yol.stem)}` | – | – | – | – | – | – | – | uydurulamadı: {h} |")
+            continue
+        d = r["denetim"]["itki"]
+        dil = " / ".join(f"{x['goreli_yanlilik']:+.1%}" for x in d["dilimler"])
+        uyari = "; ".join(d["uyarilar"]) or "–"
+        uyarili += bool(d["uyarilar"])
+        a, b = d["omega_araligi_rad_s"]
+        satirlar.append(f"| `{ham['id']}` | {r['nokta']} | {a:.0f}–{b:.0f} | {r['kf_r2']:.4f} | {d['rmse']:.3f} | {dil} | "
+                        f"{r['km_yontemi']} | {r['denetim']['rpm_dayanagi']} | {uyari} |")
+    satirlar += ["", f"Uyarılı kayıt sayısı: {uyarili}.", ""]
+    return "\n".join(satirlar)

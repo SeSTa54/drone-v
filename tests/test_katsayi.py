@@ -34,3 +34,47 @@ def test_tam_torkta_eski_davranis():
     kayit, rapor = uydur(_ham({0, 1, 2, 3, 4, 5}))
     assert "ortak" not in rapor["km_yontemi"]
     assert math.isfinite(kayit["km"]) and kayit["km"] > 0
+
+
+def test_artik_denetimi_tam_model_uyarisiz():
+    import numpy as np
+
+    from dronev.katsayi import artik_denetimi
+
+    w = np.linspace(300, 900, 9)
+    d = artik_denetimi(w, 2e-5 * w**2, 2e-5)
+    assert d["rmse"] == pytest.approx(0, abs=1e-12) and not d["uyarilar"]
+    assert [x["n"] for x in d["dilimler"]] == [3, 3, 3]
+
+
+def test_artik_denetimi_alt_dilim_yanliligi():
+    """K37: R² yüksek olsa da düşük devirde model itkiyi fazla tahmin ediyorsa uyarı (v0.3 rwm bulgusu)."""
+    import numpy as np
+
+    from dronev.katsayi import _orijinden_uydur, artik_denetimi
+
+    w = np.linspace(200, 1000, 9)
+    y = 2e-5 * w**2 - 0.6 * (w < 450)  # alt devirde ölçüm daha düşük
+    k, r2 = _orijinden_uydur(w**2, y)
+    d = artik_denetimi(w, y, k)
+    assert r2 > 0.98
+    assert d["dilimler"][0]["goreli_yanlilik"] < -0.10 and d["uyarilar"]
+    assert d["artiklar"][0] < 0  # işaret: ölçüm − tahmin
+
+
+def test_denetim_metni_tum_hamlar():
+    from dronev import yollar
+    from dronev.katsayi import denetim_metni
+
+    metin = denetim_metni(yollar.VERI / "ham", "2026-12-19")
+    assert metin.count("\n| `") == len(list((yollar.VERI / "ham").glob("*.json")))
+
+
+def test_rpm_dayanagi_varsayilan_ve_gecersiz():
+    from dronev.hatalar import SemaHatasi
+
+    _, r = uydur(_ham({0, 1, 2, 3, 4, 5}))
+    assert r["denetim"]["rpm_dayanagi"] == "bilinmiyor"
+    ham = _ham(set()) | {"rpm_dayanagi": "mekanik"}
+    with pytest.raises(SemaHatasi, match="rpm_dayanagi"):
+        uydur(ham)
