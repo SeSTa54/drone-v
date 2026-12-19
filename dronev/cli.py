@@ -54,6 +54,8 @@ def _kur(a):
     else:
         paket = a.paket
     s = kur(paket, a.px4, uzerine_yaz=a.uzerine_yaz, render_engine=a.render_engine)
+    for n in s.notlar:
+        print(f"! {n}")
     print(f"✓ model:    {s.model_dizini}\n✓ airframe: {s.airframe_dosyasi}\nÇalıştırmak için:\n  {s.calistir}")
 
 

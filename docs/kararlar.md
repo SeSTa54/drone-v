@@ -705,3 +705,22 @@ parça adından malzeme çıkmıyor ve birleşik PLY parça kimliğini taşımı
   koruması alınmadı. 195k üçgen, hardpoint sapması 5.5 mm. Çarpışma kutusu/merkezi mesh'ten (ayaklar 4.3 cm gömülecekti).
 - S500 V2'nin boş kütlesi tahmin (0.311 kg): malzemeden hesap (0.332 kg, karbon varsayımı) ile kıyas anlamsız; kütlesi
   tahmin olan şasede hacim ataleti önerilmez (yeni kural). Atalet parametrik.
+
+## K56 – Katalog SITL kabulü; airframe id çakışmasını kurulum çözer (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Kapsamdaki 20 gövdenin toplu kabul uçuşu (tablo: `docs/sitl-kabul.md`) hepsini geçirdi; ancak dört
+modelin otomatik airframe id'si (`4900 + crc32(model_adi) % 100`) dolu bir id'ye denk geldi ve `dronev kur`
+reddetti: üçü dronev'in daha önce kurduğu test modelleriyle, biri (zd850_hexa ↔ tarot_xs690, 4957) katalog içinde.
+100 yuvaya 20+ model düştüğünde çakışma beklenen durum (doğum günü olasılığı ~%87).
+**Seçenekler:** (a) aralığı genişletmek: olasılığı düşürür, sıfırlamaz, PX4'ün kendi aralıklarına taşabilir;
+(b) katalogda sabit id tablosu: her yeni şasede elle bakım; (c) id'yi kurulum anında hedef PX4 ağacına göre seçmek.
+**Karar:** (c).
+- Paket manifesti `airframe_id_otomatik` taşır. Otomatik id dolu ise `kur` 4900–4999'da sonraki ilk boş id'yi
+  seçer, airframe dosyasını o adla kopyalar (içerik değişmez; id yalnız dosya adında) ve not basar.
+- Aynı model önceden kurulmuşsa eski id korunur (yeniden kurulum id değiştirmez).
+- Elle verilmiş `airframe_id` çakışırsa eskisi gibi durulur; manifestsiz eski paketler elle verilmiş sayılır.
+- Aralık dolarsa durulur ve `airframe_id` verilmesi istenir.
+**SITL:** Kabul uçuşunun kendisi (20/20 + 3 mesh sürümü geçti); id seçimi PX4 davranışını değiştirmez, ayrı uçuş
+gerekmedi. Testler: `test_kurulum.py` (çakışmada boş id, yeniden kurulumda id korunur, elle id çakışması durur,
+aralık dolu, katalog içi çakışma).
+

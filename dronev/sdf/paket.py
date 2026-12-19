@@ -44,6 +44,7 @@ def manifest_olustur(dizin: Path, cb: CozulmusBuild) -> dict:
                          "boyut_bayt": yol.stat().st_size})
     return {
         "manifest_surumu": "1", "dronev_surumu": __version__, "model_adi": cb.build.model_adi,
+        "airframe_id_otomatik": cb.build.airframe_id is None,  # K56: kur çakışmada boş id seçebilir
         "girdiler": {"build": _kayit_ozeti(cb.build), "sase": [cb.sase.id, _kayit_ozeti(cb.sase)],
                      "itki": [cb.itki.id, _kayit_ozeti(cb.itki)], "batarya": [cb.batarya.id, _kayit_ozeti(cb.batarya)]},
         "dosyalar": dosyalar,
