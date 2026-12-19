@@ -6,7 +6,7 @@ import os
 import shutil
 from pathlib import Path
 
-from .. import __version__
+from .. import __version__, yollar
 from ..hatalar import SdfHatasi
 from ..sema import CozulmusBuild, FizikSonucu
 from .dogrula import sdf_dogrula
@@ -36,14 +36,38 @@ def _kayit_ozeti(model) -> str:
     return hashlib.sha256(metin.encode("utf-8")).hexdigest()
 
 
-def manifest_olustur(dizin: Path, cb: CozulmusBuild) -> dict:
-    """K39: paket içindeki her dosyanın sha256'sı ve girdi kayıtlarının özetleri. Manifest kendisini listelemez."""
+def paket_revizyonu(dosyalar: list[dict]) -> str:
+    """K70: içerik revizyonu: (yol, sha256) listesinin özeti, ilk 16 hane. Aynı içerik aynı revizyon (idempotent)."""
+    metin = "\n".join(f"{d['yol']} {d['sha256']}" for d in sorted(dosyalar, key=lambda d: d["yol"]))
+    return hashlib.sha256(metin.encode("utf-8")).hexdigest()[:16]
+
+
+def itki_rapor_ozeti(itki_id: str, veri_koku: Path) -> dict | None:
+    """K70: itki kaydının ham tablosu varsa CAD-to-SIM raporunun kullanım durumları ve bulgu kodları (K69).
+    Araç katmanı bu sayede aktarımın (gazebo_mapping) hangi kanıtla yapıldığını pakette taşır."""
+    from ..itki_rapor import ham_raporu
+
+    ham = Path(veri_koku) / "ham" / f"{itki_id}.json"
+    if not ham.is_file():
+        return None
+    r = ham_raporu(ham)
+    return {"input_sha256": r["input_sha256"], "status_by_use": r["status_by_use"],
+            "bulgular": sorted({b["code"] for b in r["issues"]})}
+
+
+def manifest_olustur(dizin: Path, cb: CozulmusBuild, veri_koku: Path | None = None) -> dict:
+    """K39: paket içindeki her dosyanın sha256'sı ve girdi kayıtlarının özetleri. Manifest kendisini listelemez.
+    K70 (CAD-to-SIM manifest karşılığı): içerik revizyonu, politika revizyonu, yayın durumu (her zaman local_only:
+    dış yayın kararı kullanıcınındır) ve itki raporu özeti."""
     dosyalar = []
     for yol in sorted(p for p in dizin.rglob("*") if p.is_file() and p.name != MANIFEST):
         dosyalar.append({"yol": yol.relative_to(dizin).as_posix(), "sha256": _sha256(yol),
                          "boyut_bayt": yol.stat().st_size})
     return {
         "manifest_surumu": "1", "dronev_surumu": __version__, "model_adi": cb.build.model_adi,
+        "revizyon": paket_revizyonu(dosyalar), "politika_revizyonu": f"dronev-{__version__}",
+        "yayin_durumu": "local_only",
+        "itki_raporu": itki_rapor_ozeti(cb.itki.id, veri_koku or yollar.VERI),
         "airframe_id_otomatik": cb.build.airframe_id is None,  # K56: kur çakışmada boş id seçebilir
         "girdiler": {"build": _kayit_ozeti(cb.build), "sase": [cb.sase.id, _kayit_ozeti(cb.sase)],
                      "itki": [cb.itki.id, _kayit_ozeti(cb.itki)], "batarya": [cb.batarya.id, _kayit_ozeti(cb.batarya)]},
@@ -66,6 +90,8 @@ def paket_dogrula(dizin: Path) -> list[str]:
             sorunlar.append(f"eksik: {d['yol']}")
         elif _sha256(hedef) != d["sha256"]:
             sorunlar.append(f"değişmiş (elle düzenleme?): {d['yol']}")
+    if "revizyon" in m and m["revizyon"] != paket_revizyonu(m["dosyalar"]):
+        sorunlar.append("manifest revizyonu dosya listesiyle uyuşmuyor (manifest elle düzenlenmiş?)")
     fazla = sorted(p.relative_to(dizin).as_posix() for p in dizin.rglob("*") if p.is_file() and p.name != MANIFEST)
     sorunlar += [f"manifestte yok: {f}" for f in fazla if f not in beklenen]
     return sorunlar
@@ -153,7 +179,6 @@ def paket_yaz(cb: CozulmusBuild, fs: FizikSonucu, cikti_kok: Path, sablon_dizini
     if hedef.exists():
         shutil.rmtree(hedef)
     (hedef / "meshes").mkdir(parents=True)
-    from .. import yollar
     gorsel, mesh_uyarilari, renkli = gorsel_mesh_yaz(cb, hedef / "meshes", veri_koku or yollar.VERI)
     env, bag = ortam(sablon_dizini), baglam(cb, fs)
     bag["m"]["gorsel_mesh"] = gorsel
@@ -171,7 +196,7 @@ def paket_yaz(cb: CozulmusBuild, fs: FizikSonucu, cikti_kok: Path, sablon_dizini
         json.dumps(fs.model_dump(mode="json"), ensure_ascii=False, indent=2), encoding="utf-8")
     try:
         sdf_dogrula(hedef / "model.sdf", fs.motor_sayisi)
-        (hedef / MANIFEST).write_text(json.dumps(manifest_olustur(hedef, cb), ensure_ascii=False, indent=2) + "\n",
+        (hedef / MANIFEST).write_text(json.dumps(manifest_olustur(hedef, cb, veri_koku), ensure_ascii=False, indent=2) + "\n",
                                       encoding="utf-8")
         if sorun := paket_dogrula(hedef):
             raise SdfHatasi(f"paket manifesti tutarsız: {sorun}")
