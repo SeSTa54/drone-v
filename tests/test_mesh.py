@@ -308,3 +308,27 @@ def test_scad_polyhedron_okunur(tmp_path):
     (tmp_path / "iki.scad").write_text("polyhedron(points=[], faces=[]); polyhedron(points=[], faces=[]);")
     with pytest.raises(MeshHatasi, match="tek polyhedron"):
         yukle(tmp_path / "iki.scad")
+
+
+def test_parametrik_inis_takimi_zemine_iner(tmp_path):
+    """K57: parametrik görselde gövde havada durmasın: kızak çarpışma kutusunun tabanına iner, altına geçmez."""
+    from dronev.sema.katalog import Katalog
+    from dronev.mesh import inis_takimi_mesh, parametrik_yaz
+
+    k = Katalog.yukle(yollar.VERI)
+    denenen = 0
+    for sase in k._sase.values():
+        if sase.mesh is not None:
+            continue
+        cz = (sase.carpisma_merkezi_m or (0.0, 0.0, 0.0))[2]
+        zemin = cz - sase.carpisma_kutusu_m[2] / 2
+        ayak = inis_takimi_mesh(sase)
+        if -sase.govde_kutu_m[2] / 2 - zemin < 0.01:
+            assert ayak is None
+            continue
+        denenen += 1
+        assert ayak.bounds[0][2] == pytest.approx(zemin, abs=1e-6)
+        assert abs(ayak.bounds[0][0]) <= sase.carpisma_kutusu_m[0] / 2 + 1e-9
+        yol = parametrik_yaz(sase, tmp_path / sase.id)
+        assert yol.stat().st_size > 0
+    assert denenen >= 10
