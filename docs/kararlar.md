@@ -974,4 +974,11 @@ ve birim yoğunluklu ataleti (OCCT çıktı birimi `xstep.cascade.unit`'ten metr
 yakınlığı (2 mm) ve hacim benzerliğiyle eşlenir; toplam ve parça bazlı göreli hacim farkı raporlanır. Ağ hesabı kayıtta
 kalır (kütle/atalet yolu değişmez); B-rep yalnız kontrol. OCP isteğe bağlı (`pip install .[brep]`, cadquery-ocp-novtk;
 aarch64 tekerleği var). Sentetik STEP: B-rep hacmi analitik değere 1e-9 içinde eşit; ağ %0.026 küçük (borular %0.05).
+**VM (X500 V2 STEP, depo dışı):** OCP aarch64 `--no-deps` sorunsuz (numpy 1.26 korunur), 18.8 s, 1.3 GB. 244 katı,
+223 eşleşti. Toplam hacim B-rep 574.56 cm³, ağ 570.42 cm³ (−%0.72; eşleşenlerde ortalama −%0.19; en büyük M3 vida
+−%4.9, üçgenleme kaybı). Eşleşmeyen 21: 5 açık ağ parçası (MAO-JIAO ×4, XT60 kablo; ağ hesabında zaten dışarıda) ve
+16 M3×38 vida (hacim aynı, B-rep CoG ağdan vida ekseninde sistematik 8.32 mm aşağıda: alt montaj yerleşiminin iki
+okuyucuda farklı uygulanması ya da çift temsil olabilir, doğrulanmadı; kütle etkisi 16×0.4 g, CoG etkisi < 0.1 mm).
+Sonuç: K60 ağ yolu X500 için %1 altında hacim hatası taşıyor; K53 kütle ölçeği (beyan kütleye) bu farkı zaten emiyor.
+Açık iş: M3×38 grubunun yerleşimi XCAF ile ayrıca denetlenebilir.
 
