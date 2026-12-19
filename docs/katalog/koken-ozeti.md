@@ -13,12 +13,12 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | dji_f550 | 0 | 4 | 6 | 5 | 2 | batarya_montaj, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount, atalet_3x3 (hesap←tahmin), atalet_cog_m (hesap←tahmin) |
 | dji_s1000 | 0 | 2 | 4 | 6 | 0 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_s900 | 0 | 2 | 5 | 5 | 0 | batarya_montaj, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
-| foxtech_hover1 | 0 | 0 | 2 | 10 | 0 | batarya_montaj, bos_kutle_kg, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, max_pervane_inc, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
-| hexsoon_edu450 | 0 | 1 | 2 | 9 | 0 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, max_pervane_inc, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
+| foxtech_hover1 | 0 | 1 | 2 | 9 | 0 | batarya_montaj, bos_kutle_kg, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
+| hexsoon_edu450 | 0 | 2 | 2 | 8 | 0 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | hexsoon_edu650 | 0 | 2 | 2 | 8 | 0 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | hobbyking_q680_v3 | 0 | 2 | 1 | 9 | 0 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler, hardpointler.z, kol_kutle_orani, max_pervane_inc, mtow_kg, otopilot_montaj, payload_mount |
 | holybro_qav250 | 0 | 3 | 2 | 7 | 0 | batarya_montaj, govde_yaricap_m, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
-| holybro_s500_v2 | 0 | 3 | 4 | 6 | 0 | batarya_montaj, bos_kutle_kg, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
+| holybro_s500_v2 | 0 | 4 | 4 | 5 | 0 | batarya_montaj, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
 | holybro_x500_v2 | 0 | 4 | 6 | 5 | 2 | batarya_montaj, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount, atalet_3x3 (hesap←tahmin), atalet_cog_m (hesap←tahmin) |
 | iflight_chimera7 | 0 | 3 | 0 | 9 | 0 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, govde_yaricap_m, hardpointler, hardpointler.z, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
 | readytosky_s500 | 0 | 2 | 1 | 9 | 0 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
@@ -181,7 +181,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | Köken | Alan | Oran |
 |---|---:|---:|
 | olculmus | 0 | %0 |
-| beyan | 502 | %41 |
+| beyan | 505 | %41 |
 | hesap | 134 | %11 |
-| tahmin | 584 | %48 |
+| tahmin | 581 | %48 |
 | hesap←tahmin (hesabın alt kümesi, K78) | 4 | %0 |

@@ -1,0 +1,61 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "hobbyking_q680_v3",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase",
+  "motor": {
+    "model": "öneri: 22~35 mm, 600~1000 KV",
+    "kv": [
+      600,
+      1000
+    ],
+    "kutle_g": null,
+    "stator": "22~35 mm",
+    "vida_araligi_mm": [
+      16,
+      19,
+      25
+    ],
+    "kaynak": "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
+    "alinti": "Motors: 4 x 22~35mm 600~1000kv (or similar size/kv); Motor Mount Bolt Holes: 16/19/25mm"
+  },
+  "esc": {
+    "model": "öneri: 30A (30A OPTO)",
+    "surekli_akim_a": 30,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
+    "alinti": "ESCs: 4 x 30 Amp ESC (Recommend 30A OPTO)"
+  },
+  "pervane": null,
+  "batarya": {
+    "hucre": "3S",
+    "kapasite_mah": [
+      2200,
+      3300
+    ],
+    "kutle_g": null,
+    "kaynak": "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
+    "alinti": "Battery: 1 x 2200~3300mAh 3s 11.1v LiPoly battery"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "yalnız şase (elektroniksiz)",
+      "kutle_g": 560,
+      "kaynak": "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
+      "alinti": "Weight: 560g (Without electronics)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.model",
+    "motor.kutle_g",
+    "esc.kutle_g",
+    "pervane (hiç öneri yok)",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "uçuş kütlesi"
+  ],
+  "notlar": "vida_araligi_mm motorun değil şasenin motor montaj delikleri. Önerilen FC KK2.15. HobbyKing bu şase için combo/ARF listelemiyor (sayfada içerik listesi yok)."
+}

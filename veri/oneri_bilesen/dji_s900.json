@@ -1,0 +1,86 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "dji_s900",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": null,
+    "kv": 400,
+    "kutle_g": 158,
+    "stator": "41x14 mm",
+    "vida_araligi_mm": null,
+    "kaynak": "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+    "alinti": "Stator Size 41 x 14 mm; KV: 400 rpm/V; 500 W; With Cooling Fan: 5.6 oz / 158 g"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": 40,
+    "kutle_g": 35,
+    "konum": "kol",
+    "kaynak": "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+    "alinti": "Working Current 40 A; 6S LiPo; With Cooling Fan: 1.2 oz / 35 g"
+  },
+  "pervane": {
+    "model": "DJI 1552 (katlanır)",
+    "cap_inc": 15,
+    "adim_inc": 5.2,
+    "kutle_g": 13,
+    "kaynak": "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+    "alinti": "Folding, Plastic, 15 x 5.2\" / 381 x 132 mm, 0.5 oz / 13 g"
+  },
+  "batarya": {
+    "hucre": "6S",
+    "kapasite_mah": [
+      10000,
+      15000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+    "alinti": "LiPo: 6S, 10000 to 15000 mAh, 15C (minimum)"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "kol (motor+ESC+pervane dahil), tek kol",
+      "kutle_g": 316,
+      "kaynak": "https://www.colorado.edu/iriss/s900",
+      "alinti": "Frame Arm Weight (Including Motor, ESC, Propeller ) 316g"
+    },
+    {
+      "ne": "merkez gövde (iniş takımı tabanı ve servolar dahil)",
+      "kutle_g": 1185,
+      "kaynak": "https://www.colorado.edu/iriss/s900",
+      "alinti": "Center Frame Weight (with Landing Gear Mounting Base, Servos) 1185g"
+    },
+    {
+      "ne": "toplam (6 kol + gövde + iniş takımı, bataryasız)",
+      "kutle_g": 3300,
+      "kaynak": "https://www.colorado.edu/iriss/s900",
+      "alinti": "Total Weight 3.3Kg"
+    },
+    {
+      "ne": "kalkış kütlesi aralığı",
+      "kutle_g": [
+        4700,
+        8200
+      ],
+      "kaynak": "https://www.colorado.edu/iriss/s900",
+      "alinti": "Takeoff Weight 4.7Kg ~ 8.2Kg"
+    },
+    {
+      "ne": "hover gücü / süresi",
+      "kutle_g": 6800,
+      "kaynak": "https://www.bhphotovideo.com/c/product/1073607-REG/dji_dji_s900_spreading_wings.html",
+      "alinti": "Hover Power Consumption: 1000 W at 6.8 Kg; Hover Time: 18 minutes at 12000 mAh"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.model",
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "ESC kolda gömülü (B&H: her kolda yerleşik ESC; kol kütlesi 'Including Motor, ESC, Propeller'). Kol 316 g - motor 158 - ESC 35 - pervane 13 = 110 g çıplak kol+bağlantılar (aritmetik, beyan değil). B&H merkez gövde 1.2 kg diyor, Colorado 1185 g. Hover 1000 W @ 6.8 kg itki modeli doğrulaması için kullanılabilir."
+}

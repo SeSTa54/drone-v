@@ -1126,3 +1126,22 @@ kadar değişmez.
 - `Sase.esc_konumu` (hardpoint | kol_ortasi | govde, varsayılan hardpoint = önceki model).
 **Bugünkü katalog:** strict hiçbir gövdede geçmez (batarya, ESC, pervane kütlesi tahmin); engineering F450, X500,
 S900, S1000'de P = 1.00, F550'de 0.83 (hover alt sınırı).
+
+## K80 – Gövdelerin önerilen/kit bileşenleri ve ARF boş kütlesinin çift sayımı (2026-12-19)
+**Durum:** Kabul (birim test); EDU450, EDU650, S500 V2 VM SITL tekrarı açık
+**Bağlam:** sercan: her gövdenin üreticisinin önerdiği veya kitle gelen motor/ESC/pervane/batarya listeleri var.
+22 gövdenin üretici, kılavuz ve satıcı sayfaları tarandı; değer uydurulmadı, bulunamayan null.
+**Karar:**
+- `veri/oneri_bilesen/<sase_id>.json` (köken beyan; her bileşende `kaynak` https URL ve sayfa alıntısı zorunlu,
+  `dronev/oneri.py`). `dronev oneri-ozeti` öneriyi bugünkü seçimle karşılaştırır (hücre, pervane ±0.5", KV ±%15) →
+  `docs/katalog/oneri-bilesen.md`. Seçim ölçütü değişmedi: 58 karşılaştırmada 33 uyumlu, 25 uyumsuz, 2 öneri yok.
+- `Sase.itki_bos_kutlede` (varsayılan false): beyan boş kütle motor+pervane+ESC dahil ARF kütlesiyse şase kütlesinden
+  n·(çiftin motor+pervane+ESC) düşülür, bileşenler hardpoint'e konur; toplam = beyan + batarya + aviyonik. Kalan pay
+  %25'in altındaysa bileşim reddedilir. Hexsoon EDU450 (870 g), EDU650 (1595 g) true; Holybro S500 V2 boş kütlesi
+  0.311 kg tahmin → 0.782 kg beyan ARF + true. Aynı bileşimde EDU450 2.169 → 1.880 kg, EDU650 2.399 → 1.995 kg.
+- Kapanan tahminler (5 alan): S500 V2 bos_kutle_kg; EDU450 ve Foxtech Hover 1 max_pervane_inc (kit pervanesi);
+  koken-ozeti beyan %41 → %42.
+**Kapanmayanlar:** itki çiftlerindeki ESC kütlesi (kit ESC'leri katalog çiftleriyle aynı ürün değil; beyanlı olanlar
+DJI E305 27 g, S900/S1000 35 g, XRotor 40A 15/18.5 g); batarya kayıtları (boyut beyanı yok; EDU650 6S 12000 1545 g
+var); DJI E300 2212 50 g beyanı katalogdaki `e2212` referans çiftine işlenmedi (faz-1 elle hesap testinin sabiti).
+Hiçbir gövdede üretici itki tablosu yok (Foxtech için T-Motor MN3508 tablosu).

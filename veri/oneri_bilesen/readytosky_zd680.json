@@ -1,0 +1,57 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "readytosky_zd680",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase (bayi ayrıca motor+ESC içeren tam kit satıyor; tükenmiş)",
+  "motor": {
+    "model": "5010 750KV (bayi kitinde, marka yok); kılavuz önerisi 3508",
+    "kv": 750,
+    "kutle_g": null,
+    "stator": "5010",
+    "vida_araligi_mm": [
+      19,
+      25
+    ],
+    "kaynak": "https://rcdrone.top/products/zd550-zd680-kit",
+    "alinti": "5010 750KV motor x 4; kılavuz: Motors size 3508; Motor mounting holes: 19-25mm M3"
+  },
+  "esc": {
+    "model": "Hobbywing 40A 2-6S (bayi kitinde); kılavuz 30A(2-6S) veya 40A(2-4S)",
+    "surekli_akim_a": 40,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://www.rotorama.com/assets/docs/a859c18f89a30ad85a1bbf23ec185e25/53559-1/manual-zd680-en.pdf",
+    "alinti": "Speed controllers (ESC) 30 A (2–6S) or 40 A (2–4S)"
+  },
+  "pervane": {
+    "model": "1555 karbon (bayi kitinde); kılavuz 15 inç",
+    "cap_inc": 15,
+    "adim_inc": 5.5,
+    "kutle_g": null,
+    "kaynak": "https://www.rotorama.com/assets/docs/a859c18f89a30ad85a1bbf23ec185e25/53559-1/manual-zd680-en.pdf",
+    "alinti": "Propellers 15\", CW and CCW pairs; kit: 1555 Carbon Fiber Propeller X 2 Pairs"
+  },
+  "batarya": {
+    "hucre": "4S-6S",
+    "kapasite_mah": null,
+    "kutle_g": null,
+    "kaynak": "https://www.rotorama.com/assets/docs/a859c18f89a30ad85a1bbf23ec185e25/53559-1/manual-zd680-en.pdf",
+    "alinti": "Battery Li-Po 4–6S"
+  },
+  "toplam_kutleler": [],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor marka",
+    "esc.kutle_g",
+    "esc.konum",
+    "pervane.kutle_g",
+    "batarya.kapasite_mah",
+    "batarya.kutle_g",
+    "toplam_kutleler (şase kütlesi üretici kaynağında yok; studiosport.fr 690 g önceki turda)",
+    "MTOW (kılavuz: tartarak belirleyin)",
+    "itki_verisi"
+  ],
+  "notlar": "Kılavuz (rotorama EN PDF) 3508 motor + 15\" + 30/40A + 4-6S öneriyor; rcdrone bayi kiti 5010 750KV. 5010 kit motoru 'Diagonal' satırıyla değil kit listesinde. 1555 adımı isimden okundu. rotorama ürün sayfası 15-17\" diyor."
+}

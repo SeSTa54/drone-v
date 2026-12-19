@@ -1,0 +1,70 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "tarot_xs690",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase",
+  "motor": {
+    "model": "Tarot 4008 Martin 330KV (TL2955)",
+    "kv": 330,
+    "kutle_g": 85,
+    "stator": "38x8 mm",
+    "vida_araligi_mm": "19 mm ve 32 mm daire",
+    "kaynak": "https://www.flyingtech.co.uk/product/tarot-4008-330kv-6s-multirotor-brushless-disc-motor-tl2955",
+    "alinti": "Weight: 85g ... Stator diamater: 38mm ... Stator height: 8mm",
+    "kaynak_oneri": "https://www.3dxr.co.uk/multirotor-c3/multirotor-frames-c97/tarot-xs690-carbon-fibre-foldable-quadcopter-frame-with-retractable-landing-gear-tl69a01-p3433",
+    "alinti_oneri": "Brushless motor: 4008 Martin brushless motor TL2955",
+    "kutle_notu": "85 g katlanır pervane klipsi dahil",
+    "maks_surekli_akim_a": 29.5
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": [
+      30,
+      40
+    ],
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://www.3dxr.co.uk/multirotor-c3/multirotor-frames-c97/tarot-xs690-carbon-fibre-foldable-quadcopter-frame-with-retractable-landing-gear-tl69a01-p3433",
+    "alinti": "Brushless ESC: 30A-40A"
+  },
+  "pervane": {
+    "model": "T series carbon fibre",
+    "cap_inc": [
+      14,
+      17
+    ],
+    "adim_inc": null,
+    "kutle_g": null,
+    "kaynak": "https://www.3dxr.co.uk/multirotor-c3/multirotor-frames-c97/tarot-xs690-carbon-fibre-foldable-quadcopter-frame-with-retractable-landing-gear-tl69a01-p3433",
+    "alinti": "Rotor Size: 14-17 inches T series carbon fibre propeller"
+  },
+  "batarya": {
+    "hucre": "4S-6S",
+    "kapasite_mah": [
+      4000,
+      5000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://www.3dxr.co.uk/multirotor-c3/multirotor-frames-c97/tarot-xs690-carbon-fibre-foldable-quadcopter-frame-with-retractable-landing-gear-tl69a01-p3433",
+    "alinti": "Battery Specifications: 10-15C, 14.8V -22.2V, 4000-5000MHA"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "şase (birimsiz beyan)",
+      "kutle_g": 675,
+      "kaynak": "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
+      "alinti": "Weight: 675 (birim yazmıyor; depo sayfa kopyası)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "esc.model",
+    "esc.kutle_g",
+    "pervane.adim_inc",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "3dxr: 'Configuration specifications (not included)' -> bileşenler dahil değil; elektrikli iniş takımı + TL8X002 dahil. TL2955 6S motor; batarya beyanı 4S-6S. Motor sayfası 15-18 inç (17 inç 'sweet spot') diyor, şase sayfası 14-17 inç. itki: yalnız '>3kg, 18 inç tam güç' ifadesi var, tablo yok."
+}

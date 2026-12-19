@@ -1,0 +1,68 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "zd850_hexa",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase (üçüncü taraf bayide motorlu combo var)",
+  "motor": {
+    "model": "öneri: 38-42 sınıfı (en az 3508); robu.in combo: 5010 360KV",
+    "kv": 360,
+    "kutle_g": null,
+    "stator": "5010 (combo) / ≥3508 (öneri)",
+    "vida_araligi_mm": null,
+    "kaynak": "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+    "alinti": "Motor: 38-42 motor (recommended at least 3508 motor)"
+  },
+  "esc": {
+    "model": "öneri: 40-50A(2-6S) veya 40A(2-4S)",
+    "surekli_akim_a": [
+      40,
+      50
+    ],
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+    "alinti": "ESC: 40-50A(2-6s) ; 40A (2-4S)"
+  },
+  "pervane": {
+    "model": "öneri 12-16 inç",
+    "cap_inc": [
+      12,
+      16
+    ],
+    "adim_inc": null,
+    "kutle_g": null,
+    "kaynak": "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+    "alinti": "Prop: 12-16 inch CW CCW"
+  },
+  "batarya": {
+    "hucre": "2S-6S",
+    "kapasite_mah": null,
+    "kutle_g": null,
+    "kaynak": "https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+    "alinti": "Battery: 2-6S Lipo"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "yalnız şase",
+      "kutle_g": 1210,
+      "kaynak": "https://robu.in/?p=873607",
+      "alinti": "weighs around 1210 grams"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "esc.kutle_g",
+    "esc.konum",
+    "pervane.adim_inc",
+    "pervane.kutle_g",
+    "batarya.kapasite_mah",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "combo toplam kütle"
+  ],
+  "notlar": "speedyfpv: 'Recommended Parts (Not Included)'. robu.in 'ZD 850mm Combo Kit' 6x '5010 360KV High Torque Brushless Moto' veriyor (marka/kütle yok, ESC/pervane yok); yetkili bayi değil. 1210 g ayrıca manuals.plus B08QZ83BXT'de de var."
+}

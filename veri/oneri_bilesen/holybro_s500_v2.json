@@ -1,0 +1,68 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "holybro_s500_v2",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": "Holybro 2216 KV920 (V2)",
+    "kv": 920,
+    "kutle_g": null,
+    "stator": "22x16 mm (model adından; sayfada ayrıca yazmıyor)",
+    "vida_araligi_mm": null,
+    "kaynak": "https://holybro.com/products/s500-v2-kit",
+    "alinti": "Motors - 2216 KV920（ V2 Update）"
+  },
+  "esc": {
+    "model": "BLHeli S ESC 20A",
+    "surekli_akim_a": 20,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://holybro.com/products/s500-v2-kit",
+    "alinti": "BLHeli S ESC 20A"
+  },
+  "pervane": {
+    "model": "1045 (V2)",
+    "cap_inc": 10,
+    "adim_inc": 4.5,
+    "kutle_g": null,
+    "kaynak": "https://holybro.com/products/s500-v2-kit",
+    "alinti": "Propeller 1045（ V2 Update）"
+  },
+  "batarya": {
+    "hucre": "4S",
+    "kapasite_mah": [
+      3000,
+      5000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://holybro.com/products/s500-v2-kit",
+    "alinti": "4S 3000-5000mAh 20C+ with XT60 Lipo Battery (Not Included)"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "ARF kit (motor+ESC+pervane dahil, bataryasız)",
+      "kutle_g": 782,
+      "kaynak": "https://holybro.com/products/s500-v2-kit",
+      "alinti": "Weight:782g"
+    },
+    {
+      "ne": "faydalı yük (bataryasız, %70 gaz)",
+      "kutle_g": 1500,
+      "kaynak": "https://holybro.com/products/s500-v2-kit",
+      "alinti": "Payload: 1500g (without Battery, 70% Throttle)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.kutle_g",
+    "esc.konum",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "yalniz_sase_kutlesi"
+  ],
+  "notlar": "782 g ARF kit kütlesi olarak listede; yalnız çerçeve kütlesi yok, motor/ESC/pervane kütlesi bilinmediğinden çıkarılamaz. PDB alt plakada gömülü (Cont 60A, Burst 100A); ESC'nin kolda mı PDB'de mi durduğu yazmıyor. Hover ~18 dk (5000 mAh). X500 V2 ile aynı motor/ESC/pervane seti."
+}

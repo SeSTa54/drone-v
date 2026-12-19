@@ -633,6 +633,11 @@
       "title": "Id",
       "type": "string"
     },
+    "itki_bos_kutlede": {
+      "default": false,
+      "title": "Itki Bos Kutlede",
+      "type": "boolean"
+    },
     "kategori": {
       "$ref": "#/$defs/Kategori"
     },

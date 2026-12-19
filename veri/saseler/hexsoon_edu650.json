@@ -92,7 +92,8 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html; https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html; https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2; https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/td-650; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/hexsoon_edu650.json",
+  "itki_bos_kutlede": true,
+  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html; https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html; https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2; https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/td-650; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/hexsoon_edu650.json; K80: boş kütle 1595 g motor/ESC/pervane dahil ARF kütlesi, GPS/otopilot hariç (https://irlock.com/products/hexsoon-edu-650-teardrop-energy-saving-aerodynamic-rotorcraft-v2; itki_bos_kutlede; veri/oneri_bilesen/hexsoon_edu650.json)",
   "koken": {
     "batarya_montaj": "tahmin",
     "bos_kutle_kg": "beyan",
