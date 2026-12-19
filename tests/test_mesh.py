@@ -136,7 +136,7 @@ def test_ust_plaka_direk_varken_montaj_yuzeyine_oturur(f450, tmp_path):
     trimesh.util.concatenate([m, direk]).export(yol)
     r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "o")
     assert r.hardpoint_sapma_m < 0.01
-    assert any("hardpoint düzlemine oturtuldu" in u for u in r.uyarilar)
+    assert any("montaj yüzeyine göre yapıldı" in u for u in r.uyarilar)
 
 
 def test_ayrik_normalli_kose_birlestirilir():
@@ -567,3 +567,4 @@ def test_cad_taslagi_govde_inis_takimi_haric(tmp_path):
     k, m = np.asarray(sase["carpisma_kutusu_m"]), np.asarray(sase["carpisma_merkezi_m"])
     assert m[2] - k[2] / 2 == pytest.approx(-0.195, abs=1e-3)      # bacak altı (−0.18 − 0.015)
     assert any("plaka" in n for n in notlar)
+    assert sase["mesh"]["motor_dahil"] is True

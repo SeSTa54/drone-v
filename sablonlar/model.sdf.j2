@@ -54,7 +54,7 @@
       </visual>
 {% endfor %}
 {% endif %}
-{% for r in m.rotorlar %}
+{% for r in m.rotorlar if not (m.gorsel_mesh and m.motor_meshte) %}
       <visual name="motor_{{ r.no }}_gorsel">
         <pose>{{ r.motor_pose }}</pose>
         <geometry><cylinder><length>{{ r.motor_h|f }}</length><radius>{{ r.motor_r|f }}</radius></cylinder></geometry>
@@ -131,7 +131,7 @@
       </collision>
 {% if m.pervane_mesh %}
       <visual name="visual">
-        <pose>0 0 {{ r.pervane_z|f }} 0 0 0</pose>
+        <pose>0 0 {{ (0.006 if (m.gorsel_mesh and m.motor_meshte) else r.pervane_z)|f }} 0 0 0</pose>
         <geometry><mesh><uri>model://{{ m.ad }}/meshes/{{ m.pervane_mesh[r.yon] }}</uri></mesh></geometry>
         <material><ambient>{{ r.renk }}</ambient><diffuse>{{ r.renk }}</diffuse></material>
       </visual>

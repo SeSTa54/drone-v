@@ -305,3 +305,19 @@ def test_konveks_carpisma_sdf(f450):
     assert [c.get("name") for c in govde] == ["govde_konveks_0", "govde_konveks_1"]
     assert govde[0].find("geometry/mesh/uri").text.endswith("/meshes/a_carpisma_00.stl")
     assert govde[1].find("geometry/box/size") is not None and govde[1].find("pose") is not None
+
+
+def test_mesh_motorlu_temsili_motor_yok(f450):
+    """K65: mesh motorları içeriyorsa (motor_dahil) temsili motor çanı çizilmez, pervane hardpoint'in hemen üstünde."""
+    from dronev.sdf.paket import baglam, ortam
+    pm = {"CW": "p_cw.dae", "CCW": "p_ccw.dae"}
+    bag = baglam(f450, fizik_hesapla(f450))
+    bag["m"] |= {"gorsel_mesh": "g.dae", "pervane_mesh": pm, "mesh_uyarilari": [], "gorsel_renkli": True}
+    sablon = ortam(yollar.SABLONLAR).get_template("model.sdf.j2")
+    kok = ET.fromstring(sablon.render(**bag))
+    assert kok.find(".//visual[@name='motor_1_gorsel']") is not None
+    bag["m"]["motor_meshte"] = True
+    kok = ET.fromstring(sablon.render(**bag))
+    assert kok.find(".//visual[@name='motor_1_gorsel']") is None
+    poz = kok.find(".//link[@name='rotor_1']/visual/pose")
+    assert poz is not None and float(poz.text.split()[2]) == pytest.approx(0.006)

@@ -898,3 +898,14 @@ artık mesh hattının montaj yüzeyi tanımıyla (`montaj_yuksekligi`: hardpoin
 hesaplanır. Önceden taslak "motor alt yüzü"nü, hat ise motor tepesini hardpoint düzlemine oturtuyordu; mesh 4.3 cm
 kayıyor ve çarpışma kutusu mesh'i 5.1 cm kapsamıyordu. Montajda motor varsa hardpoint z motor tepesidir (itki noktası
 pervane düzlemine daha yakın; katalogdaki yuva yüzeyinden ~3 cm farkın uçuşa etkisi ihmal edilebilir).
+
+## K65 – Motorlu CAD mesh'inde temsili motor görseli çizilmez (2026-12-19)
+**Durum:** Kabul (birim test; VM'de GUI teyidi aşağıda)
+**Bağlam:** K64 ek 2 ile CAD taslağında hardpoint z motor tepesi oldu. SDF'teki temsili motor çanı (K51) ise
+hardpoint'in üstüne çizildiği için X500 STEP modelinde montajın kendi motorunun üstüne ikinci bir motor biniyor,
+pervane de 3.6 cm yukarıda dönüyordu.
+**Karar:** `MeshKaynagi.motor_dahil` (varsayılan false). `cad-taslak` montajda motor parçası bulduğunda true yazar.
+Görsel mesh kullanılan ve `motor_dahil` olan modelde `motor_N_gorsel` çizilmez, pervane görseli hardpoint'in 6 mm
+üstünde. Fizik (rotor link'i, itki noktası) değişmez. Mesh hattının "montaj yüzeyi" uyarısı bir kayma değil bilgi
+olduğu için yeniden yazıldı: montaj yüzeyi mesh tepesinin N cm altında, hizalama montaj yüzeyine göre.
+

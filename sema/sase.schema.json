@@ -138,6 +138,11 @@
           "title": "Max Ucgen",
           "type": "integer"
         },
+        "motor_dahil": {
+          "default": false,
+          "title": "Motor Dahil",
+          "type": "boolean"
+        },
         "ofset_m": {
           "default": [
             0.0,

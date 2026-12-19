@@ -43,7 +43,7 @@ dronev paket-dogrula ciktilar/f450_3s                        # paketi dronev_man
 dronev koken-ozeti                                           # kataloğun alan kökeni dağılımı → docs/katalog/koken-ozeti.md (K42)
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
-pytest                                                       # 365 test; Gazebo/SITL testleri kurulum yoksa atlanır
+pytest                                                       # 366 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -149,3 +149,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: CAD'den doğrudan model (K64, `cad-taslak` dalı). `dronev cad-taslak <montaj.step> --id ... --ad ... --kutle ...` üreticinin 3D montajından şase kaydını kendisi kuruyor: motor sayısı ve düzeni, motor yerleri ve dönüş yönleri, gövde ölçüleri, kol/gövde kütle dağılımı, atalet, çarpışma geometrisi. Her alanın nereden geldiği (hesap/beyan/tahmin) kayıtta yazıyor. Kayıttan sonra `dronev olustur` ile Gazebo+PX4 modeli çıkıyor. 364 test geçiyor, 2 atlandı.
 - 2026-12-19: CAD taslağında motor yerleri düzeltildi (K64 ek, `cad-taslak-motor` dalı). Gerçek X500 V2 montajında motorlar gövdeye 2 cm fazla yakın çıkıyordu (±0.159 yerine ±0.178 m), bu da yanlış pervane/batarya seçimine yol açıyordu. Artık montajdaki adı "motor" olan parçaların ekseni esas alınıyor; geometrik tespit bütün montajda çapraz kontrol olarak çalışıyor ve 1 cm'den fazla fark varsa uyarı veriyor. 364 test geçiyor, 2 atlandı.
 - 2026-12-19: CAD taslağında gövde ölçüleri ve yükseklik düzeltildi (K64 ek 2, `cad-taslak-govde` dalı). Gövde kutusu artık yalnız ana gövde plakalarından ölçülüyor; iniş takımı, GPS direği ve kamera tutucu içine girmiyor. Batarya yeri iniş takımının dibinde değil, alt plakanın altında. Modelin sıfır noktası katalogdaki gibi plakaların ortası. Taslak ile 3D görselin yüksekliği artık aynı kuralla hesaplanıyor, görsel modele göre kaymıyor. 365 test geçiyor, 2 atlandı.
+- 2026-12-19: CAD'den gelen motorlu modellerde çift motor görüntüsü giderildi (K65, `mesh-motor-gorsel` dalı). 3D model motorları zaten içeriyorsa simülasyon ayrıca temsili motor çizmiyor, pervaneler gerçek motorun hemen üstünde dönüyor. Mesh raporundaki yanıltıcı "kaydırıldı" uyarısı bilgi notu olarak yeniden yazıldı. 366 test geçiyor, 2 atlandı.
