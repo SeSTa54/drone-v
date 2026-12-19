@@ -41,6 +41,10 @@ class MeshRaporu:
     atalet_kabuk_3x3: tuple | None = None
     cog_kabuk_m: tuple | None = None
     atalet_parametrik_3x3: tuple | None = None   # aynı şasenin parametrik (kutu + çubuk kol) ataleti
+    hacim_kutle_hesap_kg: float | None = None     # K53: malzeme yoğunluklarıyla hesaplanan şase kütlesi (ölçeksiz)
+    hacim_kutle_olcegi: float | None = None       # beyan / hesap
+    kapali_govde_orani: float | None = None       # kapalı gövdelerin yüzey alanı payı (hariç parçalar dışında)
+    malzeme_kutle_kg: dict | None = None
     uyarilar: list = field(default_factory=list)
 
     def sozluk(self) -> dict:
@@ -63,20 +67,106 @@ def yukle(yol: Path):
         ipucu = " (STEP için `pip install cascadio`)" if yol.suffix.lower() in (".step", ".stp") else ""
         raise MeshHatasi(f"{yol.name} okunamadı{ipucu}: {e}") from e
     renkli = False
+    parca_govdeleri = {}  # K53: geometri → (bağlı bileşenler, malzeme); parça sınırları korunur
     for ad, g in sahne.geometry.items():
         if not hasattr(g, "faces") or len(g.faces) == 0:
             continue
         renk = _parca_rengi(ad, g)
         renkli |= renk is not None
+        malzeme = malzeme_sinifi(f"{ad} {getattr(getattr(g.visual, 'material', None), 'name', '') or ''}")
         g.visual = trimesh.visual.ColorVisuals(g, face_colors=renk if renk is not None else VARSAYILAN_RENK)
+        g.face_attributes["malzeme"] = np.full(len(g.faces), MALZEMELER.index(malzeme))
+        govde = g.copy()
+        govde.merge_vertices(merge_tex=True, merge_norm=True)  # parça kendi içinde; parçalar arası birleştirilmez
+        parca_govdeleri[ad] = ([b for b in govde.split(only_watertight=False)], malzeme)
     mesh = sahne.to_geometry()
     if mesh is None or len(mesh.faces) == 0:
         raise MeshHatasi(f"{yol.name}: üçgen içermiyor")
     mesh.metadata["renkli"] = renkli
+    govdeler = []
+    for dugum in sahne.graph.nodes_geometry:  # sahnedeki her yerleşim (aynı geometri birden çok kez olabilir)
+        T, ad = sahne.graph[dugum]
+        if ad in parca_govdeleri:
+            parcalar, malzeme = parca_govdeleri[ad]
+            govdeler += [(b.copy().apply_transform(T), malzeme) for b in parcalar]
+    mesh.metadata["govdeler"] = govdeler
     return mesh
 
 
 VARSAYILAN_RENK = (77, 77, 82, 255)
+
+# K53: parça malzemesi → yoğunluk (kg/m³, tipik değerler, köken tahmin). Parça adındaki anahtar sözcükle seçilir; ad
+# yoksa karbon (şaselerin ana malzemesi). "haric": aviyonik (FMU, GPS) fizikte 160 g sanal aviyonik olarak ayrıca
+# sayılır, motor/pervane/batarya itki çifti ve batarya kaydından gelir; şase kütlesine iki kez girmesin.
+MALZEMELER = ("karbon", "aluminyum", "celik", "plastik", "kaucuk", "kopuk", "haric")
+YOGUNLUK = {"karbon": 1550.0,      # CFRP levha/boru, yarı izotropik ~1500–1600
+            "aluminyum": 2700.0,   # 6061/7075
+            "celik": 7850.0,
+            "plastik": 1100.0,     # ABS 1040, PA6 1140, PLA 1240
+            "kaucuk": 1150.0,      # NBR/silikon 1100–1250
+            "kopuk": 150.0}        # EVA köpük 100–300
+_ANAHTAR = (("haric", ("fmu", "gps", "pixhawk", "battery", "batarya", "motor", "prop", "pervane")),
+            ("kopuk", ("foam", "kopuk", "köpük", "sponge")),
+            ("kaucuk", ("rubber", "kaucuk", "kauçuk", "silicone", "damper")),
+            ("aluminyum", ("metal", "alu", "alüminyum", "aluminyum")),
+            ("celik", ("steel", "celik", "çelik", "screw", "vida")),
+            ("plastik", ("plastic", "plastik", "holder", "abs", "nylon", "pla", "petg", "tpu")),
+            ("karbon", ("carbon", "karbon", "cf")))
+
+
+def malzeme_sinifi(ad: str) -> str:
+    a = ad.lower()
+    for sinif, sozcukler in _ANAHTAR:
+        if any(s in a for s in sozcukler):
+            return sinif
+    return "karbon"
+
+
+HACIM_KAPALI_MIN = 0.9            # kapalı gövdelerin yüzey alanı payı bunun altındaysa hacim ataleti önerilmez
+HACIM_OLCEK_ARALIGI = (0.75, 1.33)  # beyan / malzemeden hesaplanan kütle; dışındaysa (ör. boru dolu modellenmiş) önerilmez
+
+
+def hacim_ataleti(govdeler, kutle: float) -> dict:
+    """K53: kapalı gövde (parça içi bağlı bileşen) başına malzeme yoğunluklu hacim ataleti. Hesaplanan kütle beyan
+    edilen boş şase kütlesine ölçeklenir (dağılım malzemeden, toplam veriden; K26 ilkesi). Parçalar arası köşe
+    birleştirmesi yapılmaz: birbirine değen parçalar tek kapalı yüzeyi bozmasın. Döner: kutle_hesap_kg, olcek,
+    kapali_oran (hariç parçalar dışındaki yüzey alanında kapalı gövde payı), atalet (CoG'de, ölçekli), cog,
+    malzeme_kutle (sınıf → kg, ölçeksiz)."""
+    M, S1, S2, kapali_alan, toplam_alan = 0.0, np.zeros(3), np.zeros((3, 3)), 0.0, 0.0
+    malzeme_kutle: dict[str, float] = {}
+    for g, ad in govdeler:
+        if ad == "haric":
+            continue
+        toplam_alan += g.area
+        if not g.is_watertight:
+            continue
+        if g.volume < 0:
+            g = g.copy()
+            g.invert()
+        if g.volume <= 0:
+            continue
+        kapali_alan += g.area
+        m = YOGUNLUK[ad] * g.volume
+        c = g.center_mass
+        I_c = np.asarray(g.moment_inertia) * YOGUNLUK[ad]        # kendi CoG'sinde; trimesh yoğunluğu 1 → ρ
+        M += m
+        S1 += m * c
+        S2 += I_c + m * (c @ c * np.eye(3) - np.outer(c, c))     # orijine taşı
+        malzeme_kutle[ad] = malzeme_kutle.get(ad, 0.0) + m
+    sonuc = {"kutle_hesap_kg": M, "kapali_oran": kapali_alan / toplam_alan if toplam_alan > 0 else 0.0,
+             "malzeme_kutle": malzeme_kutle, "olcek": None, "atalet": None, "cog": None}
+    if M <= 0:
+        return sonuc
+    cog = S1 / M
+    I = S2 - M * (cog @ cog * np.eye(3) - np.outer(cog, cog))   # CoG'ye geri
+    k = kutle / M
+    sonuc.update(olcek=k, atalet=k * (I + I.T) / 2, cog=cog)
+    return sonuc
+    cog = S1 / M
+    I = S2 - M * (cog @ cog * np.eye(3) - np.outer(cog, cog))   # CoG'ye geri
+    k = kutle / M
+    sonuc.update(olcek=k, atalet=k * (I + I.T) / 2, cog=cog)
+    return sonuc
 KARBON_RENK = (38, 38, 41, 255)
 
 
@@ -190,6 +280,9 @@ def onar(mesh):
     mesh.fix_normals()
     if not mesh.is_watertight:
         mesh.fill_holes()
+    m = mesh.face_attributes.get("malzeme")
+    if m is not None and len(m) != len(mesh.faces):  # fill_holes eklediği yüzlere öznitelik yazmaz
+        mesh.face_attributes["malzeme"] = np.r_[m, np.zeros(len(mesh.faces) - len(m), dtype=m.dtype)][:len(mesh.faces)]
     return mesh
 
 
@@ -281,6 +374,12 @@ def montaj_yuksekligi(mesh, sase: Sase, yaricap_m: float = 0.02, ornek: int = 40
     return float(np.median(tepeler))
 
 
+def _oteleme(v) -> np.ndarray:
+    T = np.eye(4)
+    T[:3, 3] = v
+    return T
+
+
 def _yaw(derece: int) -> np.ndarray:
     a = np.radians(derece)
     T = np.eye(4)
@@ -290,40 +389,46 @@ def _yaw(derece: int) -> np.ndarray:
 
 def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> MeshRaporu:
     mesh = onar(yukle(yol))
+    govdeler = mesh.metadata.pop("govdeler", [])
+
+    def tasi(M):  # K53: gövde listesi de aynı dönüşümü alır
+        mesh.apply_transform(M)
+        for g, _ in govdeler:
+            g.apply_transform(M)
     once = len(mesh.faces)
     uyarilar = []
 
     # 1) Yukarı ekseni +Z (ileri henüz bilinmiyorsa geçici olarak +x varsayılır, aşağıda yaw ile düzeltilir)
     ileri = mk.ileri_eksen if mk.ileri_eksen != "otomatik" else next(
         e for e in ("+x", "+y", "+z") if abs(np.dot(EKSENLER[e], EKSENLER[mk.yukari_eksen])) < 1e-9)
-    mesh.apply_transform(eksen_matrisi(mk.yukari_eksen, ileri))
+    tasi(eksen_matrisi(mk.yukari_eksen, ileri))
 
     # 2) Birim / ölçek (SDF <scale> çarpanı da dahil, PX4 VTOL 0.001 ve Cessna 0.1 örnekleri)
-    mesh.apply_scale(mk.olcek_carpani)
+    tasi(np.diag([mk.olcek_carpani] * 3 + [1.0]))
     ham = mesh.bounds[1] - mesh.bounds[0]
     beklenen = referans_acikligi(sase)
     birim_olcegi, yontem = olcek_bul(float(np.hypot(ham[0], ham[1])), beklenen, mk.birim)
-    mesh.apply_scale(birim_olcegi)
+    tasi(np.diag([birim_olcegi] * 3 + [1.0]))
 
     # 3) Orijin: yatayda sınır kutusu merkezi, düşeyde hardpoint düzlemi (motor montaj yüzeyi = mesh üstü)
     b = mesh.bounds
     z_hp = float(np.mean([h.xyz_m[2] for h in sase.hardpointler]))
-    mesh.apply_translation([-(b[0][0] + b[1][0]) / 2, -(b[0][1] + b[1][1]) / 2, z_hp - b[1][2]])
-    mesh.apply_translation(mk.ofset_m)
+    tasi(_oteleme([-(b[0][0] + b[1][0]) / 2, -(b[0][1] + b[1][1]) / 2, z_hp - b[1][2]]))
+    tasi(_oteleme(mk.ofset_m))
 
     # 4) İleri yön: otomatikse 0/90/180/270° içinden hardpoint'lere en yakın olanı
     yaw = 0
     if mk.ileri_eksen == "otomatik":
         skorlar = {d: hardpoint_sapmasi(mesh.copy().apply_transform(_yaw(d)), sase) for d in (0, 90, 180, 270)}
         yaw = min(skorlar, key=skorlar.get)
-        mesh.apply_transform(_yaw(yaw))
+        tasi(_yaw(yaw))
         en_iyi, ikinci = sorted(skorlar.values())[:2]
         if ikinci - en_iyi < 1e-3:
             uyarilar.append("ileri yön simetri nedeniyle belirsiz (X şasede normal); burun +X kabul edildi")
 
     # 5) Düşey ince ayar: mesh üstü yerine hardpoint çevresindeki montaj yüzeyi hardpoint düzlemine oturur
     if not any(mk.ofset_m) and (tepe := montaj_yuksekligi(mesh, sase)) is not None and abs(z_hp - tepe) > 1e-4:
-        mesh.apply_translation([0.0, 0.0, z_hp - tepe])
+        tasi(_oteleme([0.0, 0.0, z_hp - tepe]))
         uyarilar.append(f"montaj yüzeyi mesh üstünden {(z_hp - tepe) * 100:+.1f} cm "
                         "kaydırılarak hardpoint düzlemine oturtuldu")
 
@@ -345,17 +450,18 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
     if sapma > 0.01:
         uyarilar.append(f"hardpoint–mesh sapması {sapma * 100:.1f} cm > 1 cm")
 
-    # 6) Atalet şekli: homojen yoğunluk, kütle veritabanından (K26)
+    # 6) Atalet: kapalı gövde başına malzeme yoğunluğu, toplam kütle veritabanından (K26, K53)
     atalet = cog = None
-    if mesh.is_watertight and mesh.volume > 0:
-        m = mesh.copy()
-        m.density = sase.bos_kutle_kg / m.volume
-        I = np.asarray(m.moment_inertia)
-        if np.min(np.diag(I)) > ATALET_MIN:
-            atalet = tuple(tuple(float(v) for v in r) for r in (I + I.T) / 2)
-            cog = tuple(float(v) for v in m.center_mass)
-    else:
-        uyarilar.append("mesh su geçirmez değil: atalet mesh'ten hesaplanmadı, parametrik yaklaşım kullanılır")
+    h = hacim_ataleti(govdeler, sase.bos_kutle_kg)
+    if h["atalet"] is None or h["kapali_oran"] < HACIM_KAPALI_MIN:
+        uyarilar.append(f"mesh yüzeyinin yalnız %{100 * h['kapali_oran']:.0f}'i kapalı gövde: atalet mesh'ten "
+                        "hesaplanmadı, parametrik yaklaşım kullanılır")
+    elif not HACIM_OLCEK_ARALIGI[0] <= h["olcek"] <= HACIM_OLCEK_ARALIGI[1]:
+        uyarilar.append(f"malzemeden hesaplanan şase kütlesi {h['kutle_hesap_kg']:.3f} kg, beyan {sase.bos_kutle_kg:.3f} "
+                        f"kg (oran {h['olcek']:.2f}): mesh dolu/boş gövde ayrımı veya malzeme tutmuyor, atalet önerilmez")
+    elif np.min(np.diag(h["atalet"])) > ATALET_MIN:
+        atalet = _m3(h["atalet"])
+        cog = tuple(float(v) for v in h["cog"])
     from ..fizik.kutle import sase_parametrik_ataleti
     I_k, cog_k = kabuk_ataleti(mesh, sase.bos_kutle_kg)
     I_p, _ = sase_parametrik_ataleti(sase)
@@ -385,4 +491,7 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
         carpisma_kutusu_m=tuple(float(x) for x in boyut),
         carpisma_merkezi_m=tuple(float(x) for x in merkez), atalet_3x3=atalet, cog_m=cog,
         hardpoint_sapma_m=sapma, uyarilar=uyarilar, atalet_kabuk_3x3=_m3(I_k),
-        cog_kabuk_m=tuple(float(v) for v in cog_k), atalet_parametrik_3x3=_m3(I_p))
+        cog_kabuk_m=tuple(float(v) for v in cog_k), atalet_parametrik_3x3=_m3(I_p),
+        hacim_kutle_hesap_kg=float(h["kutle_hesap_kg"]),
+        hacim_kutle_olcegi=None if h["olcek"] is None else float(h["olcek"]),
+        kapali_govde_orani=float(h["kapali_oran"]), malzeme_kutle_kg={k: float(v) for k, v in h["malzeme_kutle"].items()})

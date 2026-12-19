@@ -64,8 +64,10 @@ def test_ileri_yon_otomatik_bulunur(f450, tmp_path):
 
 
 def test_kutu_ataleti_analitik(f450, tmp_path):
-    """Bilinen kutudan çıkan atalet analitik değerle %1 içinde (rapor §10)."""
-    boyut = (0.45, 0.30, 0.05)
+    """Bilinen kutudan çıkan atalet analitik değerle %1 içinde (rapor §10). K53: kutu karbon yoğunluğunda beyan kütleyi
+    verecek kalınlıkta (kütle ölçeği 1), aksi halde hacim ataleti önerilmez."""
+    from dronev.mesh.hat import YOGUNLUK
+    boyut = (0.45, 0.30, f450.sase.bos_kutle_kg / (YOGUNLUK["karbon"] * 0.45 * 0.30))
     yol = tmp_path / "kutu.stl"
     trimesh.creation.box(extents=boyut).export(yol)
     hp = [h.model_copy(update={"xyz_m": (np.sign(h.xyz_m[0]) * 0.2, np.sign(h.xyz_m[1]) * 0.13, 0.025)})
@@ -271,3 +273,24 @@ def test_parca_renkleri_korunur(f450, tmp_path):
     govde.visual = trimesh.visual.ColorVisuals(govde)
     govde.export(tmp_path / "duz.stl")
     assert not mesh_isle(tmp_path / "duz.stl", _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "p").renkli
+
+
+def test_hacim_ataleti_malzeme_ve_olcek(f450, tmp_path):
+    """K53: parça adından malzeme; kapalı gövdeler yoğunlukla tartılır, toplam beyan kütleye ölçeklenir; aviyonik
+    (FMU) hariç; kütle tutmazsa öneri yapılmaz."""
+    from trimesh.exchange.dae import export_collada  # noqa: F401  (pycollada kurulu olmalı)
+    from dronev.mesh.hat import YOGUNLUK, hacim_ataleti, malzeme_sinifi
+    assert [malzeme_sinifi(a) for a in ("CarbonFiber-mesh", "Metal-mesh", "LandingFoam-mesh", "FMUK66-mesh",
+                                        "RailsRubber-mesh", "LandingPlastic-mesh", "top_board")] == [
+        "karbon", "aluminyum", "kopuk", "haric", "kaucuk", "plastik", "karbon"]
+    plaka = trimesh.creation.box(extents=(0.2, 0.2, 0.004))
+    kol = trimesh.creation.box(extents=(0.02, 0.02, 0.2))
+    kol.apply_translation((0, 0, -0.1))
+    fmu = trimesh.creation.box(extents=(0.05, 0.05, 0.05))
+    h = hacim_ataleti([(plaka, "karbon"), (kol, "aluminyum"), (fmu, "haric")], 1.0)
+    m_p, m_k = YOGUNLUK["karbon"] * plaka.volume, YOGUNLUK["aluminyum"] * kol.volume
+    assert h["kutle_hesap_kg"] == pytest.approx(m_p + m_k) and h["kapali_oran"] == 1.0
+    assert h["olcek"] == pytest.approx(1.0 / (m_p + m_k))
+    assert h["cog"][2] == pytest.approx(-0.1 * m_k / (m_p + m_k))
+    I = np.diag(h["atalet"])
+    assert I[0] + I[1] >= I[2] and h["atalet"].sum() == pytest.approx(np.trace(h["atalet"]), abs=1e-9)

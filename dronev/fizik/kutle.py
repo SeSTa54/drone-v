@@ -20,8 +20,8 @@ def sase_bilesenleri(s: Sase, parametrik: bool = False) -> list[BilesenKutle]:
     hardpoint'e uzanan çubuk kollar."""
     b: list[BilesenKutle] = []
     if s.atalet_3x3 is not None and not parametrik:
-        b.append(BilesenKutle(ad="sase", kutle_kg=s.bos_kutle_kg, konum_m=(0.0, 0.0, 0.0),
-                              atalet_kendi_3x3=s.atalet_3x3, model="olculmus"))
+        b.append(BilesenKutle(ad="sase", kutle_kg=s.bos_kutle_kg, konum_m=_v3(s.atalet_cog_m or (0.0, 0.0, 0.0)),
+                              atalet_kendi_3x3=s.atalet_3x3, model=s.koken_of("atalet_3x3").value))
     else:
         govde_m = s.bos_kutle_kg * (1 - s.kol_kutle_orani)
         b.append(BilesenKutle(ad="sase_govde", kutle_kg=govde_m, konum_m=(0.0, 0.0, 0.0),

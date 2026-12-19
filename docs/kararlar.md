@@ -646,3 +646,34 @@ renkleri kayboluyordu), pervane kanadı 12 kutu kesitten oluştuğu için kenarl
   ULog uyarısı yok. X500 karbon gövde, gri kızak, sarı anten tutucu, FMU kartı görünüyor; Tarot turuncu arka ayaklar;
   pervane kenarı düzgün ve dönüyor; siyah/görünmez malzeme yok. Kalan fark: kızak ve FMU kartı PX4 x500'e göre daha
   koyu (DAE'de yalnız diffuse yazılıyor, ambient/specular yok); görsel önem düşük.
+
+## K53 – Parça malzemesine göre hacim ataleti; X500 V2 kaydına yazıldı (2026-12-19)
+**Durum:** Kabul (SITL teyitli)
+**Bağlam:** K50: kabuk ve parametrik şase ataleti 1.2–3 kat ayrışıyordu, ikisi de doğrulanamıyordu. İnceleme:
+mesh'ler bütün olarak su geçirmez değil, ama parçalar (bağlı bileşenler) tek tek kapalı. Bütünü birleştirince birbirine
+değen parçalar ortak köşe alıp kapalılığı bozuyordu (X500 kapalı yüzey payı birleştirilmiş mesh'te %82, parça içinde %100).
+**Karar:**
+- `yukle` her kaynak geometriyi kendi içinde birleştirip bağlı bileşenlere ayırır, sahne düğüm dönüşümüyle yerleştirir;
+  mesh hattının bütün dönüşümleri (eksen, ölçek, orijin, yaw, montaj ayarı) bu gövdelere de uygulanır.
+- Malzeme parça adından (anahtar sözcük): karbon 1550, alüminyum 2700, çelik 7850, plastik 1100, kauçuk 1150, köpük
+  150 kg/m³ (tipik değerler, köken tahmin); ad yoksa karbon. FMU/GPS/motor/pervane/batarya parçaları hariç (fizikte
+  ayrıca sayılır).
+- Kapalı gövdeler yoğunlukla tartılır, toplam beyan boş kütleye ölçeklenir (dağılım malzemeden, toplam veriden; K26).
+  Öneri koşulları: kapalı gövde yüzey payı ≥ %90 ve beyan/hesap oranı 0.75–1.33. Oran tutmuyorsa (ör. boru dolu
+  modellenmiş) dağılım güvenilmez sayılır, öneri yapılmaz. Öneri `atalet_3x3` + yeni `atalet_cog_m` (köken hesap);
+  fizik şaseyi bu CoG'de tek kütle olarak alır (K50'deki CoG kayması sorunu böylece çözülür). `BilesenKutle.model`
+  artık atalet kökenini taşır.
+- Sonuçlar:
+  - X500 V2: %100 kapalı, malzemeden 542 g (karbon 274, alüminyum 138, plastik 93, kauçuk 25, köpük 12), beyan 610 g
+    (oran 1.12) → kayda yazıldı. Şase Ixx/Iyy/Izz 0.0096/0.0086/0.0103, CoG z −5.2 cm (iniş takımı). Tam araç
+    (4S 5000): 0.0216/0.0216/0.0328 (parametrikle 0.0146/0.0156/0.0295; ×1.48/1.39/1.11).
+  - Tarot 650: %100 kapalı ama 1.089 kg vs beyan 0.75 (oran 0.69): borular dolu modellenmiş, önerilmedi; parametrik kalır.
+  - F450 (Open-UAV): kapalı yüzey payı %24, önerilmedi.
+- Doğrulama sınırı: kütle tutarlılığı (%12) dağılımı dolaylı destekler, doğrudan ölçüm değildir.
+- SITL (GUI açık, n=1 her biri; x500_x2212, 1.624 kg): yeni atalet (base_link ×1.52/1.42/1.12) ile parametrik kıyas
+  modeli aynı betikle: hover, +1 m irtifa, ±2 m yatay adım, offboard 15° roll ve pitch adımı. İkisi de kararlı, açı
+  adımlarında aşma %0, ±1°'ye yerleşme 0.55–0.58 s, yükselme 0.40–0.44 s; farklar uçuşlar arası gürültü düzeyinde, motor
+  doyumu yok. Sonuç: PX4 varsayılan kazançlarıyla bu manevralar %50 atalet farkını ayırt etmiyor; atalet doğruluğu
+  burada kararlılık için kritik değil ama kontrolcü ayarı ve agresif manevra için önemli. Ayırt etmek için rate döngüsü
+  frekans taraması veya doyuma yakın manevra gerekir (açık iş). Yeni modelin uçuşunda RTF min 0.76 (tek koşu, ekran
+  görüntüsü alınırken), tekrarlanmadı.

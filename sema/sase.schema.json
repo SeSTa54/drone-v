@@ -425,6 +425,31 @@
       "default": null,
       "title": "Atalet 3X3"
     },
+    "atalet_cog_m": {
+      "anyOf": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Atalet Cog M"
+    },
     "batarya_montaj": {
       "$ref": "#/$defs/MontajNoktasi"
     },
