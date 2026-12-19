@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 ciktilar/
+
+# ajan kanıt defteri (araclar/ajan_kapisi.py)
+.dronev-kanit/
