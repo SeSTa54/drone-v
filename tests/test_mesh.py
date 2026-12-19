@@ -600,3 +600,23 @@ def test_brep_kesin_hacim_capraz_kontrol(capsys):
     assert -1e-3 < r["toplam_goreli_fark"] < 0          # kavisli yüzey üçgenlemesi hacmi küçültür
     main(["kutle-ozellikleri", str(step), "--brep"])
     assert "B-rep kontrolü" in capsys.readouterr().out
+
+
+def test_cad_taslagi_tek_parca_mesh(tmp_path):
+    """K75: tek geometrili mesh bağlı bileşenlerine ayrılır; plakalar bulunur, kapalı yüzey azsa kol oranı tahmin."""
+    trimesh = pytest.importorskip("trimesh")
+    from dronev.mesh.cad_taslak import cad_taslagi
+    parcalar = [trimesh.creation.box((0.14, 0.14, 0.002)).apply_translation((0, 0, z)) for z in (0.0, 0.03)]
+    for i in range(4):
+        a = math.radians(45 + 90 * i)
+        kol = trimesh.creation.box((0.22, 0.016, 0.016))
+        kol.apply_transform(trimesh.transformations.rotation_matrix(a, (0, 0, 1)))
+        kol.apply_translation((0.15 * math.cos(a), 0.15 * math.sin(a), 0.015))
+        parcalar.append(kol)
+    tek = trimesh.util.concatenate(parcalar)
+    s = trimesh.Scene()
+    s.add_geometry(tek, node_name="frame", geom_name="frame")
+    s.export(str(tmp_path / "tek.glb"))
+    sase, notlar = cad_taslagi(tmp_path / "tek.glb", "tek", "Tek", lisans="MIT", kaynak="test", bos_kutle_kg=0.3)
+    assert sase["govde_kutu_m"] == pytest.approx([0.14, 0.14, 0.032], abs=1e-3)
+    assert any("plaka" in n for n in notlar) and sase["frame_duzeni"] == "quad_x"

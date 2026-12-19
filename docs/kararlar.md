@@ -1001,3 +1001,13 @@ Matris `ubuntu-24.04-arm` (sercan'ın UTM ARM64 VM'ine en yakın) ve `ubuntu-24.
 dosyasıyla sabit (CLAUDE.md VM kuralı) ve sürüm doğrulanır. Ekstralar mesh, step, dev; OCP (B-rep, K71) kurulamazsa ilgili
 testler atlanır. Gazebo/PX4 SITL testleri kurulum olmadığı için CI'da atlanır; SITL kabulü VM'de kalır.
 
+## K75 – Tek parça mesh'ten CAD taslağı (2026-12-19)
+**Durum:** Kabul (birim test; F450 DAE ile VM uçuşu aşağıda)
+**Bağlam:** CAD'den otomatik üretim (K64) yalnız parçalı STEP'te (X500) denenmişti. Open-UAV `f450.dae` (MIT) tek
+geometri; plaka/kol ayrımı yapılamadığı için gövde kutusu bütün araç çıkıyordu.
+**Karar:** Sahnede tek geometri varsa bağlı bileşenlerine ayrılır (her bileşen bir parça, ad ve malzeme mirası).
+Kapalı yüzey payı K53 kapısının altındaysa kol kütle oranı malzemeden hesaplanmaz, 0.45 tahmin (eskiden yalnız kapalı
+parçalardan 0.147 çıkıyordu). F450 DAE taslağı: hardpoint ±0.1597 (katalog ±0.1597), quad_x, yönler doğru, 3 gövde
+plakası, gövde kutusu 0.18×0.12×0.045 (katalog 0.116×0.116×0.039; alt PCB plakasının uzun kenarı dahil), atalet
+parametrik (kapalı %24). Seçim T-Motor MN2212 920KV 9.5" + 3S 3300, 1.09 kg, itki oranı 0.46.
+

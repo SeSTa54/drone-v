@@ -60,6 +60,13 @@ def _sahne_govdeleri(yol: Path, yukari: str, ileri: str):
         govdeler.append((g, malzeme_sinifi(f"{dugum} {ad}"), f"{dugum} {ad}"))
     if not govdeler:
         raise MeshHatasi(f"{yol.name}: üçgen içermiyor")
+    if len(govdeler) == 1:
+        # K75: tek parça mesh (ör. Open-UAV f450.dae): bağlı bileşenler ayrı gövde sayılır; plaka/kol/ayak ayrımı
+        # ve merkez gövde tespiti için parça gerekir. Malzeme ve ad tek parçadan miras.
+        g, malzeme, ad = govdeler[0]
+        parcalar = [c for c in g.split(only_watertight=False) if len(c.faces) >= 4]
+        if len(parcalar) > 1:
+            govdeler = [(c, malzeme, f"{ad} #{i}") for i, c in enumerate(parcalar)]
     return govdeler
 
 
@@ -202,8 +209,11 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     else:
         notlar.append(f"hacim ataleti kapı dışı (kapalı %{100 * h['kapali_oran']:.0f}, ölçek "
                       f"{h['olcek'] if h['olcek'] is None else round(h['olcek'], 3)}): parametrik atalet kullanılır")
-    kol_orani = round(float(kol / M), 3) if M > 0 else 0.45
-    koken["kol_kutle_orani"] = "hesap" if M > 0 else "tahmin"
+    if M > 0 and toplam["kapali_oran"] >= HACIM_KAPALI_MIN:
+        kol_orani, koken["kol_kutle_orani"] = round(float(kol / M), 3), "hesap"
+    else:   # K75: kapalı olmayan yüzeylerin kütlesi bilinmez; kapalı parçaların oranı temsili değil
+        kol_orani, koken["kol_kutle_orani"] = 0.45, "tahmin"
+        notlar.append(f"kol kütle oranı tahmin 0.45 (kapalı yüzey %{100 * toplam['kapali_oran']:.0f})")
 
     tum = trimesh.util.concatenate([g for g, m in govdeler]).bounds
     carpisma = (tum[1] - tum[0]).round(4).tolist()
