@@ -620,3 +620,37 @@ def test_cad_taslagi_tek_parca_mesh(tmp_path):
     sase, notlar = cad_taslagi(tmp_path / "tek.glb", "tek", "Tek", lisans="MIT", kaynak="test", bos_kutle_kg=0.3)
     assert sase["govde_kutu_m"] == pytest.approx([0.14, 0.14, 0.032], abs=1e-3)
     assert any("plaka" in n for n in notlar) and sase["frame_duzeni"] == "quad_x"
+
+
+def test_cad_capraz_parcali_katalog(f450, tmp_path, monkeypatch):
+    """K76: parçalı kayıt montaj pozlarıyla sahneye dizilir, taslak kayıtla karşılaştırılır; yarıçap kayınca düşer."""
+    from dronev.mesh.cad_capraz import capraz_denetim
+    from dronev.mesh.kaynak import _sha256
+    from dronev.sema import MeshParcasi
+
+    monkeypatch.setenv("DRONEV_ONBELLEK", str(tmp_path / "onbellek"))
+    dosyalar = {"carbon_plate": trimesh.creation.box((0.14, 0.14, 0.002)),
+                "carbon_arm": trimesh.creation.box((0.22, 0.016, 0.016)).apply_translation((0.15, 0, 0)),
+                "motor": trimesh.creation.cylinder(0.014, 0.02)}
+    sha = {}
+    for ad, m in dosyalar.items():
+        m.export(tmp_path / f"{ad}.stl")
+        sha[ad] = _sha256(tmp_path / f"{ad}.stl")
+    P = [MeshParcasi(yol_veya_url=f"{a}.stl", sha256=sha[a], xyz_m=(0, 0, z)) for a, z in
+         (("carbon_plate", 0.0), ("carbon_plate", 0.03))]
+    for i in range(4):
+        a = math.radians(45 + 90 * i)
+        P.append(MeshParcasi(yol_veya_url="carbon_arm.stl", sha256=sha["carbon_arm"], xyz_m=(0, 0, 0.015),
+                             rpy_rad=(0, 0, a)))
+        P.append(MeshParcasi(yol_veya_url="motor.stl", sha256=sha["motor"],
+                             xyz_m=(0.256 * math.cos(a), 0.256 * math.sin(a), 0.033)))
+    s = f450.sase
+    hp = [h.model_copy(update={"xyz_m": (np.sign(h.xyz_m[0]) * 0.181, np.sign(h.xyz_m[1]) * 0.181, 0.028)})
+          for h in s.hardpointler]
+    s = s.model_copy(update={"mesh": _mk(birim="m", ileri_eksen="+x", parcalar=P), "hardpointler": hp})
+    r = capraz_denetim(s, tmp_path)
+    assert r["gecti"] and r["duzen_taslak"] == "quad_x"
+    assert abs(r["r_fark_mm"]) < 1.0 and abs(r["hardpoint_z_fark_mm"]) < 1.0
+    kayik = s.model_copy(update={"hardpointler": [h.model_copy(update={"xyz_m": (h.xyz_m[0] * 1.1, h.xyz_m[1] * 1.1,
+                                                                                  h.xyz_m[2])}) for h in hp]})
+    assert not capraz_denetim(kayik, tmp_path)["gecti"]
