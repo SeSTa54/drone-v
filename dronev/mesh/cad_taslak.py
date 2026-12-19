@@ -1,0 +1,165 @@
+"""K64: üretici CAD montajından (STEP/GLB/DAE/...) Sase kaydı taslağı: CAD → simülasyon zincirinin otomatik ilk adımı.
+
+Girdi yalnız montaj dosyası ve (varsa) üreticinin beyanları (boş kütle, MTOW, motor vida aralığı). Geometriden çıkan her
+alan köken `hesap`, kurala dayalı olanlar `tahmin`, beyanlar `beyan` yazılır (K42). Çerçeve, mesh hattıyla (mesh_isle)
+aynı tanımlanır: yatayda tüm montajın sınır kutusu merkezi, düşeyde motor yuvası yüzeyi hardpoint z'si; böylece
+taslaktan paket üretilirken hat mesh'i kaydırmaz.
+
+Adımlar: eksen çevirme (yukari/ileri) → parça gövdeleri ve malzeme (K53/K60) → motor yuvaları (K61, motor/aviyonik
+parçaları hariç tutularak) → düzen (kol açılarından X/+) ve ArduPilot sırası/yönü (en yakın kanonik konuma eşleme) →
+merkez gövde (kol uçlarının %35'i içindeki parçalar) → kütle, atalet, CoG (K53 kapısı), çarpışma kutusu.
+"""
+
+import hashlib
+import math
+from pathlib import Path
+
+import numpy as np
+
+from ..sabitler import INC_M, duzen_hardpointleri
+from ..sema import Sase
+from .hat import (HACIM_KAPALI_MIN, HACIM_OLCEK_ARALIGI, YOGUNLUK, MeshHatasi, _scad_polyhedron, _trimesh,
+                  eksen_matrisi, hacim_ataleti, malzeme_sinifi)
+from .motor_tespit import motor_noktalari
+
+STANDART_VIDA = (16.0, 19.0, 25.0)
+MERKEZ_ORANI = 0.35     # kol ucu yarıçapının bu oranı içinde ağırlık merkezi olan parçalar "merkez gövde"
+
+
+def _sahne_govdeleri(yol: Path, yukari: str, ileri: str):
+    trimesh = _trimesh()
+    sahne = _scad_polyhedron(yol) if yol.suffix.lower() == ".scad" else trimesh.load(str(yol), force="scene")
+    E = eksen_matrisi(yukari, ileri)
+    govdeler = []
+    for dugum in sahne.graph.nodes_geometry:
+        T, ad = sahne.graph[dugum]
+        g = sahne.geometry.get(ad)
+        if g is None or not hasattr(g, "faces") or len(g.faces) == 0:
+            continue
+        g = g.copy()
+        g.merge_vertices(merge_tex=True, merge_norm=True)
+        g.apply_transform(E @ T)
+        govdeler.append((g, malzeme_sinifi(f"{dugum} {ad}")))
+    if not govdeler:
+        raise MeshHatasi(f"{yol.name}: üçgen içermiyor")
+    return govdeler
+
+
+def _duzen(acilar: list[float]) -> str:
+    n = len(acilar)
+    ad = {4: "quad", 6: "hexa", 8: "octo"}.get(n)
+    if ad is None:
+        raise MeshHatasi(f"{n} kol ucu bulundu: desteklenen düzenler 4/6/8 motor")
+    arti = any(min(abs((a - 0 + 180) % 360 - 180), abs((a - 180 + 180) % 360 - 180)) < 360 / n / 4 for a in acilar)
+    return f"{ad}_{'plus' if arti else 'x'}"
+
+
+def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, yukari: str = "+z",
+                ileri: str = "+x", bos_kutle_kg: float | None = None, mtow_kg: float | None = None,
+                vida_mm: list[float] | None = None, yol_kaydi: str | None = None) -> tuple[dict, list[str]]:
+    """Döner: (Sase sözlüğü, notlar). Kayıt Sase şemasıyla doğrulanır."""
+    trimesh = _trimesh()
+    yol = Path(yol)
+    govdeler = _sahne_govdeleri(yol, yukari, ileri)
+    notlar: list[str] = []
+    hepsi = trimesh.util.concatenate([g for g, _ in govdeler])
+    lo, hi = hepsi.bounds
+    merkez_xy = np.r_[(lo[:2] + hi[:2]) / 2, 0.0]
+
+    # motor yuvaları: motor, pervane, aviyonik parçaları hariç (yuva yüzeyi motorun altında)
+    yapisal = trimesh.util.concatenate([g for g, m in govdeler if m != "haric"])
+    yapisal.apply_translation(-merkez_xy)
+    vida = vida_mm or None
+    tespit = motor_noktalari(yapisal, (max(vida) if vida else 19.0) / 1000 + 0.006)
+    if not tespit:
+        raise MeshHatasi("kol ucu bulunamadı")
+    duzen = _duzen([t.aci_derece for t in tespit])
+    if any(t.guven == "dusuk" for t in tespit):
+        notlar.append("bazı kol uçlarında düz motor yuvası yok: hardpoint düşük güvenli, kontrol edin")
+    P = np.array([t.xyz_m for t in tespit])
+    z_hp = float(np.mean(P[:, 2]))
+    kayma = -merkez_xy - np.array([0.0, 0.0, z_hp])       # kaynak → model: xy merkez, z motor yuvası = 0
+    for g, _ in govdeler:
+        g.apply_translation(kayma)
+    P[:, 2] -= z_hp
+    r = float(np.mean(np.hypot(P[:, 0], P[:, 1])))
+    kanonik = duzen_hardpointleri(duzen, r, 0.0)
+    hp, kullanilan = [], set()
+    for k in kanonik:
+        d = np.hypot(*(P[:, :2] - np.asarray(k["xyz_m"][:2])).T)
+        d[list(kullanilan)] = np.inf
+        j = int(np.argmin(d))
+        kullanilan.add(j)
+        hp.append({"motor_no": k["motor_no"], "xyz_m": [round(float(v), 4) for v in P[j]], "yon": k["yon"]})
+    sapma = max(math.dist(h["xyz_m"][:2], k["xyz_m"][:2]) for h, k in zip(hp, kanonik))
+    if sapma > 0.1 * r:
+        notlar.append(f"motor konumları kanonik {duzen} düzeninden {sapma * 1000:.0f} mm sapıyor (asimetrik gövde?)")
+
+    # merkez gövde ve kollar
+    merkez = [(g, m) for g, m in govdeler if m != "haric" and np.hypot(*g.centroid[:2]) < MERKEZ_ORANI * r]
+    if not merkez:
+        raise MeshHatasi("merkez gövde parçası bulunamadı")
+    mb = trimesh.util.concatenate([g for g, _ in merkez]).bounds
+    govde_kutu = (mb[1] - mb[0]).round(4).tolist()
+    govde_yaricap = round(float(max(np.hypot(*(np.vstack([g.vertices for g, _ in merkez])[:, :2]).T))), 4)
+
+    toplam = hacim_ataleti(govdeler, 1.0)
+    M = toplam["kutle_hesap_kg"]
+    koken = {}
+    if bos_kutle_kg is not None:
+        bos, koken["bos_kutle_kg"] = float(bos_kutle_kg), "beyan"
+    elif M > 0 and toplam["kapali_oran"] >= HACIM_KAPALI_MIN:
+        bos, koken["bos_kutle_kg"] = round(M, 4), "hesap"
+        notlar.append("boş kütle beyanı verilmedi: malzeme yoğunluklarından (tipik değerler) hesaplandı")
+    else:
+        raise MeshHatasi("boş kütle beyanı yok ve montaj kapalı değil: kütle hesaplanamaz (--kutle verin)")
+    kol = sum(YOGUNLUK[m] * abs(g.volume) for g, m in govdeler
+              if m != "haric" and g.is_watertight and np.hypot(*g.centroid[:2]) >= MERKEZ_ORANI * r)
+    atalet = cog = None
+    h = hacim_ataleti(govdeler, bos)
+    if h["atalet"] is not None and h["kapali_oran"] >= HACIM_KAPALI_MIN and \
+            HACIM_OLCEK_ARALIGI[0] <= h["olcek"] <= HACIM_OLCEK_ARALIGI[1]:
+        atalet = [[float(f"{v:.6g}") for v in row] for row in np.asarray(h["atalet"])]
+        cog = [round(float(v), 5) for v in h["cog"]]
+        koken["atalet_3x3"] = koken["atalet_cog_m"] = "hesap"
+    else:
+        notlar.append(f"hacim ataleti kapı dışı (kapalı %{100 * h['kapali_oran']:.0f}, ölçek "
+                      f"{h['olcek'] if h['olcek'] is None else round(h['olcek'], 3)}): parametrik atalet kullanılır")
+    kol_orani = round(float(kol / M), 3) if M > 0 else 0.45
+    koken["kol_kutle_orani"] = "hesap" if M > 0 else "tahmin"
+
+    tum = trimesh.util.concatenate([g for g, m in govdeler]).bounds
+    carpisma = (tum[1] - tum[0]).round(4).tolist()
+    carpisma_m = ((tum[1] + tum[0]) / 2).round(4).tolist()
+    n = len(hp)
+    komsu = 2 * r * math.sin(math.pi / n)
+    max_p = round(0.8 * komsu / INC_M * 2) / 2
+    if vida is None:
+        vida = [v for v in STANDART_VIDA if (v <= 19 if 2 * r < 0.55 else v >= 19)]
+        koken["motor_vida_araligi_mm"] = "tahmin"
+    else:
+        koken["motor_vida_araligi_mm"] = "beyan"
+    if mtow_kg is None:
+        mtow_kg, koken["mtow_kg"] = round(max(5.5 * bos, bos + 0.8), 2), "tahmin"
+    else:
+        koken["mtow_kg"] = "beyan"
+    koken |= {"govde_kutu_m": "hesap", "govde_yaricap_m": "hesap", "carpisma_kutusu_m": "hesap",
+              "carpisma_merkezi_m": "hesap", "hardpointler": "hesap", "max_pervane_inc": "tahmin",
+              "otopilot_montaj": "tahmin", "batarya_montaj": "tahmin"}
+    sha = hashlib.sha256(yol.read_bytes()).hexdigest()
+    sase = {
+        "sema_surumu": "1.1", "id": sase_id, "ad": ad, "kategori": "multirotor", "frame_duzeni": duzen,
+        "bos_kutle_kg": bos, "kol_kutle_orani": kol_orani, "govde_kutu_m": govde_kutu, "govde_yaricap_m": govde_yaricap,
+        "atalet_3x3": atalet, "atalet_cog_m": cog, "carpisma_kutusu_m": carpisma, "carpisma_merkezi_m": carpisma_m,
+        "mesh": {"yol_veya_url": yol_kaydi or str(yol), "sha256": sha, "birim": "m", "yukari_eksen": yukari,
+                 "ileri_eksen": ileri, "lisans": lisans, "kaynak": kaynak, "carpisma": "konveks"},
+        "max_pervane_inc": max_p, "motor_vida_araligi_mm": [float(v) for v in vida], "mtow_kg": float(mtow_kg),
+        "hardpointler": hp,
+        "otopilot_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[1][2]) + 0.015, 4)], "boyut_m": [0.06, 0.06, 0.03]},
+        "batarya_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[0][2]) - 0.02, 4)], "boyut_m": None},
+        "kaynak": f"dronev cad-taslak: {kaynak}", "koken": dict(sorted(koken.items())),
+    }
+    if atalet is None:
+        sase.pop("atalet_3x3"), sase.pop("atalet_cog_m")
+    Sase.model_validate(sase)
+    return sase, notlar

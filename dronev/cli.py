@@ -235,6 +235,26 @@ def _katsayi_denetim(a):
     print(a.cikis)
 
 
+def _cad_taslak(a):
+    from .mesh.cad_taslak import cad_taslagi
+
+    vida = [float(v) for v in a.vida.split(",")] if a.vida else None
+    sase, notlar = cad_taslagi(a.dosya, a.id, a.ad, lisans=a.lisans, kaynak=a.kaynak, yukari=a.yukari, ileri=a.ileri,
+                               bos_kutle_kg=a.kutle, mtow_kg=a.mtow, vida_mm=vida, yol_kaydi=a.yol_kaydi)
+    metin = json.dumps(sase, ensure_ascii=False, indent=2) + "\n"
+    for n in notlar:
+        print(f"! {n}", file=sys.stderr)
+    if not a.yaz:
+        print(metin, end="")
+        return
+    hedef = a.veri / "saseler" / f"{a.id}.json"
+    if hedef.exists():
+        raise KatalogHatasi(f"{hedef} zaten var; taslak üzerine yazılmaz")
+    hedef.write_text(metin, encoding="utf-8")
+    print(f"✓ {hedef}: {sase['frame_duzeni']}, {len(sase['hardpointler'])} motor, boş kütle {sase['bos_kutle_kg']} kg "
+          f"({sase['koken']['bos_kutle_kg']}), atalet {'hesap' if sase.get('atalet_3x3') else 'parametrik'}")
+
+
 def _kutle_ozellikleri(a):
     from .mesh.hat import parca_kutle_ozellikleri
 
@@ -391,6 +411,21 @@ def main(argv=None) -> int:
     s.add_argument("--ileri", default="+x", help="kaynağın ileri ekseni; eksi işaretli değerde --ileri=-x")
     s.add_argument("--json", action="store_true")
     s.set_defaults(f=_kutle_ozellikleri)
+    s = alt.add_parser("cad-taslak", help="üretici CAD montajından (STEP/GLB/DAE) şase kaydı taslağı (K64)")
+    s.add_argument("dosya", type=Path)
+    s.add_argument("--id", required=True)
+    s.add_argument("--ad", required=True)
+    s.add_argument("--lisans", required=True, help="CAD dosyasının lisansı (belirsizse 'belirsiz: yalnız ölçü')")
+    s.add_argument("--kaynak", required=True, help="CAD dosyasının indirildiği sayfa")
+    s.add_argument("--kutle", type=float, help="üreticinin beyan ettiği boş şase kütlesi (kg)")
+    s.add_argument("--mtow", type=float, help="üreticinin beyan ettiği azami kalkış kütlesi (kg)")
+    s.add_argument("--vida", help="motor vida aralıkları mm, virgülle (ör. 16,19)")
+    s.add_argument("--yukari", default="+z", help="kaynağın yukarı ekseni; eksi işaretli değerde --yukari=-z")
+    s.add_argument("--ileri", default="+x", help="kaynağın ileri ekseni; eksi işaretli değerde --ileri=-x")
+    s.add_argument("--yol-kaydi", help="kayda yazılacak mesh yolu (varsayılan dosyanın yolu; veri köküne göre de olabilir)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--yaz", action="store_true", help="taslağı veri/saseler/<id>.json olarak yaz (yoksa yalnız yazdır)")
+    s.set_defaults(f=_cad_taslak)
     s = alt.add_parser("sema-disa-aktar", help="JSON Schema dosyalarını yaz")
     s.add_argument("--hedef", type=Path, default=yollar.SEMA)
     s.set_defaults(f=_sema)
