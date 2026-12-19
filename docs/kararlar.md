@@ -525,3 +525,19 @@ Profil: 2.5 m kalkış, 30 s hover, +1 m adım, 20 s, iniş.
 Üretilen hover gazı PX4'ün uçuşta öğrendiği değerle %0.25 içinde: kütle ve itki verisi kendi içinde tutarlı (gerçek motor
 fiziği değil; katsayılar üretici tablosu ve tahmin). F450 mesh'i GUI'de +X hizalı, motorlar kol uçlarında, ayaklar zeminde;
 yandan bakışta mesh parçalı/delikli görünüyor (kapalı hacim değil veya normaller; açık görsel kalite konusu).
+
+## K48 – Geometri toleranslı mesh sadeleştirme (2026-12-19)
+**Durum:** Kabul (VirGL RTF etkisi SITL'de ölçülecek)
+**Bağlam:** K47 kabul uçuşunda F450 mesh'i GUI'de "delikli" göründü. Arka yüz ayıklamalı izdüşüm çizimiyle incelendi:
+neden normaller değil sadeleştirmeydi. Eski yöntem varsayılan agresiflikte art arda geçişlerle 10 000 üçgene iniyordu;
+F450'de (175k → 12.9k) ve X500'de (216k → 14k) kollar ve plakalar çökmüştü. X500'de ek neden: CAD dışa aktarımı sert
+kenarlarda köşeyi her normal için ayrı yazmış, `merge_vertices()` normali farklı köşeleri birleştirmediği için yüzey
+122 744 açık kenara bölünmüştü.
+**Karar:**
+- `onar`: `merge_vertices(merge_tex=True, merge_norm=True)`; X500 açık kenar 122 744 → 124.
+- `sadelestir`: agresiflik 7, 5, 4, 3, 2, 1 sırasıyla denenir; iki yönlü yüzey sapmasının %99'u (30 000 örnek, en yakın
+  komşu, rtree gerekmez) sınır kutusu köşegeninin %1'ini aşmayan ilk sonuç alınır. Hiçbiri sağlamazsa mesh olduğu gibi kalır.
+- Sonuç: F450 25 675 üçgen (sapma ~4 mm), X500 30 013 üçgen (~4 mm). Kollar ve iniş takımı yerinde. X500 hardpoint'leri
+  artık mesh ile karşılaştırılabiliyor: 4.4 mm (önceden mesh bozuk olduğu için hesaplanamıyordu).
+- Üçgen sayısı `max_ucgen` hedefinin 2.5–3 katı. Görsel doğruluk sayıdan önce gelir; VirGL'de RTF düşerse çözüm hedefi
+  düşürmek değil, toleransı mesh başına (`MeshKaynagi`) ayarlanabilir yapmaktır.

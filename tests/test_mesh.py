@@ -134,3 +134,33 @@ def test_ust_plaka_direk_varken_montaj_yuzeyine_oturur(f450, tmp_path):
     r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "o")
     assert r.hardpoint_sapma_m < 0.01
     assert any("hardpoint düzlemine oturtuldu" in u for u in r.uyarilar)
+
+
+def test_ayrik_normalli_kose_birlestirilir():
+    """K48: CAD dışa aktarımı gibi her yüzü ayrı köşeli kutu onardan sonra kapalı hacim olur."""
+    from dronev.mesh.hat import onar
+
+    m = trimesh.creation.box((0.2, 0.1, 0.05))
+    m.unmerge_vertices()
+    assert not m.is_watertight
+    assert onar(m).is_watertight
+
+
+def test_sadelestirme_ince_kollari_korur():
+    """K48: ince kollu X gövde sadeleştirilince kollar kaybolmaz (eski yöntem F450/X500 kollarını yok ediyordu)."""
+    from dronev.mesh.hat import SADELESTIRME_TOLERANSI, onar, sadelestir, yuzey_sapmasi
+
+    parcalar = [trimesh.creation.box((0.12, 0.12, 0.01))]
+    for aci in (45, 135):
+        kol = trimesh.creation.box((0.45, 0.012, 0.012))
+        kol.apply_transform(trimesh.transformations.rotation_matrix(np.radians(aci), (0, 0, 1)))
+        parcalar.append(kol)
+    m = trimesh.util.concatenate(parcalar)
+    for _ in range(4):
+        m = m.subdivide()
+    m.unmerge_vertices()
+    m = onar(m)
+    s, sapma = sadelestir(m, 2000)
+    assert sapma is not None and len(s.faces) < len(m.faces)
+    assert yuzey_sapmasi(m, s) <= SADELESTIRME_TOLERANSI * np.linalg.norm(m.extents)
+    assert np.allclose(s.extents, m.extents, rtol=0.02)  # kol uçları yerinde
