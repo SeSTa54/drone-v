@@ -736,7 +736,8 @@ kütle/atalet/çarpışma değişmez. Gerçek iniş takımı şekli bilinmiyor, 
 çarpışma kutusundan). Katalogda 15 parametrik gövdede kızak çiziliyor, QAV250'de boşluk yok.
 
 ## K58 – Seçimde beyan MTOW'u taşıma ölçütü (2026-12-19)
-**Durum:** Kabul (birim test; S1000/S900 SITL teyidi VM'de)
+**Durum:** Kabul; SITL teyitli (GUI açık: S1000 8 rotor 5.10 kg hover 0.3279 → PX4 0.3280; S900 6 rotor 4.64 kg
+0.4445 → 0.4440; yatay sapma < 6 cm, maks eğim < 0.6°, RTF min 0.74, ULog uyarısı yok)
 **Bağlam:** Kabul turunda dji_s1000 4.17 kg ve MN2806 650KV 13" ile seçilmişti: hover oranı 0.46 kapı içinde ama
 toplam itki ~9 kg, DJI'nin beyan ettiği MTOW 11 kg'da oran 1.21 (araç kalkamaz). S900 de MTOW 8.2 kg'da 1.03.
 Seçim yalnız boş araçta 0.45'e en yakın oranı arıyordu, gövde sınıfını bilmiyordu. Katalogda uygun büyük itki
@@ -748,4 +749,27 @@ değil: aday yoksa eski davranış sürer.
 oran 0.33 (MTOW'da 0.70). S900: SunnySky V3508 380KV 15x5.5 6S + 10 Ah, 4.64 kg, oran 0.44 (MTOW'da 0.78).
 F330, F450, F550, Tarot 650 Sport aynı kaldı (MTOW'da 0.32–0.67). Gerçek S1000/S900 4114 400KV 15" 6S kullanır;
 katalogda 4114 kaydı yok, en yakın sınıf seçildi.
+
+## K59 – Atalet SITL'de tanımlanabilir: PX4 autotune ile iki varyant ayrımı (2026-12-19)
+**Durum:** Kabul (deney; kod değişikliği yok)
+**Bağlam:** K53'te hacim ataleti ile parametrik atalet arasındaki ~%30–50 fark adım tepkilerinde gürültü düzeyinde
+kalmıştı; ataletin simülasyonda gerçekten etkili ve ölçülebilir olduğu gösterilmemişti (açık iş: frekans taraması).
+**Yöntem:** X500 V2 iki varyant, aynı itki/batarya (1.624 kg): A kayıttaki hacim ataleti, B parametrik (geçici veri
+kopyası, depoya yazılmadı). GUI açık hover'da PX4 `mc_autotune_attitude_control` (MAV_CMD_DO_AUTOTUNE_ENABLE,
+MC_AT_APPLY=0, SDLOG_PROFILE=9 ile 243 Hz kayıt); her varyant 2 uçuş. Tanımlanan 2. derece ARX modelinden
+normalize torktan açısal hıza kazanç |H| 2 ve 5 Hz'de; |H| ∝ 1/I olduğundan A/B oranı I_B/I_A'yı vermeli.
+**Sonuç** (SDF bileşik atalet, CoG etrafında):
+| Eksen | I_A | I_B | Beklenen A/B | Autotune |H| 5 Hz A/B | Tekrar saçılması | LS ω̇=k·τ A/B (R²) |
+|---|---|---|---|---|---|---|
+| roll | 0.02171 | 0.01474 | 0.679 | 0.676 | <%0.3 | 0.816 (0.80–0.85) |
+| pitch | 0.02170 | 0.01569 | 0.723 | 0.719 | <%0.2 | 0.837 (0.81–0.85) |
+| yaw | 0.03307 | 0.02973 | 0.899 | 0.898 | <%0.6 | 0.899 (0.99) |
+- Autotune modeli ataleti her eksende %0.5 içinde ayırt ediyor; önerilen roll rate kazancı da ölçekleniyor (A 0.120,
+  B 0.092–0.097). Basit en küçük kareler roll/pitch'te motor dinamiğini sabit gecikmeyle modellediği için sapmalı.
+- PX4 autotune'un yaw evresi dört uçuşta da 20 s zaman aşımıyla FAIL verdi (fitness 0.05–0.06); model yine de
+  tanımlandı ve oranı doğru. Hiçbir kazanç uygulanmadı.
+**Karar ve anlamı:** SDF ataleti PX4 kontrol döngüsünün gördüğü dinamiğe birebir yansıyor; simülasyon zinciri
+ataleti doğru taşıyor. Hangi ataletin gerçek araca uyduğunu bu deney söyleyemez: aynı autotune gerçek araçta
+koşturulup A/B tahminleriyle karşılaştırılırsa (fiziksel düzenek gerektirmeyen, uçuşla ölçüm) ölçülmüş atalet
+elde edilir. Yöntem ve betikler sercan'ın makinesinde (k58 klasörü), gerçek uçuş verisi gelince kullanılacak.
 

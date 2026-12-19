@@ -42,6 +42,15 @@ boş id'yi kendisi seçer.
 ise ölçülerden kurulan basit gövdeyi gösterir. F330, F550 ve S500 V2'nin parametrik satırları K54/K55 öncesi `main`
 ile, mesh satırları `mesh-f330-f550` dalıyla üretildi.
 
+## K58 sonrası yeni seçimler (GUI açık, aynı senaryo)
+
+| Model | Airframe | Rotor | Kütle (kg) | Hover (üretim) | Hover (PX4) | İrtifa (m) | z std (m) | xy maks (m) | RTF ort | RTF min | Sonuç |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| dji_s1000_lipo_4s_10000 | 4951 | 8 | 5.100 | 0.3279 | 0.3280 | 2.540 | 0.0080 | 0.055 | 0.97 | 0.74 | geçti |
+| dji_s900_lipo_6s_10000 | 4913 | 6 | 4.638 | 0.4445 | 0.4440 | 2.455 | 0.0052 | 0.058 | 0.96 | 0.79 | geçti |
+
+S1000 kurulumunda otomatik id 4950 doluydu, K56 kuralıyla 4951 seçildi.
+
 ## Özet
 - 20/20 gövde ve 3 mesh sürümü geçti; ULog'da uyarı yok.
 - Üretilen hover gazı ile PX4'ün uçuşta bulduğu arasındaki fark en çok %0.24: kütle, itki katsayısı ve K38 itki
@@ -54,7 +63,8 @@ ile, mesh satırları `mesh-f330-f550` dalıyla üretildi.
 
 ## Açık bulgular
 1. Airframe id çakışması (4 model) → K56 ile düzeltildi.
-2. dji_s1000 seçimi 4.17 kg ve MN2806 13" motorlarla; gerçek S1000 6–11 kg sınıfı. Katalogda o sınıfa uygun itki
-   verisi yok, seçim kapıdan geçen en iyi aday. Büyük gövde verisi eklenince yeniden değerlendirilecek.
+2. dji_s1000 seçimi 4.17 kg ve MN2806 13" motorlarla beyan MTOW'u (11 kg) taşıyamıyordu → K58 ile düzeltildi
+   (yukarıdaki tablo).
 3. F550'de tek aday var (itki oranı 0.26, T/W 3.8), F330'da itki oranı 0.30: alt sınıra yakın, kapıdan geçiyor.
-4. Görünüm kontrolü yapılamadı: VM ekranı kilitliyken alınan ekran görüntüleri siyah. Kilit açılınca tekrarlanacak.
+4. Görünüm kontrolü kilit kapatıldıktan sonra yapıldı: bozulma/eksik parça/gömülme yok; parametrik gövdeler havada
+   asılı görünüyordu → K57 kızak.
