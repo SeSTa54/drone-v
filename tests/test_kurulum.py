@@ -39,7 +39,7 @@ def test_yalniz_ekler_mevcutlara_dokunmaz(px4, paket):
         MODEL_DIZINI / "f450_3s" / "meshes" / "pervane_ccw.dae",  # K51: görsel pervaneler
         MODEL_DIZINI / "f450_3s" / "meshes" / "pervane_cw.dae",
         AIRFRAME_DIZINI / s.airframe_dosyasi.name} | {  # K62: konveks çarpışma parçaları
-        MODEL_DIZINI / "f450_3s" / "meshes" / p.name for p in (paket / "meshes").glob("dji_f450_carpisma_*.stl")}
+        MODEL_DIZINI / "f450_3s" / "meshes" / p.name for p in (paket / "meshes").glob("dji_f450_carpisma*")}
     assert len(list((paket / "meshes").glob("dji_f450_carpisma_*.stl"))) >= 4
     assert "PX4_SIM_MODEL=gz_f450_3s" in s.calistir and "PX4_GZ_SIM_RENDER_ENGINE=ogre" in s.calistir
 

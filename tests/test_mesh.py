@@ -489,3 +489,16 @@ def test_boru_et_kaynaksiz_reddedilir():
     with pytest.raises(ValidationError, match="boru_et_kaynagi"):
         MeshParcasi(yol_veya_url="a.dae", sha256="0" * 64, boru_et_m=0.001)
     assert MeshParcasi(yol_veya_url="a.dae", sha256="0" * 64, boru_et_m=0.001, boru_et_kaynagi="elle ölçüm").boru_et_m
+
+
+def test_zemine_degen_parcalar_ortak_tabanli_kutu():
+    """K62 ek: zemine değen konveks parçalar ortak taban düzleminde kutu olur; diğerleri mesh kalır."""
+    import trimesh
+    from dronev.mesh.hat import zemin_temasini_kutula
+    ayak1 = trimesh.creation.box((0.02, 0.02, 0.1)); ayak1.apply_translation((0.1, 0, -0.15))     # alt -0.200
+    ayak2 = trimesh.creation.box((0.02, 0.02, 0.1)); ayak2.apply_translation((-0.1, 0, -0.147))   # alt -0.197
+    govde = trimesh.creation.box((0.2, 0.2, 0.04))
+    c = zemin_temasini_kutula([ayak1, ayak2, govde])
+    assert [x["tur"] for x in c] == ["kutu", "kutu", "mesh"]
+    for k in c[:2]:
+        assert k["merkez"][2] - k["boyut"][2] / 2 == pytest.approx(-0.200)

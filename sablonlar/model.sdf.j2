@@ -20,7 +20,12 @@
 {% if m.carpisma_mesh %}
 {% for c in m.carpisma_mesh %}
       <collision name="govde_konveks_{{ loop.index0 }}">
-        <geometry><mesh><uri>model://{{ m.ad }}/meshes/{{ c }}</uri></mesh></geometry>
+{% if c.tur == "kutu" %}
+        <pose>{{ c.merkez|v }} 0 0 0</pose>
+        <geometry><box><size>{{ c.boyut|v }}</size></box></geometry>
+{% else %}
+        <geometry><mesh><uri>model://{{ m.ad }}/meshes/{{ c.dosya }}</uri></mesh></geometry>
+{% endif %}
       </collision>
 {% endfor %}
 {% else %}

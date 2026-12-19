@@ -298,8 +298,10 @@ def test_konveks_carpisma_sdf(f450):
     bag["m"] |= {"gorsel_mesh": "g.dae", "pervane_mesh": None, "mesh_uyarilari": [], "gorsel_renkli": True}
     kok = ET.fromstring(ortam(yollar.SABLONLAR).get_template("model.sdf.j2").render(**bag))
     assert kok.find(".//collision[@name='govde_carpisma']/geometry/box") is not None
-    bag["m"]["carpisma_mesh"] = ["a_carpisma_00.stl", "a_carpisma_01.stl"]
+    bag["m"]["carpisma_mesh"] = [{"tur": "mesh", "dosya": "a_carpisma_00.stl"},
+                                 {"tur": "kutu", "boyut": [0.1, 0.02, 0.03], "merkez": [0.05, 0.1, -0.2]}]
     kok = ET.fromstring(ortam(yollar.SABLONLAR).get_template("model.sdf.j2").render(**bag))
     govde = [c for c in kok.iter("collision") if c.get("name", "").startswith("govde")]
     assert [c.get("name") for c in govde] == ["govde_konveks_0", "govde_konveks_1"]
-    assert govde[1].find("geometry/mesh/uri").text.endswith("/meshes/a_carpisma_01.stl")
+    assert govde[0].find("geometry/mesh/uri").text.endswith("/meshes/a_carpisma_00.stl")
+    assert govde[1].find("geometry/box/size") is not None and govde[1].find("pose") is not None

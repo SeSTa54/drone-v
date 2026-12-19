@@ -832,6 +832,11 @@ mesh 25k üçgene sadeleştirilip CoACD (eşik 0.05, seed 0) ile ayrıştırıl�
 ve ayrı `<collision>`. Rapor: parça sayısı, toplam hacim, görsel yüzeyin 1 cm içinde kalan payı. Kalkış yüksekliği
 kutu ölçüsünden (parçaların alt sınırı kutuyla ±3 mm). Gerçek mesh'li 6 gövdede açıldı. X500: 16 parça, 1.86 L,
 yüzeyin %94'ü 1 cm, %98'i 2 cm içinde (dışarıda kalanlar gövde ortasındaki ince ayrıntılar), ~15 s (önbellekli).
+**İlk SITL (GUI açık, 6 gövde):** hepsi kalktı/hover/indi, hover gazı aynı, RTF düşmedi (min 0.87–0.89, kutuda
+0.41–0.80). Ancak F450, F550, S500 ve Tarot'ta arm öncesi yerde IMU ivme std 0.3–0.5 m/s² (kutuda 0.0045), 12 s'de
+16'ya varan temas kopması: ayaklarda birden çok küçük mesh–düzlem teması. X500 (2 uzun kızak) ve F330'da yok.
+**Düzeltme:** alt noktası en alttakine 5 mm yakın parçalar, alt yüzleri ortak zemin düzleminde eksen hizalı kutu olur
+(`zemin_temasini_kutula`, parça listesi `meshes/<sase>_carpisma.json`); üstteki parçalar konveks mesh kalır.
 ## K63 – Dolu çizilmiş borulara et kalınlığı ile içi boş boru ataleti (2026-12-19)
 **Durum:** Kabul (analitik test); katalogda uygulanacak veri yok (açık iş)
 **Bağlam:** Tarot 650 (ctu-mrs) gibi açık modellerde karbon kol/ayak boruları dolu çiziliyor; hacimden kütle ~4 kat
@@ -843,4 +848,16 @@ kütle %0.2, atalet %0.5 içinde. Kısa gövdeler (kelepçe, bağlantı) dokunul
 **Veri durumu:** Katalogdaki hiçbir ürün sayfası et kalınlığı vermiyor (yalnız dış çap: Tarot 650 16 mm, ZD850 20 mm,
 Tarot 680Pro "16 mm hollow"). Et kalınlığı uydurulmadı; Tarot ayrıca plakaları açık yüzey olduğundan (%54 kapalı)
 hacim kapısından geçemez. Et kalınlığı ölçülünce (kumpas, "elle ölçüm") kayda yazılıp hat çalıştırılır.
+
+## K60b – X500 V2 ataleti üreticinin STEP montajından (2026-12-19)
+**Durum:** Kabul (SITL: STEP ataletiyle GUI açık kabul uçuşu geçti; K62 tekrar koşusunda yeniden uçar)
+**Bağlam:** X500 kaydındaki atalet (K53) PX4 x500 görsel mesh'inden: dolu borular, malzemeden kütle beyanın 1.125 katı.
+Holybro'nun STEP montajı (lisans belirsiz, yalnız ölçü; dosya depoya girmez, K33'teki hardpoint ölçümüyle aynı
+statü) içi boş boruları, vidaları ve gerçek parçaları içeriyor: K60 ek ad kurallarıyla malzemeden 0.6185 kg (beyan
+0.61, ölçek 0.986), kapalı pay 0.991.
+**Karar:** atalet_3x3 = STEP toplamı (motor/aviyonik hariç, 0.61 kg'a ölçekli; yukarı +y, ileri −x → ENU), köşegen
+0.007872 / 0.007858 / 0.010441 (eski 0.009596 / 0.008614 / 0.010297; ×0.82, ×0.91, ×1.01). atalet_cog_m: STEP
+orijini alt plaka altı, model orijini plaka yığını orta düzlemi (z −0.016 m): (0.00007, −0.00004, −0.0351). Köken
+hesap. Belirsizlik: kamera tutucu, kol yuvası kalıpları ve bağlantılar (~150 g) adlardan malzemesi çıkmadığı için
+karbon sayıldı (alüminyumsa Ixx/Iyy birkaç % artar).
 

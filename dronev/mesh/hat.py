@@ -6,6 +6,7 @@ oku → onar → birim/ölçek → eksen (yukarı + ileri) → orijin → sadele
 """
 
 import hashlib
+import json
 import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -246,6 +247,26 @@ def konveks_ayristir(mesh, max_parca: int = 16, esik: float = 0.05) -> list:
                                resolution=50, mcts_iterations=100, mcts_max_depth=2, seed=0)
     hulls = [trimesh.Trimesh(v, f, process=True).convex_hull for v, f in parcalar]
     return [h for h in hulls if h.volume > 1e-9]
+
+
+ZEMIN_TEMAS_M = 0.005
+
+
+def zemin_temasini_kutula(hulls) -> list[dict]:
+    """K62 ek: zemine değen (alt noktası en alttakine 5 mm yakın) konveks parçalar, alt yüzleri ortak zemin düzleminde
+    eksen hizalı kutuya çevrilir. Neden: VM'de (Gazebo Harmonic, varsayılan fizik) ayakta birden çok küçük mesh–düzlem
+    teması yerde arm öncesi sürekli temas kopması ve IMU'da 0.3–0.5 m/s² titreşim üretti; kutu–düzlem teması kararlı
+    (sınır kutusu çarpışmasında 0.0045 m/s²). Döner: [{"tur": "mesh", "hull": ...} | {"tur": "kutu", "boyut", "merkez"}]."""
+    zemin = min(float(h.bounds[0][2]) for h in hulls)
+    sonuc = []
+    for h in hulls:
+        lo, hi = np.array(h.bounds[0], float), np.array(h.bounds[1], float)
+        if lo[2] < zemin + ZEMIN_TEMAS_M:
+            lo[2] = zemin
+            sonuc.append({"tur": "kutu", "boyut": (hi - lo).tolist(), "merkez": ((hi + lo) / 2).tolist()})
+        else:
+            sonuc.append({"tur": "mesh", "hull": h})
+    return sonuc
 
 
 def konveks_kapsama(mesh, hulls, tolerans_m: float = 0.01, ornek: int = 20000) -> float:
@@ -691,15 +712,17 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
     carpisma_parcalari = None
     if mk.carpisma == "konveks":
         hulls = konveks_ayristir(mesh, mk.max_konveks)
-        carpisma_parcalari = []
-        for i, parca in enumerate(hulls):
-            ad = f"{sase.id}_carpisma_{i:02d}.stl"
-            parca.export(hedef_dizin / ad)
-            carpisma_parcalari.append(ad)
+        carpisma_parcalari = zemin_temasini_kutula(hulls)
+        for i, c in enumerate(carpisma_parcalari):
+            if c["tur"] == "mesh":
+                c["dosya"] = f"{sase.id}_carpisma_{i:02d}.stl"
+                c.pop("hull").export(hedef_dizin / c["dosya"])
+        (hedef_dizin / f"{sase.id}_carpisma.json").write_text(json.dumps(carpisma_parcalari, indent=1), encoding="utf-8")
         kutu_hacmi = float(np.prod(boyut))
-        uyarilar.append(f"çarpışma: {len(hulls)} konveks parça, toplam hacim {sum(p.volume for p in hulls) * 1e6:.0f} cm³ "
-                        f"(sınır kutusu {kutu_hacmi * 1e6:.0f} cm³), görsel yüzeyin %{100 * konveks_kapsama(mesh, hulls):.0f}'i "
-                        "parçalara 1 cm içinde")
+        n_kutu = sum(c["tur"] == "kutu" for c in carpisma_parcalari)
+        uyarilar.append(f"çarpışma: {len(hulls)} konveks parça ({n_kutu}'i zemine değdiği için ortak tabanlı kutu), "
+                        f"toplam hacim {sum(p.volume for p in hulls) * 1e6:.0f} cm³ (sınır kutusu {kutu_hacmi * 1e6:.0f} "
+                        f"cm³), görsel yüzeyin %{100 * konveks_kapsama(mesh, hulls):.0f}'i parçalara 1 cm içinde")
     return MeshRaporu(
         kaynak=mk.yol_veya_url, ucgen_once=once, ucgen_sonra=len(mesh.faces), birim_olcegi=birim_olcegi,
         olcek_yontemi=yontem, yaw_derece=yaw, boyut_m=tuple(float(x) for x in boyut),

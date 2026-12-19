@@ -113,8 +113,10 @@ def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tu
     return r["gorsel_dosya"], r["uyarilar"], bool(r.get("renkli"))
 
 
-def carpisma_parcalari(mesh_dizini: Path, sase_id: str) -> list[str]:
-    return sorted(p.name for p in Path(mesh_dizini).glob(f"{sase_id}_carpisma_*.stl"))
+def carpisma_parcalari(mesh_dizini: Path, sase_id: str) -> list[dict]:
+    """K62: mesh hattının yazdığı çarpışma parçaları ({"tur": "mesh", "dosya"} | {"tur": "kutu", "boyut", "merkez"})."""
+    yol = Path(mesh_dizini) / f"{sase_id}_carpisma.json"
+    return json.loads(yol.read_text(encoding="utf-8")) if yol.is_file() else []
 
 
 def pervane_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path) -> dict | None:
