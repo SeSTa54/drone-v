@@ -1,0 +1,68 @@
+{
+  "id": "sunnysky_x2216iii_880kv_apc9045_3s",
+  "motor_id": "sunnysky_x2216iii_kv880",
+  "pervane_inc": 9,
+  "pervane_adim_inc": 4.5,
+  "pervane_kanat": 2,
+  "hucre": "3S",
+  "motor_kutle_kg": 0.0675,
+  "pervane_kutle_kg": 0.0095,
+  "esc_kutle_kg": 0.013,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/44.html (X2216III KV880 + APC9045, 11.1 V; motor 67.5 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 3430,
+      "itki_g": 100,
+      "voltaj_v": 11.1,
+      "akim_a": 1
+    },
+    {
+      "gaz": null,
+      "rpm": 4770,
+      "itki_g": 200,
+      "voltaj_v": 11.1,
+      "akim_a": 2.1
+    },
+    {
+      "gaz": null,
+      "rpm": 5857,
+      "itki_g": 300,
+      "voltaj_v": 11.1,
+      "akim_a": 3.3
+    },
+    {
+      "gaz": null,
+      "rpm": 6750,
+      "itki_g": 400,
+      "voltaj_v": 11.1,
+      "akim_a": 4.7
+    },
+    {
+      "gaz": null,
+      "rpm": 7426,
+      "itki_g": 500,
+      "voltaj_v": 11.1,
+      "akim_a": 6.35
+    },
+    {
+      "gaz": null,
+      "rpm": 8081,
+      "itki_g": 600,
+      "voltaj_v": 11.1,
+      "akim_a": 8.1
+    },
+    {
+      "gaz": null,
+      "rpm": 8836,
+      "itki_g": 737,
+      "voltaj_v": 11.1,
+      "akim_a": 10.6
+    }
+  ]
+}

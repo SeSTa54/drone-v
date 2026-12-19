@@ -474,3 +474,19 @@ seçilmemiş 100'den fazla 4S tablo vardı (yeni sayfa indirilmedi).
 **Açık soru (sercan):** F330, QAV250 ve Chimera7 hâlâ seçimsiz. Uyumlu 3S/4S/6S FPV çiftlerinin hepsinde hover itki oranı
 0.11–0.21; K28 alt sınırı %25. Yarış/FPV gövdeleri doğaları gereği bu aralıkta. Ya K28 bu sınıf için gevşetilir, ya bu
 gövdeler kapsam dışı sayılır, ya da F330 için 8" düşük KV (2212 sınıfı, 3S) tablo verisi eklenir (yalnız sonuncusu veri işi).
+
+## K45 – F330/F450 sınıfı 3S veri; küçük FPV gövdeleri kapsam dışı (2026-12-19)
+**Durum:** Kabul (sercan K44 açık sorusunda "F330 verisi ekle, FPV dışı" seçeneğini onayladı)
+**Karar:**
+- K28 hover kapısı değişmedi. QAV250 ve Chimera7 (yarış/FPV) seçimsiz kalır; katalogda veri olarak durur.
+- SunnySky X serisi sayfaları (rcsunnysky.com x-fixedwingseries 38, 44, 53; erişim 2026-12-19) kaydedildi. Bu sayfalar
+  pervaneyi ayraçsız 4 haneli kodla yazar ("APC8038", "EOLO 1038"); ayrıştırıcıya kural eklendi: "1" ile başlayan kod iki
+  haneli çap (10–19"), diğerleri d.d çap, son iki hane d.d adım.
+- 9 çift eklendi: X2212 800/980/1250/1400KV, X2216-III 880/950/1250KV, X2220 980KV; 3S 8" ve 9", 4S 9". Tork yok, km K16 oranı.
+  3S/4S çift 23 → 32, motor 52 → 60.
+- Sonuç: F330 seçim alıyor (X2216-III 1250KV + APC 8×6, 3S 5000 mAh, itki oranı 0.30). S500 V2 ve X500 V2 seçimi
+  X2212 800KV + 9×4.5 4S'ye geçti (oran 0.45–0.46). X500 SITL testleri (K38) AIR2213 ile yapılmıştı; o paket elle `--itki`
+  ile yeniden üretilebilir.
+- APC 8×6 ve 9×6 sabit kanat (E) pervaneleri; itki tabloları gerçek ölçüm ama çok rotorlu kullanımda adım yüksek. Seçim
+  ölçütü bunu bilmez; pervane kaydı geldiğinde (K43) `tur` alanıyla ayrılabilir.
+- Ayrıştırılamayan sayfalar: A serisi 1114 ve X serisi 54 (tablo düzeni farklı), atlandı.

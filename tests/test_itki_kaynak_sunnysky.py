@@ -128,3 +128,20 @@ def test_ham_dosya_metni_sadelestirir():
     metin = ss.ham_dosya_metni(sayfa, "https://www.rcsunnysky.com/a/1.html")
     assert metin.splitlines()[0].startswith("<!-- kaynak: https://www.rcsunnysky.com/a/1.html |")
     assert '<tr><td rowspan="2">EOLO CN12*5</td><td>22.2</td></tr>' in metin
+
+
+@pytest.mark.parametrize(("metin", "beklenen"), [
+    ("APC8038", (8, 3.8, 2, "apc8038")), ("EOLO 1038自锁桨", (10, 3.8, 2, "1038")),
+    ("GWS8043", (8, 4.3, 2, "gws8043")), ("APC9045", (9, 4.5, 2, "apc9045")), ("7060", (7, 6, 2, "7060")),
+])
+def test_dort_haneli_pervane_kodu(metin, beklenen):
+    """K45: X ve A serisi sayfalarında pervane ayraçsız 4 haneli kodla yazılır."""
+    assert ss.pervane_coz(metin) == beklenen
+
+
+def test_f330_secim_buluyor(katalog):
+    """K45: 8 inç, 3S, düşük KV çiftleri eklenince F330 otomatik seçim alır."""
+    from dronev.orkestra import en_iyi_build
+
+    r = en_iyi_build(katalog, katalog.sase("dji_f330"))
+    assert r is not None and r[1].itki_cifti_id.startswith("sunnysky_x22") and 0.25 <= r[2].itki_orani <= 0.70
