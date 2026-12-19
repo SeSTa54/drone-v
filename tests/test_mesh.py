@@ -164,3 +164,39 @@ def test_sadelestirme_ince_kollari_korur():
     assert sapma is not None and len(s.faces) < len(m.faces)
     assert yuzey_sapmasi(m, s) <= SADELESTIRME_TOLERANSI * np.linalg.norm(m.extents)
     assert np.allclose(s.extents, m.extents, rtol=0.02)  # kol uçları yerinde
+
+
+def test_poz_matrisi_sdf_sirasi():
+    """K49: SDF <pose> roll-pitch-yaw sabit eksenler, R = Rz·Ry·Rx; trimesh 'sxyz' Euler ile aynı."""
+    from dronev.mesh.hat import _poz_matrisi
+    xyz, rpy = (0.1, -0.2, 0.3), (0.3, -0.4, 1.1)
+    beklenen = trimesh.transformations.euler_matrix(*rpy, axes="sxyz")
+    beklenen[:3, 3] = xyz
+    assert np.allclose(_poz_matrisi(xyz, rpy), beklenen)
+
+
+def test_parcali_mesh_birlestirilir(f450, tmp_path, monkeypatch):
+    """K49: parçalar ölçek + pozla yerleştirilip birleştirilir; sha256 zorunlu ve doğrulanır; sonuç önbellekte."""
+    from dronev.mesh import kaynak_mesh
+    from dronev.mesh.kaynak import _sha256
+    from dronev.sema import MeshParcasi
+
+    monkeypatch.setenv("DRONEV_ONBELLEK", str(tmp_path / "onbellek"))
+    kol = trimesh.creation.box(extents=(300.0, 20.0, 10.0))  # mm, +X boyunca, merkez 150 mm'de
+    kol.apply_translation((150.0, 0, 0))
+    kol.export(tmp_path / "kol.stl")
+    sha = _sha256(tmp_path / "kol.stl")
+    parcalar = [MeshParcasi(yol_veya_url="kol.stl", sha256=sha, olcek=0.001, rpy_rad=(0, 0, np.radians(a)),
+                            xyz_m=(0, 0, -0.05)) for a in (45, 135, -135, -45)]
+    mk = _mk(yol_veya_url="https://ornek.org/montaj.sdf", birim="m", ileri_eksen="+x", parcalar=parcalar)
+    yol = kaynak_mesh(mk, tmp_path)  # montaj URL'si indirilmez
+    m = trimesh.load(yol)
+    assert len(m.faces) == 4 * len(kol.faces)
+    assert np.allclose(m.bounds, [[-0.3 * np.cos(np.pi / 4) - 0.01 * np.cos(np.pi / 4)] * 2 + [-0.055],
+                                  [0.3 * np.cos(np.pi / 4) + 0.01 * np.cos(np.pi / 4)] * 2 + [-0.045]], atol=1e-6)
+    assert kaynak_mesh(mk, tmp_path) == yol
+    with pytest.raises(ValueError):
+        MeshParcasi(yol_veya_url="kol.stl", sha256="yok")
+    bozuk = mk.model_copy(update={"parcalar": [parcalar[0].model_copy(update={"sha256": "0" * 64})]})
+    with pytest.raises(MeshHatasi, match="sha256"):
+        kaynak_mesh(bozuk, tmp_path)

@@ -71,7 +71,7 @@
     },
     "MeshKaynagi": {
       "additionalProperties": false,
-      "description": "Şasenin görsel 3D modeli (K26). Dosya depoya girmez; yerel yol veya https URL, talep anında önbelleğe.",
+      "description": "Şasenin görsel 3D modeli (K26). Dosya depoya girmez; yerel yol veya https URL, talep anında önbelleğe.\n`parcalar` doluysa (K49) `yol_veya_url` montaj tanımının kaynağıdır, indirilmez; görsel parçaların birleşimidir.",
       "properties": {
         "birim": {
           "default": "otomatik",
@@ -150,6 +150,14 @@
           "title": "Olcek Carpani",
           "type": "number"
         },
+        "parcalar": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MeshParcasi"
+          },
+          "title": "Parcalar",
+          "type": "array"
+        },
         "sha256": {
           "anyOf": [
             {
@@ -187,6 +195,78 @@
         "kaynak"
       ],
       "title": "MeshKaynagi",
+      "type": "object"
+    },
+    "MeshParcasi": {
+      "additionalProperties": false,
+      "description": "K49: parçalı yayımlanan şase modelinin bir parçası. Montaj pozu kaynağın kendi montaj dosyasından alınır\n(ör. SDF <pose>); dönüşüm sırası: olcek → roll-pitch-yaw (sabit eksen, SDF ile aynı) → xyz_m öteleme.",
+      "properties": {
+        "olcek": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Olcek",
+          "type": "number"
+        },
+        "rpy_rad": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rpy Rad",
+          "type": "array"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "xyz_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Xyz M",
+          "type": "array"
+        },
+        "yol_veya_url": {
+          "minLength": 1,
+          "title": "Yol Veya Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "yol_veya_url",
+        "sha256"
+      ],
+      "title": "MeshParcasi",
       "type": "object"
     },
     "MontajNoktasi": {
@@ -344,6 +424,31 @@
       ],
       "title": "Carpisma Kutusu M",
       "type": "array"
+    },
+    "carpisma_merkezi_m": {
+      "anyOf": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Carpisma Merkezi M"
     },
     "frame_duzeni": {
       "$ref": "#/$defs/FrameDuzeni"

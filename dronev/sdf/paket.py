@@ -83,13 +83,13 @@ def sdf_uret(cb: CozulmusBuild, fs: FizikSonucu, sablon_dizini: Path, gorsel_mes
 def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tuple[str | None, list[str]]:
     """meshes/<sase_id>.dae üretir. Döner: (dosya adı veya None, uyarılar). trimesh yoksa kutu görsele düşer."""
     try:
-        from ..mesh import mesh_dosyasi, mesh_isle, parametrik_yaz
+        from ..mesh import kaynak_mesh, mesh_isle, parametrik_yaz
     except ImportError:
         return None, ["mesh paketi kurulu değil (pip install -e .[mesh]); görsel basit kutu"]
     sase = cb.sase
     if sase.mesh is None:
         return parametrik_yaz(sase, mesh_dizini).name, []
-    kaynak = mesh_dosyasi(sase.mesh.yol_veya_url, sase.mesh.sha256, veri_koku)
+    kaynak = kaynak_mesh(sase.mesh, veri_koku)
     onbellek = _islenmis_mesh_dizini(kaynak, sase)
     rapor_yolu = onbellek / f"{sase.id}_rapor.json"
     if not rapor_yolu.exists():  # K46: işlenmiş mesh girdi + ayar + hat kodu özetine göre önbellekte

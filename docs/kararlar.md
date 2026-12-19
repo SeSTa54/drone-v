@@ -545,3 +545,23 @@ kenarlarda köşeyi her normal için ayrı yazmış, `merge_vertices()` normali 
   0.97/0.84): üçgen artışı VirGL'de yavaşlatmadı. Yakın planda F450 ve X500 kolları, plakaları ve iniş takımı tam; uçuş
   metrikleri tek uçuşluk dağılım içinde (mesh yalnız görsel). Kalan: F450 kolu üstten kafes gibi görünüyor (ince açılı
   yüzler veya sadeleştirme, belirsiz).
+
+## K49 – Parçalı mesh birleştirme ve kaydırılmış çarpışma kutusu (2026-12-19)
+**Durum:** Kabul (SITL teyidi bekliyor)
+**Bağlam:** Tarot 650 Sport için tek açık lisanslı model ctu-mrs/mrs_uav_gazebo_simulator'daki parçalı DAE'ler (BSD-3).
+Parçalar ayrı dosyalar; montaj pozları depo içindeki `t650.sdf.jinja` şablonunda. Ayrıca iniş takımı gövdenin altına
+~20 cm indiği için base_link merkezli çarpışma kutusu ayakları zemine gömüyordu.
+**Karar:**
+- `MeshParcasi` (yol_veya_url, zorunlu sha256, xyz_m, rpy_rad, olcek) ve `MeshKaynagi.parcalar`. Parçalar doluysa
+  `yol_veya_url` montaj tanımının kaynağıdır (indirilmez); `kaynak_mesh` her parçayı indirip sha256 ile doğrular,
+  olcek → SDF roll-pitch-yaw (R = Rz·Ry·Rx) → öteleme sırasıyla yerleştirir, birleşimi önbelleğe PLY yazar. Mesh hattı
+  (K46 önbelleği dahil) bu dosyayı tek parçalı mesh gibi işler.
+- DAE'lerin `<unit meter="0.001">` bilgisini trimesh uygulamıyor; parça başına `olcek: 0.001` yazılır.
+- Tarot 650 Sport (commit 941ff416, arm_length 0.3, body_height 0.15, leg_offset_r 0.05): alt/üst plaka, 4 kol (önde
+  siyah, arkada kırmızı) ve 4 ayak. Motor, pervane, NUC, Pixhawk ve sensör tutucuları alınmadı (şase dışı veya ayrı
+  bileşen). 19 056 → 8 000 üçgen (K48 toleransı içinde), hardpoint sapması 6.9 mm, ileri yön montaj şablonundan +X.
+- `Sase.carpisma_merkezi_m` (isteğe bağlı, köken hesap): mesh sınır kutusu merkezi. Şablon çarpışma kutusuna `<pose>`
+  ekler; kalkış yüksekliği kutunun alt yüzünü zemine 1 cm mesafeye koyar. None iken eski davranış (orijinde) aynen sürer.
+  Tarot: kutu 0.502 × 0.502 × 0.245 m, merkez z −0.078 m.
+- Mesh su geçirmez değil: atalet yine parametrik. `bos_kutle_kg` (0.75 kg, beyan) iniş takımını içerip içermediği
+  kaynakta açık değil; değiştirilmedi.

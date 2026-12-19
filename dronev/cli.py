@@ -234,15 +234,16 @@ def _katsayi_denetim(a):
 
 
 def _mesh(a):
-    from .mesh import mesh_dosyasi, mesh_isle
+    from .mesh import kaynak_mesh, mesh_isle
 
     sase = Katalog.yukle(a.veri).sase(a.sase_id)
     if sase.mesh is None:
         raise SemaHatasi(f"şase '{sase.id}' için mesh tanımlı değil (parametrik görsel kullanılıyor)")
-    r = mesh_isle(mesh_dosyasi(sase.mesh.yol_veya_url, sase.mesh.sha256, a.veri), sase.mesh, sase, a.cikti)
+    r = mesh_isle(kaynak_mesh(sase.mesh, a.veri), sase.mesh, sase, a.cikti)
     print(json.dumps(r.sozluk(), ensure_ascii=False, indent=2))
     print("\nŞase kaydı için öneri (K26; koken'e \"atalet_3x3\": \"hesap\" ekleyin, K42):", file=sys.stderr)
-    oneri = {"carpisma_kutusu_m": [round(x, 4) for x in r.carpisma_kutusu_m]}
+    oneri = {"carpisma_kutusu_m": [round(x, 4) for x in r.carpisma_kutusu_m],
+             "carpisma_merkezi_m": [round(x, 4) for x in r.carpisma_merkezi_m]}
     if r.atalet_3x3:
         oneri["atalet_3x3"] = [[float(f"{v:.6g}") for v in satir] for satir in r.atalet_3x3]
     print(json.dumps(oneri, ensure_ascii=False), file=sys.stderr)
