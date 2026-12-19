@@ -106,6 +106,7 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
             "ap_frame_class": AP_FRAME[sase.frame_duzeni.value.split("_")[0]][0],
             "ap_frame_type": 1 if sase.frame_duzeni.value.endswith("_x") else 0,
             "otopilot": cb.build.otopilot.value,
+            "motor_meshte": bool(sase.mesh is not None and sase.mesh.motor_dahil),
             "airframe_id": airframe_id(cb.build),
             # kutunun alt yüzü zeminin 1 cm üstünde başlar (K49: merkez kaymışsa onu da hesaba katar)
             "kalkis_z": sase.carpisma_kutusu_m[2] / 2 - (sase.carpisma_merkezi_m or (0.0, 0.0, 0.0))[2] + 0.01,

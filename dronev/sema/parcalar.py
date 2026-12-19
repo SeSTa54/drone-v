@@ -152,6 +152,9 @@ class MeshKaynagi(BaseModel):
     # parçaya ayrıştırılmış mesh (her parça ayrı <collision>, STL)
     carpisma: Literal["kutu", "konveks"] = "kutu"
     max_konveks: int = Field(default=16, ge=1, le=64)
+    # K65: mesh motorları da içeriyorsa (CAD montajı) temsili motor çanı çizilmez; hardpoint z motor tepesidir,
+    # pervane görseli doğrudan onun üstünde
+    motor_dahil: bool = False
 
 
 class Sase(KokenliKayit):

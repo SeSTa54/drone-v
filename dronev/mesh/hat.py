@@ -645,8 +645,8 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
     # 5) Düşey ince ayar: mesh üstü yerine hardpoint çevresindeki montaj yüzeyi hardpoint düzlemine oturur
     if not any(mk.ofset_m) and (tepe := montaj_yuksekligi(mesh, sase)) is not None and abs(z_hp - tepe) > 5e-4:
         tasi(_oteleme([0.0, 0.0, z_hp - tepe]))
-        uyarilar.append(f"montaj yüzeyi mesh üstünden {(z_hp - tepe) * 100:+.1f} cm "
-                        "kaydırılarak hardpoint düzlemine oturtuldu")
+        uyarilar.append(f"montaj yüzeyi (hardpoint çevresindeki en üst nokta) mesh tepesinin {(z_hp - tepe) * 100:.1f} cm "
+                        "altında: hizalama mesh tepesine değil montaj yüzeyine göre yapıldı (bilgi)")
 
     boyut = mesh.bounds[1] - mesh.bounds[0]
     merkez = mesh.bounds.mean(axis=0)
