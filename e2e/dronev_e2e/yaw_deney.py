@@ -89,6 +89,9 @@ def main(argv=None) -> int:
                      gui=not a.no_gui, px4_params=params)
     sess = SitlSession(cfg)
     sess.start()
+    # GCS ("Normal") örneği HIGHRES_IMU akıtmıyor: 14550'ye giden örnekte akışı aç.
+    for stream in ("HIGHRES_IMU", "SCALED_IMU"):
+        sess.px4_command(["mavlink", "stream", "-u", "18570", "-s", stream, "-r", "20"])
     mav = _Mav()
     mav.start()
     pose = GzPoseProbe(cfg.world, cfg.model_name)
