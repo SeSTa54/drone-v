@@ -1010,7 +1010,7 @@ atalet, "zarf ihlali"), T08 (kutu, döndürme, taşıma kesin örneği), T18/T19
 İtki raporu profil alanlarını 0.2.0 sayımlarına göre denetler (şema dışı yazım dosya hatası).
 
 ## K75 – Tek parça mesh'ten CAD taslağı (2026-12-19)
-**Durum:** Kabul (birim test; F450 DAE ile VM uçuşu aşağıda)
+**Durum:** Kabul (birim test + VM GUI açık uçuşu geçti)
 **Bağlam:** CAD'den otomatik üretim (K64) yalnız parçalı STEP'te (X500) denenmişti. Open-UAV `f450.dae` (MIT) tek
 geometri; plaka/kol ayrımı yapılamadığı için gövde kutusu bütün araç çıkıyordu.
 **Karar:** Sahnede tek geometri varsa bağlı bileşenlerine ayrılır (her bileşen bir parça, ad ve malzeme mirası).
@@ -1018,4 +1018,8 @@ Kapalı yüzey payı K53 kapısının altındaysa kol kütle oranı malzemeden h
 parçalardan 0.147 çıkıyordu). F450 DAE taslağı: hardpoint ±0.1597 (katalog ±0.1597), quad_x, yönler doğru, 3 gövde
 plakası, gövde kutusu 0.18×0.12×0.045 (katalog 0.116×0.116×0.039; alt PCB plakasının uzun kenarı dahil), atalet
 parametrik (kapalı %24). Seçim T-Motor MN2212 920KV 9.5" + 3S 3300, 1.09 kg, itki oranı 0.46.
+**SITL (VM, GUI açık):** taslak → `olustur` → `kur` → kabul uçuşu geçti; hover gazı 0.4634 / PX4 0.4625 (katalog F450
+ile birebir), z std 9.9 mm, xy maks 5.7 cm, yerde ivme std 0.0045, temas kopması yok, çift motor yok. Taslak orijini
+(3 plakanın orta düzlemi) katalog F450 orijininden 2.49 cm aşağıda; hardpoint z ve çarpışma merkezi aynı farkla
+tutarlı. Açık: katalog F450 orijini taslak tanımına çekilmedi (uçuşu etkilemiyor).
 
