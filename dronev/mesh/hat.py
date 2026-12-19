@@ -250,22 +250,44 @@ def konveks_ayristir(mesh, max_parca: int = 16, esik: float = 0.05) -> list:
 
 
 ZEMIN_TEMAS_M = 0.005
+ZEMIN_TABAN_M = 0.02    # K66: zemine değen parçanın yalnız bu kalınlıktaki alt dilimi kutu olur
 
 
 def zemin_temasini_kutula(hulls) -> list[dict]:
     """K62 ek: zemine değen (alt noktası en alttakine 5 mm yakın) konveks parçalar, alt yüzleri ortak zemin düzleminde
     eksen hizalı kutuya çevrilir. Neden: VM'de (Gazebo Harmonic, varsayılan fizik) ayakta birden çok küçük mesh–düzlem
     teması yerde arm öncesi sürekli temas kopması ve IMU'da 0.3–0.5 m/s² titreşim üretti; kutu–düzlem teması kararlı
-    (sınır kutusu çarpışmasında 0.0045 m/s²). Döner: [{"tur": "mesh", "hull": ...} | {"tur": "kutu", "boyut", "merkez"}]."""
+    (sınır kutusu çarpışmasında 0.0045 m/s²). Döner: [{"tur": "mesh", "hull": ...} | {"tur": "kutu", "boyut", "merkez"}].
+
+    K66: bütün parça yerine yalnız alt dilimi (ZEMIN_TABAN_M) kutu olur, dilimin xy'si parçanın o dilimdeki kesitinden;
+    üst kısım düzlemle kesilip kapatılmış konveks mesh kalır (konveks ∩ yarı uzay konvekstir). S500'ün eğri
+    ayaklarında bütün parçayı saran kutu ayak ile gövde arasını da dolduruyordu."""
     zemin = min(float(h.bounds[0][2]) for h in hulls)
+    kesit = zemin + ZEMIN_TABAN_M
     sonuc = []
     for h in hulls:
         lo, hi = np.array(h.bounds[0], float), np.array(h.bounds[1], float)
-        if lo[2] < zemin + ZEMIN_TEMAS_M:
-            lo[2] = zemin
-            sonuc.append({"tur": "kutu", "boyut": (hi - lo).tolist(), "merkez": ((hi + lo) / 2).tolist()})
-        else:
+        if lo[2] >= zemin + ZEMIN_TEMAS_M:
             sonuc.append({"tur": "mesh", "hull": h})
+            continue
+        if hi[2] > kesit + 0.001:
+            V = np.asarray(h.vertices)
+            E = V[h.edges_unique]
+            za, zb = E[:, 0, 2] - kesit, E[:, 1, 2] - kesit
+            k = (za * zb) < 0
+            s = (za[k] / (za[k] - zb[k]))[:, None]
+            X = E[k, 0] + s * (E[k, 1] - E[k, 0])          # kenarların kesit düzlemini deldiği noktalar
+            alt = np.vstack([V[V[:, 2] <= kesit], X])
+            try:
+                ust = _trimesh().convex.convex_hull(np.vstack([V[V[:, 2] >= kesit], X]))
+            except Exception:   # dejenere üst parça: bütün parça kutu (K62 ek davranışı)
+                ust = None
+            if ust is not None and ust.is_volume and len(alt):
+                lo[:2], hi[:2] = alt[:, :2].min(0), alt[:, :2].max(0)
+                hi[2] = kesit
+                sonuc.append({"tur": "mesh", "hull": ust})
+        lo[2] = zemin
+        sonuc.append({"tur": "kutu", "boyut": (hi - lo).tolist(), "merkez": ((hi + lo) / 2).tolist()})
     return sonuc
 
 
@@ -725,7 +747,8 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
         (hedef_dizin / f"{sase.id}_carpisma.json").write_text(json.dumps(carpisma_parcalari, indent=1), encoding="utf-8")
         kutu_hacmi = float(np.prod(boyut))
         n_kutu = sum(c["tur"] == "kutu" for c in carpisma_parcalari)
-        uyarilar.append(f"çarpışma: {len(hulls)} konveks parça (zemine değen {n_kutu} parça ortak tabanlı kutu), "
+        uyarilar.append(f"çarpışma: {len(hulls)} konveks parça (zemine değen {n_kutu} parçanın alt "
+                        f"{ZEMIN_TABAN_M * 100:.0f} cm'si ortak tabanlı kutu), "
                         f"toplam hacim {sum(p.volume for p in hulls) * 1e6:.0f} cm³ (sınır kutusu {kutu_hacmi * 1e6:.0f} "
                         f"cm³), görsel yüzeyin %{100 * konveks_kapsama(mesh, hulls):.0f}'i parçalara 1 cm içinde")
     return MeshRaporu(

@@ -43,7 +43,7 @@ dronev paket-dogrula ciktilar/f450_3s                        # paketi dronev_man
 dronev koken-ozeti                                           # kataloğun alan kökeni dağılımı → docs/katalog/koken-ozeti.md (K42)
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
-pytest                                                       # 366 test; Gazebo/SITL testleri kurulum yoksa atlanır
+pytest                                                       # 367 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -151,3 +151,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: CAD taslağında gövde ölçüleri ve yükseklik düzeltildi (K64 ek 2, `cad-taslak-govde` dalı). Gövde kutusu artık yalnız ana gövde plakalarından ölçülüyor; iniş takımı, GPS direği ve kamera tutucu içine girmiyor. Batarya yeri iniş takımının dibinde değil, alt plakanın altında. Modelin sıfır noktası katalogdaki gibi plakaların ortası. Taslak ile 3D görselin yüksekliği artık aynı kuralla hesaplanıyor, görsel modele göre kaymıyor. 365 test geçiyor, 2 atlandı.
 - 2026-12-19: CAD'den gelen motorlu modellerde çift motor görüntüsü giderildi (K65, `mesh-motor-gorsel` dalı). 3D model motorları zaten içeriyorsa simülasyon ayrıca temsili motor çizmiyor, pervaneler gerçek motorun hemen üstünde dönüyor. Mesh raporundaki yanıltıcı "kaydırıldı" uyarısı bilgi notu olarak yeniden yazıldı. 366 test geçiyor, 2 atlandı.
 - 2026-12-19: CAD'den doğrudan model zinciri gerçek X500 V2 montajıyla doğrulandı (`k64-kabul` dalı). Montaj dosyasından otomatik çıkan kayıt katalogdaki elle girilmiş kayıtla örtüşüyor: motor yerleri 1 mm, ağırlık merkezi ve atalet birebir. Model arayüz açıkken uçtu, hover gazı PX4 ile %0,1 içinde. Sonuçlar `docs/sitl-kabul.md` sonunda. 366 test geçiyor, 2 atlandı.
+- 2026-12-19: Yere değen bacakların çarpışma kutuları inceltildi (K66, `zemin-taban-dilimi` dalı). Önceden bacağın tamamı tek kutuya çevriliyordu; S500 gibi eğri bacaklarda bu kutu bacakla gövde arasını da dolduruyordu. Artık yalnız bacağın yere değen alt 2 cm'si kutu, üstü gerçek biçimini koruyor. Yerde titreşimi önleyen kutu teması aynen duruyor. 367 test geçiyor, 2 atlandı.
