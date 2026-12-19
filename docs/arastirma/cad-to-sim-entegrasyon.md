@@ -91,7 +91,7 @@ kullanımı ready/review olan itki kaydını tüketir (bugün tüm kayıtlar fii
    residuals, status_by_use, issues) üretsin; CAD-to-SIM sentetik altın kaydı drone-v testine girsin.
    **Yapıldı (K69):** `dronev itki-rapor`; altın kayıt testte; 60/60 ham tablo SPEED_UNKNOWN → incomplete.
 2. Ham meta'ya profil alanları: `scope`, `flow`, `torque_basis`, `direction`, `license_status` (eksikse incomplete).
-3. Manifest'e `revision`, `policy_revision`, `publication_status`.
+3. Manifest'e `revision`, `policy_revision`, `publication_status`. **Yapıldı (K70)**, ek olarak itki raporu özeti.
 4. STEP kütle özelliklerinde OCP BRepGProp çapraz kontrolü (üçgenleme hatası ölçümü).
 </content>
 </invoke>

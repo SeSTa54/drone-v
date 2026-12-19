@@ -954,3 +954,14 @@ fiti `incomplete` (SPEED_UNKNOWN). drone-v bu tabloları köken `beyan`/`tahmin`
 (K42); rapor, hangi kaydın fiziksel aktarım için kanıt eksik olduğunu makinece okunur kılar. Üreticilerin test yöntemi
 sayfaları teyit edilirse `rpm_dayanagi` doldurulur (K40 açık işi).
 
+## K70 – Paket manifestinde revizyon, yayın durumu ve itki raporu özeti (2026-12-19)
+**Durum:** Kabul (birim test)
+**Bağlam:** K68'in üçüncü eksiği: CAD-to-SIM manifesti (`revision`, `policy_revision`, `publication_status`) ile K39
+manifesti arasındaki fark; ayrıca K68'de önerilen katman sınırı (araç katmanı itki kaydının aktarım durumunu görsün).
+**Karar:** `dronev_manifest.json`'a `revizyon` (dosya (yol, sha256) listesinin sha256'sının ilk 16 hanesi: aynı içerik
+aynı revizyon), `politika_revizyonu` (`dronev-<sürüm>`), `yayin_durumu` (her zaman `local_only`; dış yayın kullanıcı
+kararı, FR-07) ve `itki_raporu` (ham tablo varsa K69 raporunun input_sha256'sı, status_by_use ve bulgu kodları) eklenir.
+`paket-dogrula` revizyonu yeniden hesaplar. Manifest sürümü değişmez (alanlar eklendi, eski manifestler geçerli).
+Üretim, itki raporu durumuna göre durdurulmaz: bugün 60/60 tablo SPEED_UNKNOWN; durdurmak bütün katalogu kapatırdı.
+Durum pakette görünür, karar kullanıcıda.
+
