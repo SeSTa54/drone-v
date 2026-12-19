@@ -14,7 +14,7 @@ Kurallar: `CLAUDE.md`. Tanımlar: `.claude/agents/*.md` (Claude Code alt ajan bi
 | katsayi | 1B, Problem 3 | kf, km, ω_max eğri uydurma | 2 |
 | mesh | 1A, Problem 2 | trimesh boru hattı, .dae ve çarpışma geometrisi | 3 |
 | katalog | 1A, Bölüm 3.1 | Şase keşfi: ölçü çıkarma, açık 3D model + lisans filtresi, şase taslağı, keşif raporu (`dronev kesfet`, K30) | 2–4 |
-| denetci | Doğrulama | PR öncesi salt okunur dal denetimi: kanıt defteri, ruff, gizlilik, belge güncelliği (K71) | Her PR |
+| denetci | Doğrulama | PR öncesi salt okunur dal denetimi: kanıt defteri, ruff, gizlilik, belge güncelliği (K72) | Her PR |
 
 Faz 4 (scraping, PX4, faydalı yük) için ajanlar Faz 3 sonunda `mimar` tarafından tanımlanacak.
 
@@ -45,7 +45,7 @@ PX4 modelleri MulticopterMotorModel kullanır (kf/km doğrudan); ArduPilot ikinc
 ## Bir ajanı kullanmak
 Claude Code bu depoda açıldığında ajanları otomatik tanır. Örnek: "sema ajanını kullanarak F450 kaydını oluştur".
 
-## Ajan kapıları ve skill'ler (K71)
+## Ajan kapıları ve skill'ler (K72)
 ros2-agent-kit'ten uyarlanan proje düzeyi iş akışı: `.claude/settings.json` kancaları `araclar/ajan_kapisi.py`'yi
 çağırır (DV0–DV6), skill'ler `.claude/skills/` altında (`dogrulama`, `kod-inceleme`, `pr-hazirla`, `dal-temizlik`).
 Test sonucu yalnız kanıt defterindeki koşuyla bildirilir:

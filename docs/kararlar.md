@@ -965,7 +965,17 @@ kararı, FR-07) ve `itki_raporu` (ham tablo varsa K69 raporunun input_sha256'sı
 Üretim, itki raporu durumuna göre durdurulmaz: bugün 60/60 tablo SPEED_UNKNOWN; durdurmak bütün katalogu kapatırdı.
 Durum pakette görünür, karar kullanıcıda.
 
-## K71 – ros2-agent-kit'ten proje düzeyi ajan kapıları ve kanıt defteri (2026-12-19)
+## K71 – STEP B-rep kesin hacim çapraz kontrolü (`kutle-ozellikleri --brep`) (2026-12-19)
+**Durum:** Kabul (sentetik STEP testi; gerçek X500 STEP VM'de aşağıda)
+**Bağlam:** K68'in dördüncü eksiği. K60 kütle özellikleri cascadio'nun üçgenlediği ağdan hesaplanıyor; CAD-to-SIM
+STEP için OCCT BRepGProp ile analitik yüzeyden kesin hacim istiyor.
+**Karar:** `dronev/mesh/brep.py`: OCP `STEPControl_Reader` + `BRepGProp.VolumeProperties` ile her katının hacmi, CoG'si
+ve birim yoğunluklu ataleti (OCCT çıktı birimi `xstep.cascade.unit`'ten metreye). Katılar ağ parçalarıyla CoG
+yakınlığı (2 mm) ve hacim benzerliğiyle eşlenir; toplam ve parça bazlı göreli hacim farkı raporlanır. Ağ hesabı kayıtta
+kalır (kütle/atalet yolu değişmez); B-rep yalnız kontrol. OCP isteğe bağlı (`pip install .[brep]`, cadquery-ocp-novtk;
+aarch64 tekerleği var). Sentetik STEP: B-rep hacmi analitik değere 1e-9 içinde eşit; ağ %0.026 küçük (borular %0.05).
+
+## K72 – ros2-agent-kit'ten proje düzeyi ajan kapıları ve kanıt defteri (2026-12-19)
 **Durum:** Kabul (sercan isteği: "uygun olanları proje seviyesinde entegre et")
 **Karar:** `docs/arastirma/ros2-agent-kit-degerlendirme.md`. Eklenti kurulmaz (global ayar, ROS'a özgü); fikirler
 `araclar/ajan_kapisi.py` (stdlib, Apache-2.0 kaynaktan kopya değil, yeniden yazım) ve `.claude/settings.json` kancalarıyla

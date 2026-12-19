@@ -584,3 +584,19 @@ def test_cad_taslagi_govde_inis_takimi_haric(tmp_path):
     assert m[2] - k[2] / 2 == pytest.approx(-0.195, abs=1e-3)      # bacak altı (−0.18 − 0.015)
     assert any("plaka" in n for n in notlar)
     assert sase["mesh"]["motor_dahil"] is True
+
+
+def test_brep_kesin_hacim_capraz_kontrol(capsys):
+    """K71: B-rep hacmi analitik değere eşit (1e-9), üçgenlenmiş ağ %0.1 içinde ve hep küçük; 10 katı eşleşir."""
+    pytest.importorskip("OCP")
+    pytest.importorskip("cascadio")
+    from dronev.cli import main
+    from dronev.mesh.brep import brep_karsilastir
+    step = yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step"
+    analitik = 2 * 0.14 ** 2 * 0.002 + 4 * math.pi * (0.008 ** 2 - 0.007 ** 2) * 0.23 + 4 * math.pi * 0.014 ** 2 * 0.02
+    r = brep_karsilastir(step)
+    assert r["brep_hacim_m3"] == pytest.approx(analitik, rel=1e-9)
+    assert r["eslesen"] == r["brep_kati"] == 10 and r["eslesmeyen_brep"] == 0
+    assert -1e-3 < r["toplam_goreli_fark"] < 0          # kavisli yüzey üçgenlemesi hacmi küçültür
+    main(["kutle-ozellikleri", str(step), "--brep"])
+    assert "B-rep kontrolü" in capsys.readouterr().out

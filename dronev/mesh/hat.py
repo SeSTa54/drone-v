@@ -352,11 +352,6 @@ def parca_kutle_ozellikleri(yol: Path, kutle_kg: float | None = None, yukari: st
                        "malzeme_kutle_kg": toplam["malzeme_kutle"], "olcek": toplam["olcek"],
                        "cog_m": None if toplam["cog"] is None else np.asarray(toplam["cog"]).tolist(),
                        "atalet_3x3": None if toplam["atalet"] is None else np.asarray(toplam["atalet"]).tolist()}}
-    cog = S1 / M
-    I = S2 - M * (cog @ cog * np.eye(3) - np.outer(cog, cog))   # CoG'ye geri
-    k = kutle / M
-    sonuc.update(olcek=k, atalet=k * (I + I.T) / 2, cog=cog)
-    return sonuc
 KARBON_RENK = (38, 38, 41, 255)
 
 
