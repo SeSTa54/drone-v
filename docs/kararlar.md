@@ -574,7 +574,7 @@ Parçalar ayrı dosyalar; montaj pozları depo içindeki `t650.sdf.jinja` şablo
   (docs/arastirma/govde/tarot_650_sport.md); hardpoint'ler değiştirilmedi.
 
 ## K50 – Su geçirmez olmayan mesh için kabuk ataleti: karşılaştırma, kayda yazılmaz (2026-12-19)
-**Durum:** Kabul (SITL duyarlılık uçuşu bekliyor)
+**Durum:** Kabul (SITL duyarlılık uçuşu yapıldı)
 **Bağlam:** Katalogdaki gerçek mesh'lerin hiçbiri su geçirmez değil (F450, X500 V2, Tarot 650), bu yüzden K26 hacim
 ataleti hiç üretilemedi ve şase ataleti parametrik (gövde kutusu + hardpoint'e uzanan çubuk kollar, `kol_kutle_orani`
 tahmin) kaldı. Voksel doldurma denendi: 2 mm plakalar voksel boyutunda kalın sayıldığı için çözünürlükle yakınsamadı
@@ -590,3 +590,11 @@ tahmin) kaldı. Voksel doldurma denendi: 2 mm plakalar voksel boyutunda kalın s
   2.46/2.45/2.11. Ayrışmanın büyük kısmı parametrik modelde olmayan iniş takımı ve geniş plakalardan geliyor.
 - Duyarlılık (tam araç, şase ataleti kabukla değiştirilince): F450 3S +%3–6, Tarot 650 4S +%34–41. Hafif gövdeli
   F450'de önemsiz, Tarot'ta belirgin. Şase ataletinin tahmini olduğu köken sisteminde zaten işaretli (`kol_kutle_orani`).
+- SITL duyarlılık uçuşu (GUI açık, n=1 her biri): Tarot kabuk ataletiyle (base_link Ixx/Iyy/Izz parametriğin 1.46/1.43/
+  1.38 katı) ve parametrikle aynı betik (2.5 m kalkış, 30 s hover, +1 m adım, iniş). Hover gazı 0.4651 / 0.4650, z std
+  5.9 / 7.3 mm, roll-pitch RMS 0.13°/0.12° / 0.15°/0.13°, adım aşması %1.4 / %1.1, RTF 0.97 / 0.98; ULog uyarısı yok.
+  Farklar aynı modelin iki uçuşu arasındaki dağılım kadar: bu profil (hover + dikey adım) atalete duyarsız. Kararlılık
+  payı için yatay adım veya agresif roll/pitch manevrası gerekir (yapılmadı).
+- Yan bulgu: kayıtta `atalet_3x3` verilince şase tek kütle olarak orijinde sayılır; parametrik modelde kol kütleleri
+  hardpoint düzlemindedir. Bu yüzden CoG z 5.4 mm değişti (−4.9 → −10.3 mm). Hata değil, model farkı; ama atalet
+  kayda yazılacaksa şase CoG'si de (`cog_kabuk_m` gibi) birlikte yazılmalı. Şimdilik kayda yazılmadığı için etkisi yok.
