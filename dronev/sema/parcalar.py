@@ -1,14 +1,16 @@
 """Parça kayıtları (sözleşme: docs/plan/faz-1.md §3.2)."""
 
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .ortak import (
     MODEL_AYAR,
+    SEMA_SURUMU,
     FrameDuzeni,
     Hucre,
     Kategori,
+    Koken,
     Matris3,
     SemaSurumu,
     Vec3,
@@ -17,6 +19,76 @@ from .ortak import (
 
 ID_DESENI = r"^[a-z0-9_]+$"
 Pozitif = Field(gt=0)
+
+
+def _tahmini_kaynak(d: dict) -> bool:
+    return str(d.get("kaynak", "")).lower().startswith("tahmini")
+
+
+class KokenliKayit(BaseModel):
+    """K42: alan bazlı köken. `KOKEN_ZORUNLU` içindeki her dolu alan `koken`de yer almak zorunda.
+
+    Anahtar üst alan adı ya da nokta ile alt alan olabilir ("hardpointler.z"); en özel eşleşme geçerlidir.
+    """
+    model_config = MODEL_AYAR
+    KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = ()
+    # alt sınıflar `koken: dict[str, Koken] = {}` alanını en sona tanımlar (JSON'da alan sırası)
+
+    @classmethod
+    def goc_1_0(cls, d: dict) -> dict:  # alt sınıflar uygular
+        raise NotImplementedError
+
+    @model_validator(mode="before")
+    @classmethod
+    def _surum_gocu(cls, d):
+        if isinstance(d, dict) and d.get("sema_surumu") == "1.0":
+            return cls.goc_1_0(d)
+        return d
+
+    @model_validator(mode="after")
+    def _koken_tam(self):
+        if self.sema_surumu != SEMA_SURUMU:  # göç sonrası her kayıt güncel sürümde olmalı
+            raise ValueError(f"sema_surumu {self.sema_surumu!r} göç edilemedi")
+        alanlar = type(self).model_fields
+        yabanci = sorted(k for k in self.koken if k.split(".")[0] not in alanlar)
+        if yabanci:
+            raise ValueError(f"koken bilinmeyen alan(lar) içeriyor: {yabanci}")
+        eksik = [a for a in self.KOKEN_ZORUNLU if getattr(self, a) is not None and a not in self.koken]
+        if eksik:
+            raise ValueError(f"koken eksik (K42): {eksik}. Her dolu fiziksel alanın kökeni "
+                             f"{[k.value for k in Koken]} değerlerinden biri olmalı")
+        return self
+
+    def koken_of(self, alan: str) -> Koken | None:
+        """Alanın kökeni; alt alan için en özel eşleşme ("hardpointler.z" yoksa "hardpointler")."""
+        parcalar = alan.split(".")
+        for i in range(len(parcalar), 0, -1):
+            k = ".".join(parcalar[:i])
+            if k in self.koken:
+                return self.koken[k]
+        return None
+
+    @property
+    def tahmini_alanlar(self) -> list[str]:
+        return sorted(k for k, v in self.koken.items() if v is Koken.TAHMIN)
+
+    @classmethod
+    def _koken_uret(cls, d: dict, tahmin: set[str], hesap: frozenset[str] = frozenset(),
+                    varsayilan: Koken = Koken.BEYAN) -> dict:
+        """1.0 sözlüğünden 1.1 sözlüğü: anahtar sırası korunur, koken sona eklenir."""
+        yeni = {k: v for k, v in d.items() if k not in ("tahmini_alanlar", "tahmini", "koken")}
+        yeni["sema_surumu"] = SEMA_SURUMU
+        koken = {}
+        for a in cls.KOKEN_ZORUNLU:
+            if d.get(a) is None:
+                continue
+            koken[a] = (Koken.TAHMIN if a in tahmin else Koken.HESAP if a in hesap else varsayilan).value
+        for a in sorted(tahmin):  # alt alan etiketleri ("hardpointler.z") ve zorunlu olmayan alanlar
+            if a in cls.KOKEN_ZORUNLU and d.get(a) is None:
+                continue  # değeri olmayan alanın kökeni olmaz (bilinmiyor = None)
+            koken.setdefault(a, Koken.TAHMIN.value)
+        yeni["koken"] = dict(sorted(koken.items()))
+        return yeni
 
 
 class Hardpoint(BaseModel):
@@ -50,8 +122,13 @@ class MeshKaynagi(BaseModel):
     kaynak: str = Field(min_length=1)
 
 
-class Sase(BaseModel):
-    model_config = MODEL_AYAR
+class Sase(KokenliKayit):
+    KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = (
+        "bos_kutle_kg", "kol_kutle_orani", "govde_kutu_m", "govde_yaricap_m", "atalet_3x3", "carpisma_kutusu_m",
+        "max_pervane_inc", "motor_vida_araligi_mm", "mtow_kg", "hardpointler", "otopilot_montaj", "batarya_montaj",
+        "payload_mount")
+    # 1.0'da tahmini_alanlar dışındaki alanlar kaynaktan alınmış sayılırdı; bunlar ise beyan edilen ölçülerden türetilir
+    _HESAP_1_0: ClassVar[frozenset[str]] = frozenset({"hardpointler", "govde_yaricap_m", "carpisma_kutusu_m"})
     sema_surumu: SemaSurumu
     id: str = Field(pattern=ID_DESENI)
     ad: str
@@ -73,7 +150,15 @@ class Sase(BaseModel):
     batarya_montaj: MontajNoktasi
     payload_mount: MontajNoktasi | None = None
     kaynak: str = Field(min_length=1)
-    tahmini_alanlar: list[str] = []
+    koken: dict[str, Koken] = {}
+
+    @classmethod
+    def goc_1_0(cls, d: dict) -> dict:
+        # payload_mount 1.0'da hiçbir kaynaktan alınmadı (yerleşim varsayımı); listede olmasa da tahmin sayılır
+        tahmin = set(d.get("tahmini_alanlar", [])) | ({"payload_mount"} if d.get("payload_mount") else set())
+        if _tahmini_kaynak(d):
+            tahmin |= set(cls.KOKEN_ZORUNLU)
+        return cls._koken_uret(d, tahmin, cls._HESAP_1_0)
 
     @field_validator("hardpointler")
     @classmethod
@@ -93,8 +178,11 @@ class Sase(BaseModel):
         return self
 
 
-class ItkiCifti(BaseModel):
-    model_config = MODEL_AYAR
+class ItkiCifti(KokenliKayit):
+    KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = (
+        "pervane_inc", "pervane_adim_inc", "kf", "km", "omega_max_rad_s", "omega_min_olculmus_rad_s",
+        "motor_kutle_kg", "pervane_kutle_kg", "esc_kutle_kg", "motor_vida_araligi_mm",
+        "zaman_sabiti_yukari_s", "zaman_sabiti_asagi_s")
     sema_surumu: SemaSurumu
     id: str = Field(pattern=ID_DESENI)
     motor_id: str
@@ -112,12 +200,25 @@ class ItkiCifti(BaseModel):
     motor_vida_araligi_mm: float = Pozitif
     zaman_sabiti_yukari_s: float = Pozitif
     zaman_sabiti_asagi_s: float = Pozitif
-    tahmini: bool
     kaynak: str = Field(min_length=1)
+    koken: dict[str, Koken] = {}
+
+    @classmethod
+    def goc_1_0(cls, d: dict) -> dict:
+        # 1.0'daki `tahmini` kayıt düzeyindeydi, hangi alanın tahmin olduğunu söylemez: göç kesinlik uydurmaz,
+        # tahmini kayıtta bütün fiziksel alanlar tahmin sayılır. katsayi ile üretilenler ham tablodan yeniden üretilir.
+        tahmin = set(cls.KOKEN_ZORUNLU) if d.get("tahmini", True) else set()
+        return cls._koken_uret(d, tahmin)
+
+    @property
+    def tahmini(self) -> bool:
+        """Uçuş katsayılarından (kf, km, ω_max) biri tahmin mi (faz-2 §3.1). Zaman sabitleri her kayıtta tahmin
+        olduğundan ayırt edici değildir; tam liste `tahmini_alanlar`."""
+        return any(self.koken.get(a) is Koken.TAHMIN for a in ("kf", "km", "omega_max_rad_s"))
 
 
-class BataryaProfili(BaseModel):
-    model_config = MODEL_AYAR
+class BataryaProfili(KokenliKayit):
+    KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = ("kapasite_mah", "kutle_kg", "boyut_m")
     sema_surumu: SemaSurumu
     id: str = Field(pattern=ID_DESENI)
     hucre: Hucre
@@ -125,3 +226,8 @@ class BataryaProfili(BaseModel):
     kutle_kg: float = Pozitif
     boyut_m: Vec3
     kaynak: str = Field(min_length=1)
+    koken: dict[str, Koken] = {}
+
+    @classmethod
+    def goc_1_0(cls, d: dict) -> dict:
+        return cls._koken_uret(d, set(cls.KOKEN_ZORUNLU) if _tahmini_kaynak(d) else set())

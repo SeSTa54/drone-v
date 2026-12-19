@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "holybro_qav250",
   "ad": "Holybro QAV250",
   "kategori": "multirotor",
@@ -93,12 +93,18 @@
     "boyut_m": null
   },
   "kaynak": "https://holybro.com/products/spare-parts-qav250-kit (çerçeve 148 g, dingil 250 mm, yükseklik 37 mm, 3 mm karbon kol), https://holybro.com/products/qav250-kit (198x235x85 mm, 5 inç pervane); motor konumu ve z: Imcab/ros2_px4 QAV250.STL ölçümü (lisanssız, yalnız ölçü referansı; dosya depoya girmedi). CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_qav250.json, docs/arastirma/govde/holybro_qav250.md",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "govde_yaricap_m",
-    "kol_kutle_orani",
-    "motor_vida_araligi_mm",
-    "mtow_kg",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

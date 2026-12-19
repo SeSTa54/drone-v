@@ -8,6 +8,17 @@
       ],
       "title": "Hucre",
       "type": "string"
+    },
+    "Koken": {
+      "description": "K42: bir alan değerinin nereden geldiği. Bilinmeyen değer None bırakılır, köken yazılmaz.",
+      "enum": [
+        "olculmus",
+        "beyan",
+        "hesap",
+        "tahmin"
+      ],
+      "title": "Koken",
+      "type": "string"
     }
   },
   "additionalProperties": false,
@@ -39,6 +50,14 @@
       "exclusiveMinimum": 0,
       "title": "Km",
       "type": "number"
+    },
+    "koken": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Koken"
+      },
+      "default": {},
+      "title": "Koken",
+      "type": "object"
     },
     "motor_id": {
       "title": "Motor Id",
@@ -92,10 +111,6 @@
       "title": "Sema Surumu",
       "type": "string"
     },
-    "tahmini": {
-      "title": "Tahmini",
-      "type": "boolean"
-    },
     "zaman_sabiti_asagi_s": {
       "exclusiveMinimum": 0,
       "title": "Zaman Sabiti Asagi S",
@@ -123,7 +138,6 @@
     "motor_vida_araligi_mm",
     "zaman_sabiti_yukari_s",
     "zaman_sabiti_asagi_s",
-    "tahmini",
     "kaynak"
   ],
   "title": "ItkiCifti",

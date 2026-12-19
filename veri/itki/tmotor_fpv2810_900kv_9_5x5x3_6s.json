@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "tmotor_fpv2810_900kv_9_5x5x3_6s",
   "motor_id": "tmotor_fpv2810_kv900",
   "pervane_inc": 9.5,
@@ -15,6 +15,19 @@
   "motor_vida_araligi_mm": 19.0,
   "zaman_sabiti_yukari_s": 0.0125,
   "zaman_sabiti_asagi_s": 0.025,
-  "tahmini": true,
-  "kaynak": "https://uav-en.tmotor.com/2026/fpv-motor_0126/1334.html (2810 900KV FPV Brushless Motor for FPV Efficient Cruise: 2810 KV900 + c9.5*5*3, 22.12 V; motor 65 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/uav-en_fpv-motor_0126_1334.html). Erişim 2026-12-12. | dronev katsayi: 10 nokta, kf R²=0.999, km tork tablosu, R²=0.999, ω_max = tablodaki en yüksek rpm (11576). Tahmini: esc_kutle_kg, pervane_kutle_kg, zaman_sabitleri"
+  "kaynak": "https://uav-en.tmotor.com/2026/fpv-motor_0126/1334.html (2810 900KV FPV Brushless Motor for FPV Efficient Cruise: 2810 KV900 + c9.5*5*3, 22.12 V; motor 65 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/uav-en_fpv-motor_0126_1334.html). Erişim 2026-12-12. | dronev katsayi: 10 nokta, kf R²=0.999, km tork tablosu, R²=0.999, ω_max = tablodaki en yüksek rpm (11576). Tahmini: esc_kutle_kg, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "hesap",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "beyan",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
 }

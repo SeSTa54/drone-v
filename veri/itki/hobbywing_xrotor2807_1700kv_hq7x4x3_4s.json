@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "hobbywing_xrotor2807_1700kv_hq7x4x3_4s",
   "motor_id": "hobbywing_xrotor2807_kv1700",
   "pervane_inc": 7.0,
@@ -15,6 +15,19 @@
   "motor_vida_araligi_mm": 19.0,
   "zaman_sabiti_yukari_s": 0.0125,
   "zaman_sabiti_asagi_s": 0.025,
-  "tahmini": true,
-  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/986a3b74ff9f5f971bb8a84ba58f4777.pdf (Hobbywing XRotor-2807 1700KV + HQ7x4x3, 16 V 4S; motor 58.4 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2807_1700kv.txt). Erişim 2026-12-12. | dronev katsayi: 7 nokta, kf R²=0.993, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (18503). Tahmini: esc_kutle_kg, km, pervane_kutle_kg, zaman_sabitleri"
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/986a3b74ff9f5f971bb8a84ba58f4777.pdf (Hobbywing XRotor-2807 1700KV + HQ7x4x3, 16 V 4S; motor 58.4 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2807_1700kv.txt). Erişim 2026-12-12. | dronev katsayi: 7 nokta, kf R²=0.993, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (18503). Tahmini: esc_kutle_kg, km, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "beyan",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
 }

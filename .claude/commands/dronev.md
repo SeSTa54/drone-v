@@ -35,7 +35,7 @@ Adımlar sırası: kesif → sase_kutlesi → itki → mesh → fizik → paket 
    - `katalog` (kesif): `dronev kesfet "<hedef>"` çalıştır (sayfaya erişemezse `katalog` ajanı sayfayı WebFetch ile
      okuyup `--metin dosya=url` verir, bkz. `.claude/agents/katalog.md`); o da sonuç vermezse ürün sayfalarından ölçüleri
      (çapraz motor mesafesi, kol, max pervane, motor vida aralığı, kütle, MTOW) bul ve `sema` ajanıyla
-     `veri/saseler/<id>.json` yaz. Bulunamayan değer `tahmini_alanlar`a yazılır, `kaynak` her zaman doldurulur.
+     `veri/saseler/<id>.json` yaz. Her fiziksel alanın kökeni `koken`e yazılır (olculmus/beyan/hesap/tahmin, K42), `kaynak` her zaman doldurulur.
    - `katsayi` (itki): uyumlu motor-pervane için üreticinin itki tablosunu bul, `veri/ham/<id>.json`a yaz
      (meta + satırlar: rpm, itki_g, varsa tork_nm) ve `python -m dronev.cli katsayi veri/ham/<id>.json` çalıştır.
    - `mesh`: açık lisanslı 3D model varsa `mesh` ajanı; yoksa parametrik (bir şey yapmana gerek yok).

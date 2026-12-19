@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "dji_s1000",
   "ad": "DJI Spreading Wings S1000",
   "kategori": "multirotor",
@@ -129,12 +129,19 @@
     "boyut_m": null
   },
   "kaynak": "DJI S1000 spesifikasyonu https://www-v1.dji.com/spreading-wings-s1000/spec.html ve kılavuz https://manualmachine.com/dji/s1000/1380064-user-manual (dingil 1045 mm, kol 386 mm, merkez gövde Ø337.5 mm, toplam 4.2 kg, kalkış 6-11 kg, kol 325 g motor+ESC+pervane dahil, motor 158 g, pervane 13 g, iniş takımı 460x511x305 mm). bos_kutle = 4.2 - 8x(0.158+0.013) kg (ESC ve iniş takımı dahil); hardpoint dingilden türetildi, CAD yok. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_s1000.json, docs/arastirma/govde/dji_s1000.md",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "carpisma_kutusu_m",
-    "govde_kutu_m",
-    "hardpointler.z",
-    "motor_vida_araligi_mm",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "tahmin",
+    "govde_kutu_m": "tahmin",
+    "govde_yaricap_m": "hesap",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "beyan",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "beyan",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

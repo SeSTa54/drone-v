@@ -5,7 +5,9 @@ from typing import Annotated
 
 from pydantic import AfterValidator, ConfigDict
 
-SEMA_SURUMU = "1.0"
+SEMA_SURUMU = "1.1"
+# K42: 1.0 kayıtları okunurken 1.1'e göç ettirilir (alan bazlı köken); yazılan her kayıt 1.1
+DESTEKLENEN_SURUMLER = ("1.0", "1.1")
 
 MODEL_AYAR = ConfigDict(extra="forbid", frozen=True)
 
@@ -24,12 +26,20 @@ Matris3 = Annotated[tuple[Vec3, Vec3, Vec3], AfterValidator(_simetrik)]
 
 
 def surum_kontrol(v: str) -> str:
-    if v != SEMA_SURUMU:
-        raise ValueError(f"sema_surumu '{v}' desteklenmiyor, beklenen '{SEMA_SURUMU}'")
+    if v not in DESTEKLENEN_SURUMLER:
+        raise ValueError(f"sema_surumu '{v}' desteklenmiyor, beklenen {DESTEKLENEN_SURUMLER}")
     return v
 
 
 SemaSurumu = Annotated[str, AfterValidator(surum_kontrol)]
+
+
+class Koken(str, Enum):
+    """K42: bir alan değerinin nereden geldiği. Bilinmeyen değer None bırakılır, köken yazılmaz."""
+    OLCULMUS = "olculmus"  # bu proje içinde doğrudan ölçüldü (tartı, kumpas, itki standı)
+    BEYAN = "beyan"        # üretici veya üçüncü taraf kaynağın beyan ettiği değer (yalnız birim dönüşümü)
+    HESAP = "hesap"        # ölçülmüş/beyan edilmiş verilerden açık bir yöntemle türetildi (eğri uydurma, geometri)
+    TAHMIN = "tahmin"      # varsayım, benzer parçadan aktarma veya mertebe kestirimi
 
 
 class Yon(str, Enum):

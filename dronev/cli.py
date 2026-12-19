@@ -12,7 +12,7 @@ from .fizik import fizik_hesapla
 from .hatalar import DronevHatasi, FizikKapisiHatasi, KatalogHatasi, SdfHatasi, SemaHatasi
 from .kurulum import kur
 from .sdf import paket_yaz
-from .sema import DroneBuild, Katalog, MotorModeli, build_oku
+from .sema import SEMA_SURUMU, DroneBuild, Katalog, MotorModeli, build_oku
 from .sema.disa_aktar import disa_aktar
 
 
@@ -74,7 +74,7 @@ def _olustur(a):
     for it in itkiler:
         bataryalar = [k.batarya(a.batarya)] if a.batarya else [b for b in k._batarya.values() if b.hucre == it.hucre]
         for bat in bataryalar:
-            build = DroneBuild(sema_surumu="1.0", model_adi=a.ad or f"{sase.id}_{bat.id}"[:60],
+            build = DroneBuild(sema_surumu=SEMA_SURUMU, model_adi=a.ad or f"{sase.id}_{bat.id}"[:60],
                                sase_id=sase.id, itki_cifti_id=it.id, batarya_id=bat.id, otopilot=a.otopilot)
             try:
                 cb = k.coz(build)
@@ -198,6 +198,23 @@ def _paket_dogrula(a):
         raise SdfHatasi(f"{a.paket}: paket manifestle uyuşmuyor")
 
 
+def _katalog_goc(a):
+    from .sema.goc import katalog_goc
+
+    yapilan = katalog_goc(a.veri)
+    for yol, yontem in yapilan:
+        print(f"{yol}: 1.0 → {SEMA_SURUMU} ({yontem})")
+    print(f"{len(yapilan)} kayıt göç etti" if yapilan else "bütün kayıtlar güncel")
+
+
+def _koken_ozeti(a):
+    from .sema.goc import koken_ozeti
+
+    a.cikis.parent.mkdir(parents=True, exist_ok=True)
+    a.cikis.write_text(koken_ozeti(Katalog.yukle(a.veri)), encoding="utf-8")
+    print(a.cikis)
+
+
 def _katsayi_denetim(a):
     import datetime
 
@@ -217,7 +234,7 @@ def _mesh(a):
         raise SemaHatasi(f"şase '{sase.id}' için mesh tanımlı değil (parametrik görsel kullanılıyor)")
     r = mesh_isle(mesh_dosyasi(sase.mesh.yol_veya_url, sase.mesh.sha256, a.veri), sase.mesh, sase, a.cikti)
     print(json.dumps(r.sozluk(), ensure_ascii=False, indent=2))
-    print("\nŞase kaydı için öneri (K26, tahmini_alanlar'a 'atalet_3x3' ekleyin):", file=sys.stderr)
+    print("\nŞase kaydı için öneri (K26; koken'e \"atalet_3x3\": \"hesap\" ekleyin, K42):", file=sys.stderr)
     oneri = {"carpisma_kutusu_m": [round(x, 4) for x in r.carpisma_kutusu_m]}
     if r.atalet_3x3:
         oneri["atalet_3x3"] = [[float(f"{v:.6g}") for v in satir] for satir in r.atalet_3x3]
@@ -313,6 +330,13 @@ def main(argv=None) -> int:
     s = alt.add_parser("paket-dogrula", help="üretilmiş paketin dosyalarını dronev_manifest.json ile karşılaştır (K39)")
     s.add_argument("paket", type=Path)
     s.set_defaults(f=_paket_dogrula)
+    s = alt.add_parser("katalog-goc", help="sema_surumu 1.0 katalog kayıtlarını alan bazlı kökenli 1.1'e çevir (K42)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.set_defaults(f=_katalog_goc)
+    s = alt.add_parser("koken-ozeti", help="kataloğun alan kökeni dağılımını yaz (K42)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "koken-ozeti.md")
+    s.set_defaults(f=_koken_ozeti)
     s = alt.add_parser("katsayi-denetim", help="bütün ham itki tablolarının uydurma artık denetimi (K37)")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "itki-fit-denetimi.md")

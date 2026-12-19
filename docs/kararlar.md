@@ -417,3 +417,28 @@ dışdeğerleme uyarısı verilir (kapı değil). Ham tablosu olmayan tahmini ka
   hız RMS 3.56 → 2.70 °/s; doyum yok (tepe 790/918 rad/s); RTF ort./min. 0.98/0.86.
 - Karar: `px4_itki_egrisi` varsayılanı true. Sınırlar: her ayarda n=1; itki katsayıları tahmini olduğundan test PX4–simülasyon
   tutarlılığını doğrular, gerçek motor fiziğini değil.
+
+## K42 – Alan bazlı köken, şema 1.1 (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Proje kuralı ölçülen, beyan edilen, hesaplanan, tahmin edilen ve bilinmeyen verinin ayrılmasını istiyor. 1.0'da
+şasede yalnız `tahmini_alanlar` listesi, itki çiftinde kayıt düzeyinde `tahmini: true` vardı (40 kaydın 40'ı true); bir
+değerin üretici beyanı mı, tablodan uydurma mı, varsayım mı olduğu görünmüyordu (v0.3 ilkesi: provenance alan düzeyinde).
+**Karar:**
+- `Koken` = `olculmus` (bu projede ölçüldü) | `beyan` (üretici/kaynak değeri, yalnız birim dönüşümü) | `hesap` (açık bir
+  yöntemle türetildi: eğri uydurma, geometri) | `tahmin` (varsayım, aktarma, mertebe). Bilinmeyen değer None kalır, kökeni yazılmaz.
+- `Sase`, `ItkiCifti`, `BataryaProfili` → `koken: {alan: Koken}`. Her sınıfın `KOKEN_ZORUNLU` listesindeki dolu her fiziksel alan
+  için köken zorunlu; bilinmeyen alan adı reddedilir. Anahtar alt alan olabilir (`hardpointler.z`), en özel eşleşme geçerli.
+  `tahmini_alanlar` (ve itki çiftinde `tahmini`) artık türetilmiş özellik; okuyan kod değişmedi.
+  `ItkiCifti.tahmini` faz-2 §3.1'deki tanımla: kf, km veya ω_max'tan biri tahminse true (40 kaydın 25'i).
+- `SEMA_SURUMU = "1.1"`. 1.0 kayıt okunurken göç eder (eski build/parça dosyaları çalışmaya devam eder), yazılan her kayıt 1.1.
+  Göç kesinlik uydurmaz: şasede `tahmini_alanlar` → tahmin, `payload_mount` → tahmin (hiçbir kaynakta yok), dingilden türeyen
+  `hardpointler`, `govde_yaricap_m`, `carpisma_kutusu_m` → hesap, kalanı beyan (1.0'da "listede değil = kaynaktan" anlamındaydı);
+  kaynağı "tahmini" ile başlayan kayıt ve ayrıntısız `tahmini: true` itki kaydı → bütün alanlar tahmin.
+- `dronev katsayi` kökeni tablodan yazar: devir, pervane ve parça ölçüleri beyan; kf, tork tablosu varsa km hesap, yoksa km
+  tahmin; ESC kütlesi ve zaman sabitleri tahmin; ham tablonun `tahmini_alanlar`ı tahmin. 38 kayıt ham tablolardan yeniden
+  üretildi (fark yalnız `tahmini` → `koken`); `tmotor_mn3508` el kaydının kökeni kaynak metnine göre elle yazıldı.
+- `dronev katalog-goc` (yerinde, tekrar çalıştırmak güvenli) ve `dronev koken-ozeti` → `docs/katalog/koken-ozeti.md`.
+  Fizik sonucu şase, itki ve batarya için tahmin alanlarını ayrı ayrı uyarır.
+**Sonuç:** Kataloğun 766 zorunlu fiziksel alanından 0'ı ölçülmüş, 266'sı (%35) beyan, 93'ü (%12) hesap, 407'si (%53) tahmin.
+Veri toplama önceliği bu tablodan okunur. JSON Schema'da köken tamlığı ifade edilemez; denetim Pydantic doğrulayıcısında.
+**İlişki:** faz-2 §3.1'deki `tahmini_alanlar: list` önerisinin yerini alır; ayrı motor/pervane/ESC kayıtları (şema 2.0) sonraki adım.

@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "tarot_680pro",
   "ad": "Tarot 680PRO hexacopter",
   "kategori": "multirotor",
@@ -111,14 +111,20 @@
     "boyut_m": null
   },
   "kaynak": "dronev kesfet: https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html; https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/tarot_680pro.json",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "frame_duzeni",
-    "govde_yaricap_m",
-    "hardpointler.z",
-    "kol_kutle_orani",
-    "motor_vida_araligi_mm",
-    "mtow_kg",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "frame_duzeni": "tahmin",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

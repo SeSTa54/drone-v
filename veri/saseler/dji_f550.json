@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "dji_f550",
   "ad": "DJI Flame Wheel F550",
   "kategori": "multirotor",
@@ -111,11 +111,18 @@
     "boyut_m": null
   },
   "kaynak": "DJI F550 kılavuzu (dingil 550 mm, şase 478 g, kalkış 1200-2400 g, pervane 10x3.8/8x4.5): https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) F550 plaka + kol mesh montaj ölçümü (dingil 547.1 mm, spec -%0.5). CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f550.json, docs/arastirma/govde/dji_f550.md",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "carpisma_kutusu_m",
-    "kol_kutle_orani",
-    "motor_vida_araligi_mm",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "tahmin",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "hesap",
+    "hardpointler": "hesap",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "beyan",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

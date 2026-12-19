@@ -12,7 +12,8 @@ import numpy as np
 
 from .hatalar import SemaHatasi
 from .sabitler import G
-from .sema import ItkiCifti
+from .sema import SEMA_SURUMU, ItkiCifti
+from .sema.ortak import Koken
 
 R2_ESIGI = 0.98
 KAPSAM_MIN = 1.4  # K34: üretici tabloları %50 gazdan başlar (T-Motor MN4014: 1.49×)
@@ -61,6 +62,20 @@ def artik_denetimi(w: np.ndarray, y: np.ndarray, k: float, dilim: int = 3) -> di
             "omega_araligi_rad_s": [float(w.min()), float(w.max())], "dilimler": dilimler, "uyarilar": uyarilar}
 
 
+def itki_kokeni(tahmini: list[str]) -> dict[str, str]:
+    """K42: katsayi kaydının alan kökenleri. Tablodaki devir ve parça ölçüleri üretici beyanı; kf/km tablodan
+    eğri uydurma (hesap); zaman sabitleri ve ESC kütlesi her zaman tahmin. Ham tablonun tahmini_alanlar'ı önce gelir."""
+    k = {a: Koken.BEYAN for a in ("pervane_inc", "pervane_adim_inc", "omega_max_rad_s", "omega_min_olculmus_rad_s",
+                                  "motor_kutle_kg", "pervane_kutle_kg", "motor_vida_araligi_mm")}
+    k |= {"kf": Koken.HESAP, "km": Koken.HESAP}
+    k |= {a: Koken.TAHMIN for a in ("esc_kutle_kg", "zaman_sabiti_yukari_s", "zaman_sabiti_asagi_s")}
+    for a in tahmini:
+        if a not in k:
+            raise SemaHatasi(f"ham tahmini_alanlar bilinmeyen alan içeriyor: {a!r}")
+        k[a] = Koken.TAHMIN
+    return {a: v.value for a, v in sorted(k.items())}
+
+
 def uydur(ham: dict) -> tuple[dict, dict]:
     """(itki_kaydi_sozlugu, rapor). Kurallar: ≥4 nokta, ω kapsamı ≥1.4×, R² ≥ 0.98, rpm gazla azalmaz."""
     satirlar = ham["satirlar"]
@@ -93,7 +108,7 @@ def uydur(ham: dict) -> tuple[dict, dict]:
         km_yontemi = f"oran (C_P/C_T={cp_ct}, K16/K35)"
         tahmini.append("km")
     kayit = {
-        "sema_surumu": "1.0", "id": ham["id"], "motor_id": ham["motor_id"], "pervane_inc": ham["pervane_inc"],
+        "sema_surumu": SEMA_SURUMU, "id": ham["id"], "motor_id": ham["motor_id"], "pervane_inc": ham["pervane_inc"],
         "pervane_adim_inc": ham["pervane_adim_inc"], "hucre": ham["hucre"],
         "kf": float(f"{kf:.4g}"), "km": float(f"{km:.4g}"), "omega_max_rad_s": round(float(w.max()), 2),
         "omega_min_olculmus_rad_s": round(float(w.min()), 2),
@@ -101,10 +116,10 @@ def uydur(ham: dict) -> tuple[dict, dict]:
         "esc_kutle_kg": ham["esc_kutle_kg"], "motor_vida_araligi_mm": ham["motor_vida_araligi_mm"],
         "zaman_sabiti_yukari_s": ham.get("zaman_sabiti_yukari_s", 0.0125),
         "zaman_sabiti_asagi_s": ham.get("zaman_sabiti_asagi_s", 0.025),
-        "tahmini": True,  # en azından zaman sabitleri ve ESC kütlesi her zaman tahmini
         "kaynak": f"{ham['kaynak']} | dronev katsayi: {len(satirlar)} nokta, kf R²={r2:.3f}, km {km_yontemi}, "
                   f"ω_max = tablodaki en yüksek rpm ({rpm.max():.0f}). Tahmini: "
                   + ", ".join(sorted(set(tahmini + ["zaman_sabitleri", "esc_kutle_kg"]))),
+        "koken": itki_kokeni(tahmini),
     }
     ItkiCifti.model_validate(kayit)
     rpm_dayanagi = ham.get("rpm_dayanagi", "bilinmiyor")

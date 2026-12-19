@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "tarot_fy650_ironman",
   "ad": "Tarot FY650 Iron Man",
   "kategori": "multirotor",
@@ -93,14 +93,19 @@
     "boyut_m": null
   },
   "kaynak": "dronev kesfet: https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/tarot_fy650_ironman.json",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "govde_kutu_m",
-    "govde_yaricap_m",
-    "hardpointler.z",
-    "kol_kutle_orani",
-    "motor_vida_araligi_mm",
-    "mtow_kg",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "tahmin",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

@@ -121,7 +121,7 @@ def test_kesfet_zd680_mevcut_kaydi_korur(veri):
     assert r.durum == "insan_incelemesi"
     assert (veri / "saseler" / "readytosky_zd680.json").read_text() == once  # el kaydı ezilmez
     taslak = json.loads((veri / "katalog" / "taslaklar" / "readytosky_zd680.json").read_text())
-    assert taslak["max_pervane_inc"] == 17 and "bos_kutle_kg" in taslak["tahmini_alanlar"]
+    assert taslak["max_pervane_inc"] == 17 and taslak["koken"]["bos_kutle_kg"] == "tahmin"
     assert (veri / "katalog" / "readytosky_zd680.json").exists()  # rapor şase id adıyla (orkestratör okur)
 
 

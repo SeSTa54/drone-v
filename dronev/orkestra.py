@@ -14,7 +14,7 @@ from . import yollar
 from .fizik import fizik_hesapla
 from .hatalar import DronevHatasi
 from .kurulum import AIRFRAME_DIZINI, MODEL_DIZINI
-from .sema import DroneBuild, Katalog
+from .sema import SEMA_SURUMU, DroneBuild, Katalog
 
 TAMAM, EKSIK, INSAN, BEKLIYOR = "tamam", "eksik", "insan", "bekliyor"
 
@@ -79,7 +79,7 @@ def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):
     adaylar = []
     for it in katalog.uyumlu_itki_ciftleri(sase):
         for bat in (b for b in katalog._batarya.values() if b.hucre == it.hucre):
-            b = DroneBuild(sema_surumu="1.0", model_adi=f"{sase.id}_{bat.id}"[:60], sase_id=sase.id,
+            b = DroneBuild(sema_surumu=SEMA_SURUMU, model_adi=f"{sase.id}_{bat.id}"[:60], sase_id=sase.id,
                            itki_cifti_id=it.id, batarya_id=bat.id, otopilot=otopilot)
             try:
                 fs = fizik_hesapla(katalog.coz(b), kati=False)
