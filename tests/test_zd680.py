@@ -60,3 +60,25 @@ def test_olustur_uyumsuz_parca_reddedilir(tmp_path):
     """F450'ye 15 inç pervaneli itki çifti verilirse aday kalmaz (çıkış kodu 3)."""
     assert main(["olustur", "dji_f450", "--itki", "tmotor_mn3508_380kv_15x5_4s",
                  "--cikti", str(tmp_path), "--build-dizini", str(tmp_path)]) == 3
+
+
+def test_olustur_veri_kopyasindaki_goreli_mesh(tmp_path, monkeypatch):
+    """K77 ek: `olustur --veri` paket yazımına da veri kökünü verir; göreli mesh yolu kopyanın içinde çözülür."""
+    import shutil
+
+    from dronev.mesh import parametrik_mesh
+    from dronev.sema import Sase
+
+    monkeypatch.setenv("DRONEV_ONBELLEK", str(tmp_path / "onbellek"))
+    veri = tmp_path / "veri"
+    shutil.copytree(yollar.VERI, veri)
+    sase = Sase.model_validate_json((veri / "saseler" / "dji_f450.json").read_text(encoding="utf-8"))
+    (veri / "cad").mkdir()
+    parametrik_mesh(sase).export(veri / "cad" / "kopya.stl")
+    d = json.loads((veri / "saseler" / "dji_f450.json").read_text(encoding="utf-8"))
+    d["mesh"] = {"yol_veya_url": "cad/kopya.stl", "birim": "m", "ileri_eksen": "+x", "lisans": "test",
+                 "kaynak": "sentetik"}
+    (veri / "saseler" / "dji_f450.json").write_text(json.dumps(d), encoding="utf-8")
+    kod = main(["olustur", "dji_f450", "--ad", "f450k", "--veri", str(veri), "--cikti", str(tmp_path / "c"),
+                "--build-dizini", str(tmp_path / "b")])
+    assert kod == 0 and (tmp_path / "c" / "f450k" / "meshes" / "dji_f450.dae").exists()

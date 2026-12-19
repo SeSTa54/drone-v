@@ -1080,3 +1080,8 @@ mesafe = r). DJI F550'nin beyanı 10" ve bu sınırda geçerli bileşim yok. 0.8
 Uyarı: CAD'den ölçülen F550 yarıçapı 5 mm kısa olduğundan (K76) taslakta sınır 9.5" çıkar; üretici beyanı verilmeli.
 `cad-taslak` mesh yolunu `--veri` köküne göre göreli yazar; dosya kök dışındaysa mutlak yol yazar ve depoya eklemeden
 önce taşınması için uyarır (depo herkese açık).
+**Ek (VM teyidi):** `olustur`/`uret`/`kur --build` paket yazımına `--veri` kökünü geçirmiyordu; göreli mesh yolu depo
+`veri/` altında aranıyordu. Düzeltildi (`paket_yaz(..., veri_koku=a.veri)`), kopya veriyle test eklendi. Teyit uçuşu
+(F550 taslak, `--pervane 10`, göreli yol): hover 0.2631 / PX4 0.2628, z std 6.8 mm, xy maks 3.7 cm, geçti.
+`--pervane` verilmezse sınır 9.5" (CAD yarıçapı 5 mm kısa) ve katalogda bu sınırda kapıdan geçen çift yok: 9 uyumlu
+çiftin hepsi 7–9.5" FPV motoru, hover itki oranı 0.10–0.20 (< %25). Eksik veri: 2216 sınıfı 9–9.5" itki tablosu.
