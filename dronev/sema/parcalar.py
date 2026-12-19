@@ -120,6 +120,16 @@ class MeshParcasi(BaseModel):
     # K54: hacim ataleti için malzeme (mesh.hat.MALZEMELER); None: parça adından
     malzeme: Literal["karbon", "aluminyum", "celik", "plastik", "plastik_cam_elyaf", "pcb", "kaucuk", "kopuk",
                      "haric"] | None = None
+    # K63: kaynak modelde dolu çizilmiş boruların gerçek et kalınlığı (m). Yalnız uzun (boy ≥ 3 çap) kapalı gövdelere
+    # uygulanır; değer veri olduğu için kaynağı zorunlu (ürün sayfası URL'si veya "elle ölçüm"); uydurulmaz.
+    boru_et_m: float | None = Field(default=None, gt=0, lt=0.01)
+    boru_et_kaynagi: str | None = None
+
+    @model_validator(mode="after")
+    def _boru_et_kaynakli(self):
+        if self.boru_et_m is not None and not self.boru_et_kaynagi:
+            raise ValueError("boru_et_m verildiyse boru_et_kaynagi (URL veya 'elle ölçüm') zorunlu")
+        return self
 
 
 class MeshKaynagi(BaseModel):

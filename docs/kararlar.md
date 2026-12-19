@@ -818,3 +818,15 @@ kayıttan farklıysa veya sapma >1 cm ise uyarır.
 Tarot 650 3.0 mm; kol sayıları hepsinde doğru (4/4/6/4/4/4). Sentetik STEP'te motor üst yüzü ±2 mm. Parametrik
 kutu gövdelerde düz kol üstü uca kadar sürdüğünden merkez pencere ortasına (3 cm içeri) düşer: yöntem gerçek CAD için.
 
+## K63 – Dolu çizilmiş borulara et kalınlığı ile içi boş boru ataleti (2026-12-19)
+**Durum:** Kabul (analitik test); katalogda uygulanacak veri yok (açık iş)
+**Bağlam:** Tarot 650 (ctu-mrs) gibi açık modellerde karbon kol/ayak boruları dolu çiziliyor; hacimden kütle ~4 kat
+fazla çıkar (K53'te Tarot bu yüzden kapıdan geçmedi). STEP gibi gerçek CAD'de borular zaten içi boş (K60).
+**Karar:** `MeshParcasi.boru_et_m` + zorunlu `boru_et_kaynagi`. Parçanın narin (boy ≥ 3 çap), kapalı gövdeleri boru
+kabul edilir; iç boşluk, gövdenin yönlü sınır kutusu ekseni etrafında dik yönde (R−t)/R ölçeklenmiş kopyasıdır ve
+hacim ataletine eksi yoğunlukla girer (kütle ve atalet toplanabilir). Silindirde kesin: analitik içi boş boruyla
+kütle %0.2, atalet %0.5 içinde. Kısa gövdeler (kelepçe, bağlantı) dokunulmaz.
+**Veri durumu:** Katalogdaki hiçbir ürün sayfası et kalınlığı vermiyor (yalnız dış çap: Tarot 650 16 mm, ZD850 20 mm,
+Tarot 680Pro "16 mm hollow"). Et kalınlığı uydurulmadı; Tarot ayrıca plakaları açık yüzey olduğundan (%54 kapalı)
+hacim kapısından geçemez. Et kalınlığı ölçülünce (kumpas, "elle ölçüm") kayda yazılıp hat çalıştırılır.
+
