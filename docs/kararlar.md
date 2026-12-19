@@ -1146,3 +1146,8 @@ geometriye göre −0.1374 (hepsi tahmin köken korunur).
 Tarot +0.9 (önce +30.3), F450 +3.2 mm (önce −24.9; 3. plaka alt PCB). K76'daki X500 Δz (+24 mm) taslağın PX4 HGD
 mesh'inde tek plaka bulmasından: üretilen modelde X500 plakaları zaten yerinde. Testler: vida başlı yuva sentetik
 mesh'i yuva yüzüne hizalanır; F450 paketinde temsili motor çizilmez.
+**SITL (VM, GUI açık):** F450 / Tarot 650 / S500 yeniden üretilip uçtu, üçü geçti; seçimler ve hover gazları K66 ile
+aynı (F450 0.4634, Tarot 0.4656, S500 0.465), z std 7.6–10.4 mm, xy maks 3.7–5.1 cm, yerde ivme std 0.0044–0.0046,
+temas kopması 0. Görsel: F450'de yalnız mesh motoru + hemen üstünde pervane (ikinci çan yok); Tarot/S500'de temsili
+çan yuva üst yüzünde, gömülme yok. Not: F450 iniş sonrası gyro tepesi 0.14 → 0.47 (tek tepe, ivme std ve temas
+değişmedi; S500 K66'da da 0.46).
