@@ -7,7 +7,7 @@ kayıtlarına (DJI F450, Readytosky ZD680, PX4 x500) göre ayarlandı; docs/plan
 import math
 import re
 
-from ..sabitler import duzen_hardpointleri
+from ..sabitler import duzen_hardpointleri, pervane_ust_siniri_inc
 from ..sema import Sase
 from .modeller import ModelAday
 from .olcu import Birlesik, addan_dingil
@@ -69,9 +69,9 @@ def taslak_uret(sase_id: str, ad: str, olculer: dict[str, Birlesik], kaynaklar: 
     if (p := _d(olculer, "max_pervane_inc")) is not None:
         max_p = float(p)
     else:
-        # komşu motor mesafesi (quad: D/√2) %80'i: F450 → 10", ZD680 → 15" (üretici 17" diyor: muhafazakâr)
+        # K77: komşu motor mesafesi − 15 mm uç açıklığı (sabitler.pervane_ust_siniri_inc); F450 → 11.5", ZD680 → 18"
         komsu = D / math.sqrt(2) if n == 4 else 2 * r * math.sin(math.pi / n)
-        max_p = round(0.8 * komsu / INC_M * 2) / 2
+        max_p = pervane_ust_siniri_inc(komsu)
         op = _d(olculer, "onerilen_pervane_inc")
         if op is not None and op > max_p:
             max_p = float(op)

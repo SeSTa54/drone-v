@@ -1,5 +1,7 @@
 """Projenin değişmez sayıları (CLAUDE.md > Değişmez fizik kuralları)."""
 
+import math
+
 G = 9.80665  # m/s²
 
 AVIYONIK_KUTLE_KG = 0.160
@@ -13,6 +15,14 @@ ATALET_MIN = 1e-6  # kg·m²
 UCGEN_TOLERANS = 1e-9  # göreli (K3)
 
 INC_M = 0.0254
+# K77: beyan kaydı yokken en büyük pervane: komşu motorlar arası mesafe − uç açıklığı, 0.5" aşağı yuvarlanır.
+# Açıklık katalogdaki beyan kayıtlarından: 17 beyandan 16'sında uç açıklığı ≥ 14.8 mm (hexa F550/S1000/Tarot 680-690/
+# ZD850: 14.8–19.4 mm; tek istisna ZD550 8 mm). Eski kural (0.8 × komşu) hexa F550'de beyan 10" yerine 8.5" veriyordu.
+PERVANE_UC_ACIKLIGI_M = 0.015
+
+
+def pervane_ust_siniri_inc(komsu_m: float) -> float:
+    return math.floor((komsu_m - PERVANE_UC_ACIKLIGI_M) / INC_M * 2) / 2
 HAVA_YOGUNLUGU = 1.2041  # kg/m³, ardupilot_gazebo örnekleriyle aynı
 
 # K32: ArduPilot AP_MotorsMatrix düzenleri. motor_no -> (açı, yön); açı derece, burundan saat yönünde (sağa pozitif),
