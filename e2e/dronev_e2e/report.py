@@ -87,7 +87,7 @@ def metrics_table(datas: list[dict]) -> str:
         pc = res.get("per_component", {})
         rtf = t09.get("gz", {}).get("rtf", {})
 
-        def cpu(k):
+        def cpu(k, pc=pc):
             return pc.get(k, {}).get("cpu_pct", {}).get("p50", "–")
 
         def f(v, n=3):
