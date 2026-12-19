@@ -1,0 +1,40 @@
+# K73: her push ve PR'da tam pytest. VM ile aynı kısıt: NumPy 1.26 (CLAUDE.md), Python 3.12 (Ubuntu 24.04).
+# ARM64 işi sercan'ın UTM Ubuntu 24.04 ARM64 VM'ine en yakın ortam; x86_64 ikincil.
+name: testler
+
+on:
+  push:
+    branches: [main, ajan-tasarimi]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testler-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Bağımlılıklar (NumPy 1.26 sabit)
+        run: |
+          python -m pip install --upgrade pip
+          echo "numpy==1.26.4" > /tmp/kisit.txt
+          python -m pip install -c /tmp/kisit.txt -e ".[mesh,step,dev]"
+          python -m pip install -c /tmp/kisit.txt cadquery-ocp-novtk==8.0.1.1.0 || echo "OCP kurulamadı: B-rep testleri atlanır"
+          python -c "import numpy; assert numpy.__version__.startswith('1.26'), numpy.__version__"
+      - name: pytest
+        run: python -m pytest -q

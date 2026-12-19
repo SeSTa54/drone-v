@@ -992,3 +992,12 @@ DV5 ruff + veri `kaynak` uyarısı, DV6 kanıtsız "testler geçti" iddiası bir
 nesnesidir (commit'ten bağımsız). Skill'ler: dogrulama, kod-inceleme, pr-hazirla, dal-temizlik; alt ajan: denetci.
 **Gerekçe:** Proje ilkesi "ölçülen/hesaplanan/varsayılan ayrımı"nın ajan raporlarına uygulanması; CLAUDE.md'deki
 gizlilik ve "SDF elle düzenlenmez" kurallarının yazılı kural olmaktan çıkıp denetlenmesi.
+
+## K73 – GitHub Actions test iş akışı (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Depoda CI yoktu; testler yalnız geliştirme kabında ve VM'de koşuyordu (K72 kanıt defteri yerel).
+**Karar:** `.github/workflows/testler.yml`: push (main, ajan-tasarimi), PR ve elle tetiklemede tam `pytest -q`.
+Matris `ubuntu-24.04-arm` (sercan'ın UTM ARM64 VM'ine en yakın) ve `ubuntu-24.04`; Python 3.12; NumPy 1.26.4 kısıt
+dosyasıyla sabit (CLAUDE.md VM kuralı) ve sürüm doğrulanır. Ekstralar mesh, step, dev; OCP (B-rep, K71) kurulamazsa ilgili
+testler atlanır. Gazebo/PX4 SITL testleri kurulum olmadığı için CI'da atlanır; SITL kabulü VM'de kalır.
+
