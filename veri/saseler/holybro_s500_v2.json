@@ -14,12 +14,118 @@
   "govde_yaricap_m": 0.085,
   "atalet_3x3": null,
   "carpisma_kutusu_m": [
-    0.359,
-    0.359,
-    0.24
+    0.3745,
+    0.3745,
+    0.1893
+  ],
+  "carpisma_merkezi_m": [
+    0.0,
+    0.0,
+    -0.0683
   ],
   "mesh_yolu": null,
-  "mesh": null,
+  "mesh": {
+    "yol_veya_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/15d139b215cb46b375fe3fae3e5f9d65baa01097/drone.scad",
+    "sha256": null,
+    "birim": "m",
+    "yukari_eksen": "+z",
+    "ileri_eksen": "otomatik",
+    "olcek_carpani": 1.0,
+    "ofset_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ucgen": 250000,
+    "lisans": "MIT (Copyright (c) 2026 Alperen Çölgeçen; depo LICENSE)",
+    "kaynak": "colgecen/DroneSkeleton commit 15d139b: S500 X gövdesi OpenSCAD polyhedron parçaları, son konumlarında (drone.scad: dönüşüm yok); kollar, ayaklar, üst/alt plaka; renkler drone.scad (silver, darkgray, gray); batarya tablası, raylar ve pervane koruması dahil edilmedi",
+    "parcalar": [
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/15d139b215cb46b375fe3fae3e5f9d65baa01097/arm.scad",
+        "sha256": "afb358ed551c06fb9560cae9e372353f13cf96e91acc1cc68d167216a7528761",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.753,
+          0.753,
+          0.753
+        ],
+        "malzeme": null
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/15d139b215cb46b375fe3fae3e5f9d65baa01097/leg.scad",
+        "sha256": "33f1b986c0e992c91e494020a6dd3682bfaafc7b74a9b54f934c5be75ff9a9db",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.663,
+          0.663,
+          0.663
+        ],
+        "malzeme": null
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/15d139b215cb46b375fe3fae3e5f9d65baa01097/top-plate.scad",
+        "sha256": "d90ff85a7a469635c0b68fd227ab7a82ddb19796dcfc35361eafe031f91248fd",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.502,
+          0.502,
+          0.502
+        ],
+        "malzeme": null
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/colgecen/DroneSkeleton/15d139b215cb46b375fe3fae3e5f9d65baa01097/bottom-plate.scad",
+        "sha256": "99cab4ab72c90c4091b23f1b9c97e48ac17ed0c40931b4559bd71c172a5bed2c",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.502,
+          0.502,
+          0.502
+        ],
+        "malzeme": null
+      }
+    ]
+  },
   "max_pervane_inc": 10.0,
   "motor_vida_araligi_mm": [
     16.0,
@@ -98,6 +204,7 @@
     "batarya_montaj": "tahmin",
     "bos_kutle_kg": "tahmin",
     "carpisma_kutusu_m": "hesap",
+    "carpisma_merkezi_m": "hesap",
     "govde_kutu_m": "beyan",
     "govde_yaricap_m": "hesap",
     "hardpointler": "hesap",

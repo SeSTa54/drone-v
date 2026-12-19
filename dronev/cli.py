@@ -239,7 +239,7 @@ def _mesh(a):
     sase = Katalog.yukle(a.veri).sase(a.sase_id)
     if sase.mesh is None:
         raise SemaHatasi(f"şase '{sase.id}' için mesh tanımlı değil (parametrik görsel kullanılıyor)")
-    r = mesh_isle(kaynak_mesh(sase.mesh, a.veri), sase.mesh, sase, a.cikti)
+    r = mesh_isle(kaynak_mesh(sase.mesh, a.veri), sase.mesh, sase, a.cikti, a.veri)
     print(json.dumps(r.sozluk(), ensure_ascii=False, indent=2))
     print("\nŞase kaydı için öneri (K26/K53; koken'e alanları \"hesap\" olarak ekleyin, K42):", file=sys.stderr)
     oneri = {"carpisma_kutusu_m": [round(x, 4) for x in r.carpisma_kutusu_m],

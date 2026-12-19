@@ -677,3 +677,31 @@ değen parçalar ortak köşe alıp kapalılığı bozuyordu (X500 kapalı yüze
   burada kararlılık için kritik değil ama kontrolcü ayarı ve agresif manevra için önemli. Ayırt etmek için rate döngüsü
   frekans taraması veya doyuma yakın manevra gerekir (açık iş). Yeni modelin uçuşunda RTF min 0.76 (tek koşu, ekran
   görüntüsü alınırken), tekrarlanmadı.
+
+## K54 – F330 ve F550'ye parçalı gerçek mesh; parça malzemesi (2026-12-19)
+**Durum:** Kabul; SITL teyitli (katalog kabul uçuşu, GUI açık: F330 ve F550 mesh'li sürümler kalktı, hover etti, indi; ULog uyarısı yok)
+**Bağlam:** Araştırma kayıtlarında (docs/arastirma/govde) F330 ve F550 için ctu-mrs BSD-3 parçalı DAE'ler "kullanılabilir"
+işaretliydi; K49 parçalı mesh desteğiyle bağlanabilir hale geldi. DJI kolları karbon değil PA66-GF30, plakalar FR-4 PCB;
+parça adından malzeme çıkmıyor ve birleşik PLY parça kimliğini taşımıyor.
+**Karar:**
+- `MeshParcasi.malzeme` (yeni sınıflar `plastik_cam_elyaf` 1360, `pcb` 1850 kg/m³). Parçalı mesh'te hacim ataleti
+  gövdeleri birleşik dosyadan değil parçalardan kurulur (`parca_govdeleri`, `mesh_isle(..., veri_koku)`).
+- F330 (commit 941ff416, f330.sdf.jinja): 2 plaka + 4 kol, ctu renkleri (ön kollar siyah, arka kollar kırmızı). 18.6k
+  üçgen, hardpoint sapması 4.3 mm. Malzemeden 105 g, beyan 156 g (oran 1.49): kapı dışı, atalet parametrik kalır.
+  Çarpışma kutusu ve merkezi mesh'ten (hesap). 110 mm ayaklar DJI kitinde olmadığı için alınmadı.
+- F550 (hexa, f550.sdf.jinja): 2 plaka (yaw 30°) + 6 kol (kol DAE'si mm, olcek 0.001; ön/orta beyaz, arka kırmızı).
+  59k üçgen, hardpoint sapması 4.6 mm. Malzemeden 528 g, beyan 478 g (oran 0.91): kapı içi, atalet ve şase CoG'si
+  kayda yazıldı (Ixx/Iyy/Izz 0.00638/0.00638/0.01254). Ayaklar alınmadı.
+- İçi boş borular (Tarot) için duvar kalınlığı verisi yok; kalınlık uydurulmadı, Tarot parametrik kalır.
+
+## K55 – OpenSCAD polyhedron okuma; Holybro S500 V2 gerçek mesh (2026-12-19)
+**Durum:** Kabul; SITL teyitli (katalog kabul uçuşu, GUI açık: S500 V2 mesh'li sürüm kalktı, hover etti, indi; ULog uyarısı yok)
+**Bağlam:** S500 V2 için tek açık lisanslı model colgecen/DroneSkeleton (MIT): parçalar son konumlarında, her biri tek
+`polyhedron` içeren .scad dosyası. trimesh .scad okumuyor; VM'de OpenSCAD kurulu değil (kurmak ek bağımlılık).
+**Karar:**
+- `yukle` tek polyhedron içeren .scad'ı doğrudan okur (points/faces JSON uyumlu; OpenSCAD saat yönü sarımı çevrilir,
+  çokgen yüzler yelpazelenir). Modül/CSG içeren .scad reddedilir.
+- S500 V2 (commit 15d139b): kollar, ayaklar, üst/alt plaka; drone.scad renkleri; batarya tablası, raylar, pervane
+  koruması alınmadı. 195k üçgen, hardpoint sapması 5.5 mm. Çarpışma kutusu/merkezi mesh'ten (ayaklar 4.3 cm gömülecekti).
+- S500 V2'nin boş kütlesi tahmin (0.311 kg): malzemeden hesap (0.332 kg, karbon varsayımı) ile kıyas anlamsız; kütlesi
+  tahmin olan şasede hacim ataleti önerilmez (yeni kural). Atalet parametrik.

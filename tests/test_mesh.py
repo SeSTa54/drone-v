@@ -294,3 +294,17 @@ def test_hacim_ataleti_malzeme_ve_olcek(f450, tmp_path):
     assert h["cog"][2] == pytest.approx(-0.1 * m_k / (m_p + m_k))
     I = np.diag(h["atalet"])
     assert I[0] + I[1] >= I[2] and h["atalet"].sum() == pytest.approx(np.trace(h["atalet"]), abs=1e-9)
+
+
+def test_scad_polyhedron_okunur(tmp_path):
+    """K55: OpenSCAD polyhedron dışa aktarımı (saat yönü yüzler, dörtgen yüz) OpenSCAD kurulmadan kapalı mesh olur."""
+    from dronev.mesh.hat import yukle
+    k = trimesh.creation.box(extents=(2.0, 3.0, 4.0))
+    yuzler = [list(map(int, f[::-1])) for f in k.faces]  # OpenSCAD sarımı
+    (tmp_path / "kutu.scad").write_text(
+        f"polyhedron(\n  points = {k.vertices.tolist()},\n  faces = {yuzler},\n  convexity = 10\n);\n")
+    m = yukle(tmp_path / "kutu.scad")
+    assert m.is_watertight and m.volume == pytest.approx(24.0)
+    (tmp_path / "iki.scad").write_text("polyhedron(points=[], faces=[]); polyhedron(points=[], faces=[]);")
+    with pytest.raises(MeshHatasi, match="tek polyhedron"):
+        yukle(tmp_path / "iki.scad")

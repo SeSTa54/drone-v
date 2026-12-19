@@ -98,7 +98,7 @@ def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tu
         gecici = onbellek.with_name(onbellek.name + f".yaziliyor-{os.getpid()}")
         shutil.rmtree(gecici, ignore_errors=True)
         gecici.mkdir(parents=True)
-        rapor = mesh_isle(kaynak, sase.mesh, sase, gecici)
+        rapor = mesh_isle(kaynak, sase.mesh, sase, gecici, veri_koku)
         (gecici / rapor_yolu.name).write_text(json.dumps(rapor.sozluk(), ensure_ascii=False, indent=2), encoding="utf-8")
         try:
             gecici.rename(onbellek)

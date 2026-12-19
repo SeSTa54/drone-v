@@ -14,6 +14,7 @@ import numpy as np
 
 from ..sabitler import ATALET_MIN
 from ..sema import MeshKaynagi, Sase
+from ..sema.ortak import Koken
 from .kaynak import MeshHatasi, _sha256, mesh_dosyasi, onbellek_dizini
 
 BIRIM_CARPANI = {"m": 1.0, "cm": 0.01, "mm": 0.001, "inc": 0.0254}
@@ -59,10 +60,30 @@ def _trimesh():
     return trimesh
 
 
+def _scad_polyhedron(yol: Path):
+    """K55: tek `polyhedron(points=..., faces=...)` içeren OpenSCAD dışa aktarımı (OpenSCAD kurulmadan okunur).
+    OpenSCAD yüzleri dışarıdan saat yönünde ister; trimesh saat yönü tersi: sarım çevrilir."""
+    import json
+    import re
+
+    trimesh = _trimesh()
+    metin = yol.read_text(encoding="utf-8", errors="replace")
+    if metin.count("polyhedron") != 1:
+        raise MeshHatasi(f"{yol.name}: tek polyhedron içeren .scad bekleniyor (modül/CSG desteklenmez)")
+    nokta = re.search(r"points\s*=\s*(\[.*?\]\s*\])\s*,", metin, re.S)
+    yuz = re.search(r"faces\s*=\s*(\[.*?\]\s*\])\s*[,)]", metin, re.S)
+    if not nokta or not yuz:
+        raise MeshHatasi(f"{yol.name}: polyhedron points/faces okunamadı")
+    yuzler = [f[::-1] for f in json.loads(yuz.group(1))]
+    ucgen = [(f[0], f[i], f[i + 1]) for f in yuzler for i in range(1, len(f) - 1)]  # çokgen yüzleri yelpazele
+    return trimesh.Scene(trimesh.Trimesh(np.array(json.loads(nokta.group(1)), float), np.array(ucgen), process=False))
+
+
 def yukle(yol: Path):
     trimesh = _trimesh()
     try:
-        sahne = trimesh.load(str(yol), force="scene")  # STEP için cascadio kurulu olmalı
+        sahne = _scad_polyhedron(yol) if yol.suffix.lower() == ".scad" else \
+            trimesh.load(str(yol), force="scene")  # STEP için cascadio kurulu olmalı
     except Exception as e:  # trimesh çok çeşitli hata türleri fırlatır
         ipucu = " (STEP için `pip install cascadio`)" if yol.suffix.lower() in (".step", ".stp") else ""
         raise MeshHatasi(f"{yol.name} okunamadı{ipucu}: {e}") from e
@@ -98,11 +119,13 @@ VARSAYILAN_RENK = (77, 77, 82, 255)
 # K53: parça malzemesi → yoğunluk (kg/m³, tipik değerler, köken tahmin). Parça adındaki anahtar sözcükle seçilir; ad
 # yoksa karbon (şaselerin ana malzemesi). "haric": aviyonik (FMU, GPS) fizikte 160 g sanal aviyonik olarak ayrıca
 # sayılır, motor/pervane/batarya itki çifti ve batarya kaydından gelir; şase kütlesine iki kez girmesin.
-MALZEMELER = ("karbon", "aluminyum", "celik", "plastik", "kaucuk", "kopuk", "haric")
+MALZEMELER = ("karbon", "aluminyum", "celik", "plastik", "plastik_cam_elyaf", "pcb", "kaucuk", "kopuk", "haric")
 YOGUNLUK = {"karbon": 1550.0,      # CFRP levha/boru, yarı izotropik ~1500–1600
             "aluminyum": 2700.0,   # 6061/7075
             "celik": 7850.0,
             "plastik": 1100.0,     # ABS 1040, PA6 1140, PLA 1240
+            "plastik_cam_elyaf": 1360.0,  # PA66-GF30 (DJI F330/F450 kolları) 1350–1370
+            "pcb": 1850.0,         # FR-4 (DJI F330/F450 güç dağıtım plakaları)
             "kaucuk": 1150.0,      # NBR/silikon 1100–1250
             "kopuk": 150.0}        # EVA köpük 100–300
 _ANAHTAR = (("haric", ("fmu", "gps", "pixhawk", "battery", "batarya", "motor", "prop", "pervane")),
@@ -387,9 +410,21 @@ def _yaw(derece: int) -> np.ndarray:
     return T
 
 
-def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> MeshRaporu:
+def parca_govdeleri(mk: MeshKaynagi, veri_koku: Path) -> list:
+    """K54: parçalı mesh'in kapalı gövdeleri montaj pozunda, parça malzemesiyle (birleşik PLY parça kimliğini taşımaz)."""
+    govdeler = []
+    for p in mk.parcalar:
+        m = yukle(mesh_dosyasi(p.yol_veya_url, p.sha256, veri_koku))
+        T = _poz_matrisi(p.xyz_m, p.rpy_rad) @ np.diag([p.olcek] * 3 + [1.0])
+        govdeler += [(g.apply_transform(T), p.malzeme or ad) for g, ad in m.metadata["govdeler"]]
+    return govdeler
+
+
+def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_koku: Path | None = None) -> MeshRaporu:
     mesh = onar(yukle(yol))
     govdeler = mesh.metadata.pop("govdeler", [])
+    if mk.parcalar and veri_koku is not None:
+        govdeler = parca_govdeleri(mk, veri_koku)
 
     def tasi(M):  # K53: gövde listesi de aynı dönüşümü alır
         mesh.apply_transform(M)
@@ -427,7 +462,7 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
             uyarilar.append("ileri yön simetri nedeniyle belirsiz (X şasede normal); burun +X kabul edildi")
 
     # 5) Düşey ince ayar: mesh üstü yerine hardpoint çevresindeki montaj yüzeyi hardpoint düzlemine oturur
-    if not any(mk.ofset_m) and (tepe := montaj_yuksekligi(mesh, sase)) is not None and abs(z_hp - tepe) > 1e-4:
+    if not any(mk.ofset_m) and (tepe := montaj_yuksekligi(mesh, sase)) is not None and abs(z_hp - tepe) > 5e-4:
         tasi(_oteleme([0.0, 0.0, z_hp - tepe]))
         uyarilar.append(f"montaj yüzeyi mesh üstünden {(z_hp - tepe) * 100:+.1f} cm "
                         "kaydırılarak hardpoint düzlemine oturtuldu")
@@ -456,6 +491,9 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
     if h["atalet"] is None or h["kapali_oran"] < HACIM_KAPALI_MIN:
         uyarilar.append(f"mesh yüzeyinin yalnız %{100 * h['kapali_oran']:.0f}'i kapalı gövde: atalet mesh'ten "
                         "hesaplanmadı, parametrik yaklaşım kullanılır")
+    elif sase.koken_of("bos_kutle_kg") == Koken.TAHMIN:
+        uyarilar.append("şase kütlesi tahmini: malzemeden hesaplanan kütle "
+                        f"{h['kutle_hesap_kg']:.3f} kg ile karşılaştırma anlamsız, atalet önerilmez")
     elif not HACIM_OLCEK_ARALIGI[0] <= h["olcek"] <= HACIM_OLCEK_ARALIGI[1]:
         uyarilar.append(f"malzemeden hesaplanan şase kütlesi {h['kutle_hesap_kg']:.3f} kg, beyan {sase.bos_kutle_kg:.3f} "
                         f"kg (oran {h['olcek']:.2f}): mesh dolu/boş gövde ayrımı veya malzeme tutmuyor, atalet önerilmez")

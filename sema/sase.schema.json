@@ -201,6 +201,29 @@
       "additionalProperties": false,
       "description": "K49: parçalı yayımlanan şase modelinin bir parçası. Montaj pozu kaynağın kendi montaj dosyasından alınır\n(ör. SDF <pose>); dönüşüm sırası: olcek → roll-pitch-yaw (sabit eksen, SDF ile aynı) → xyz_m öteleme.",
       "properties": {
+        "malzeme": {
+          "anyOf": [
+            {
+              "enum": [
+                "karbon",
+                "aluminyum",
+                "celik",
+                "plastik",
+                "plastik_cam_elyaf",
+                "pcb",
+                "kaucuk",
+                "kopuk",
+                "haric"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Malzeme"
+        },
         "olcek": {
           "default": 1.0,
           "exclusiveMinimum": 0,
