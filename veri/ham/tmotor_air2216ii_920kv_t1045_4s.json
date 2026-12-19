@@ -5,14 +5,14 @@
   "pervane_adim_inc": 4.5,
   "hucre": "4S",
   "motor_kutle_kg": 0.064,
-  "pervane_kutle_kg": 0.012,
-  "esc_kutle_kg": 0.025,
+  "pervane_kutle_kg": 0.013,
+  "esc_kutle_kg": 0.021,
+  "esc_beyan": true,
   "motor_vida_araligi_mm": 19,
   "tahmini_alanlar": [
-    "pervane_kutle_kg",
     "motor_vida_araligi_mm"
   ],
-  "kaynak": "https://store.tmotor.com/goods.php?id=1220 (AIR2216II KV920 + T1045, 16 V, tork ölçümlü; motor 64 g kablolu). Erişim 2026-12-12.",
+  "kaynak": "https://store.tmotor.com/goods.php?id=1220 (AIR2216II KV920 + T1045, 16 V, tork ölçümlü; motor 64 g kablolu). Erişim 2026-12-12. K81: pervane 13 g ve ESC 21 g aynı üreticinin Air Gear 450II takım sayfasından ('T1045 ... Weight (Single Propeller) 13g'; 'AIR 20A ... Weight (Incl. Cable) 21g'; https://www.ligpower.com/product/air-gear-450II-combo-set.html, kayıtlı kopya veri/ham/kaynak/tmotor/air-gear-450II-combo-set.html).",
   "satirlar": [
     {
       "gaz": 30,

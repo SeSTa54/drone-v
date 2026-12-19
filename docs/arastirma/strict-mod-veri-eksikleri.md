@@ -270,7 +270,7 @@ ise ya bifilar ölçümüyle ya da Ö3'teki yöntem düzeltmesiyle ve parça mal
 | Ö4 | ESC'yi itki çiftinden ayırıp ürün kaydı yapmak (motor kaydı gibi); build ESC seçer | ESC alanı ürün beyanıyla kapanır. Şema değişikliği | yapı (yeni özellik sayılabilir, ayrı onay) |
 | Ö5 | Seçimde kullanılan 9 çiftin pervane kütlesini üretici sayfasından girmek | pervane alanı kısmen kapanır. Kalan pervaneler tartılır | veri |
 | Ö6 | Monte Carlo: batarya tahmini ±%25, kol oranı malzeme sınıfına göre aralık, karar n=2000 veya Wilson alt sınırı | engineering daha sıkı, P biraz düşebilir. Kriter gevşemez | dayanak düzeltmesi |
-| Ö7 | F330 ve F550 `kol_kutle_orani`: CAD değeri (0.743 / 0.614) | sonuca etkisi yok (atalet kayıttan geliyor). Kayıt tutarlılığı sağlanır | veri düzeltmesi |
+| Ö7 | F330 ve F550 `kol_kutle_orani`: CAD değeri (0.743 / 0.614) | F550'de etkisiz (atalet kayıtta); F330 parametrik: atalet +%3 (uygulamada ölçüldü, §10) | veri düzeltmesi |
 | Ö8 | Montaj noktaları için kullanıcı beyanı/ölçümü (build dosyasında) | strict'in her gövdede kalan 2 alanı | yapılandırma. Kullanıcıdan veri |
 
 Kullanıcıdan istenecek ölçümler, öncelik sırasıyla:
@@ -304,3 +304,39 @@ Kullanıcıdan istenecek ölçümler, öncelik sırasıyla:
   - `PHYSICAL_ASSUMPTIONS_AUDIT.md` (K78)
   - `docs/katalog/oneri-bilesen.md` (K80)
   - `docs/arastirma/govde/dji_f550.md`
+
+## 10. Uygulananlar (K81, 2026-12-19)
+
+sercan önerilen seçeneği seçti: Ö1, Ö2, Ö3, Ö5, Ö6 ve Ö7 uygulandı. Ö4 (ESC ayrı ürün kaydı) ve Ö8 (montaj
+noktaları kullanıcı ölçümü) uygulanmadı.
+
+- **Ö1:** F550 `motor_vida_araligi_mm` = [16] (hesap, ctu-mrs kol mesh'i).
+  - Seçim: MN2212 V2 + 9545 + Tattu 3S 5300; 1.62 kg, oran 0.454.
+  - Engineering P = 1.00.
+- **Ö2:** 6 Tattu ürün bataryası eklendi (`veri/bataryalar/tattu_*.json`, beyan).
+  - Genel tahmin kayıtları kaldı.
+  - Seçimde, kütlesi tahmin olan bataryaya 0.05 ceza eklendi (`orkestra.BATARYA_TAHMIN_CEZASI`). Bu, K44'teki kf kökeni cezasının bataryaya uygulanmış hali.
+  - 20 gövdenin 20'si artık beyanlı batarya seçiyor. Strict'te batarya kütlesi ve boyutu hiçbir gövdede kalmıyor.
+- **Ö3:** `mesh.hat.yogunluk_dayanagi`: yoğunluk dayanağı yalnız ≥2 malzeme sınıfı kütle taşıyorsa yazılır.
+  - Kapsam: `cad-taslak` atalet ve kol oranı, `dronev mesh` önerisi.
+  - Bugünkü katalogda etkisi yok: X500 ve F550 çok malzemeli.
+- **Ö5:** Yalnız T-Motor T1045 bulundu: 13 g. Aynı takım sayfasında AIR 20A ESC 21 g; ham kayıtta `esc_beyan`.
+  - Diğer pervanelerin (APC "9045/8060/9047" türü belirtilmemiş; T-Motor P12x4/P13x4.4; EOLO CN15x5.5) kaynakta kütlesi yok.
+  - Bunlar uydurulmadı, tartım gerekiyor.
+- **Ö6:**
+  - Batarya tahmini ±%25, beyan ±%2.5.
+  - Kol oranı aralığı 0.30–0.80.
+  - Engineering kararı P'nin %95 Wilson alt sınırı ≥ 0.95 (n=400; P=1.00 → 0.990, P=0.97 → 0.948 kalır).
+- **Ö7:** F330 0.743, F550 0.614 (hesap; dayanak beyan kütle + yoğunluk, iki malzeme olduğu için etkin köken tahmin kalır).
+  - F330'un parametrik ataleti +%3.
+
+**Sonuç:**
+- Strict'te kalan alanlar gövde başına 4–7 (önce 7–9).
+- 20 gövdede kalanlar:
+  - batarya_montaj 20, otopilot_montaj 20;
+  - pervane kütlesi 19, ESC kütlesi 17;
+  - kol oranı 16, gövde kutusu 13, km 9;
+  - boş kütle 3, atalet 2+2, hardpoint 1.
+- Engineering 20/20 geçiyor (Wilson alt sınırıyla).
+- Strict hâlâ hiçbir gövdede geçmiyor. Kalanlar ölçüm (§6) veya Ö4/Ö8 ister.
+- Seçimi değişen gövdelerin SITL kabulü VM'de yeniden koşulmalı.

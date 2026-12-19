@@ -20,7 +20,7 @@ import numpy as np
 from ..sabitler import PERVANE_UC_ACIKLIGI_M, duzen_hardpointleri, pervane_ust_siniri_inc
 from ..sema import Sase
 from .hat import (HACIM_KAPALI_MIN, HACIM_OLCEK_ARALIGI, YOGUNLUK, MeshHatasi, _scad_polyhedron, _trimesh,
-                  eksen_matrisi, hacim_ataleti, malzeme_sinifi, montaj_yuksekligi_xy)
+                  eksen_matrisi, hacim_ataleti, malzeme_sinifi, montaj_yuksekligi_xy, yogunluk_dayanagi)
 from .motor_tespit import motor_noktalari
 
 STANDART_VIDA = (16.0, 19.0, 25.0)
@@ -212,13 +212,13 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
         atalet = [[float(f"{v:.6g}") for v in row] for row in np.asarray(h["atalet"])]
         cog = [round(float(v), 5) for v in h["cog"]]
         koken["atalet_3x3"] = koken["atalet_cog_m"] = "hesap"
-        dayanak["atalet_3x3"] = dayanak["atalet_cog_m"] = ["alan:bos_kutle_kg", "sabit:YOGUNLUK"]
+        dayanak["atalet_3x3"] = dayanak["atalet_cog_m"] = ["alan:bos_kutle_kg", *yogunluk_dayanagi(h["malzeme_kutle"])]
     else:
         notlar.append(f"hacim ataleti kapı dışı (kapalı %{100 * h['kapali_oran']:.0f}, ölçek "
                       f"{h['olcek'] if h['olcek'] is None else round(h['olcek'], 3)}): parametrik atalet kullanılır")
     if M > 0 and toplam["kapali_oran"] >= HACIM_KAPALI_MIN:
         kol_orani, koken["kol_kutle_orani"] = round(float(kol / M), 3), "hesap"
-        dayanak["kol_kutle_orani"] = ["sabit:MERKEZ_ORANI", "sabit:YOGUNLUK"]
+        dayanak["kol_kutle_orani"] = ["sabit:MERKEZ_ORANI", *yogunluk_dayanagi(toplam["malzeme_kutle"])]
     else:   # K75: kapalı olmayan yüzeylerin kütlesi bilinmez; kapalı parçaların oranı temsili değil
         kol_orani, koken["kol_kutle_orani"] = KOL_KUTLE_ORANI_VARSAYILAN, "tahmin"
         notlar.append(f"kol kütle oranı tahmin {KOL_KUTLE_ORANI_VARSAYILAN} (kapalı yüzey "

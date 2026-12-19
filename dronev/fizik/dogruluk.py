@@ -14,6 +14,17 @@ from ..sema.ortak import DogrulukModu, Koken
 ENGINEERING_ORNEK = 400
 ENGINEERING_TOHUM = 79
 ENGINEERING_GUVEN = 0.95
+WILSON_Z = 1.96   # K81: karar P'nin kendisiyle değil %95 Wilson alt sınırıyla (n=400'de P'nin std hatası ~0.011)
+
+
+def wilson_alt_siniri(p: float, n: int, z: float = WILSON_Z) -> float:
+    """Binom oranı için Wilson skor aralığının alt ucu."""
+    if n <= 0:
+        return 0.0
+    m = 1 + z * z / n
+    merkez = p + z * z / (2 * n)
+    pay = z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5
+    return (merkez - pay) / m
 
 # Kütle, CoG, atalet ve itkiyi doğrudan belirleyen alanlar. Kol oranı ve gövde kutusu yalnız kayıtta atalet yoksa
 # kullanılır; ESC kütlesi şase boş kütlesine dahilse kullanılmaz.
@@ -56,9 +67,10 @@ def engineering_kontrol(cb, n: int = ENGINEERING_ORNEK) -> KontrolSonucu:
     q = np.percentile(Y["itki_orani"], [5, 95])
     ix = np.percentile(Y["Ixx"], [5, 50, 95])
     kalan = ", ".join(f"{k} %{100 * v / n:.0f}" for k, v in sorted(mc["kalan"].items())) or "yok"
-    return KontrolSonucu(ad="dogruluk_engineering", gecti=p >= ENGINEERING_GUVEN, deger=p,
-                         sinir=f"P(bütün kapılar geçer) ≥ {ENGINEERING_GUVEN} (Monte Carlo n={n})",
-                         mesaj=f"P={p:.3f}; itki oranı %5–%95 {q[0]:.3f}–{q[1]:.3f}; Ixx "
+    alt = wilson_alt_siniri(p, n)
+    return KontrolSonucu(ad="dogruluk_engineering", gecti=alt >= ENGINEERING_GUVEN, deger=p,
+                         sinir=f"P(bütün kapılar geçer) %95 Wilson alt sınırı ≥ {ENGINEERING_GUVEN} (Monte Carlo n={n})",
+                         mesaj=f"P={p:.3f} (Wilson alt {alt:.3f}); itki oranı %5–%95 {q[0]:.3f}–{q[1]:.3f}; Ixx "
                                f"{ix[0] / ix[1] - 1:+.0%}/{ix[2] / ix[1] - 1:+.0%}; kalan kontroller: {kalan}")
 
 

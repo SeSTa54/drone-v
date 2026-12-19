@@ -5,7 +5,7 @@
   "kategori": "multirotor",
   "frame_duzeni": "quad_x",
   "bos_kutle_kg": 0.156,
-  "kol_kutle_orani": 0.45,
+  "kol_kutle_orani": 0.743,
   "govde_kutu_m": [
     0.083,
     0.083,
@@ -242,7 +242,7 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "DJI F330 kılavuzu (dingil 330 mm, şase 156 g, kalkış 600-1200 g, pervane 8x4.5): https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) f330 kol/plaka mesh ölçümü. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f330.json, docs/arastirma/govde/dji_f330.md",
+  "kaynak": "DJI F330 kılavuzu (dingil 330 mm, şase 156 g, kalkış 600-1200 g, pervane 8x4.5): https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) f330 kol/plaka mesh ölçümü. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f330.json, docs/arastirma/govde/dji_f330.md; K81: kol kütle oranı 0.743 ctu-mrs f330 parça mesh'lerinden malzeme yoğunluklu hacimle (PA66-GF30 kol / FR-4 plaka; mesh vida ve bağlantıları içermiyor, hesaplanan 105 g / beyan 156 g; PHYSICAL_ASSUMPTIONS_AUDIT.md §2)",
   "koken": {
     "batarya_montaj": "tahmin",
     "bos_kutle_kg": "beyan",
@@ -251,11 +251,17 @@
     "govde_kutu_m": "beyan",
     "govde_yaricap_m": "hesap",
     "hardpointler": "hesap",
-    "kol_kutle_orani": "tahmin",
+    "kol_kutle_orani": "hesap",
     "max_pervane_inc": "beyan",
     "motor_vida_araligi_mm": "tahmin",
     "mtow_kg": "beyan",
     "otopilot_montaj": "tahmin",
     "payload_mount": "tahmin"
+  },
+  "dayanak": {
+    "kol_kutle_orani": [
+      "alan:bos_kutle_kg",
+      "sabit:YOGUNLUK"
+    ]
   }
 }

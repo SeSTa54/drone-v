@@ -18,7 +18,10 @@ BELIRSIZLIK = {
     "hesap": 0.10,     # türetilmiş (girdileri beyan/tahmin karışık)
     "tahmin": 0.30,    # kural/mertebe
 }
-KOL_ORANI_ARALIGI = (0.30, 0.65)   # docs: X500 0.36, S900 0.38, S1000 0.44, F550 0.61, F330 0.74 (n=5)
+# K81: veri X500 0.36, S900 0.38, S1000 0.44 (karbon boru), F550 0.61, F330 0.74, kopya F450 kolu 0.71 (kalıp
+# plastik). Kayıtta malzeme sınıfı yok: aralık iki kümenin birleşimi (eski 0.30–0.65 kendi verisini dışlıyordu).
+KOL_ORANI_ARALIGI = (0.30, 0.80)
+BATARYA_TAHMIN = 0.25            # K81: genel tahmin paketleri Tattu beyanlarına göre −%10…+%24 (n=5)
 BOS_KUTLE_TAHMIN = 0.40          # 18 beyanlı şasede log-artık std 0.39 (×/÷1.48)
 BATARYA_Z_M = 0.02                 # batarya montaj yüksekliği ±2 cm (kayıtlarda hep tahmin)
 CIKTILAR = ("toplam_kutle_kg", "itki_orani", "Ixx", "Iyy", "Izz", "cog_z")
@@ -64,8 +67,8 @@ def girdiler(cb) -> dict:
         w = 0.20  # K50: kabuk/parametrik ayrışması ve yoğunluk tahmini; ölçüm yok
         g["sase.atalet_3x3 (ölçek)"] = (1 - w, 1 + w, sase_g(atalet_3x3=lambda v: tuple(tuple(x * v for x in r)
                                                                                            for r in s.atalet_3x3)))
-    w = _w(b, "kutle_kg")
-    g["batarya.kutle_kg"] = (b.kutle_kg * (1 - w / 2), b.kutle_kg * (1 + w / 2),   # LiPo kütle/kapasite saçılımı ±%15
+    w = BATARYA_TAHMIN if b.etkin_koken_of("kutle_kg") is Koken.TAHMIN else _w(b, "kutle_kg") / 2
+    g["batarya.kutle_kg"] = (b.kutle_kg * (1 - w), b.kutle_kg * (1 + w),   # beyan ±%2.5 (Tattu toleransı ±20 g/940 g)
                              lambda c, v: c.model_copy(update={"batarya": c.batarya.model_copy(update={"kutle_kg": v})}))
     z0 = s.batarya_montaj.xyz_m
 

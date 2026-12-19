@@ -88,7 +88,7 @@ def _olustur(a):
                 continue
             fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.PROTOTYPE)   # seçim prototype, son build kendi modunda
             if fs.gecti:
-                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg), build, cb, fs))
+                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg, bat), build, cb, fs))
     if not adaylar:
         raise KatalogHatasi(f"'{sase.id}' için fizik kapısından geçen motor/pervane/batarya bileşimi yok")
     _, build, cb, fs = min(adaylar, key=lambda x: x[0])
@@ -391,7 +391,10 @@ def _mesh(a):
         oneri["atalet_3x3"] = [[float(f"{v:.6g}") for v in satir] for satir in r.atalet_3x3]
         oneri["atalet_cog_m"] = [round(x, 4) for x in r.cog_m]
         # K78: hacim ataleti tahmini yoğunluklardan; "hesap" etiketi belirsizliği kaybetmesin
-        oneri["dayanak"] = {a: ["alan:bos_kutle_kg", "sabit:YOGUNLUK"] for a in ("atalet_3x3", "atalet_cog_m")}
+        # K81: tek malzemede yoğunluk sadeleşir, dayanak yalnız beyan kütle
+        from .mesh.hat import yogunluk_dayanagi
+        yd = yogunluk_dayanagi(r.malzeme_kutle_kg or {})
+        oneri["dayanak"] = {a: ["alan:bos_kutle_kg", *yd] for a in ("atalet_3x3", "atalet_cog_m")}
     print(json.dumps(oneri, ensure_ascii=False), file=sys.stderr)
 
 

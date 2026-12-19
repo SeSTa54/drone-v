@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tattu_6s_6000_35c",
+  "hucre": "6S",
+  "kapasite_mah": 6000,
+  "kutle_kg": 0.885,
+  "boyut_m": [
+    0.148,
+    0.045,
+    0.059
+  ],
+  "kaynak": "https://www.grepow.com/uav-battery/tattu-6s-6000mah-22-2v-35c-lipo-drone-battery.html (üretici Grepow): 'Weight(±20): 885g', 'Dimensions: 148*45*59mm (L*W*H)'; erişim 2026-12-19 (K81)",
+  "koken": {
+    "boyut_m": "beyan",
+    "kapasite_mah": "beyan",
+    "kutle_kg": "beyan"
+  }
+}
