@@ -3,8 +3,8 @@
 İlke: mesh yalnızca görüntü ve çarpışma kutusu içindir; kütle ve atalet veritabanından gelir (K26).
 """
 
-from .hat import MeshRaporu, mesh_isle
+from .hat import MeshRaporu, kaynak_mesh, mesh_isle
 from .kaynak import MeshHatasi, mesh_dosyasi
 from .parametrik import parametrik_mesh, parametrik_yaz
 
-__all__ = ["MeshHatasi", "MeshRaporu", "mesh_dosyasi", "mesh_isle", "parametrik_mesh", "parametrik_yaz"]
+__all__ = ["MeshHatasi", "MeshRaporu", "kaynak_mesh", "mesh_dosyasi", "mesh_isle", "parametrik_mesh", "parametrik_yaz"]

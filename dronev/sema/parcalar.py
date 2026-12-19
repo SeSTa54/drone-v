@@ -107,8 +107,20 @@ class MontajNoktasi(BaseModel):
 EksenAdi = Literal["+x", "-x", "+y", "-y", "+z", "-z"]
 
 
+class MeshParcasi(BaseModel):
+    """K49: parçalı yayımlanan şase modelinin bir parçası. Montaj pozu kaynağın kendi montaj dosyasından alınır
+    (ör. SDF <pose>); dönüşüm sırası: olcek → roll-pitch-yaw (sabit eksen, SDF ile aynı) → xyz_m öteleme."""
+    model_config = MODEL_AYAR
+    yol_veya_url: str = Field(min_length=1)
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")  # parça indirilip birleştirildiği için zorunlu
+    xyz_m: Vec3 = (0.0, 0.0, 0.0)
+    rpy_rad: Vec3 = (0.0, 0.0, 0.0)
+    olcek: float = Field(default=1.0, gt=0)  # dosya birimi → montaj birimi (ör. COLLADA <unit meter="0.001">)
+
+
 class MeshKaynagi(BaseModel):
-    """Şasenin görsel 3D modeli (K26). Dosya depoya girmez; yerel yol veya https URL, talep anında önbelleğe."""
+    """Şasenin görsel 3D modeli (K26). Dosya depoya girmez; yerel yol veya https URL, talep anında önbelleğe.
+    `parcalar` doluysa (K49) `yol_veya_url` montaj tanımının kaynağıdır, indirilmez; görsel parçaların birleşimidir."""
     model_config = MODEL_AYAR
     yol_veya_url: str = Field(min_length=1)
     sha256: str | None = None
@@ -120,15 +132,17 @@ class MeshKaynagi(BaseModel):
     max_ucgen: int = Field(default=10000, ge=100)
     lisans: str = Field(min_length=1)
     kaynak: str = Field(min_length=1)
+    parcalar: list[MeshParcasi] = []
 
 
 class Sase(KokenliKayit):
     KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = (
         "bos_kutle_kg", "kol_kutle_orani", "govde_kutu_m", "govde_yaricap_m", "atalet_3x3", "carpisma_kutusu_m",
+        "carpisma_merkezi_m",
         "max_pervane_inc", "motor_vida_araligi_mm", "mtow_kg", "hardpointler", "otopilot_montaj", "batarya_montaj",
         "payload_mount")
     # 1.0'da tahmini_alanlar dışındaki alanlar kaynaktan alınmış sayılırdı; bunlar ise beyan edilen ölçülerden türetilir
-    _HESAP_1_0: ClassVar[frozenset[str]] = frozenset({"hardpointler", "govde_yaricap_m", "carpisma_kutusu_m"})
+    _HESAP_1_0: ClassVar[frozenset[str]] = frozenset({"hardpointler", "govde_yaricap_m", "carpisma_kutusu_m", "carpisma_merkezi_m"})
     sema_surumu: SemaSurumu
     id: str = Field(pattern=ID_DESENI)
     ad: str
@@ -140,6 +154,8 @@ class Sase(KokenliKayit):
     govde_yaricap_m: float = Pozitif
     atalet_3x3: Matris3 | None = None
     carpisma_kutusu_m: Vec3
+    # K49: kutu merkezi base_link çerçevesinde; None = orijinde. İniş takımı gibi simetrik olmayan gövdede gerekli
+    carpisma_merkezi_m: Vec3 | None = None
     mesh_yolu: str | None = None
     mesh: MeshKaynagi | None = None  # None: şase ölçülerinden parametrik görsel mesh üretilir
     max_pervane_inc: float = Field(gt=0, le=30)

@@ -247,3 +247,14 @@ def test_islenmis_mesh_onbellekten_gelir(f450, tmp_path, monkeypatch):
     b = pk.paket_yaz(f450, fizik_hesapla(f450), tmp_path / "b", yollar.SABLONLAR)
     for f in (a / "meshes").iterdir():
         assert (b / "meshes" / f.name).read_bytes() == f.read_bytes()
+
+
+def test_carpisma_merkezi_kayar_ve_kalkis_yuksekligi(f450):
+    """K49: iniş takımlı gövdede çarpışma kutusu base_link'e göre aşağı kayar; model kutunun altı zeminde başlar."""
+    s = f450.sase.model_copy(update={"carpisma_kutusu_m": (0.5, 0.5, 0.25), "carpisma_merkezi_m": (0.0, 0.0, -0.08)})
+    cb = f450.model_copy(update={"sase": s})
+    kok = ET.fromstring(sdf_uret(cb, fizik_hesapla(cb), yollar.SABLONLAR))
+    poz = kok.find(".//collision[@name='govde_carpisma']/pose").text.split()
+    assert np.allclose([float(v) for v in poz[:3]], (0.0, 0.0, -0.08))
+    model_z = float(kok.find("./model/pose").text.split()[2])
+    assert model_z == pytest.approx(0.125 + 0.08 + 0.01)

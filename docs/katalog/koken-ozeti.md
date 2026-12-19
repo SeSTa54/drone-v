@@ -24,7 +24,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | readytosky_s500 | 0 | 2 | 1 | 9 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | readytosky_zd550 | 0 | 2 | 2 | 8 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | readytosky_zd680 | 0 | 2 | 1 | 9 | batarya_montaj, bos_kutle_kg, carpisma_kutusu_m, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
-| tarot_650_sport | 0 | 4 | 1 | 7 | batarya_montaj, carpisma_kutusu_m, govde_yaricap_m, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
+| tarot_650_sport | 0 | 4 | 3 | 6 | batarya_montaj, govde_yaricap_m, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | tarot_680pro | 0 | 3 | 2 | 7 | batarya_montaj, frame_duzeni, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | tarot_690 | 0 | 2 | 1 | 9 | batarya_montaj, carpisma_kutusu_m, frame_duzeni, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | tarot_fy650_ironman | 0 | 2 | 2 | 8 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
@@ -182,5 +182,5 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 |---|---:|---:|
 | olculmus | 0 | %0 |
 | beyan | 506 | %42 |
-| hesap | 117 | %10 |
-| tahmin | 587 | %49 |
+| hesap | 119 | %10 |
+| tahmin | 586 | %48 |

@@ -545,3 +545,30 @@ kenarlarda köşeyi her normal için ayrı yazmış, `merge_vertices()` normali 
   0.97/0.84): üçgen artışı VirGL'de yavaşlatmadı. Yakın planda F450 ve X500 kolları, plakaları ve iniş takımı tam; uçuş
   metrikleri tek uçuşluk dağılım içinde (mesh yalnız görsel). Kalan: F450 kolu üstten kafes gibi görünüyor (ince açılı
   yüzler veya sadeleştirme, belirsiz).
+
+## K49 – Parçalı mesh birleştirme ve kaydırılmış çarpışma kutusu (2026-12-19)
+**Durum:** Kabul (SITL teyitli)
+**Bağlam:** Tarot 650 Sport için tek açık lisanslı model ctu-mrs/mrs_uav_gazebo_simulator'daki parçalı DAE'ler (BSD-3).
+Parçalar ayrı dosyalar; montaj pozları depo içindeki `t650.sdf.jinja` şablonunda. Ayrıca iniş takımı gövdenin altına
+~20 cm indiği için base_link merkezli çarpışma kutusu ayakları zemine gömüyordu.
+**Karar:**
+- `MeshParcasi` (yol_veya_url, zorunlu sha256, xyz_m, rpy_rad, olcek) ve `MeshKaynagi.parcalar`. Parçalar doluysa
+  `yol_veya_url` montaj tanımının kaynağıdır (indirilmez); `kaynak_mesh` her parçayı indirip sha256 ile doğrular,
+  olcek → SDF roll-pitch-yaw (R = Rz·Ry·Rx) → öteleme sırasıyla yerleştirir, birleşimi önbelleğe PLY yazar. Mesh hattı
+  (K46 önbelleği dahil) bu dosyayı tek parçalı mesh gibi işler.
+- DAE'lerin `<unit meter="0.001">` bilgisini trimesh uygulamıyor; parça başına `olcek: 0.001` yazılır.
+- Tarot 650 Sport (commit 941ff416, arm_length 0.3, body_height 0.15, leg_offset_r 0.05): alt/üst plaka, 4 kol (önde
+  siyah, arkada kırmızı) ve 4 ayak. Motor, pervane, NUC, Pixhawk ve sensör tutucuları alınmadı (şase dışı veya ayrı
+  bileşen). 19 056 → 8 000 üçgen (K48 toleransı içinde), hardpoint sapması 6.9 mm, ileri yön montaj şablonundan +X.
+- `Sase.carpisma_merkezi_m` (isteğe bağlı, köken hesap): mesh sınır kutusu merkezi. Şablon çarpışma kutusuna `<pose>`
+  ekler; kalkış yüksekliği kutunun alt yüzünü zemine 1 cm mesafeye koyar. None iken eski davranış (orijinde) aynen sürer.
+  Tarot: kutu 0.502 × 0.502 × 0.245 m, merkez z −0.078 m.
+- Mesh su geçirmez değil: atalet yine parametrik. `bos_kutle_kg` (0.75 kg, beyan) iniş takımını içerip içermediği
+  kaynakta açık değil; değiştirilmedi.
+- SITL teyidi (sercan'ın VM'i, GUI açık, n=1; tmotor_mn2806_650kv_13x4_4_4s + lipo_4s_10000, 2.090 kg, airframe
+  4912): yükleme, arming, 2.5 m kalkış, 30 s hover, +1 m adım ve iniş başarılı; ULog'da uyarı/hata yok. Hover gazı
+  0.4650 (PX4 tahmini ve motor komutu ortalaması), MPC_THR_HOVER 0.4656, statik oran 0.461. Hover z std 9.6 mm, adımda
+  aşma %1.1, RTF ort./min. 0.99/0.88. Kalkışta zıplama/devrilme yok (en büyük roll 0.59°); GUI'de plakalar, kollar ve
+  ayaklar tam, ayak uçları zeminde, gömülme yok.
+- Dingil 600 mm (merkez–rotor 0.30 m): ad "650" olsa da satıcı ölçüsü ve iki bağımsız CAD 600 mm veriyor
+  (docs/arastirma/govde/tarot_650_sport.md); hardpoint'ler değiştirilmedi.

@@ -5,6 +5,8 @@ oku → onar → birim/ölçek → eksen (yukarı + ileri) → orijin → sadele
 `tahmini` işaretlenir; motor, batarya ve aviyonik fizik modülünde ayrıca eklenir.
 """
 
+import hashlib
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -12,7 +14,7 @@ import numpy as np
 
 from ..sabitler import ATALET_MIN
 from ..sema import MeshKaynagi, Sase
-from .kaynak import MeshHatasi
+from .kaynak import MeshHatasi, _sha256, mesh_dosyasi, onbellek_dizini
 
 BIRIM_CARPANI = {"m": 1.0, "cm": 0.01, "mm": 0.001, "inc": 0.0254}
 EKSENLER = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "+y": (0, 1, 0), "-y": (0, -1, 0), "+z": (0, 0, 1), "-z": (0, 0, -1)}
@@ -30,6 +32,7 @@ class MeshRaporu:
     su_gecirmez: bool
     gorsel_dosya: str
     carpisma_kutusu_m: tuple
+    carpisma_merkezi_m: tuple      # K49: sınır kutusu merkezi (base_link çerçevesi)
     atalet_3x3: tuple | None       # boş şase, kendi CoG'sinde (base_link eksenleri)
     cog_m: tuple | None
     hardpoint_sapma_m: float       # her hardpoint'in en yakın mesh noktasına uzaklığının en büyüğü
@@ -58,6 +61,43 @@ def yukle(yol: Path):
     if mesh is None or len(mesh.faces) == 0:
         raise MeshHatasi(f"{yol.name}: üçgen içermiyor")
     return mesh
+
+
+def _poz_matrisi(xyz, rpy) -> np.ndarray:
+    """SDF <pose> x y z roll pitch yaw: R = Rz(yaw)·Ry(pitch)·Rx(roll) (sabit eksenler), sonra öteleme."""
+    r, p, y = rpy
+    cx, sx, cy, sy, cz, sz = np.cos(r), np.sin(r), np.cos(p), np.sin(p), np.cos(y), np.sin(y)
+    T = np.eye(4)
+    T[:3, :3] = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) \
+        @ np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    T[:3, 3] = xyz
+    return T
+
+
+def kaynak_mesh(mk: MeshKaynagi, veri_koku: Path) -> Path:
+    """Mesh hattının okuyacağı dosya. Tek parçalıda indirilen dosyanın kendisi; parçalıda (K49) her parça indirilip
+    sha256 ile doğrulanır, montaj pozuyla yerleştirilip tek mesh'e birleştirilir ve önbelleğe PLY olarak yazılır."""
+    if not mk.parcalar:
+        return mesh_dosyasi(mk.yol_veya_url, mk.sha256, veri_koku)
+    yollar = [mesh_dosyasi(p.yol_veya_url, p.sha256, veri_koku) for p in mk.parcalar]
+    h = hashlib.sha256()
+    for p, y in zip(mk.parcalar, yollar):
+        h.update(p.model_dump_json().encode())
+        h.update(_sha256(y).encode())
+    hedef = onbellek_dizini() / "birlesik" / f"{h.hexdigest()[:20]}.ply"
+    if not hedef.exists():
+        trimesh = _trimesh()
+        parcalar = []
+        for p, y in zip(mk.parcalar, yollar):
+            m = yukle(y)
+            m.apply_scale(p.olcek)
+            m.apply_transform(_poz_matrisi(p.xyz_m, p.rpy_rad))
+            parcalar.append(m)
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        gecici = hedef.with_name(hedef.name + f".yaziliyor-{os.getpid()}.ply")
+        trimesh.util.concatenate(parcalar).export(gecici)
+        gecici.replace(hedef)
+    return hedef
 
 
 def onar(mesh):
@@ -203,6 +243,7 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
                         "kaydırılarak hardpoint düzlemine oturtuldu")
 
     boyut = mesh.bounds[1] - mesh.bounds[0]
+    merkez = mesh.bounds.mean(axis=0)
     aciklik = float(np.hypot(boyut[0], boyut[1]))
     if not 0.8 * beklenen <= aciklik <= 2.0 * beklenen:
         uyarilar.append(f"mesh yatay açıklığı {aciklik:.3f} m, dingil mesafesi {beklenen:.3f} m ile uyumsuz")
@@ -242,5 +283,6 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
         kaynak=mk.yol_veya_url, ucgen_once=once, ucgen_sonra=len(mesh.faces), birim_olcegi=birim_olcegi,
         olcek_yontemi=yontem, yaw_derece=yaw, boyut_m=tuple(float(x) for x in boyut),
         su_gecirmez=bool(mesh.is_watertight), gorsel_dosya=gorsel.name,
-        carpisma_kutusu_m=tuple(float(x) for x in boyut), atalet_3x3=atalet, cog_m=cog,
+        carpisma_kutusu_m=tuple(float(x) for x in boyut),
+        carpisma_merkezi_m=tuple(float(x) for x in merkez), atalet_3x3=atalet, cog_m=cog,
         hardpoint_sapma_m=sapma, uyarilar=uyarilar)
