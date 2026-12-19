@@ -100,7 +100,7 @@ def taslak_uret(sase_id: str, ad: str, olculer: dict[str, Birlesik], kaynaklar: 
     z = 0.03
     hp = duzen_hardpointleri(duzen, r, z)
     tahmini += ["kol_kutle_orani", "govde_kutu_m", "govde_yaricap_m", "hardpointler.z", "otopilot_montaj",
-                "batarya_montaj"]
+                "batarya_montaj", "payload_mount"]
     kol_kutle = 0.6 if malzeme == "plastik" else 0.45
 
     sase = {
@@ -123,7 +123,8 @@ def taslak_uret(sase_id: str, ad: str, olculer: dict[str, Birlesik], kaynaklar: 
         sase["mesh"] = {"yol_veya_url": model.dosya_url, "sha256": None, "birim": model.birim,
                         "olcek_carpani": model.olcek_carpani, "lisans": model.lisans.ham or model.lisans.kimlik,
                         "kaynak": model.sayfa_url}
-    return sase, sase["tahmini_alanlar"], engeller
+    sase = Sase.goc_1_0(sase)  # K42: kural tabanlı alanlar tahmin, dingilden türeyen hardpoint xy hesap, kalanı beyan
+    return sase, sorted(set(tahmini)), engeller
 
 
 def dogrula(sase: dict) -> Sase:

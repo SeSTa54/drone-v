@@ -58,6 +58,17 @@
       "title": "Kategori",
       "type": "string"
     },
+    "Koken": {
+      "description": "K42: bir alan değerinin nereden geldiği. Bilinmeyen değer None bırakılır, köken yazılmaz.",
+      "enum": [
+        "olculmus",
+        "beyan",
+        "hesap",
+        "tahmin"
+      ],
+      "title": "Koken",
+      "type": "string"
+    },
     "MeshKaynagi": {
       "additionalProperties": false,
       "description": "Şasenin görsel 3D modeli (K26). Dosya depoya girmez; yerel yol veya https URL, talep anında önbelleğe.",
@@ -379,6 +390,14 @@
       "title": "Kaynak",
       "type": "string"
     },
+    "koken": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Koken"
+      },
+      "default": {},
+      "title": "Koken",
+      "type": "object"
+    },
     "kol_kutle_orani": {
       "maximum": 1,
       "minimum": 0,
@@ -443,14 +462,6 @@
     "sema_surumu": {
       "title": "Sema Surumu",
       "type": "string"
-    },
-    "tahmini_alanlar": {
-      "default": [],
-      "items": {
-        "type": "string"
-      },
-      "title": "Tahmini Alanlar",
-      "type": "array"
     }
   },
   "required": [

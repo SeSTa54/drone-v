@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "dji_s900",
   "ad": "DJI Spreading Wings S900",
   "kategori": "multirotor",
@@ -111,11 +111,19 @@
     "boyut_m": null
   },
   "kaynak": "DJI S900 kılavuzu/spesifikasyonu: https://www.colorado.edu/iriss/s900, https://manualmachine.com/dji/s900/1380066-user-manual (dingil 900 mm, kol 358 mm, merkez gövde Ø272 mm, toplam 3.3 kg, kalkış 4.7-8.2 kg, kol 316 g motor+ESC+pervane dahil, motor 158 g, pervane 13 g). bos_kutle = 3.3 - 6x(0.158+0.013) kg (ESC ve iniş takımı dahil); hardpoint dingilden türetildi, CAD yok. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_s900.json, docs/arastirma/govde/dji_s900.md",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "govde_kutu_m",
-    "hardpointler.z",
-    "motor_vida_araligi_mm",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "tahmin",
+    "govde_yaricap_m": "hesap",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "beyan",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "beyan",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

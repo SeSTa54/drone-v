@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "lipo_4s_10000",
   "hucre": "4S",
   "kapasite_mah": 10000,
@@ -9,5 +9,10 @@
     0.065,
     0.045
   ],
-  "kaynak": "tahmini: yaygın LiPo paketlerinin kütle/boyut mertebesi (≈135 g/Ah·4S eşdeğeri)"
+  "kaynak": "tahmini: yaygın LiPo paketlerinin kütle/boyut mertebesi (≈135 g/Ah·4S eşdeğeri)",
+  "koken": {
+    "boyut_m": "tahmin",
+    "kapasite_mah": "tahmin",
+    "kutle_kg": "tahmin"
+  }
 }

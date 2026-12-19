@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "sunnysky_v4006_380kv_cn15x5_5_4s",
   "motor_id": "sunnysky_v4006_kv380",
   "pervane_inc": 15,
@@ -8,12 +8,26 @@
   "kf": 5.08e-05,
   "km": 9.55e-07,
   "omega_max_rad_s": 438.78,
+  "omega_min_olculmus_rad_s": 201.06,
   "motor_kutle_kg": 0.066,
   "pervane_kutle_kg": 0.0293,
   "esc_kutle_kg": 0.011,
   "motor_vida_araligi_mm": 25,
   "zaman_sabiti_yukari_s": 0.0125,
   "zaman_sabiti_asagi_s": 0.025,
-  "tahmini": true,
-  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1081.html (V4006 KV380 + EOLO CN15*5.5, 14.8 V; motor 66 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 9 nokta, kf R²=0.997, km oran (C_P/C_T=0.31, K16/K35), ω_max = tablodaki en yüksek rpm (4190). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1081.html (V4006 KV380 + EOLO CN15*5.5, 14.8 V; motor 66 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 9 nokta, kf R²=0.997, km oran (C_P/C_T=0.31, K16/K35), ω_max = tablodaki en yüksek rpm (4190). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
 }

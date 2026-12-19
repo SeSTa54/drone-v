@@ -37,6 +37,10 @@ def kur(paket: Path, px4_kok: Path, *, uzerine_yaz: bool = False, render_engine:
     if not (px4_kok / AIRFRAME_DIZINI).is_dir():
         raise KurulumHatasi(f"{px4_kok / AIRFRAME_DIZINI} yok: önce PX4'ü derleyin (make px4_sitl_default)")
 
+    from .sdf.paket import MANIFEST, paket_dogrula
+
+    if (paket / MANIFEST).exists() and (sorun := paket_dogrula(paket)):  # K39: elle düzenlenmiş paket kurulmaz
+        raise KurulumHatasi(f"{paket} manifestle uyuşmuyor, yeniden üretin (dronev uret/olustur): {sorun}")
     ad = paket.name
     airframe = af[0]
     af_id = airframe.name.split("_", 1)[0]
@@ -54,7 +58,7 @@ def kur(paket: Path, px4_kok: Path, *, uzerine_yaz: bool = False, render_engine:
             raise KurulumHatasi(f"{hedef_model} dronev tarafından kurulmamış, dokunulmadı")
         shutil.rmtree(hedef_model)
 
-    shutil.copytree(paket, hedef_model, ignore=shutil.ignore_patterns("airframe", "fizik_sonucu.json"))
+    shutil.copytree(paket, hedef_model, ignore=shutil.ignore_patterns("airframe", "fizik_sonucu.json", MANIFEST))
     shutil.copy2(airframe, hedef_af)
     hedef_af.chmod(0o755)
     calistir = (f"cd {px4_kok} && PX4_GZ_SIM_RENDER_ENGINE={render_engine} "

@@ -42,6 +42,29 @@ SECILENLER = (
     "sunnysky_v5208_340kv_c18x6_5_6s",
     "sunnysky_x6215s_350kv_c20x6_2_6s",
     "sunnysky_x5212s_340kv_cn22x6_5_6s",
+    # K44 (2026-12-19): 3S/4S boşluğu, katalogda olmayan motorlardan, dilim uyarısı vermeyenler
+    "sunnysky_r2205_2300kv_gf5045x3_4s",
+    "sunnysky_er2205_2500kv_gf5040x3_4s",
+    "sunnysky_m4006_740kv_cn15x5_5_4s",
+    "sunnysky_v2806_650kv_cn12x5_4s",
+    "sunnysky_v3506_400kv_cn15x5_5_4s",
+    "sunnysky_v3506_650kv_cn13x5_4s",
+    "sunnysky_v3508_580kv_cn15x5_5_4s",
+    "sunnysky_v3508_700kv_cn15x5_5_4s",
+    "sunnysky_v4006_740kv_cn13x5_4s",
+    "sunnysky_v4008_380kv_cn17x6_2_4s",
+    "sunnysky_v4008_600kv_cn15x5_5_4s",
+    "sunnysky_x4110s_680kv_cn13x5_4s",
+    # K45 (2026-12-19): F330/F450 sınıfı, X serisi sayfalarından 3S 8–9" ve 4S 9"
+    "sunnysky_x2212_1250kv_apc8060_3s",
+    "sunnysky_x2212_1400kv_apc8060_3s",
+    "sunnysky_x2216iii_1250kv_apc8060_3s",
+    "sunnysky_x2212_980kv_apc9045_3s",
+    "sunnysky_x2216iii_880kv_apc9045_3s",
+    "sunnysky_x2212_1250kv_apc9045_3s",
+    "sunnysky_x2220_980kv_apc9047_3s",
+    "sunnysky_x2216iii_950kv_apc9045_4s",
+    "sunnysky_x2212_800kv_gf9045_4s",
 )
 
 
@@ -129,10 +152,22 @@ def pervane_coz(metin: str) -> tuple[float, float, int, str]:
         return _tam(d), _tam(p), int(m.group(5)), f"gf{m.group(1)}{m.group(2)}{m.group(3)}{m.group(4)}x{m.group(5)}"
     m = re.search(r"([A-Z]*)\s*(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+(?:\.\d+)?)", metin.replace("EOLO", ""))
     if not m:
-        raise ValueError(f"pervane adı çözülemedi: {metin!r}")
+        return _dort_haneli(metin)
     on, d, p = m.group(1).lower(), m.group(2), m.group(3)
     ad = f"{on}{d}x{p}".replace(".", "_")
     return _tam(float(d)), _tam(float(p)), 2, ad
+
+
+def _dort_haneli(metin: str) -> tuple[float, float, int, str]:
+    """Ayraçsız 4 haneli pervane kodu (A ve X serisi sayfaları): 'APC8038' -> 8.0×3.8, 'EOLO 1038自锁桨' -> 10×3.8,
+    'GWS8043' -> 8.0×4.3, '7060' -> 7.0×6.0. '1' ile başlayan kod iki haneli çaptır (10–19 inç), diğerleri d.d çap."""
+    m = re.search(r"([A-Z]*)\s*(?<!\d)(\d)(\d)(\d)(\d)(?!\d)", metin.replace("EOLO", ""))
+    if not m:
+        raise ValueError(f"pervane adı çözülemedi: {metin!r}")
+    on, a, b, c, e = m.group(1).lower(), *m.group(2, 3, 4, 5)
+    d = float(f"{a}{b}") if a == "1" else float(f"{a}.{b}")
+    p = float(f"{c}.{e}")
+    return _tam(d), _tam(p), 2, f"{on}{a}{b}{c}{e}"
 
 
 def hucre_say(voltaj: float) -> int:

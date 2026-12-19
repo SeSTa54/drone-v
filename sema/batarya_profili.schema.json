@@ -8,6 +8,17 @@
       ],
       "title": "Hucre",
       "type": "string"
+    },
+    "Koken": {
+      "description": "K42: bir alan değerinin nereden geldiği. Bilinmeyen değer None bırakılır, köken yazılmaz.",
+      "enum": [
+        "olculmus",
+        "beyan",
+        "hesap",
+        "tahmin"
+      ],
+      "title": "Koken",
+      "type": "string"
     }
   },
   "additionalProperties": false,
@@ -46,6 +57,14 @@
       "minLength": 1,
       "title": "Kaynak",
       "type": "string"
+    },
+    "koken": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Koken"
+      },
+      "default": {},
+      "title": "Koken",
+      "type": "object"
     },
     "kutle_kg": {
       "exclusiveMinimum": 0,

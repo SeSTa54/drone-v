@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_x2216iii_kv1250",
+  "uretici": "sunnysky",
+  "kv": 1250,
+  "kutle_kg": 0.069,
+  "vida_araligi_mm": [
+    16.0
+  ],
+  "kaynak": "itki çifti sunnysky_x2216iii_1250kv_apc8060_3s: https://www.rcsunnysky.com/x-fixedwingseries/44.html (X2216III KV1250 + APC8060, 11.1 V; motor 69 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

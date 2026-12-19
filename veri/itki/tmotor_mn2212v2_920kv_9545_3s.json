@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "tmotor_mn2212v2_920kv_9545_3s",
   "motor_id": "tmotor_mn2212v2_kv920",
   "pervane_inc": 9.5,
@@ -8,12 +8,26 @@
   "kf": 8.749e-06,
   "km": 1.344e-07,
   "omega_max_rad_s": 816.81,
+  "omega_min_olculmus_rad_s": 460.77,
   "motor_kutle_kg": 0.065,
   "pervane_kutle_kg": 0.01,
   "esc_kutle_kg": 0.02,
   "motor_vida_araligi_mm": 16,
   "zaman_sabiti_yukari_s": 0.0125,
   "zaman_sabiti_asagi_s": 0.025,
-  "tahmini": true,
-  "kaynak": "https://store.tmotor.com/goods-388-MN2212-V20.html (MN2212 V2.0 KV920 + 9545B, 11.1 V; motor 65 g kablolu). Erişim 2026-12-12. | dronev katsayi: 5 nokta, kf R²=0.992, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (7800). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+  "kaynak": "https://store.tmotor.com/goods-388-MN2212-V20.html (MN2212 V2.0 KV920 + 9545B, 11.1 V; motor 65 g kablolu). Erişim 2026-12-12. | dronev katsayi: 5 nokta, kf R²=0.992, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (7800). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
 }

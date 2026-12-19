@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "lipo_3s_3300",
   "hucre": "3S",
   "kapasite_mah": 3300,
@@ -9,5 +9,10 @@
     0.043,
     0.025
   ],
-  "kaynak": "tahmini: yaygın LiPo paketlerinin kütle/boyut mertebesi"
+  "kaynak": "tahmini: yaygın LiPo paketlerinin kütle/boyut mertebesi",
+  "koken": {
+    "boyut_m": "tahmin",
+    "kapasite_mah": "tahmin",
+    "kutle_kg": "tahmin"
+  }
 }

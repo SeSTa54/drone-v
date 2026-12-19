@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "foxtech_hover1",
   "ad": "Foxtech Hover 1",
   "kategori": "multirotor",
@@ -93,16 +93,19 @@
     "boyut_m": null
   },
   "kaynak": "dronev kesfet: https://store.foxtech.com/hover-1-quadcopter | CAD araştırması 2026-12-12: veri/katalog/cad/foxtech_hover1.json, docs/arastirma/govde/foxtech_hover1.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "bos_kutle_kg",
-    "govde_kutu_m",
-    "govde_yaricap_m",
-    "hardpointler.z",
-    "kol_kutle_orani",
-    "max_pervane_inc",
-    "motor_vida_araligi_mm",
-    "mtow_kg",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "tahmin",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "tahmin",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "tahmin",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

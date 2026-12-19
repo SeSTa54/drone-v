@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn4006_kv380",
+  "uretici": "tmotor",
+  "kv": 380,
+  "kutle_kg": 0.068,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti tmotor_mn4006_380kv_15x5_6s: https://store.tmotor.com/product/mn4006-kv380-motor-antigravity-type.html (Antigravity MN4006 KV380 UAV Motor - Ultralight & Efficient Cooling: MN4006 KV380 + T-MOTOR 15*5” CF, 24 V; motor 68 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4006-kv380-motor-antigravity-type.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

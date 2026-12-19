@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_x2212_kv1400",
+  "uretici": "sunnysky",
+  "kv": 1400,
+  "kutle_kg": 0.057,
+  "vida_araligi_mm": [
+    16.0
+  ],
+  "kaynak": "itki çifti sunnysky_x2212_1400kv_apc8060_3s: https://www.rcsunnysky.com/x-fixedwingseries/38.html (X2212 KV1400 + APC8060, 11.1 V; motor 57 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

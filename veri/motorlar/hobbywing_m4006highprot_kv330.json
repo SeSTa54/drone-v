@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "hobbywing_m4006highprot_kv330",
+  "uretici": "hobbywing",
+  "kv": 330,
+  "kutle_kg": 0.072,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti hobbywing_m4006highprot_330kv_msc16x5_4_6s: https://www.hobbywing.com/en/uploads/file/20260728/346a478ea7aa421938ca9eb33830a3cc.pdf (Hobbywing M4006 HighProt 330KV + MSC 16x5.4, 23 V 6S; motor 72 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/m4006highprot.txt). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "beyan"
+  }
+}

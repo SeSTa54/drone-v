@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn2806_kv650",
+  "uretici": "tmotor",
+  "kv": 650,
+  "kutle_kg": 0.046,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti tmotor_mn2806_650kv_13x4_4_4s: https://store.tmotor.com/product/mn2806-motor-antigravity-type.html (Antigravity MN2806 UAV Motor for Lightweight & Endurance Drone: MN2806 KV650 + T-MOTOR P13*4.4, 15.33 V; motor 46 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn2806-motor-antigravity-type.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

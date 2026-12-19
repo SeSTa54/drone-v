@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "tmotor_f90_1300kv_hq7040x3_6s",
   "motor_id": "tmotor_f90_kv1300",
   "pervane_inc": 7,
@@ -8,12 +8,26 @@
   "kf": 5.354e-06,
   "km": 6.06e-08,
   "omega_max_rad_s": 2054.29,
+  "omega_min_olculmus_rad_s": 857.86,
   "motor_kutle_kg": 0.0466,
   "pervane_kutle_kg": 0.006,
   "esc_kutle_kg": 0.01,
   "motor_vida_araligi_mm": 16,
   "zaman_sabiti_yukari_s": 0.01,
   "zaman_sabiti_asagi_s": 0.02,
-  "tahmini": true,
-  "kaynak": "https://store.tmotor.com/goods.php?id=1064 (F90 2806.5 KV1300 + HQ 7040x3, ~24 V; motor 46.6 g kablolu). Erişim 2026-12-12. | dronev katsayi: 11 nokta, kf R²=0.995, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (19617). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri"
+  "kaynak": "https://store.tmotor.com/goods.php?id=1064 (F90 2806.5 KV1300 + HQ 7040x3, ~24 V; motor 46.6 g kablolu). Erişim 2026-12-12. | dronev katsayi: 11 nokta, kf R²=0.995, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (19617). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
 }

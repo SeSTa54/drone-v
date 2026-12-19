@@ -292,6 +292,11 @@ alanlar kurallı tahminle doldurulup `tahmini_alanlar`a yazılır. İnsan karar�
 `engel` (hexa/octo, dingil yok) kataloğa yazdırmaz, `soru` bloklamaz. Mevcut `veri/saseler` kaydı ezilmez, taslak
 `veri/katalog/taslaklar/`a yazılır. Ayrıntı: `docs/plan/katalog.md`.
 
+## K31 – SDF sensörlerine gürültü zorunlu (2026-12-12)
+İlk PX4 SITL uçuşunda gürültüsüz IMU/baro/mag değerleri PX4 sensör doğrulayıcısında `STALE` sayıldı ve EKF2 başlamadı.
+Şablon her otopilot için IMU, barometre ve manyetometreye Gauss gürültüsü ekler; değerler PX4-gazebo-models x500_base
+(BSD-3-Clause) ile aynıdır. PX4 hedefinde IMU 250 Hz (x500 ile aynı), ArduPilot'ta 1000 Hz. Testle sabitlendi.
+
 ## K32 – Hexa ve octo düzenleri (2026-12-12)
 **Durum:** Kabul (sercan: "devam et"; F550, Tarot 680PRO/690 işlenebilsin)
 **Karar:** `frame_duzeni` artık quad_x, quad_plus, hexa_x, hexa_plus, octo_x, octo_plus. Motor sırası ve dönüş yönleri
@@ -341,3 +346,182 @@ dokunulmaz). X500: sapma 2.7 cm → 0.2 cm. Açık kenarlı CAD'de sadeleştirme
 - Tork tablosu yoksa km için C_P/C_T çapa bağlı: ≤11" 0.40, 12–16" 0.31, ≥17" 0.30 (UIUC ölçümü + APC; K16'yı günceller).
 **Sonuç:** 22 şase, 171 aday kaynak; 6 şasede CAD ölçümlü hardpoint; 38 datasheet'li motor-pervane ikilisi (15 torklu).
 Rapor: `docs/arastirma/govde-modelleri.md`.
+
+## K36 – v0.3/v0.4 inceleme bulgularından fizik tutarlılık düzeltmeleri (2026-12-19)
+**Durum:** Kabul (sercan: "frameworkü düzenlemeye devam edelim", kurulum ve değişiklik izni)
+**Bağlam:** Codex v0.3 paketi ve Claude v0.4 bağımsız incelemesi (proje dosyaları `INCELEME_v0.4.md`) drone-v'den ayrı bir
+"veri katmanı" çerçevesi tarif ediyordu. Ayrı ikinci bir framework yazmak yerine bulgular drone-v'ye taşınıyor.
+Eşleme ve kalan işler: `docs/arastirma/v03-v04-inceleme.md`.
+**Karar:**
+- Atalet: mevcut köşegen üçgen testine ek olarak `atalet_asal_ucgen` kontrolü. İkinci moment S_C = tr(I)/2·E − I yarı-pozitif
+  tanımlı olmalı (asal momentlerde üçgen eşitsizliği). Köşegen testi döndürülmüş eksenlerde fiziksel olmayan tensörü kaçırıyordu
+  (ör. asal (1,1,3), x etrafında 45° → köşegen (1,2,2)). Kaynak: Wensing, Kim, Slotine 2017.
+- PX4 airframe: `CA_ROTORn_PX/PY/PZ` artık ağırlık merkezine göre FRD (PX4 v1.18 `control_allocator/module.yaml`:
+  "relative to center of gravity"). Önceden base_link orijinine göreydi; simetrik şaselerde PX/PY değişmez, PZ yeni yazılıyor.
+- Katsayı: tork kısmi ölçülmüşse `momentConstant = km/kf` oranı yalnız itki ve torkun birlikte bulunduğu satırlardan
+  (km = kf_tüm · km_ortak / kf_ortak). Mevcut 15 torklu tabloda tork her satırda var; kayıtlar değişmedi (test_sema bayt kontrolü).
+**Sonuç:** 267 test geçiyor (+4), mevcut veri kayıtları bayt bayt aynı. Yeni airframe'lerde PZ satırı var; mevcut kurulu
+modeller `dronev kur --uzerine-yaz` ile yenilenmedikçe değişmez.
+
+## K37 – Katsayı uydurmasında artık denetimi (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Kabul yalnız R² ≥ 0.98 idi. v0.3 denetimi (Tyto rwm) R² yüksekken düşük devirde itkinin ~2.7 kat fazla tahmin
+edildiğini gösterdi; orijinden OLS ω⁴ ağırlıkla yüksek devirleri kayırır.
+**Karar:** `uydur` raporuna `denetim` eklenir: satır artıkları (ölçüm − tahmin), MAE, RMSE, yanlılık, en kötü nokta ve ω'ya göre
+sıralı üç eşit dilimde (alt/orta/üst) yanlılık, RMSE ve ortalama göreli hata. Ortalama göreli hatası %10'u aşan dilim uyarıdır
+(red değil; kayıtlar değişmez). `dronev katsayi-denetim` bütün ham tabloları `docs/itki-fit-denetimi.md`ye yazar.
+**Sonuç:** 38 kayıttan 4'ü alt dilimde −10…−18 % (model fazla itki tahmin ediyor): hobbywing xrotor3110, tmotor F90,
+FPV2810, FPV3110. Bunların hiçbiri şu anki toplu raporda seçili değil. Seçilirse hover ω'nın alt dilime düşüp düşmediği kontrol edilmeli.
+
+## K38 – PX4 itki eğrisi THR_MDL_FAC (2026-12-19)
+**Durum:** Kabul, varsayılan açık (F450 3S ve X500 V2 SITL ile doğrulandı)
+**Bağlam:** gz_bridge normalize çıktı x'i ω = ω_min + x(ω_max − ω_min) ile doğrusal eşler (SIM_GZ_EC_MIN/MAX), MulticopterMotorModel
+itkiyi ω² ile üretir. PX4 THR_MDL_FAC=0 iken itkiyi x ile doğrusal sanar; kontrol kazancı gazla değişir. PX4 v1.18
+`mixer_module/functions/FunctionMotors.hpp`: bağıl itki = f·x² + (1−f)·x. PX4'ün x500 airframe'i bu parametreyi yazmıyor.
+**Karar:** f, r(x) = (c + (1−c)x)², c = ω_min/ω_max için [0,1] aralığında en küçük kareler ile hesaplanır (c=0.15 → 0.666, model
+hatası ≤ c²). Airframe'de öneri her zaman yorum satırıdır. `drone_build.px4_itki_egrisi: true` ise `THR_MDL_FAC` yazılır ve
+`MPC_THR_HOVER` itki uzayına çevrilir (f·u² + (1−f)·u). Varsayılan kapalı, çünkü uçuşla doğrulanmış mevcut davranışı değiştirir.
+**Doğrulama planı:** VM'de F450 için kapalı/açık iki paket: hover tahmini (MPC_THR_HOVER ile PX4 hover estimator farkı), 1 m adım
+cevabı aşımı, düşük ve yüksek gazda roll/pitch salınımı. İyileşme görülürse varsayılan açılır.
+
+## K39 – Paket manifesti ve atomik yazım (2026-12-19)
+**Durum:** Kabul
+**Karar:** `paket_yaz` önce aynı klasörde gizli geçici dizine yazar, SDF'i doğrular, `dronev_manifest.json` ekler (her dosyanın
+sha256 ve boyutu, dronev sürümü, build/şase/itki/batarya kayıtlarının kanonik JSON sha256'sı), sonra tek `os.replace` ile yerine
+koyar. Hata olursa eski paket aynen kalır, geçici dizin silinir. `dronev paket-dogrula <dizin>` değişmiş, eksik ve fazla dosyayı
+bulur. `dronev kur` manifestle uyuşmayan paketi kurmaz (CLAUDE.md "üretilen SDF elle düzenlenmez" kuralının denetimi); manifest
+PX4 ağacına kopyalanmaz.
+
+## K40 – RPM dayanağı (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Üretici tabloları devrin mekanik takometreden mi ESC elektriksel devrinden mi geldiğini söylemiyor. 2 kat hata kf ve
+km'yi 4 kat değiştirir, oranı değiştirmez (v0.3 ADR-037).
+**Karar:** Ham tabloda isteğe bağlı `rpm_dayanagi`: `mekanik_olcum` | `uretici_beyani` | `bilinmiyor` (varsayılan). Geçersiz değer
+reddedilir. Değer denetim raporunda ve tabloda görünür; itki kayıtları değişmez. Teyit kaynağı bulunan tablolar güncellenir.
+
+## K41 – Hover devrinin ölçülen tablo aralığına göre denetimi (2026-12-19)
+**Durum:** Kabul
+**Karar:** `ItkiCifti.omega_min_olculmus_rad_s` (isteğe bağlı) `dronev katsayi` tarafından tablonun en düşük devrinden yazılır;
+38 itki kaydı ham tablolardan yeniden üretildi (yalnız bu alan eklendi). Fizik sonucunda hover ω bu değerin altındaysa
+dışdeğerleme uyarısı verilir (kapı değil). Ham tablosu olmayan tahmini kayıtlarda alan boştur.
+**Sonuç:** Toplu rapordaki 19 seçimin hiçbiri tablonun altında hover etmiyor; hepsi yeni atalet kontrolünden (K36) de geçiyor.
+
+**SITL sonucu (2026-12-19, sercan'ın VM'i: Ubuntu 24.04 ARM64, PX4 v1.18, Gazebo Harmonic, F450 3S, her ayar n=1):**
+- Hover ve 1 m adım: fark yok (hover tahmini/MPC_THR_HOVER farkı −0.05 % / −0.09 %, aşım 0.5 / 0.8 %, aynı fiziksel devir 433.9 rad/s).
+- Dinamik uçuş (8 m tırmanış/iniş, yükseltilmiş hız/ivme sınırları), PX4'ün varsaydığı itki oranı ile gövde ivmesinden ölçülen oran:
+  doğrusal eğim 1.418 → 0.971 (ideal 1), RMS fark 0.054 → 0.007; yüksek gazda kazanç hatası +56…+70 % → ±1 %.
+  z takip RMS/maks 7.6/38 cm → 4.1/18 cm, vz 0.133/0.81 → 0.043/0.24 m/s. Kapalı ayardaki sapma (0.15+0.85x)² modelinin
+  öngörüsüyle örtüşüyor (öngörülen 1.506 ve 0.351, ölçülen 1.532 ve 0.359). Tırmanışta açısal hız RMS'i 2.5 → 3.1 °/s (küçük artış).
+- X500 V2 teyidi (AIR2213 1000KV + 4S 10000 mAh, 1.909 kg, dinamik uçuş, GUI açık): eğim 1.511 → 0.966, RMS fark 0.059 → 0.008;
+  yüksek gazda kazanç hatası +67…+87 % → ±1.5 %; z takip RMS/maks 8.2/45 → 3.9/19 cm; vz 0.147/0.96 → 0.045/0.26 m/s; tırmanışta açısal
+  hız RMS 3.56 → 2.70 °/s; doyum yok (tepe 790/918 rad/s); RTF ort./min. 0.98/0.86.
+- Karar: `px4_itki_egrisi` varsayılanı true. Sınırlar: her ayarda n=1; itki katsayıları tahmini olduğundan test PX4–simülasyon
+  tutarlılığını doğrular, gerçek motor fiziğini değil.
+
+## K42 – Alan bazlı köken, şema 1.1 (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Proje kuralı ölçülen, beyan edilen, hesaplanan, tahmin edilen ve bilinmeyen verinin ayrılmasını istiyor. 1.0'da
+şasede yalnız `tahmini_alanlar` listesi, itki çiftinde kayıt düzeyinde `tahmini: true` vardı (40 kaydın 40'ı true); bir
+değerin üretici beyanı mı, tablodan uydurma mı, varsayım mı olduğu görünmüyordu (v0.3 ilkesi: provenance alan düzeyinde).
+**Karar:**
+- `Koken` = `olculmus` (bu projede ölçüldü) | `beyan` (üretici/kaynak değeri, yalnız birim dönüşümü) | `hesap` (açık bir
+  yöntemle türetildi: eğri uydurma, geometri) | `tahmin` (varsayım, aktarma, mertebe). Bilinmeyen değer None kalır, kökeni yazılmaz.
+- `Sase`, `ItkiCifti`, `BataryaProfili` → `koken: {alan: Koken}`. Her sınıfın `KOKEN_ZORUNLU` listesindeki dolu her fiziksel alan
+  için köken zorunlu; bilinmeyen alan adı reddedilir. Anahtar alt alan olabilir (`hardpointler.z`), en özel eşleşme geçerli.
+  `tahmini_alanlar` (ve itki çiftinde `tahmini`) artık türetilmiş özellik; okuyan kod değişmedi.
+  `ItkiCifti.tahmini` faz-2 §3.1'deki tanımla: kf, km veya ω_max'tan biri tahminse true (40 kaydın 25'i).
+- `SEMA_SURUMU = "1.1"`. 1.0 kayıt okunurken göç eder (eski build/parça dosyaları çalışmaya devam eder), yazılan her kayıt 1.1.
+  Göç kesinlik uydurmaz: şasede `tahmini_alanlar` → tahmin, `payload_mount` → tahmin (hiçbir kaynakta yok), dingilden türeyen
+  `hardpointler`, `govde_yaricap_m`, `carpisma_kutusu_m` → hesap, kalanı beyan (1.0'da "listede değil = kaynaktan" anlamındaydı);
+  kaynağı "tahmini" ile başlayan kayıt ve ayrıntısız `tahmini: true` itki kaydı → bütün alanlar tahmin.
+- `dronev katsayi` kökeni tablodan yazar: devir, pervane ve parça ölçüleri beyan; kf, tork tablosu varsa km hesap, yoksa km
+  tahmin; ESC kütlesi ve zaman sabitleri tahmin; ham tablonun `tahmini_alanlar`ı tahmin. 38 kayıt ham tablolardan yeniden
+  üretildi (fark yalnız `tahmini` → `koken`); `tmotor_mn3508` el kaydının kökeni kaynak metnine göre elle yazıldı.
+- `dronev katalog-goc` (yerinde, tekrar çalıştırmak güvenli) ve `dronev koken-ozeti` → `docs/katalog/koken-ozeti.md`.
+  Fizik sonucu şase, itki ve batarya için tahmin alanlarını ayrı ayrı uyarır.
+**Sonuç:** Kataloğun 766 zorunlu fiziksel alanından 0'ı ölçülmüş, 266'sı (%35) beyan, 93'ü (%12) hesap, 407'si (%53) tahmin.
+Veri toplama önceliği bu tablodan okunur. JSON Schema'da köken tamlığı ifade edilemez; denetim Pydantic doğrulayıcısında.
+**İlişki:** faz-2 §3.1'deki `tahmini_alanlar: list` önerisinin yerini alır; ayrı motor/pervane/ESC kayıtları (şema 2.0) sonraki adım.
+
+## K43 – Motor kataloğu (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Motor kütlesi ve vida aralığı her itki çiftinde tekrar ediyordu; aynı motorun iki çiftte farklı değerle görünmesini
+hiçbir şey engellemiyordu. faz-2 §3.1 ayrı parça kayıtlarını öngörüyordu.
+**Karar:**
+- `Motor` kaydı (`veri/motorlar`, şema 1.1): `uretici`, `kv` (id'den; yoksa None), `kutle_kg`, `vida_araligi_mm` (liste),
+  `kaynak`, alan bazlı `koken` (K42). `dronev motor-katalogu` kayıtları itki çiftlerinden üretir; aynı motor iki çiftte
+  çelişirse üretim durur, iki çift farklı kökenle aynı değeri veriyorsa daha kesin köken kalır.
+- `Katalog.yukle` her çiftin motorunun katalogda olduğunu ve kütle/vida aralığının motor kaydıyla aynı olduğunu denetler.
+  `Katalog.motor(id)` eklendi. 39 motor üretildi; 40 çift tutarlı.
+- Pervane ve ESC için ayrı kayıt şimdilik açılmadı: 38 çiftin 37'sinde pervane kütlesi, 40'ının 40'ında ESC kütlesi tahmin;
+  ayrı kayıt bilgi eklemez, yalnız tahmini çoğaltır. Ölçülmüş ya da beyan edilmiş pervane/ESC verisi geldiğinde aynı
+  desenle (`veri/pervaneler`, `veri/escler`) eklenir. Pervane aerodinamiği zaten çifte özgüdür (kf/km çiftten ölçülür).
+
+## K44 – 3S/4S itki verisi, köken tabanlı seçim cezası, pervane alt sınırı (2026-12-19)
+**Durum:** Kabul (alt madde "küçük şaseler" açık soru)
+**Bağlam:** Katalogda 40 itki çiftinin yalnız 10'u 3S/4S idi. Kaydedilmiş SunnySky ve T-Motor sayfalarında ayrıştırılmış ama
+seçilmemiş 100'den fazla 4S tablo vardı (yeni sayfa indirilmedi).
+**Karar:**
+- Katalogda olmayan motorlardan, nominal voltajlı, ≥5 noktalı, K37 dilim uyarısı vermeyen ve motor başına en çok noktalı
+  13 çift eklendi (SunnySky 12, T-Motor MN5006 1, ayrıştırıcı `SECILENLER`). 3S/4S: 10 → 23 çift, motor 39 → 52.
+  SunnySky tablolarında tork yok: km K16 oranıyla (tahmin).
+- `secim_puani` cezası alan kökeninden: kf tahminse 0.1 (K34 ile aynı), km ve ω_max'ın her biri tahminse 0.02. Eskiden
+  yalnız kaynağı "tahmini" ile başlayan kayıt cezalanıyordu; tork ölçümü olmayan elle kayıt ölçümlü kayıtla eşit sayılıyordu.
+- Otomatik seçimde pervane çapı ≥ 0.6 × `max_pervane_inc` (`MIN_PERVANE_ORANI`). Yeni 5" FPV çiftleri 10"lik X500'ün üst
+  sınırına uyduğu için seçiliyordu. Açıkça verilen `--itki` bu sınıra tabi değil.
+- Toplu seçimde değişen şaseler: ZD680, ZD550, XS690, S500 (Readytosky), Tarot 690. Hepsi tork ölçümlü T-Motor MN2806
+  çiftlerine geçti (km hesap). F450 ve X500 seçimi aynı.
+**Açık soru (sercan):** F330, QAV250 ve Chimera7 hâlâ seçimsiz. Uyumlu 3S/4S/6S FPV çiftlerinin hepsinde hover itki oranı
+0.11–0.21; K28 alt sınırı %25. Yarış/FPV gövdeleri doğaları gereği bu aralıkta. Ya K28 bu sınıf için gevşetilir, ya bu
+gövdeler kapsam dışı sayılır, ya da F330 için 8" düşük KV (2212 sınıfı, 3S) tablo verisi eklenir (yalnız sonuncusu veri işi).
+
+## K45 – F330/F450 sınıfı 3S veri; küçük FPV gövdeleri kapsam dışı (2026-12-19)
+**Durum:** Kabul (sercan K44 açık sorusunda "F330 verisi ekle, FPV dışı" seçeneğini onayladı)
+**Karar:**
+- K28 hover kapısı değişmedi. QAV250 ve Chimera7 (yarış/FPV) seçimsiz kalır; katalogda veri olarak durur.
+- SunnySky X serisi sayfaları (rcsunnysky.com x-fixedwingseries 38, 44, 53; erişim 2026-12-19) kaydedildi. Bu sayfalar
+  pervaneyi ayraçsız 4 haneli kodla yazar ("APC8038", "EOLO 1038"); ayrıştırıcıya kural eklendi: "1" ile başlayan kod iki
+  haneli çap (10–19"), diğerleri d.d çap, son iki hane d.d adım.
+- 9 çift eklendi: X2212 800/980/1250/1400KV, X2216-III 880/950/1250KV, X2220 980KV; 3S 8" ve 9", 4S 9". Tork yok, km K16 oranı.
+  3S/4S çift 23 → 32, motor 52 → 60.
+- Sonuç: F330 seçim alıyor (X2216-III 1250KV + APC 8×6, 3S 5000 mAh, itki oranı 0.30). S500 V2 ve X500 V2 seçimi
+  X2212 800KV + 9×4.5 4S'ye geçti (oran 0.45–0.46). X500 SITL testleri (K38) AIR2213 ile yapılmıştı; o paket elle `--itki`
+  ile yeniden üretilebilir.
+- APC 8×6 ve 9×6 sabit kanat (E) pervaneleri; itki tabloları gerçek ölçüm ama çok rotorlu kullanımda adım yüksek. Seçim
+  ölçütü bunu bilmez; pervane kaydı geldiğinde (K43) `tur` alanıyla ayrılabilir.
+- Ayrıştırılamayan sayfalar: A serisi 1114 ve X serisi 54 (tablo düzeni farklı), atlandı.
+
+## K46 – F450 gerçek gövde mesh'i ve işlenmiş mesh önbelleği (2026-12-19)
+**Durum:** Kabul
+**Karar:**
+- `dji_f450.mesh` = Open-UAV/sitl_gazebo `f450.dae` (MIT, sha256 53476ff4…; CAD değerlendirmesi 2026-12-12'de
+  "kullanilabilir"). Mesh hattı: 175 117 → 12 851 üçgen, burun +X, hardpoint'ler mesh motor merkezleriyle 3.4 mm içinde
+  (ölçek ve konum doğrulaması), montaj yüzeyi +0.7 cm. Mesh su geçirmez değil: atalet parametrik kalır (K26).
+- Çarpışma kutusu mesh sınır kutusundan: 0.32×0.32×0.08 (tahmin) → 0.360×0.360×0.151 m (hesap).
+- Mesh hattı paket başına ~8 s sürüyordu ve F450 testlerin çoğunda kullanılıyor (test süresi 5 s → 97 s). İşlenmiş mesh
+  önbelleğe alındı: anahtar = kaynak dosya sha256 + şase kaydının tamamı + `dronev/mesh/*.py` kaynak kodu. Kod veya
+  kayıt değişince önbellek kendiliğinden geçersiz. Paket çıktısı bayt bayt aynı (test).
+- Üçgen sayısı 10 000 sınırının üstünde kalıyor (`max_ucgen` 8000 de 12 851 verdi; sadeleştirme bileşen sayısında
+  doyuyor). VirGL RTF etkisi SITL'de ölçülecek.
+- Diğer gövdeler: Tarot 650 Sport için ctu-mrs parçalı DAE (BSD-3) kullanılabilir ama parçaların birleştirilmesi gerekiyor;
+  ayrı iş. Kütlesi tahmini 4 şase için izinli kaynaklarda yeni kütle bulunamadı (S500 V2: Holybro yalnız ARF kit kütlesi
+  782 g veriyor, motor/ESC/pervane dahil; çıplak şase için üst sınır).
+
+## K47 – Yeni katalogla SITL kabul uçuşu (2026-12-19)
+**Durum:** Kabul
+Sercan'ın VM'i (PX4 v1.18, Gazebo Harmonic, GUI açık), `katalog-mesh` dalı, otomatik seçim, THR_MDL_FAC 0.666, her model n=1.
+Profil: 2.5 m kalkış, 30 s hover, +1 m adım, 20 s, iniş.
+
+| Ölçüt | f450_mesh | f330 | x500_x2212 |
+|---|---|---|---|
+| Seçim | MN2212 V2 920KV + 9545, 3S 3300 | X2216-III 1250KV + APC 8×6, 3S 5000 | X2212 800KV + 9×4.5, 4S 5000 |
+| Kütle / itki-ağırlık | 1.092 kg / 2.18 | 1.117 kg / 3.35 | 1.624 kg / 2.21 |
+| MPC_THR_HOVER → PX4 tahmini | 0.4634 → 0.4625 | 0.3004 → 0.2997 | 0.4563 → 0.4563 |
+| Hover z std / yatay maks kayma | 7.9 mm / 4.6 cm | 8.4 mm / 6.3 cm | 7.1 mm / 4.6 cm |
+| Roll / pitch RMS | 0.15° / 0.09° | 0.13° / 0.15° | 0.14° / 0.12° |
+| 1 m adım: aşma / yerleşme (±5 cm) | %2.3 / 5.8 s | %1.4 / 6.2 s | %1.9 / 6.4 s |
+| RTF ort. / min. | 0.97 / 0.87 | 0.99 / 0.89 | 0.97 / 0.84 |
+
+Üretilen hover gazı PX4'ün uçuşta öğrendiği değerle %0.25 içinde: kütle ve itki verisi kendi içinde tutarlı (gerçek motor
+fiziği değil; katsayılar üretici tablosu ve tahmin). F450 mesh'i GUI'de +X hizalı, motorlar kol uçlarında, ayaklar zeminde;
+yandan bakışta mesh parçalı/delikli görünüyor (kapalı hacim değil veya normaller; açık görsel kalite konusu).

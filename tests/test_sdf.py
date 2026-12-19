@@ -58,17 +58,20 @@ def test_px4_motor_eklentileri(f450, sdf):
 
 
 def test_px4_airframe(f450, tmp_path):
-    hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
+    fs = fizik_hesapla(f450)
+    cog = fs.cog_m
+    hedef = paket_yaz(f450, fs, tmp_path, yollar.SABLONLAR)
     (af,) = (hedef / "airframe").iterdir()
     no, ad = af.name.split("_gz_")
     assert ad == "f450_3s" and 4900 <= int(no) <= 4999
     metin = af.read_text()
     params = dict(l.split()[2:4] for l in metin.splitlines() if l.startswith("param set-default"))
     assert params["CA_ROTOR_COUNT"] == "4"
-    for h in f450.sase.hardpointler:  # ENU -> FRD: PX = x, PY = -y
+    for h in f450.sase.hardpointler:  # ENU -> FRD, CoG'ye göre (K36)
         i = h.motor_no - 1
-        assert float(params[f"CA_ROTOR{i}_PX"]) == pytest.approx(h.xyz_m[0])
-        assert float(params[f"CA_ROTOR{i}_PY"]) == pytest.approx(-h.xyz_m[1])
+        assert float(params[f"CA_ROTOR{i}_PX"]) == pytest.approx(h.xyz_m[0] - cog[0], abs=1e-8)
+        assert float(params[f"CA_ROTOR{i}_PY"]) == pytest.approx(-(h.xyz_m[1] - cog[1]), abs=1e-8)
+        assert float(params[f"CA_ROTOR{i}_PZ"]) == pytest.approx(-(h.xyz_m[2] - cog[2]), abs=1e-8)
         isaret = 1 if h.yon.value == "CCW" else -1
         assert float(params[f"CA_ROTOR{i}_KM"]) == pytest.approx(isaret * f450.itki.km / f450.itki.kf)
         assert params[f"SIM_GZ_EC_FUNC{h.motor_no}"] == str(100 + h.motor_no)
@@ -139,8 +142,9 @@ def test_moment_sabiti_k12():
 
 
 @pytest.mark.parametrize("fx,beklenen", [
-    ("f450", ["airframe", "fizik_sonucu.json", "meshes", "model.config", "model.sdf"]),
-    ("f450_ap", ["ardupilot.parm", "dunya.sdf", "fizik_sonucu.json", "meshes", "model.config", "model.sdf"]),
+    ("f450", ["airframe", "dronev_manifest.json", "fizik_sonucu.json", "meshes", "model.config", "model.sdf"]),
+    ("f450_ap", ["ardupilot.parm", "dronev_manifest.json", "dunya.sdf", "fizik_sonucu.json", "meshes",
+                 "model.config", "model.sdf"]),
 ])
 def test_paket_ve_yeniden_uretim(fx, beklenen, request, tmp_path):
     cb = request.getfixturevalue(fx)
@@ -150,6 +154,41 @@ def test_paket_ve_yeniden_uretim(fx, beklenen, request, tmp_path):
     hedef = paket_yaz(cb, fs, tmp_path, yollar.SABLONLAR)
     assert sorted(p.name for p in hedef.iterdir()) == beklenen
     assert (tmp_path / f"{cb.build.model_adi}.zip").exists()
+    assert not [p for p in tmp_path.iterdir() if p.name.startswith(".")]  # K39: geçici dizin kalmaz
+
+
+def test_manifest_elle_duzenlemeyi_yakalar(f450, tmp_path):
+    """K39: manifest dosya özetlerini ve girdi kayıt özetlerini taşır; değişiklik, eksik ve fazla dosya yakalanır."""
+    import json
+
+    from dronev.sdf.paket import MANIFEST, paket_dogrula
+
+    hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
+    m = json.loads((hedef / MANIFEST).read_text(encoding="utf-8"))
+    assert {d["yol"] for d in m["dosyalar"]} >= {"model.sdf", "model.config", "fizik_sonucu.json"}
+    assert m["girdiler"]["itki"][0] == f450.itki.id and len(m["girdiler"]["build"]) == 64
+    assert paket_dogrula(hedef) == []
+    sdf = hedef / "model.sdf"
+    sdf.write_text(sdf.read_text().replace("<mass>", "<mass>1", 1))
+    (hedef / "elle.txt").write_text("x")
+    sorunlar = paket_dogrula(hedef)
+    assert any("model.sdf" in s and "değişmiş" in s for s in sorunlar) and any("elle.txt" in s for s in sorunlar)
+
+
+def test_basarisiz_uretim_eski_paketi_bozmaz(f450, tmp_path, monkeypatch):
+    from dronev.sdf import paket as paket_mod
+
+    hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
+    once = (hedef / "model.sdf").read_text()
+
+    def bozuk(*a, **k):
+        raise SdfHatasi("yapay hata")
+
+    monkeypatch.setattr(paket_mod, "sdf_dogrula", bozuk)
+    with pytest.raises(SdfHatasi):
+        paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
+    assert (hedef / "model.sdf").read_text() == once
+    assert sorted(p.name for p in tmp_path.iterdir()) == [f450.build.model_adi]
 
 
 def test_yapisal_kontrol_sifir_atalet_yakalar(f450):
@@ -158,3 +197,53 @@ def test_yapisal_kontrol_sifir_atalet_yakalar(f450):
     bozuk = re.sub(r"<izz>[^<]+</izz>", "<izz>0</izz>", metin, count=1)
     with pytest.raises(SdfHatasi, match="izz"):
         yapisal_kontrol(bozuk, 4)
+
+
+def test_sensor_gurultusu_px4_stale_olmaz(sdf, sdf_ap):
+    """K31: gürültüsüz IMU/baro/mag değerleri PX4 doğrulayıcısında STALE sayılır, EKF2 başlamaz."""
+    for kok in (sdf, sdf_ap):
+        b = kok.find("model/link[@name='base_link']")
+        imu = b.find("sensor[@name='imu_sensor']/imu")
+        for yol in ("angular_velocity/x", "angular_velocity/z", "linear_acceleration/y"):
+            assert float(imu.find(yol + "/noise/stddev").text) > 0
+        assert float(b.find("sensor[@name='air_pressure_sensor']/air_pressure/pressure/noise/stddev").text) > 0
+        assert float(b.find("sensor[@name='magnetometer_sensor']/magnetometer/x/noise/stddev").text) > 0
+    assert sdf.find("model/link/sensor[@name='imu_sensor']/update_rate").text == "250"
+
+
+def test_thr_mdl_fac_analitik():
+    """K38: c=0 ise r(x)=x² → f=1; c=0.15 (x500 150/1000) için f≈0.666, model hatası ≤ c²."""
+    from dronev.sdf.motor_modeli import thr_mdl_fac
+
+    assert thr_mdl_fac(0.0) == pytest.approx(1.0)
+    f = thr_mdl_fac(0.15)
+    assert f == pytest.approx(0.6663, abs=1e-3)
+    hata = max(abs(f * x * x + (1 - f) * x - (0.15 + 0.85 * x) ** 2) for x in [i / 100 for i in range(101)])
+    assert hata <= 0.0225 + 1e-9
+
+
+def test_px4_itki_egrisi_secimli(f450, tmp_path):
+    fs = fizik_hesapla(f450)
+    assert f450.build.px4_itki_egrisi  # K38: varsayılan açık
+    kapali_cb = f450.model_copy(update={"build": f450.build.model_copy(update={"px4_itki_egrisi": False})})
+    kapali = (next((paket_yaz(kapali_cb, fs, tmp_path / "a", yollar.SABLONLAR) / "airframe").iterdir())).read_text()
+    assert "param set-default THR_MDL_FAC" not in kapali and "önerilen THR_MDL_FAC" in kapali
+    acik = (next((paket_yaz(f450, fs, tmp_path / "b", yollar.SABLONLAR) / "airframe").iterdir())).read_text()
+    p = {l.split()[2]: float(l.split()[3]) for l in acik.splitlines() if l.startswith("param set-default")
+         and l.split()[3].replace(".", "").replace("-", "").isdigit()}
+    q = {l.split()[2]: float(l.split()[3]) for l in kapali.splitlines() if l.startswith("param set-default")
+         and l.split()[3].replace(".", "").replace("-", "").isdigit()}
+    f, u = p["THR_MDL_FAC"], q["MPC_THR_HOVER"]
+    assert p["MPC_THR_HOVER"] == pytest.approx(f * u * u + (1 - f) * u, rel=1e-6)
+    assert p["MPC_THR_HOVER"] < u  # itki uzayında hover daha düşük
+
+
+def test_islenmis_mesh_onbellekten_gelir(f450, tmp_path, monkeypatch):
+    """K46: aynı girdiyle ikinci üretim mesh hattını çalıştırmaz; sonuç bayt bayt aynı."""
+    from dronev.sdf import paket as pk
+
+    a = pk.paket_yaz(f450, fizik_hesapla(f450), tmp_path / "a", yollar.SABLONLAR)
+    monkeypatch.setattr("dronev.mesh.mesh_isle", lambda *a, **k: (_ for _ in ()).throw(AssertionError("hat çalıştı")))
+    b = pk.paket_yaz(f450, fizik_hesapla(f450), tmp_path / "b", yollar.SABLONLAR)
+    for f in (a / "meshes").iterdir():
+        assert (b / "meshes" / f.name).read_bytes() == f.read_bytes()

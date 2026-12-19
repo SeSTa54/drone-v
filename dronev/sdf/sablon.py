@@ -59,6 +59,7 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
     m_p = cb.itki.pervane_kutle_kg
     I_p = np.diag(silindir_ataleti(m_p, r_p, 0.005, "z"))
     rotorlar = []
+    cx, cy, cz = fs.cog_m
     for h in sorted(cb.sase.hardpointler, key=lambda h: h.motor_no):
         x, y, z = h.xyz_m
         L = float(np.hypot(x, y))
@@ -69,7 +70,8 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
             "renk": RENK_CCW if yon == "CCW" else RENK_CW,
             "carpan": cb.itki.omega_max_rad_s * (1 if yon == "CCW" else -1),
             "kanatlar": LiftDragStratejisi.kanatlar(yon, sb["ld"]["cp_m"]) if "ld" in sb else [],
-            "px": x, "py": -y,  # PX4 CA_ROTOR*: gövde FRD (ileri, sağ)
+            # K36: PX4 CA_ROTOR*_P[XYZ] gövde FRD'de ve ağırlık merkezine göre (control_allocator module.yaml)
+            "px": x - cx, "py": -(y - cy), "pz": -(z - cz),
             "ca_km": (1 if yon == "CCW" else -1) * cb.itki.km / cb.itki.kf,
             "kol_pose": f"{_v((x / 2, y / 2, z))} 0 0 {_f(np.arctan2(y, x))}", "kol_boy": L,
         })

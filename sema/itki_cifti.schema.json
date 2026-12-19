@@ -8,6 +8,17 @@
       ],
       "title": "Hucre",
       "type": "string"
+    },
+    "Koken": {
+      "description": "K42: bir alan değerinin nereden geldiği. Bilinmeyen değer None bırakılır, köken yazılmaz.",
+      "enum": [
+        "olculmus",
+        "beyan",
+        "hesap",
+        "tahmin"
+      ],
+      "title": "Koken",
+      "type": "string"
     }
   },
   "additionalProperties": false,
@@ -40,6 +51,14 @@
       "title": "Km",
       "type": "number"
     },
+    "koken": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Koken"
+      },
+      "default": {},
+      "title": "Koken",
+      "type": "object"
+    },
     "motor_id": {
       "title": "Motor Id",
       "type": "string"
@@ -58,6 +77,19 @@
       "exclusiveMinimum": 0,
       "title": "Omega Max Rad S",
       "type": "number"
+    },
+    "omega_min_olculmus_rad_s": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Omega Min Olculmus Rad S"
     },
     "pervane_adim_inc": {
       "exclusiveMinimum": 0,
@@ -78,10 +110,6 @@
     "sema_surumu": {
       "title": "Sema Surumu",
       "type": "string"
-    },
-    "tahmini": {
-      "title": "Tahmini",
-      "type": "boolean"
     },
     "zaman_sabiti_asagi_s": {
       "exclusiveMinimum": 0,
@@ -110,7 +138,6 @@
     "motor_vida_araligi_mm",
     "zaman_sabiti_yukari_s",
     "zaman_sabiti_asagi_s",
-    "tahmini",
     "kaynak"
   ],
   "title": "ItkiCifti",

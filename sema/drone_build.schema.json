@@ -61,6 +61,11 @@
       "$ref": "#/$defs/Otopilot",
       "default": "px4"
     },
+    "px4_itki_egrisi": {
+      "default": true,
+      "title": "Px4 Itki Egrisi",
+      "type": "boolean"
+    },
     "sase_id": {
       "title": "Sase Id",
       "type": "string"

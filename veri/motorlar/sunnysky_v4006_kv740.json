@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_v4006_kv740",
+  "uretici": "sunnysky",
+  "kv": 740,
+  "kutle_kg": 0.068,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti sunnysky_v4006_740kv_cn13x5_4s: https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1081.html (V4006 KV740 + EOLO CN13*5, 14.8 V; motor 68 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

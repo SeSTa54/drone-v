@@ -29,10 +29,13 @@ def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
         hover_kapisi(h["itki_orani"], h["hover_gazi"]),
     ]
     uyarilar = []
-    if cb.itki.tahmini:
-        uyarilar.append(f"itki çifti '{cb.itki.id}' tahmini katsayılar kullanıyor")
-    if cb.sase.tahmini_alanlar:
-        uyarilar.append(f"şase '{cb.sase.id}' tahmini alanlar: {', '.join(cb.sase.tahmini_alanlar)}")
+    for tur, kayit in (("şase", cb.sase), ("itki çifti", cb.itki), ("batarya", cb.batarya)):
+        if kayit.tahmini_alanlar:  # K42: alan bazlı köken
+            uyarilar.append(f"{tur} '{kayit.id}' tahmini alanlar: {', '.join(kayit.tahmini_alanlar)}")
+    w_min = cb.itki.omega_min_olculmus_rad_s
+    if w_min is not None and h["omega_hover_rad_s"] < w_min:  # K41
+        uyarilar.append(f"hover ω={h['omega_hover_rad_s']:.0f} rad/s itki tablosunun ölçülen en düşük devrinin "
+                        f"({w_min:.0f} rad/s) altında: kf dışdeğerleme, düşük devirde itki fazla tahmin edilebilir (K37)")
     if h["itki_agirlik_orani"] < 2:
         uyarilar.append(f"itki/ağırlık oranı {h['itki_agirlik_orani']:.2f} < 2: manevra payı düşük")
     sonuc = FizikSonucu(

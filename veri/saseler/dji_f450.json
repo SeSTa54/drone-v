@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "dji_f450",
   "ad": "DJI Flame Wheel F450",
   "kategori": "multirotor",
@@ -13,9 +13,9 @@
   ],
   "govde_yaricap_m": 0.082,
   "carpisma_kutusu_m": [
-    0.32,
-    0.32,
-    0.08
+    0.3602,
+    0.3602,
+    0.1505
   ],
   "mesh_yolu": null,
   "max_pervane_inc": 10,
@@ -90,12 +90,35 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "https://www.dji.com/flame-wheel-arf/spec ve F450 kılavuzu https://www.manualsdir.com/manuals/585910/dji-f450-v20-f450-v21.html?page=7 (kütle 282 g, dingil 450 mm, kalkış 800-1600 g, pervane 10x3.8/8x4.5); motor konumu ve z: Open-UAV/sitl_gazebo f450.dae (MIT) tam gövde mesh ölçümü (dingil 451.7 mm, spec +%0.4), ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) parça montajı ile çapraz kontrol (457.4 mm). CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f450.json, docs/arastirma/govde/dji_f450.md",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "carpisma_kutusu_m",
-    "kol_kutle_orani",
-    "motor_vida_araligi_mm",
-    "otopilot_montaj"
-  ]
+  "kaynak": "https://www.dji.com/flame-wheel-arf/spec ve F450 kılavuzu https://www.manualsdir.com/manuals/585910/dji-f450-v20-f450-v21.html?page=7 (kütle 282 g, dingil 450 mm, kalkış 800-1600 g, pervane 10x3.8/8x4.5); motor konumu ve z: Open-UAV/sitl_gazebo f450.dae (MIT) tam gövde mesh ölçümü (dingil 451.7 mm, spec +%0.4), ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) parça montajı ile çapraz kontrol (457.4 mm). CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f450.json, docs/arastirma/govde/dji_f450.md; çarpışma kutusu f450.dae sınır kutusundan (dronev mesh, K46)",
+  "mesh": {
+    "yol_veya_url": "https://raw.githubusercontent.com/Open-UAV/sitl_gazebo/master/models/f450-1/meshes/f450.dae",
+    "sha256": "53476ff41dff2743f28f02a36225e4de29a14509047e274a7f1a9dff97b4d1c2",
+    "birim": "m",
+    "yukari_eksen": "+z",
+    "ileri_eksen": "otomatik",
+    "olcek_carpani": 1.0,
+    "ofset_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ucgen": 8000,
+    "lisans": "MIT",
+    "kaynak": "https://github.com/Open-UAV/sitl_gazebo/tree/master/models/f450-1 (MIT, Copyright (c) 2016 Jnaneshwar Das); CAD değerlendirmesi: veri/katalog/cad/dji_f450.json"
+  },
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "hesap",
+    "hardpointler": "hesap",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "beyan",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "hobbywing_xrotor2807_kv1700",
+  "uretici": "hobbywing",
+  "kv": 1700,
+  "kutle_kg": 0.0584,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti hobbywing_xrotor2807_1700kv_hq7x4x3_4s: https://www.hobbywing.com/en/uploads/file/20251117/986a3b74ff9f5f971bb8a84ba58f4777.pdf (Hobbywing XRotor-2807 1700KV + HQ7x4x3, 16 V 4S; motor 58.4 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2807_1700kv.txt). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "beyan"
+  }
+}

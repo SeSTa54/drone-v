@@ -21,6 +21,7 @@ param set-default CA_ROTOR_COUNT {{ m.rotorlar|length }}
 
 param set-default CA_ROTOR{{ r.kanal }}_PX {{ r.px|f }}
 param set-default CA_ROTOR{{ r.kanal }}_PY {{ r.py|f }}
+param set-default CA_ROTOR{{ r.kanal }}_PZ {{ r.pz|f }}
 param set-default CA_ROTOR{{ r.kanal }}_KM {{ r.ca_km|f }}
 {% endfor %}
 
@@ -30,5 +31,9 @@ param set-default SIM_GZ_EC_MIN{{ r.no }} {{ m.mmm.ec_min }}
 param set-default SIM_GZ_EC_MAX{{ r.no }} {{ m.mmm.ec_max }}
 {% endfor %}
 
+# K38: çıkış→ω doğrusal, itki ∝ ω²; önerilen THR_MDL_FAC {{ m.mmm.thr_mdl_fac|f }}
+{% if m.mmm.itki_egrisi %}
+param set-default THR_MDL_FAC {{ m.mmm.thr_mdl_fac|f }}
+{% endif %}
 param set-default MPC_THR_HOVER {{ m.mmm.thr_hover|f }}
 param set-default NAV_DLL_ACT 2

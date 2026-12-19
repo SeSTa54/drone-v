@@ -48,7 +48,8 @@ def test_olustur_urun_adindan_uctan_uca(tmp_path, capsys):
                 "--build-dizini", str(tmp_path / "b")])
     assert kod == 0
     build = json.loads((tmp_path / "b" / "zd680.json").read_text())
-    assert build["itki_cifti_id"] == "tmotor_mn3508_380kv_15x5_4s" and build["otopilot"] == "px4"
+    # K44: tork ölçümlü çift, km tahminli MN3508 kaydından önce gelir
+    assert build["itki_cifti_id"] == "tmotor_mn2806_400kv_12x4_6s" and build["otopilot"] == "px4"
     paket = tmp_path / "c" / "zd680"
     assert (paket / "model.sdf").exists() and (paket / "meshes" / "readytosky_zd680.dae").exists()
     (af,) = (paket / "airframe").iterdir()

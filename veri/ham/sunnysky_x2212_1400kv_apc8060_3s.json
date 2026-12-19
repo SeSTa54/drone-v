@@ -1,0 +1,89 @@
+{
+  "id": "sunnysky_x2212_1400kv_apc8060_3s",
+  "motor_id": "sunnysky_x2212_kv1400",
+  "pervane_inc": 8,
+  "pervane_adim_inc": 6,
+  "pervane_kanat": 2,
+  "hucre": "3S",
+  "motor_kutle_kg": 0.057,
+  "pervane_kutle_kg": 0.0073,
+  "esc_kutle_kg": 0.029,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/38.html (X2212 KV1400 + APC8060, 11.1 V; motor 57 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 3890,
+      "itki_g": 100,
+      "voltaj_v": 11.1,
+      "akim_a": 1.2
+    },
+    {
+      "gaz": null,
+      "rpm": 5456,
+      "itki_g": 200,
+      "voltaj_v": 11.1,
+      "akim_a": 2.9
+    },
+    {
+      "gaz": null,
+      "rpm": 6606,
+      "itki_g": 300,
+      "voltaj_v": 11.1,
+      "akim_a": 5
+    },
+    {
+      "gaz": null,
+      "rpm": 7564,
+      "itki_g": 400,
+      "voltaj_v": 11.1,
+      "akim_a": 7.2
+    },
+    {
+      "gaz": null,
+      "rpm": 8340,
+      "itki_g": 500,
+      "voltaj_v": 11.1,
+      "akim_a": 9.3
+    },
+    {
+      "gaz": null,
+      "rpm": 9142,
+      "itki_g": 600,
+      "voltaj_v": 11.1,
+      "akim_a": 12
+    },
+    {
+      "gaz": null,
+      "rpm": 9820,
+      "itki_g": 700,
+      "voltaj_v": 11.1,
+      "akim_a": 15.9
+    },
+    {
+      "gaz": null,
+      "rpm": 10425,
+      "itki_g": 800,
+      "voltaj_v": 11.1,
+      "akim_a": 20.4
+    },
+    {
+      "gaz": null,
+      "rpm": 11027,
+      "itki_g": 900,
+      "voltaj_v": 11.1,
+      "akim_a": 25.6
+    },
+    {
+      "gaz": null,
+      "rpm": 12025,
+      "itki_g": 1050,
+      "voltaj_v": 11.1,
+      "akim_a": 30.2
+    }
+  ]
+}

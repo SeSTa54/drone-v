@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "hobbywing_xrotor2812_kv900",
+  "uretici": "hobbywing",
+  "kv": 900,
+  "kutle_kg": 0.0834,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti hobbywing_xrotor2812_900kv_hq9x5x3_6s: https://www.hobbywing.com/en/uploads/file/20251117/da1a17c4080428af56d6c19403382ff7.pdf (Hobbywing XRotor-2812 900KV + HQ9x5x3, 24 V 6S; motor 83.4 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2812_900kv.txt). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "beyan"
+  }
+}

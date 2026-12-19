@@ -25,8 +25,8 @@
       "tam_govde": true,
       "lisans_ham": "sayfada lisans yok",
       "karar": "olcu_referansi",
-      "erisim": "erişilemedi (gitbook files host bu oturumda 403)",
-      "not": "Gerçek X500 V2 geometrisi; lisans belirsiz → yalnız ölçü. sercan indirip motor merkezi + z ölçmeli."
+      "erisim": "indirildi (sercan'ın makinesi, yalnız ölçü; depoya girmedi), 24.6 MB, sha256 e7ccd422cf7825b61ad8270a98d8fbbbc12aced102cc6a20ed17ee66b816c360",
+      "not": "Gerçek X500 V2 montajı (244 parça, Y-up, m). Lisans belirsiz → yalnız ölçü alındı (2026-12-12)."
     },
     {
       "url": "https://cdn.shopify.com/s/files/1/0604/5905/7341/files/Holybro_X500_V2_3D_Print.rar?v=1665561017",
@@ -110,7 +110,7 @@
       "not": ""
     }
   ],
-  "hardpoint_kaynagi": "dingilden_turetildi",
+  "hardpoint_kaynagi": "cad_olcum",
   "olcumler": {
     "dingil_mm": {
       "deger": 500,
@@ -224,6 +224,34 @@
       "birim": "-",
       "kaynak_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
       "yontem": "python -m dronev.cli mesh holybro_x500_v2 (çıktı /tmp); önerilen carpisma_kutusu [0.3957, 0.396, 0.279] NXP gövdesine ait, kayda yazılmadı"
+    },
+    "motor_xy_m_step": {
+      "deger": 0.1784,
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP'ten ölçüldü: 4 adet DJ-2216-KV880 motor gövdesi sınır kutusu merkezi ±178.4 mm (dingil 504.6 mm)"
+    },
+    "motor_montaj_z_m_step": {
+      "deger": 0.011,
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP'ten ölçüldü: motor yuvası (HMX5V-ZUO-DJ-MUJU) üst yüzü, alt/üst plaka orta düzlemine (plaka arası 28 mm) göre +11 mm"
+    },
+    "motor_ust_z_m_step": {
+      "deger": 0.0475,
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP'ten ölçüldü: motor üst yüzü, plaka orta düzlemine göre"
+    },
+    "govde_plaka_m_step": {
+      "deger": [
+        0.1437,
+        0.1437,
+        0.002
+      ],
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP: TOP/BOTTOM-PLATE-X500-V5, plaka arası 28 mm, iniş takımı alt ucu alt plakadan 215 mm aşağıda (sayfa değerleriyle aynı)"
     }
   },
   "cad_yok": false,

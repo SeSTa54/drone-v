@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_x4112s_kv400",
+  "uretici": "sunnysky",
+  "kv": 400,
+  "kutle_kg": 0.169,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti sunnysky_x4112s_400kv_cn16x6_6s: https://www.rcsunnysky.com/xs-multi-rotorpowered/2161.html (X4112S KV400 + EOLO CN16*6, 22.2 V; motor 169 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

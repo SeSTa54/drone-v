@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "Koken": {
+      "description": "K42: bir alan değerinin nereden geldiği. Bilinmeyen değer None bırakılır, köken yazılmaz.",
+      "enum": [
+        "olculmus",
+        "beyan",
+        "hesap",
+        "tahmin"
+      ],
+      "title": "Koken",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "K43: motor kaydı. İtki çiftleri `motor_id` ile bağlanır; kütle ve vida aralığı tek yerde tutulur.",
+  "properties": {
+    "id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kaynak": {
+      "minLength": 1,
+      "title": "Kaynak",
+      "type": "string"
+    },
+    "koken": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Koken"
+      },
+      "default": {},
+      "title": "Koken",
+      "type": "object"
+    },
+    "kutle_kg": {
+      "exclusiveMinimum": 0,
+      "title": "Kutle Kg",
+      "type": "number"
+    },
+    "kv": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kv"
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    },
+    "uretici": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Uretici",
+      "type": "string"
+    },
+    "vida_araligi_mm": {
+      "items": {
+        "type": "number"
+      },
+      "minItems": 1,
+      "title": "Vida Araligi Mm",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "id",
+    "uretici",
+    "kutle_kg",
+    "vida_araligi_mm",
+    "kaynak"
+  ],
+  "title": "Motor",
+  "type": "object"
+}

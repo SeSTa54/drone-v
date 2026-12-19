@@ -1,0 +1,103 @@
+{
+  "id": "sunnysky_x2216iii_950kv_apc9045_4s",
+  "motor_id": "sunnysky_x2216iii_kv950",
+  "pervane_inc": 9,
+  "pervane_adim_inc": 4.5,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.069,
+  "pervane_kutle_kg": 0.0095,
+  "esc_kutle_kg": 0.021,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/44.html (X2216III KV950 + APC9045, 14.8 V; motor 69 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 3460,
+      "itki_g": 100,
+      "voltaj_v": 14.8,
+      "akim_a": 0.7
+    },
+    {
+      "gaz": null,
+      "rpm": 4711,
+      "itki_g": 200,
+      "voltaj_v": 14.8,
+      "akim_a": 1.6
+    },
+    {
+      "gaz": null,
+      "rpm": 5795,
+      "itki_g": 300,
+      "voltaj_v": 14.8,
+      "akim_a": 2.7
+    },
+    {
+      "gaz": null,
+      "rpm": 6658,
+      "itki_g": 400,
+      "voltaj_v": 14.8,
+      "akim_a": 3.8
+    },
+    {
+      "gaz": null,
+      "rpm": 7359,
+      "itki_g": 500,
+      "voltaj_v": 14.8,
+      "akim_a": 5
+    },
+    {
+      "gaz": null,
+      "rpm": 8070,
+      "itki_g": 600,
+      "voltaj_v": 14.8,
+      "akim_a": 6.35
+    },
+    {
+      "gaz": null,
+      "rpm": 8629,
+      "itki_g": 700,
+      "voltaj_v": 14.8,
+      "akim_a": 8
+    },
+    {
+      "gaz": null,
+      "rpm": 9144,
+      "itki_g": 800,
+      "voltaj_v": 14.8,
+      "akim_a": 9.5
+    },
+    {
+      "gaz": null,
+      "rpm": 9667,
+      "itki_g": 900,
+      "voltaj_v": 14.8,
+      "akim_a": 11.3
+    },
+    {
+      "gaz": null,
+      "rpm": 10177,
+      "itki_g": 1000,
+      "voltaj_v": 14.8,
+      "akim_a": 13.2
+    },
+    {
+      "gaz": null,
+      "rpm": 11167,
+      "itki_g": 1200,
+      "voltaj_v": 14.8,
+      "akim_a": 17.3
+    },
+    {
+      "gaz": null,
+      "rpm": 11593,
+      "itki_g": 1350,
+      "voltaj_v": 14.8,
+      "akim_a": 20.2
+    }
+  ]
+}

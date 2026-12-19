@@ -1,5 +1,5 @@
 {
-  "sema_surumu": "1.0",
+  "sema_surumu": "1.1",
   "id": "tarot_xs690",
   "ad": "Tarot XS690",
   "kategori": "multirotor",
@@ -93,16 +93,19 @@
     "boyut_m": null
   },
   "kaynak": "dronev kesfet: https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone; https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/tarot_xs690.json",
-  "tahmini_alanlar": [
-    "batarya_montaj",
-    "bos_kutle_kg",
-    "carpisma_kutusu_m",
-    "govde_kutu_m",
-    "govde_yaricap_m",
-    "hardpointler.z",
-    "kol_kutle_orani",
-    "motor_vida_araligi_mm",
-    "mtow_kg",
-    "otopilot_montaj"
-  ]
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "tahmin",
+    "carpisma_kutusu_m": "tahmin",
+    "govde_kutu_m": "tahmin",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
 }

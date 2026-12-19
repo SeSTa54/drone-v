@@ -10,7 +10,7 @@ Sen drone-v projesinin geometri uzmanısın (doküman Aşama 1A, Problem 2). Kar
   `ileri_eksen`, `olcek_carpani`, `lisans`, `kaynak`. Dosyanın kendisini depoya koyma.
 - `dronev mesh <sase_id>` çalıştır; raporu incele: birim/ölçek yöntemi, yaw, boyut, hardpoint sapması (< 1 cm),
   üçgen sayısı (≤ 10k), su geçirmezlik, uyarılar.
-- Önerilen `carpisma_kutusu_m` ve (varsa) `atalet_3x3` değerlerini kayda yaz, `tahmini_alanlar`'a `atalet_3x3` ekle.
+- Önerilen `carpisma_kutusu_m` ve (varsa) `atalet_3x3` değerlerini kayda yaz, `koken`'e `"atalet_3x3": "hesap"` ekle (K42).
 - Uyarı varsa (açıklık uyumsuz, Z en uzun kenar, hardpoint sapması) eksen/birim alanlarını düzeltip tekrar çalıştır.
 
 ## Kurallar

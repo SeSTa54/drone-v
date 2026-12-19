@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_f90_kv1300",
+  "uretici": "tmotor",
+  "kv": 1300,
+  "kutle_kg": 0.0466,
+  "vida_araligi_mm": [
+    16.0
+  ],
+  "kaynak": "itki çifti tmotor_f90_1300kv_hq7040x3_6s: https://store.tmotor.com/goods.php?id=1064 (F90 2806.5 KV1300 + HQ 7040x3, ~24 V; motor 46.6 g kablolu). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

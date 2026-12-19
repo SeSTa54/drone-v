@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn4004_kv300",
+  "uretici": "tmotor",
+  "kv": 300,
+  "kutle_kg": 0.053,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti tmotor_mn4004_300kv_15x5_6s: https://store.tmotor.com/product/mn4004-kv300-motor-antigravity-type.html (Antigravity MN4004 KV300 UAV Motor - Ultralight & Efficient Cooling: MN4004 KV300 + T-MOTOR 15*5” CF, 24 V; motor 53 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4004-kv300-motor-antigravity-type.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

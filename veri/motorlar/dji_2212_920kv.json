@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "dji_2212_920kv",
+  "uretici": "dji",
+  "kv": 920,
+  "kutle_kg": 0.056,
+  "vida_araligi_mm": [
+    16.0
+  ],
+  "kaynak": "itki çifti e2212_920kv_1045_3s: tahmini: C_T≈0.10, ρ=1.225, D=0.254 m; Faz 2'de katsayi ajanı datasheet ile değiştirecek",
+  "koken": {
+    "kutle_kg": "tahmin",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}
