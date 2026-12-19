@@ -140,11 +140,12 @@ class MeshKaynagi(BaseModel):
 class Sase(KokenliKayit):
     KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = (
         "bos_kutle_kg", "kol_kutle_orani", "govde_kutu_m", "govde_yaricap_m", "atalet_3x3", "carpisma_kutusu_m",
-        "carpisma_merkezi_m",
+        "carpisma_merkezi_m", "atalet_cog_m",
         "max_pervane_inc", "motor_vida_araligi_mm", "mtow_kg", "hardpointler", "otopilot_montaj", "batarya_montaj",
         "payload_mount")
     # 1.0'da tahmini_alanlar dışındaki alanlar kaynaktan alınmış sayılırdı; bunlar ise beyan edilen ölçülerden türetilir
-    _HESAP_1_0: ClassVar[frozenset[str]] = frozenset({"hardpointler", "govde_yaricap_m", "carpisma_kutusu_m", "carpisma_merkezi_m"})
+    _HESAP_1_0: ClassVar[frozenset[str]] = frozenset({"hardpointler", "govde_yaricap_m", "carpisma_kutusu_m", "carpisma_merkezi_m",
+                                                    "atalet_3x3", "atalet_cog_m"})
     sema_surumu: SemaSurumu
     id: str = Field(pattern=ID_DESENI)
     ad: str
@@ -155,6 +156,8 @@ class Sase(KokenliKayit):
     govde_kutu_m: Vec3
     govde_yaricap_m: float = Pozitif
     atalet_3x3: Matris3 | None = None
+    # K53: atalet_3x3'ün ait olduğu boş şase ağırlık merkezi (base_link çerçevesi); None = orijin
+    atalet_cog_m: Vec3 | None = None
     carpisma_kutusu_m: Vec3
     # K49: kutu merkezi base_link çerçevesinde; None = orijinde. İniş takımı gibi simetrik olmayan gövdede gerekli
     carpisma_merkezi_m: Vec3 | None = None

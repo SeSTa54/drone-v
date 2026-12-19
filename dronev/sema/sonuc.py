@@ -13,7 +13,7 @@ class BilesenKutle(BaseModel):
     kutle_kg: float
     konum_m: Vec3
     atalet_kendi_3x3: Matris3
-    model: Literal["kutu", "silindir", "cubuk", "nokta", "olculmus"]
+    model: Literal["kutu", "silindir", "cubuk", "nokta", "olculmus", "beyan", "hesap", "tahmin"]  # K53: kayıttan gelen atalet kökeniyle
 
 
 class KontrolSonucu(BaseModel):
