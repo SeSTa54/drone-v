@@ -258,3 +258,22 @@ def test_carpisma_merkezi_kayar_ve_kalkis_yuksekligi(f450):
     assert np.allclose([float(v) for v in poz[:3]], (0.0, 0.0, -0.08))
     model_z = float(kok.find("./model/pose").text.split()[2])
     assert model_z == pytest.approx(0.125 + 0.08 + 0.01)
+
+
+@pytest.mark.parametrize("motor_id,beklenen", [("tmotor_mn2806_kv400", (0.017, 0.018)),
+                                               ("sunnysky_x2212_kv980", (0.014, 0.024)),
+                                               ("bilinmeyen_motor", (0.017, 0.032))])
+def test_motor_gorsel_boyutu(motor_id, beklenen):
+    from dronev.sdf.sablon import motor_gorsel_boyutu
+    assert np.allclose(motor_gorsel_boyutu(motor_id), beklenen)
+
+
+def test_pakette_motor_ve_pervane_gorseli(f450, tmp_path):
+    """K51: her rotor için gövdede motor çanı, rotor link'inde çanın üstünde yöne göre pervane mesh'i."""
+    pytest.importorskip("trimesh")
+    hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
+    kok = ET.parse(hedef / "model.sdf").getroot()
+    assert len([v for v in kok.findall(".//link[@name='base_link']/visual") if v.find("geometry/cylinder") is not None]) == 4
+    for r in sorted(f450.sase.hardpointler, key=lambda h: h.motor_no):
+        uri = kok.find(f".//link[@name='rotor_{r.motor_no}']/visual/geometry/mesh/uri").text
+        assert uri.endswith(f"pervane_{r.yon.value.lower()}.dae") and (hedef / "meshes" / uri.rsplit("/", 1)[1]).exists()

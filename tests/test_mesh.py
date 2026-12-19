@@ -226,3 +226,12 @@ def test_kabuk_ve_parametrik_atalet_raporda(f450, tmp_path):
     assert r.atalet_3x3 is None and r.atalet_kabuk_3x3 and r.atalet_parametrik_3x3
     I = np.diag(r.atalet_kabuk_3x3)
     assert I[0] + I[1] >= I[2] and min(I) > 1e-6
+
+
+def test_pervane_mesh_cap_ve_ayna():
+    """K51: pervane çapı itki kaydındaki çap; CW pervane CCW'nin aynası, normaller dışa bakar."""
+    from dronev.mesh import pervane_mesh
+    ccw, cw = pervane_mesh(0.254, "CCW"), pervane_mesh(0.254, "CW")
+    assert np.hypot(*ccw.vertices[:, :2].T).max() == pytest.approx(0.127, abs=0.003)
+    assert np.allclose(np.sort(cw.vertices[:, 1]), np.sort(-ccw.vertices[:, 1]))
+    assert cw.volume > 0 and ccw.volume > 0

@@ -103,7 +103,7 @@
       0.0,
       0.0
     ],
-    "max_ucgen": 8000,
+    "max_ucgen": 250000,
     "lisans": "MIT",
     "kaynak": "https://github.com/Open-UAV/sitl_gazebo/tree/master/models/f450-1 (MIT, Copyright (c) 2016 Jnaneshwar Das); CAD değerlendirmesi: veri/katalog/cad/dji_f450.json"
   },

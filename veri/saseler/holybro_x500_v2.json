@@ -31,7 +31,7 @@
       0.0,
       0.0
     ],
-    "max_ucgen": 10000,
+    "max_ucgen": 250000,
     "lisans": "BSD-3-Clause",
     "kaynak": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base"
   },

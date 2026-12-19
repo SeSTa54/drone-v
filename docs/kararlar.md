@@ -598,3 +598,21 @@ tahmin) kaldı. Voksel doldurma denendi: 2 mm plakalar voksel boyutunda kalın s
 - Yan bulgu: kayıtta `atalet_3x3` verilince şase tek kütle olarak orijinde sayılır; parametrik modelde kol kütleleri
   hardpoint düzlemindedir. Bu yüzden CoG z 5.4 mm değişti (−4.9 → −10.3 mm). Hata değil, model farkı; ama atalet
   kayda yazılacaksa şase CoG'si de (`cog_kabuk_m` gibi) birlikte yazılmalı. Şimdilik kayda yazılmadığı için etkisi yok.
+
+## K51 – Mesh sadeleştirme yalnız çok büyük mesh'te; motor çanı ve pervane görseli (2026-12-19)
+**Durum:** Kabul (GUI'de görünüm ve RTF teyidi bekliyor)
+**Bağlam:** sercan GUI'de görüntü bozulması ve X500 V2'de eksik parçalar gördü. Gölgeli çizimle karşılaştırma: K48
+toleransına (%1 köşegen, p99) rağmen sadeleştirme Tarot üst plakasının oyuklarını yıldız biçimli artefakta, X500 iniş
+takımı kızaklarını ve batarya tablasını buruşuk yüzeye çeviriyordu (p99.9 sapma Tarot 8.7 mm, X500 5.7 mm; p99
+yerel bozulmayı gizliyor). Eksik parçalar: PX4'ün kendi x500'ünde ayrı görseller olan motor gövdeleri ve pervaneler;
+dronev yalnız gövde mesh'i ve yarı saydam pervane diski çiziyordu.
+**Karar:**
+- `MeshKaynagi.max_ucgen` varsayılanı 250 000 (kayıtlarda da). Gerekçe: sercan'ın VM'inde PX4 x500 aynı 178k üçgenli
+  NXP-HGD-CF.dae'yi sadeleştirmeden zaten sorunsuz çiziyor. Katalogdaki mesh'ler (F450 175k, X500 178k, Tarot 19k)
+  artık hiç sadeleştirilmez; K48 yolu yalnız çok büyük CAD için kalır.
+- Motor çanı: her hardpoint'te gövde link'inde silindir. Boyut stator kodundan (mn2806 → 28×6 mm; çap +6 mm, boy +12 mm),
+  kod yoksa 28×20 mm. Yalnız görsel; motor kütlesi fizikte nokta kütle olarak kalır.
+- Pervane: itki kaydındaki çapta iki kanatlı parametrik mesh (kökten uca daralan, yerel hatve açısı atan(p/2πr), p=0.45·D);
+  CW, CCW'nin aynası. Rotor link'inde çanın üstüne görsel ofsetle konur; rotor link'i, itki noktası ve çarpışma diski
+  hardpoint'te kalır. Pervane mesh'leri çap + kod özetiyle önbellekten kopyalanır (COLLADA zaman damgası, K46 bayt eşitliği).
+- trimesh yoksa eski yarı saydam disk kullanılır.

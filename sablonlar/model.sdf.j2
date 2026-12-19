@@ -39,6 +39,13 @@
       </visual>
 {% endfor %}
 {% endif %}
+{% for r in m.rotorlar %}
+      <visual name="motor_{{ r.no }}_gorsel">
+        <pose>{{ r.motor_pose }}</pose>
+        <geometry><cylinder><length>{{ r.motor_h|f }}</length><radius>{{ r.motor_r|f }}</radius></cylinder></geometry>
+        <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.25 0.25 0.27 1</diffuse><specular>0.6 0.6 0.6 1</specular></material>
+      </visual>
+{% endfor %}
       <sensor name="imu_sensor" type="imu">
         <gz_frame_id>base_link</gz_frame_id>
 {% if m.otopilot == "ardupilot" %}
@@ -107,10 +114,18 @@
       <collision name="collision">
         <geometry><cylinder><length>0.005</length><radius>{{ r.yaricap|f }}</radius></cylinder></geometry>
       </collision>
+{% if m.pervane_mesh %}
+      <visual name="visual">
+        <pose>0 0 {{ r.pervane_z|f }} 0 0 0</pose>
+        <geometry><mesh><uri>model://{{ m.ad }}/meshes/{{ m.pervane_mesh[r.yon] }}</uri></mesh></geometry>
+        <material><ambient>{{ r.renk }}</ambient><diffuse>{{ r.renk }}</diffuse></material>
+      </visual>
+{% else %}
       <visual name="visual">
         <geometry><cylinder><length>0.003</length><radius>{{ r.yaricap|f }}</radius></cylinder></geometry>
         <material><ambient>{{ r.renk }}</ambient><diffuse>{{ r.renk }}</diffuse><transparency>0.5</transparency></material>
       </visual>
+{% endif %}
     </link>
     <joint name="rotor_{{ r.no }}_joint" type="revolute">
       <parent>base_link</parent>

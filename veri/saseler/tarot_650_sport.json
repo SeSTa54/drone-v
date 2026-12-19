@@ -36,7 +36,7 @@
       0.0,
       0.0
     ],
-    "max_ucgen": 8000,
+    "max_ucgen": 250000,
     "lisans": "BSD-3-Clause (Copyright (c) 2023, Multi-robot Systems group, Czech Technical University in Prague; depo LICENSE)",
     "kaynak": "ctu-mrs/mrs_uav_gazebo_simulator commit 941ff416, t650.sdf.jinja montaj pozları (arm_length 0.3, body_height 0.15, leg_offset_r 0.05); motor, pervane ve aviyonik parçaları dahil edilmedi",
     "parcalar": [

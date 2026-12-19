@@ -77,6 +77,7 @@ def airframe_dosya_adi(bag: dict) -> str:
 def sdf_uret(cb: CozulmusBuild, fs: FizikSonucu, sablon_dizini: Path, gorsel_mesh: str | None = None) -> str:
     bag = baglam(cb, fs)
     bag["m"]["gorsel_mesh"] = gorsel_mesh
+    bag["m"]["pervane_mesh"] = None
     return ortam(sablon_dizini).get_template("model.sdf.j2").render(**bag)
 
 
@@ -108,6 +109,16 @@ def gorsel_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path, veri_koku: Path) -> tu
     return r["gorsel_dosya"], r["uyarilar"]
 
 
+def pervane_mesh_yaz(cb: CozulmusBuild, mesh_dizini: Path) -> dict | None:
+    """K51: pervane çapından görsel pervane mesh'leri. trimesh yoksa None (şablon yarı saydam diske düşer)."""
+    try:
+        from ..mesh import pervane_yaz
+        from ..sabitler import INC_M
+        return pervane_yaz(cb.itki.pervane_inc * INC_M, mesh_dizini)
+    except ImportError:
+        return None
+
+
 def _islenmis_mesh_dizini(kaynak: Path, sase) -> Path:
     """İşlenmiş mesh önbellek dizini: kaynak dosya, şase kaydı (mesh ayarı, hardpoint'ler) ve mesh hattı kodunun
     sha256 özeti. Hat kodu değişince önbellek kendiliğinden geçersizleşir."""
@@ -137,6 +148,7 @@ def paket_yaz(cb: CozulmusBuild, fs: FizikSonucu, cikti_kok: Path, sablon_dizini
     env, bag = ortam(sablon_dizini), baglam(cb, fs)
     bag["m"]["gorsel_mesh"] = gorsel
     bag["m"]["mesh_uyarilari"] = mesh_uyarilari
+    bag["m"]["pervane_mesh"] = pervane_mesh_yaz(cb, hedef / "meshes")
     for dosya, sablon in DOSYALAR[cb.build.otopilot.value].items():
         (hedef / dosya).write_text(env.get_template(sablon).render(**bag), encoding="utf-8")
     if cb.build.otopilot.value == "px4":
