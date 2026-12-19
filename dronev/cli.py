@@ -29,7 +29,7 @@ def _coz(a):
 def _uret(a):
     cb = _coz(a)
     fs = fizik_hesapla(cb)
-    hedef = paket_yaz(cb, fs, a.cikti, a.sablonlar, zip_=a.zip)
+    hedef = paket_yaz(cb, fs, a.cikti, a.sablonlar, zip_=a.zip, veri_koku=a.veri)
     print(f"✓ {hedef}  (kütle {fs.toplam_kutle_kg:.3f} kg, itki oranı {fs.itki_orani:.3f}, "
           f"itki/ağırlık {fs.itki_agirlik_orani:.2f})")
     for u in fs.uyarilar:
@@ -50,7 +50,7 @@ def _fizik(a):
 def _kur(a):
     if a.build:
         cb = _coz(a)
-        paket = paket_yaz(cb, fizik_hesapla(cb), a.cikti, yollar.SABLONLAR)
+        paket = paket_yaz(cb, fizik_hesapla(cb), a.cikti, yollar.SABLONLAR, veri_koku=a.veri)
     else:
         paket = a.paket
     s = kur(paket, a.px4, uzerine_yaz=a.uzerine_yaz, render_engine=a.render_engine)
