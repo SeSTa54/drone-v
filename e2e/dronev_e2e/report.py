@@ -61,3 +61,49 @@ def load_all(paths: list[Path]) -> list[dict]:
         if f.exists():
             out.append(load(f))
     return out
+
+
+def _m(d: dict, tid: str) -> dict:
+    for r in d["results"]:
+        if r["id"] == tid:
+            return r
+    return {}
+
+
+def metrics_table(datas: list[dict]) -> str:
+    """Modeller arası karşılaştırma: gecikme, offboard tutma hatası, RTF, CPU, RAM, yönelim farkı."""
+    head = ("| Model | ack p95 (ms) | servis p50 (ms) | A tutma xy/z maks (m) | B tutma xy/z maks (m) | akış kesme→kip (s) "
+            "| iniş+disarm (s) | RTF ort/min | sistem CPU p50 (%) | RAM maks (GB) | gz_gui/gz_server/px4/agent CPU p50 (%) "
+            "| T06b konum hatası (m) | T06c yer/A2 (°) | Δp baro (hPa) |")
+    rows = [head, "|" + "---|" * 14]
+    for d in datas:
+        t02 = _m(d, "T02").get("metrics", {})
+        t07 = _m(d, "T07").get("metrics", {})
+        t09 = _m(d, "T09").get("metrics", {})
+        t6b = _m(d, "T06b").get("metrics", {})
+        t6c = _m(d, "T06c").get("metrics", {})
+        ha, hb = t07.get("hold_A", {}), t07.get("hold_B", {})
+        res = t09.get("resources", {})
+        pc = res.get("per_component", {})
+        rtf = t09.get("gz", {}).get("rtf", {})
+
+        def cpu(k):
+            return pc.get(k, {}).get("cpu_pct", {}).get("p50", "–")
+
+        def f(v, n=3):
+            return "–" if v is None else (round(v, n) if isinstance(v, (int, float)) else v)
+
+        baro = _m(d, "T04c-mav").get("actual", "")
+        dp = baro.split("Δp=")[1].split(" ")[0].rstrip(",") if "Δp=" in baro else "–"
+        att = t6c.get("att_err_deg", {})
+        rows.append(
+            f"| {d['run'].get('model')} | {f(t02.get('ack_latency_ms', {}).get('p95'), 1)} "
+            f"| {f(t02.get('service', {}).get('gecikme_ms', {}).get('p50'), 1)} "
+            f"| {f(ha.get('xy_max'))}/{f(ha.get('z_max'))} | {f(hb.get('xy_max'))}/{f(hb.get('z_max'))} "
+            f"| {f(t07.get('offboard_loss_exit_s'), 2)} | {f(t07.get('land_s'), 1)} "
+            f"| {f(rtf.get('mean'), 2)}/{f(rtf.get('min'), 2)} | {f(res.get('sys_cpu_pct', {}).get('p50'), 1)} "
+            f"| {f(res.get('sys_mem_used_gb', {}).get('max'), 2)} "
+            f"| {cpu('gz_gui')}/{cpu('gz_server')}/{cpu('px4')}/{cpu('xrce_agent')} "
+            f"| {f(t6b.get('pos_err_m'))} | {f(att.get('yer'), 1)}/{f(att.get('A2'), 1)} | {dp} |"
+        )
+    return "\n".join(rows) + "\n"

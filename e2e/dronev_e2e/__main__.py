@@ -35,15 +35,18 @@ def main(argv=None) -> int:
     o = sub.add_parser("ozet", help="results.json defterlerinden Markdown")
     o.add_argument("dirs", nargs="+")
     o.add_argument("--matris", action="store_true")
+    o.add_argument("--metrik", action="store_true", help="modeller arası ölçüm tablosu")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         from .runner import main_run
 
         return main_run(a)
-    from .report import catalog_matrix, load_all, run_section
+    from .report import catalog_matrix, load_all, metrics_table, run_section
 
     datas = load_all([Path(d) for d in a.dirs])
-    if a.matris:
+    if a.metrik:
+        sys.stdout.write(metrics_table(datas))
+    elif a.matris:
         sys.stdout.write(catalog_matrix(datas))
     else:
         for d in datas:
