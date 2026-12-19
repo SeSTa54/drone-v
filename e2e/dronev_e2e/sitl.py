@@ -44,6 +44,10 @@ class SitlConfig:
     display: str = ":0"
     ready_timeout_s: float = 150.0
     extra_env: dict = field(default_factory=dict)
+    # PX4 rcS PX4_PARAM_<AD> mekanizması. NAV_DLL_ACT=0: x500 ve drone-v airframe'leri 2 (GCS kaybında RTL) ayarlar;
+    # GCS yokken "Preflight Fail: No connection to the GCS" ile arm/hazır olma engellenir (VM koşusu A, 2026-12-19).
+    # Kabul betikleriyle aynı ayar; değer rootfs/parameters.bson'a yazılır, airframe değişince sıfırlanır.
+    px4_params: dict = field(default_factory=lambda: {"NAV_DLL_ACT": 0})
 
     @property
     def model_name(self) -> str:
@@ -111,6 +115,7 @@ class SitlSession:
                 env["XAUTHORITY"] = str(xauth)
         else:
             env.update({"PX4_SIMULATOR": "sihsim", "PX4_SIM_MODEL": c.sim_model})
+        env.update({f"PX4_PARAM_{k}": str(v) for k, v in c.px4_params.items()})
         env.update({k: str(v) for k, v in c.extra_env.items()})
         return env
 
@@ -160,14 +165,27 @@ class SitlSession:
         log = self.logs.get("px4")
         return bool(log and log.exists() and needle in log.read_text(errors="replace"))
 
+    def px4_log_count(self, needle: str) -> int:
+        log = self.logs.get("px4")
+        return log.read_text(errors="replace").count(needle) if log and log.exists() else 0
+
     def px4_command(self, args: list[str], timeout: float = 10) -> str:
         """Çalışan PX4'e istemci komutu (ör. `mavlink status`). Kalıcı parametre yazmaz."""
         client = self.cfg.px4_dir / "build/px4_sitl_default/bin" / f"px4-{args[0]}"
+        log = self.logs.get("px4")
+        pos = log.stat().st_size if log and log.exists() else 0
         p = subprocess.run(
             [str(client), *args[1:]], capture_output=True, text=True, timeout=timeout, check=False,
             cwd=self.cfg.px4_dir / "build/px4_sitl_default/rootfs",
         )
-        return (p.stdout + p.stderr).strip()
+        out = (p.stdout + p.stderr).strip()
+        if not out and log and log.exists():
+            # VM'deki kurulumda istemci çıktısı sunucunun stdout'una (px4.log) düşüyor: yeni eklenen kısmı oku
+            time.sleep(1.0)
+            with open(log, "rb") as fh:
+                fh.seek(pos)
+                out = fh.read().decode(errors="replace").strip()
+        return out
 
     def own_pids(self) -> list[int]:
         try:

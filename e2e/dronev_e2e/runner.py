@@ -73,12 +73,21 @@ class Runner:
             "domain_id": args.domain,
             "xrce_port": args.port,
             "render_engine": "ogre",
+            "px4_params": self.px4_params(),
         }
         self.ledger = Ledger(
             self.out / "results.json", env, {"model": self.model, "airframe": args.airframe, "label": args.label}
         )
         self.px4_defs = msgcompat.load_dir(self.px4_dir / "msg", self.px4_dir / "msg/versioned")
         self.marks: dict[str, float] = {}
+        self.offsync: dict[str, list] = {}
+
+    def px4_params(self) -> dict:
+        params = {"NAV_DLL_ACT": 0}
+        for kv in getattr(self.a, "px4_param", []) or []:
+            k, _, v = kv.partition("=")
+            params[k.strip()] = v.strip()
+        return params
 
     # ------------------------------------------------------------------------------------------
     def add(self, **kw) -> TestResult:
@@ -99,7 +108,7 @@ class Runner:
         cfg = SitlConfig(
             px4_dir=self.px4_dir, sim_model=self.model, airframe=self.a.airframe, run_dir=self.out / "logs",
             backend=self.a.backend, world=self.a.world, gui=not self.a.no_gui, domain_id=self.a.domain,
-            xrce_port=self.a.port,
+            xrce_port=self.a.port, px4_params=self.px4_params(),
         )
         self.cfg = cfg
         sess = SitlSession(cfg)
@@ -316,11 +325,19 @@ class Runner:
                  status=PASS if rows and not bad else FAIL, executed=True,
                  metrics={"rows": rows, "mismatch": bad})
 
-    def _rest(self, base):
+    def _rest(self, base, drop_offsync: bool = True):
+        """Dinlenme penceresi. drop_offsync: zaman damgası alış anından > 1 s sapan örnekler (senkron dışı damga,
+        ör. timestamp=0 veya senkron öncesi) ayrılır ve self.offsync'te sayılır; frekans/kayıp hesabına girmez."""
         r = self.node.rec.get(base)
         if not r:
             return [], [], []
         idx = [i for i, t in enumerate(r.recv) if self.marks["rest0"] <= t <= self.marks["rest1"]]
+        if drop_offsync:
+            bad = [i for i in idx if abs(r.recv[i] - r.stamp[i] * 1e-6) > 1.0]
+            if bad:
+                self.offsync[base] = [{"alis": r.recv[i], "timestamp_us": r.stamp[i]} for i in bad[:5]] + (
+                    [{"toplam": len(bad)}] if len(bad) > 5 else [])
+                idx = [i for i in idx if i not in set(bad)]
         msgs = [m for (t, m) in r.samples if self.marks["rest0"] <= t <= self.marks["rest1"]]
         return [r.recv[i] for i in idx], [r.stamp[i] for i in idx], msgs
 
@@ -439,15 +456,20 @@ class Runner:
         lat = self.lat_rows.get("/fmu/out/vehicle_odometry", {})
         p50 = lat.get("p50_ms")
         # round_trip_time DDS kaynağında doldurulmuyor (bulut ön denemesinde hep 0); ölçüt değil, kayıt.
-        ok = synced and bool(ms) and p50 is not None and abs(p50) < 500
+        n_off = sum(len(v) for v in self.offsync.values())
+        ok = synced and bool(ms) and p50 is not None and abs(p50) < 500 and n_off == 0
         self.add(id="T05c", group="qos", name="Zaman senkronizasyonu (uXRCE timesync)",
                  command="PX4 log 'synchronized with time offset' + /fmu/out/timesync_status + (alış − timestamp)",
                  expected="PX4 'synchronized' yazar; timesync_status akar; odometri |alış−timestamp| medyanı < 500 ms "
                           "(saat tabanı ortak: senkron yoksa fark ~1e9 s olur). Bu bir gecikme ölçümü değildir: "
-                          "senkron filtresi ofset hatasını içerir; gerçek gecikme T02 gidiş-dönüşüdür",
+                          "senkron filtresi ofset hatasını içerir; gerçek gecikme T02 gidiş-dönüşüdür. Hiçbir topic'te damgası "
+                          "alış anından > 1 s sapan (senkron dışı) mesaj yok",
                  actual=(f"senkron={synced}; RTT µs {summary(rtt)}; odometri alış−timestamp ms {lat}; "
-                         f"son tahmini ofset µs={ms[-1].estimated_offset if ms else None}"),
-                 status=PASS if ok else FAIL, executed=True, metrics={"rtt_us": summary(rtt), "odom_latency_ms": lat})
+                         f"son tahmini ofset µs={ms[-1].estimated_offset if ms else None}; senkron dışı damga: "
+                         f"{ {k: v for k, v in self.offsync.items()} or 'yok'}; PX4 'synchronized' satırı "
+                         f"{self.sess.px4_log_count('synchronized with time offset')} kez"),
+                 status=PASS if ok else FAIL, executed=True,
+                 metrics={"rtt_us": summary(rtt), "odom_latency_ms": lat, "offsync": self.offsync})
 
     def t_dds_roundtrip(self, node):
         lats, results = [], []
@@ -556,19 +578,37 @@ class Runner:
                 q_conv = frames.q_ned_frd_to_enu_flu(s["odom_q_ned_frd"])
                 yaw_errs[s["label"]] = abs(frames.wrap_pi(frames.yaw_from_quat(q_conv) - frames.yaw_from_quat(s["gz_q_enu_flu"])))
                 att_errs[s["label"]] = frames.quat_angle_between(q_conv, s["gz_q_enu_flu"])
-        yaw_b_gz = frames.yaw_from_quat(b["gz_q_enu_flu"])
+        # Eksen kuralı testi EKF kestirim hatasından bağımsız olmalı: Gazebo yer gerçeğinde A->B yaw değişimi,
+        # NED'de komut edilen +90° (doğuya dönüş) için ENU'da -90° olmalı. Mutlak yönelim farkı ise EKF yaw
+        # kestirimini de içerir; o ayrı test (T06c) olarak raporlanır (VM koşuları: yerde ~7°, uçuşta azalıyor).
+        dyaw_gz = frames.wrap_pi(frames.yaw_from_quat(b["gz_q_enu_flu"]) - frames.yaw_from_quat(a["gz_q_enu_flu"]))
+        qa = frames.q_ned_frd_to_enu_flu(a["odom_q_ned_frd"])
+        qb = frames.q_ned_frd_to_enu_flu(b["odom_q_ned_frd"])
+        dyaw_odom = frames.wrap_pi(frames.yaw_from_quat(qb) - frames.yaw_from_quat(qa))
         north_ok = d_gz[1] > WAYPOINT_NORTH * 0.8 and abs(d_gz[0]) < 0.5  # kuzey = ENU +y
-        ok = pos_err < POS_TOL and max(att_errs.values(), default=9) < YAW_TOL and north_ok and abs(yaw_b_gz) < YAW_TOL
+        dyaw_ok = abs(frames.wrap_pi(dyaw_gz + math.pi / 2)) < YAW_TOL and abs(frames.wrap_pi(dyaw_odom - dyaw_gz)) < YAW_TOL
+        ok = pos_err < POS_TOL and north_ok and dyaw_ok
         self.add(id="T06b", group="cerceve", name="ENU/NED + FLU/FRD canlı: Gazebo yer gerçeği vs PX4 odometri",
-                 command="A->B yer değiştirmesi ve yönelim: ned_to_enu(odom) ile gz pose (ENU/FLU) karşılaştırması",
-                 expected=(f"|Δp_odom→ENU − Δp_gz| < {POS_TOL} m; kuzeye {WAYPOINT_NORTH} m = gz +y; NED yaw 90° = "
-                           f"gz yaw 0 (doğu); dönüştürülmüş yönelim farkı < {math.degrees(YAW_TOL):.0f}°"),
+                 command="A->B yer değiştirmesi ve yaw değişimi: ned_to_enu / q_ned_frd_to_enu_flu(odom) ile gz pose",
+                 expected=(f"|Δp_odom→ENU − Δp_gz| < {POS_TOL} m; kuzeye {WAYPOINT_NORTH} m = gz +y; NED'de +90° yaw "
+                           f"komutu = gz'de −90° yaw değişimi (±{math.degrees(YAW_TOL):.0f}°); dönüştürülmüş odometri "
+                           "yaw değişimi gz ile aynı"),
                  actual=(f"Δodom→ENU={np.round(d_odom_enu, 3).tolist()} Δgz={np.round(d_gz, 3).tolist()} "
-                         f"hata={pos_err:.3f} m; B gz yaw={math.degrees(yaw_b_gz):.2f}°; yönelim farkı (°) "
-                         f"{ {k: round(math.degrees(v), 2) for k, v in att_errs.items()} }"),
+                         f"hata={pos_err:.3f} m; Δyaw gz={math.degrees(dyaw_gz):.2f}°, Δyaw odom→ENU="
+                         f"{math.degrees(dyaw_odom):.2f}°"),
                  status=PASS if ok else FAIL, executed=True,
-                 metrics={"pos_err_m": pos_err, "att_err_deg": {k: math.degrees(v) for k, v in att_errs.items()},
-                          "yaw_err_deg": {k: math.degrees(v) for k, v in yaw_errs.items()}, "snapshots": snaps})
+                 metrics={"pos_err_m": pos_err, "dyaw_gz_deg": math.degrees(dyaw_gz),
+                          "dyaw_odom_deg": math.degrees(dyaw_odom), "snapshots": snaps})
+        att_deg = {k: round(math.degrees(v), 2) for k, v in att_errs.items()}
+        ok_c = max(att_errs.values(), default=9) < YAW_TOL
+        self.add(id="T06c", group="cerceve", name="Mutlak yönelim: EKF (ENU/FLU'ya çevrilmiş) vs Gazebo yer gerçeği",
+                 command="her anlık görüntüde quat_angle_between(q_ned_frd_to_enu_flu(odom.q), gz q)",
+                 expected=f"yer, A, B, A2 anlarının hepsinde fark < {math.degrees(YAW_TOL):.0f}°",
+                 actual=(f"fark (°) {att_deg}; yaw farkı (°) "
+                         f"{ {k: round(math.degrees(v), 2) for k, v in yaw_errs.items()} }. Fark zamanla değişiyorsa "
+                         "kaynağı sabit eksen dönüşümü değil EKF yaw kestirimidir"),
+                 status=PASS if ok_c else FAIL, executed=True,
+                 metrics={"att_err_deg": att_deg, "yaw_err_deg": {k: math.degrees(v) for k, v in yaw_errs.items()}})
 
     def t_baro_mav(self, mav):
         p_g = self.marks.get("p_ground")
@@ -591,8 +631,8 @@ class Runner:
     # ---- T08 QGC ---------------------------------------------------------------------------
     def qgc_start(self) -> dict:
         out = self.sess.px4_command(["mavlink", "start", "-u", "18571", "-o", "14550", "-t", self.a.qgc_target,
-                                     "-r", "400000", "-m", "normal"])
-        return {"cmd": "mavlink start -u 18571 -o 14550 -t <qgc_ip> -r 400000 -m normal", "out": out[-300:]}
+                                     "-r", "400000"])
+        return {"cmd": "mavlink start -u 18571 -o 14550 -t <qgc_ip> -r 400000 (mod varsayılan: Normal)", "out": out[-300:]}
 
     def t_qgc(self, started):
         if not started:

@@ -30,6 +30,8 @@ def main(argv=None) -> int:
     r.add_argument("--rest-s", type=float, default=10.0)
     r.add_argument("--qgc-target", default="", help="QGC'nin çalıştığı makinenin IP'si (T08)")
     r.add_argument("--static-only", action="store_true")
+    r.add_argument("--px4-param", action="append", default=[], metavar="AD=DEGER",
+                   help="PX4_PARAM_<AD> ile çalışma zamanı parametresi (varsayılan NAV_DLL_ACT=0, GCS'siz hazır olma)")
     o = sub.add_parser("ozet", help="results.json defterlerinden Markdown")
     o.add_argument("dirs", nargs="+")
     o.add_argument("--matris", action="store_true")
