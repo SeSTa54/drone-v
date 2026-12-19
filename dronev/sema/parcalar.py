@@ -117,6 +117,9 @@ class MeshParcasi(BaseModel):
     rpy_rad: Vec3 = (0.0, 0.0, 0.0)
     olcek: float = Field(default=1.0, gt=0)  # dosya birimi → montaj birimi (ör. COLLADA <unit meter="0.001">)
     renk: tuple[float, float, float] | None = None  # K52: montaj dosyasındaki görsel renk (RGB 0–1); None: dosyanınki
+    # K54: hacim ataleti için malzeme (mesh.hat.MALZEMELER); None: parça adından
+    malzeme: Literal["karbon", "aluminyum", "celik", "plastik", "plastik_cam_elyaf", "pcb", "kaucuk", "kopuk",
+                     "haric"] | None = None
 
 
 class MeshKaynagi(BaseModel):

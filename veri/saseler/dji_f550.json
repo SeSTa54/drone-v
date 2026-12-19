@@ -12,14 +12,225 @@
     0.0404
   ],
   "govde_yaricap_m": 0.11,
-  "atalet_3x3": null,
+  "atalet_3x3": [
+    [
+      0.0063779,
+      -1.46884e-06,
+      -5.71358e-08
+    ],
+    [
+      -1.46884e-06,
+      0.0063837,
+      6.77144e-08
+    ],
+    [
+      -5.71358e-08,
+      6.77144e-08,
+      0.0125381
+    ]
+  ],
+  "atalet_cog_m": [
+    -0.0,
+    0.0,
+    0.0062
+  ],
   "carpisma_kutusu_m": [
-    0.46,
-    0.46,
-    0.17
+    0.5141,
+    0.5869,
+    0.0545
+  ],
+  "carpisma_merkezi_m": [
+    0.0,
+    0.0,
+    -0.007
   ],
   "mesh_yolu": null,
-  "mesh": null,
+  "mesh": {
+    "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/sdf/drones/f550.sdf.jinja",
+    "sha256": "82559774757bd216616c5ac4d2004859979485ccec7323cad26a8e4fce8c524b",
+    "birim": "m",
+    "yukari_eksen": "+z",
+    "ileri_eksen": "+x",
+    "olcek_carpani": 1.0,
+    "ofset_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ucgen": 250000,
+    "lisans": "BSD-3-Clause (Copyright (c) 2023, Multi-robot Systems group, Czech Technical University in Prague; depo LICENSE)",
+    "kaynak": "ctu-mrs/mrs_uav_gazebo_simulator commit 941ff416, f550.sdf.jinja montaj pozları (arm_length 0.275, arm_height 0.038, body_height 0.1, board_radius 0.11) ve Gazebo renkleri (DarkGrey plakalar, ön/orta kollar White, arka kollar Red); kol DAE'si <unit meter=0.001>; ayaklar, motor, pervane, NUC ve sensör tutucuları dahil edilmedi; malzeme: kollar PA66-GF30, plakalar FR-4 PCB",
+    "parcalar": [
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_central_board.dae",
+        "sha256": "c559e72411d4e365b6b1925c6f3ba093363e59e5ddb578b03dbe6731f6ec8300",
+        "xyz_m": [
+          0,
+          0,
+          -0.05
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.523599
+        ],
+        "olcek": 1.0,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ],
+        "malzeme": "pcb"
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_central_board.dae",
+        "sha256": "c559e72411d4e365b6b1925c6f3ba093363e59e5ddb578b03dbe6731f6ec8300",
+        "xyz_m": [
+          0,
+          0,
+          -0.012
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.523599
+        ],
+        "olcek": 1.0,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ],
+        "malzeme": "pcb"
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+        "sha256": "6a3b2b51844dc81785a3292fdeaf087cc45e799a9fdd483db4857545f5127494",
+        "xyz_m": [
+          0.095263,
+          -0.055,
+          -0.012
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -0.523599
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "malzeme": "plastik_cam_elyaf"
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+        "sha256": "6a3b2b51844dc81785a3292fdeaf087cc45e799a9fdd483db4857545f5127494",
+        "xyz_m": [
+          0,
+          -0.11,
+          -0.012
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -1.570796
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "malzeme": "plastik_cam_elyaf"
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+        "sha256": "6a3b2b51844dc81785a3292fdeaf087cc45e799a9fdd483db4857545f5127494",
+        "xyz_m": [
+          -0.095263,
+          -0.055,
+          -0.012
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -2.617994
+        ],
+        "olcek": 0.001,
+        "renk": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "malzeme": "plastik_cam_elyaf"
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+        "sha256": "6a3b2b51844dc81785a3292fdeaf087cc45e799a9fdd483db4857545f5127494",
+        "xyz_m": [
+          0.095263,
+          0.055,
+          -0.012
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.523599
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "malzeme": "plastik_cam_elyaf"
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+        "sha256": "6a3b2b51844dc81785a3292fdeaf087cc45e799a9fdd483db4857545f5127494",
+        "xyz_m": [
+          0,
+          0.11,
+          -0.012
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          1.570796
+        ],
+        "olcek": 0.001,
+        "renk": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "malzeme": "plastik_cam_elyaf"
+      },
+      {
+        "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+        "sha256": "6a3b2b51844dc81785a3292fdeaf087cc45e799a9fdd483db4857545f5127494",
+        "xyz_m": [
+          -0.095263,
+          0.055,
+          -0.012
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          2.617994
+        ],
+        "olcek": 0.001,
+        "renk": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "malzeme": "plastik_cam_elyaf"
+      }
+    ]
+  },
   "max_pervane_inc": 10.0,
   "motor_vida_araligi_mm": [
     19.0,
@@ -112,9 +323,12 @@
   },
   "kaynak": "DJI F550 kılavuzu (dingil 550 mm, şase 478 g, kalkış 1200-2400 g, pervane 10x3.8/8x4.5): https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) F550 plaka + kol mesh montaj ölçümü (dingil 547.1 mm, spec -%0.5). CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f550.json, docs/arastirma/govde/dji_f550.md",
   "koken": {
+    "atalet_3x3": "hesap",
+    "atalet_cog_m": "hesap",
     "batarya_montaj": "tahmin",
     "bos_kutle_kg": "beyan",
-    "carpisma_kutusu_m": "tahmin",
+    "carpisma_kutusu_m": "hesap",
+    "carpisma_merkezi_m": "hesap",
     "govde_kutu_m": "beyan",
     "govde_yaricap_m": "hesap",
     "hardpointler": "hesap",

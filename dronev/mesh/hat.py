@@ -98,11 +98,13 @@ VARSAYILAN_RENK = (77, 77, 82, 255)
 # K53: parça malzemesi → yoğunluk (kg/m³, tipik değerler, köken tahmin). Parça adındaki anahtar sözcükle seçilir; ad
 # yoksa karbon (şaselerin ana malzemesi). "haric": aviyonik (FMU, GPS) fizikte 160 g sanal aviyonik olarak ayrıca
 # sayılır, motor/pervane/batarya itki çifti ve batarya kaydından gelir; şase kütlesine iki kez girmesin.
-MALZEMELER = ("karbon", "aluminyum", "celik", "plastik", "kaucuk", "kopuk", "haric")
+MALZEMELER = ("karbon", "aluminyum", "celik", "plastik", "plastik_cam_elyaf", "pcb", "kaucuk", "kopuk", "haric")
 YOGUNLUK = {"karbon": 1550.0,      # CFRP levha/boru, yarı izotropik ~1500–1600
             "aluminyum": 2700.0,   # 6061/7075
             "celik": 7850.0,
             "plastik": 1100.0,     # ABS 1040, PA6 1140, PLA 1240
+            "plastik_cam_elyaf": 1360.0,  # PA66-GF30 (DJI F330/F450 kolları) 1350–1370
+            "pcb": 1850.0,         # FR-4 (DJI F330/F450 güç dağıtım plakaları)
             "kaucuk": 1150.0,      # NBR/silikon 1100–1250
             "kopuk": 150.0}        # EVA köpük 100–300
 _ANAHTAR = (("haric", ("fmu", "gps", "pixhawk", "battery", "batarya", "motor", "prop", "pervane")),
@@ -387,9 +389,21 @@ def _yaw(derece: int) -> np.ndarray:
     return T
 
 
-def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> MeshRaporu:
+def parca_govdeleri(mk: MeshKaynagi, veri_koku: Path) -> list:
+    """K54: parçalı mesh'in kapalı gövdeleri montaj pozunda, parça malzemesiyle (birleşik PLY parça kimliğini taşımaz)."""
+    govdeler = []
+    for p in mk.parcalar:
+        m = yukle(mesh_dosyasi(p.yol_veya_url, p.sha256, veri_koku))
+        T = _poz_matrisi(p.xyz_m, p.rpy_rad) @ np.diag([p.olcek] * 3 + [1.0])
+        govdeler += [(g.apply_transform(T), p.malzeme or ad) for g, ad in m.metadata["govdeler"]]
+    return govdeler
+
+
+def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_koku: Path | None = None) -> MeshRaporu:
     mesh = onar(yukle(yol))
     govdeler = mesh.metadata.pop("govdeler", [])
+    if mk.parcalar and veri_koku is not None:
+        govdeler = parca_govdeleri(mk, veri_koku)
 
     def tasi(M):  # K53: gövde listesi de aynı dönüşümü alır
         mesh.apply_transform(M)
