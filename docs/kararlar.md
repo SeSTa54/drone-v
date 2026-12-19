@@ -616,3 +616,8 @@ dronev yalnız gövde mesh'i ve yarı saydam pervane diski çiziyordu.
   CW, CCW'nin aynası. Rotor link'inde çanın üstüne görsel ofsetle konur; rotor link'i, itki noktası ve çarpışma diski
   hardpoint'te kalır. Pervane mesh'leri çap + kod özetiyle önbellekten kopyalanır (COLLADA zaman damgası, K46 bayt eşitliği).
 - trimesh yoksa eski yarı saydam disk kullanılır.
+- Çarpışma kutusu: X500 V2 (kutu z 0.215, merkez yok) ve F450 (merkez yok) kayıtlarında kutu base_link'e ortalıydı; mesh
+  aşağı taştığı için ayaklar zemine X500'de ~13.5 cm, F450'de ~4.9 cm gömülüyordu (VM'de görüldü). Kayıtlara mesh
+  raporunun kutusu ve merkezi yazıldı (X500 0.396×0.396×0.279 m, z −0.102; F450 z −0.049; köken hesap). Mesh hattı artık
+  kayıttaki kutu mesh'i 1 cm'den fazla kapsamıyorsa uyarır.
+- Bilinen eksik: şablon gövdeye tek tip gri malzeme basıyor; PX4 x500'deki karbon dokusu ve beyaz kızak rengi yok.

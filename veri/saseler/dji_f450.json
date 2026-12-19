@@ -17,6 +17,11 @@
     0.3602,
     0.1505
   ],
+  "carpisma_merkezi_m": [
+    0.0,
+    0.0,
+    -0.0492
+  ],
   "mesh_yolu": null,
   "max_pervane_inc": 10,
   "motor_vida_araligi_mm": [
@@ -111,6 +116,7 @@
     "batarya_montaj": "tahmin",
     "bos_kutle_kg": "beyan",
     "carpisma_kutusu_m": "hesap",
+    "carpisma_merkezi_m": "hesap",
     "govde_kutu_m": "beyan",
     "govde_yaricap_m": "hesap",
     "hardpointler": "hesap",
