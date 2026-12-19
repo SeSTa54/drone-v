@@ -39,10 +39,40 @@ def _sahne_govdeleri(yol: Path, yukari: str, ileri: str):
         g = g.copy()
         g.merge_vertices(merge_tex=True, merge_norm=True)
         g.apply_transform(E @ T)
-        govdeler.append((g, malzeme_sinifi(f"{dugum} {ad}")))
+        govdeler.append((g, malzeme_sinifi(f"{dugum} {ad}"), f"{dugum} {ad}"))
     if not govdeler:
         raise MeshHatasi(f"{yol.name}: üçgen içermiyor")
     return govdeler
+
+
+MOTOR_ADI = r"(^|[^a-z])motor|kv\d{2,4}|\d{3,4}kv|\d{4}-kv"
+MOTOR_KUME_M = 0.03
+
+
+def _motor_parcalari(govdeler) -> list[tuple[np.ndarray, float]] | None:
+    """Montajda motor parçaları adlandırılmışsa (motor, KV kodu) motor eksenleri: parçalar XY'de 3 cm içinde kümelenir,
+    küme sınır kutusunun XY merkezi eksen, alt yüzü yuva (motorun oturduğu yüzey). Küme sayısı 4/6/8 değilse None."""
+    import re
+    kutular = [g.bounds for g, _, ad in govdeler if re.search(MOTOR_ADI, ad.lower())]
+    kumeler: list[list[np.ndarray]] = []
+    for b in kutular:
+        c = (b[0][:2] + b[1][:2]) / 2
+        for k in kumeler:
+            kc = np.mean([(x[0][:2] + x[1][:2]) / 2 for x in k], axis=0)
+            if np.hypot(*(c - kc)) < MOTOR_KUME_M:
+                k.append(b)
+                break
+        else:
+            kumeler.append([b])
+    if len(kumeler) not in (4, 6, 8):
+        return None
+    sonuc = []
+    for k in kumeler:
+        lo = np.min([b[0] for b in k], axis=0)
+        hi = np.max([b[1] for b in k], axis=0)
+        sonuc.append((np.r_[(lo[:2] + hi[:2]) / 2, lo[2]], float(np.degrees(np.arctan2((lo[1] + hi[1]) / 2,
+                                                                                         (lo[0] + hi[0]) / 2)) % 360)))
+    return sonuc
 
 
 def _duzen(acilar: list[float]) -> str:
@@ -62,24 +92,34 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     yol = Path(yol)
     govdeler = _sahne_govdeleri(yol, yukari, ileri)
     notlar: list[str] = []
-    hepsi = trimesh.util.concatenate([g for g, _ in govdeler])
+    hepsi = trimesh.util.concatenate([g for g, *_ in govdeler])
     lo, hi = hepsi.bounds
     merkez_xy = np.r_[(lo[:2] + hi[:2]) / 2, 0.0]
-
-    # motor yuvaları: motor, pervane, aviyonik parçaları hariç (yuva yüzeyi motorun altında)
-    yapisal = trimesh.util.concatenate([g for g, m in govdeler if m != "haric"])
-    yapisal.apply_translation(-merkez_xy)
+    hepsi.apply_translation(-merkez_xy)
     vida = vida_mm or None
-    tespit = motor_noktalari(yapisal, (max(vida) if vida else 19.0) / 1000 + 0.006)
-    if not tespit:
-        raise MeshHatasi("kol ucu bulunamadı")
-    duzen = _duzen([t.aci_derece for t in tespit])
-    if any(t.guven == "dusuk" for t in tespit):
-        notlar.append("bazı kol uçlarında düz motor yuvası yok: hardpoint düşük güvenli, kontrol edin")
-    P = np.array([t.xyz_m for t in tespit])
+    # motor eksenleri: 1) adlandırılmış motor parçaları (en kesin), 2) geometri (K61, mesh hattıyla aynı girdi)
+    geo = motor_noktalari(hepsi, (max(vida) if vida else 19.0) / 1000 + 0.006)
+    motorlar = _motor_parcalari(govdeler)
+    if motorlar is not None:
+        P = np.array([m[0] for m in motorlar]) - merkez_xy
+        acilar = [m[1] for m in motorlar]
+        notlar.append(f"motor eksenleri montajdaki {len(motorlar)} motor parçasından; yuva = motor alt yüzü")
+        if geo:
+            G = np.array([t.xyz_m for t in geo])
+            fark = max(float(np.min(np.hypot(*(G[:, :2] - p[:2]).T))) for p in P)
+            if fark > 0.01:
+                notlar.append(f"geometrik yuva tespiti motor parçalarından {fark * 1000:.0f} mm ayrışıyor")
+    else:
+        if not geo:
+            raise MeshHatasi("kol ucu bulunamadı")
+        if any(t.guven == "dusuk" for t in geo):
+            notlar.append("bazı kol uçlarında düz motor yuvası yok: hardpoint düşük güvenli, kontrol edin")
+        P = np.array([t.xyz_m for t in geo])
+        acilar = [t.aci_derece for t in geo]
+    duzen = _duzen(acilar)
     z_hp = float(np.mean(P[:, 2]))
     kayma = -merkez_xy - np.array([0.0, 0.0, z_hp])       # kaynak → model: xy merkez, z motor yuvası = 0
-    for g, _ in govdeler:
+    for g, *_ in govdeler:
         g.apply_translation(kayma)
     P[:, 2] -= z_hp
     r = float(np.mean(np.hypot(P[:, 0], P[:, 1])))
@@ -96,13 +136,14 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
         notlar.append(f"motor konumları kanonik {duzen} düzeninden {sapma * 1000:.0f} mm sapıyor (asimetrik gövde?)")
 
     # merkez gövde ve kollar
-    merkez = [(g, m) for g, m in govdeler if m != "haric" and np.hypot(*g.centroid[:2]) < MERKEZ_ORANI * r]
+    merkez = [(g, m) for g, m, _ in govdeler if m != "haric" and np.hypot(*g.centroid[:2]) < MERKEZ_ORANI * r]
     if not merkez:
         raise MeshHatasi("merkez gövde parçası bulunamadı")
     mb = trimesh.util.concatenate([g for g, _ in merkez]).bounds
     govde_kutu = (mb[1] - mb[0]).round(4).tolist()
     govde_yaricap = round(float(max(np.hypot(*(np.vstack([g.vertices for g, _ in merkez])[:, :2]).T))), 4)
 
+    govdeler = [(g, m) for g, m, _ in govdeler]
     toplam = hacim_ataleti(govdeler, 1.0)
     M = toplam["kutle_hesap_kg"]
     koken = {}
