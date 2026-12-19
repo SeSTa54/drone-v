@@ -1,0 +1,181 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "static_run",
+  "id": "s01",
+  "revision": "r1",
+  "profile_sha256": "e0854501dac582124ec856015be53acaef9247044c3b1f9251b8688730632162",
+  "input_sha256": "4faf90c4d7188c14ad797633b3242ce24ef7d98acbfce02afe258bf9706e5fd7",
+  "method": "origin-ols-v1",
+  "rows": [
+    {
+      "row_id": "z",
+      "line": 2,
+      "omega_rad_s": 0,
+      "thrust_n": 0.01,
+      "torque_nm": 0.0001,
+      "disposition": "zero",
+      "reasons": [
+        "ZERO_SPEED"
+      ]
+    },
+    {
+      "row_id": "b",
+      "line": 3,
+      "omega_rad_s": 62.83185307179586,
+      "thrust_n": 4,
+      "torque_nm": 0.08,
+      "disposition": "positive",
+      "reasons": []
+    },
+    {
+      "row_id": "a",
+      "line": 4,
+      "omega_rad_s": 31.41592653589793,
+      "thrust_n": 1,
+      "torque_nm": 0.02,
+      "disposition": "positive",
+      "reasons": []
+    },
+    {
+      "row_id": "c",
+      "line": 5,
+      "omega_rad_s": 94.24777960769379,
+      "thrust_n": 9,
+      "torque_nm": null,
+      "disposition": "positive",
+      "reasons": [
+        "NO_Q"
+      ]
+    },
+    {
+      "row_id": "d",
+      "line": 6,
+      "omega_rad_s": 62.83185307179586,
+      "thrust_n": 4,
+      "torque_nm": 0.08,
+      "disposition": "positive",
+      "reasons": []
+    }
+  ],
+  "thrust": {
+    "used": [
+      "b",
+      "a",
+      "c",
+      "d"
+    ],
+    "k": 0.0010132118364233778,
+    "omega_min_rad_s": 31.41592653589793,
+    "omega_max_rad_s": 94.24777960769379,
+    "residuals": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rmse": 0,
+    "mae": 0,
+    "max_abs": 0,
+    "worst_row": "b"
+  },
+  "torque": {
+    "used": [
+      "b",
+      "a",
+      "d"
+    ],
+    "k": 2.0264236728467556e-05,
+    "omega_min_rad_s": 31.41592653589793,
+    "omega_max_rad_s": 62.83185307179586,
+    "residuals": [
+      0,
+      0,
+      0
+    ],
+    "rmse": 0,
+    "mae": 0,
+    "max_abs": 0,
+    "worst_row": "b"
+  },
+  "paired": {
+    "thrust": {
+      "used": [
+        "b",
+        "a",
+        "d"
+      ],
+      "k": 0.0010132118364233778,
+      "omega_min_rad_s": 31.41592653589793,
+      "omega_max_rad_s": 62.83185307179586,
+      "residuals": [
+        0,
+        0,
+        0
+      ],
+      "rmse": 0,
+      "mae": 0,
+      "max_abs": 0,
+      "worst_row": "b"
+    },
+    "torque": {
+      "used": [
+        "b",
+        "a",
+        "d"
+      ],
+      "k": 2.0264236728467556e-05,
+      "omega_min_rad_s": 31.41592653589793,
+      "omega_max_rad_s": 62.83185307179586,
+      "residuals": [
+        0,
+        0,
+        0
+      ],
+      "rmse": 0,
+      "mae": 0,
+      "max_abs": 0,
+      "worst_row": "b"
+    },
+    "moment_ratio_m": 0.02
+  },
+  "omega_observed_max_rad_s": 94.24777960769379,
+  "omega_rated_max_rad_s": null,
+  "omega_max_rad_s": null,
+  "uncertainty": "unknown",
+  "status_by_use": {
+    "inspect": "ready",
+    "thrust_fit": "review",
+    "torque_fit": "review",
+    "paired_fit": "review",
+    "gazebo_mapping": "incomplete"
+  },
+  "issues": [
+    {
+      "code": "MISSING_LIMIT",
+      "severity": "warning",
+      "field_path": "/omega_max_rad_s",
+      "row_id": null,
+      "observed": null,
+      "expected": "approved limit",
+      "affected_uses": [
+        "gazebo_mapping"
+      ],
+      "remedy": "Provide reviewed operating range"
+    },
+    {
+      "code": "SYNTHETIC",
+      "severity": "warning",
+      "field_path": "/source_kind",
+      "row_id": null,
+      "observed": "synthetic",
+      "expected": "physical evidence",
+      "affected_uses": [
+        "thrust_fit",
+        "torque_fit",
+        "paired_fit",
+        "gazebo_mapping"
+      ],
+      "remedy": "Keep this record in regression fixtures"
+    }
+  ]
+}

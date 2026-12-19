@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cad-to-sim:0.2.0:profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "run_id",
+    "source_kind",
+    "source_revision",
+    "motor_id",
+    "propeller_id",
+    "esc_id",
+    "stand_id",
+    "scope",
+    "flow",
+    "rpm_basis",
+    "torque_basis",
+    "calibration_ref",
+    "direction",
+    "speed_evidence",
+    "license_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "0.2.0"
+      ]
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "source_kind": {
+      "enum": [
+        "experiment",
+        "synthetic"
+      ]
+    },
+    "source_revision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "motor_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "propeller_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "esc_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stand_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope": {
+      "enum": [
+        "single_rotor",
+        "aggregate",
+        "unknown"
+      ]
+    },
+    "flow": {
+      "enum": [
+        "static",
+        "forward",
+        "unknown"
+      ]
+    },
+    "rpm_basis": {
+      "enum": [
+        "mechanical",
+        "electrical",
+        "unknown"
+      ]
+    },
+    "torque_basis": {
+      "enum": [
+        "shaft_magnitude",
+        "unknown"
+      ]
+    },
+    "calibration_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "direction": {
+      "enum": [
+        "cw",
+        "ccw",
+        "unknown"
+      ]
+    },
+    "speed_evidence": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "license_status": {
+      "enum": [
+        "unknown",
+        "local_only",
+        "redistributable"
+      ]
+    }
+  }
+}

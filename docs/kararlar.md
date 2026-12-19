@@ -937,3 +937,20 @@ kareler (K59'da R² 0.99). Gerçek araçta yüksek genlik kullanılmaz.
 olarak dışa aktarılır. Eksikler: itki fit raporu (row_id, input_sha256, status_by_use, bulgu kodları), profil alanları,
 manifest revizyon/yayın durumu, STEP için BRepGProp çapraz kontrolü.
 
+## K69 – CAD-to-SIM statik itki raporu (`dronev itki-rapor`) (2026-12-19)
+**Durum:** Kabul (birim testler; CAD-to-SIM altın kaydı N1 toleransıyla birebir)
+**Bağlam:** K68'in ilk eksiği: itki kaydı sonucu ve kökeni taşıyor, CAD-to-SIM FR-03/04'ün istediği satır soy zinciri ve
+kullanım başına durum yok.
+**Karar:** `dronev/itki_rapor.py`, rapor şeması 0.2.0 (`static_run`, `origin-ols-v1`). İki giriş: CAD-to-SIM
+`static-si-v1` CSV + profil, ve drone-v `veri/ham/*.json` (profil ham meta'dan: `rpm_dayanagi=mekanik_olcum` →
+mechanical, yoksa unknown; tork dayanağı `tork_dayanagi=mil_torku` yoksa unknown; itki_g → N, gf=0.00980665).
+Kurallar FR-02/04'ten: sıfır hız ZERO_SPEED; boş kanal NO_F/NO_Q; hatalı hücre BAD_NUMBER (inspect review, kanal
+rejected); pozitif hızda negatif değer SIGN_CONFLICT; hız kanıtı yok SPEED_UNKNOWN (fitler incomplete); aggregate/forward
+WRONG_SCOPE (rejected); tork dayanağı yok MISSING_INPUT (tork/çift incomplete); onaylı hız sınırı yok MISSING_LIMIT
+(gazebo_mapping incomplete); fit varsa en iyi review (SYNTHETIC/UNVALIDATED). Öncelik rejected > incomplete > review.
+CAD-to-SIM örnek dosyaları ve şemaları `tests/veri/cad_to_sim/` altında (kullanıcının kendi sentetik belgeleri).
+**Bulgu:** 60 ham tablonun hiçbirinde mekanik hız kanıtı (`rpm_dayanagi`) yok: CAD-to-SIM kurallarıyla 60/60 itki
+fiti `incomplete` (SPEED_UNKNOWN). drone-v bu tabloları köken `beyan`/`tahmin` etiketiyle kullanmayı sürdürür
+(K42); rapor, hangi kaydın fiziksel aktarım için kanıt eksik olduğunu makinece okunur kılar. Üreticilerin test yöntemi
+sayfaları teyit edilirse `rpm_dayanagi` doldurulur (K40 açık işi).
+
