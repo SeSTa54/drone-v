@@ -25,7 +25,11 @@ include = ["dronev*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["gazebo: Gazebo Harmonic gerektirir", "sitl: PX4/ArduPilot SITL gerektirir"]
+markers = [
+    "gazebo: Gazebo Harmonic gerektirir",
+    "sitl: PX4/ArduPilot SITL gerektirir",
+    "ros2_sitl: ROS 2 Jazzy + px4_msgs + PX4 SITL + XRCE Agent gerektirir; DRONEV_E2E=1 ile açılır",
+]
 filterwarnings = ["ignore::DeprecationWarning:collada.*"]
 
 [tool.ruff]
