@@ -982,3 +982,13 @@ okuyucuda farklı uygulanması ya da çift temsil olabilir, doğrulanmadı; küt
 Sonuç: K60 ağ yolu X500 için %1 altında hacim hatası taşıyor; K53 kütle ölçeği (beyan kütleye) bu farkı zaten emiyor.
 Açık iş: M3×38 grubunun yerleşimi XCAF ile ayrıca denetlenebilir.
 
+## K72 – ros2-agent-kit'ten proje düzeyi ajan kapıları ve kanıt defteri (2026-12-19)
+**Durum:** Kabul (sercan isteği: "uygun olanları proje seviyesinde entegre et")
+**Karar:** `docs/arastirma/ros2-agent-kit-degerlendirme.md`. Eklenti kurulmaz (global ayar, ROS'a özgü); fikirler
+`araclar/ajan_kapisi.py` (stdlib, Apache-2.0 kaynaktan kopya değil, yeniden yazım) ve `.claude/settings.json` kancalarıyla
+uygulanır: DV0 oturum özeti, DV1 commit gizlilik taraması + `--no-verify` yasağı, DV2 korunan dallara zorla push engeli
+(kanıtsız push yalnız uyarı), DV3 PR açma/birleştirme tam pytest kanıtı ister, DV4 üretilmiş SDF elle düzenlenmez,
+DV5 ruff + veri `kaynak` uyarısı, DV6 kanıtsız "testler geçti" iddiası bir kez geri çevrilir. Kanıt özeti git tree
+nesnesidir (commit'ten bağımsız). Skill'ler: dogrulama, kod-inceleme, pr-hazirla, dal-temizlik; alt ajan: denetci.
+**Gerekçe:** Proje ilkesi "ölçülen/hesaplanan/varsayılan ayrımı"nın ajan raporlarına uygulanması; CLAUDE.md'deki
+gizlilik ve "SDF elle düzenlenmez" kurallarının yazılı kural olmaktan çıkıp denetlenmesi.
