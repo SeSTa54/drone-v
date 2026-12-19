@@ -1202,3 +1202,28 @@ geçilir. Eşik (%25) değişmedi.
 MN3508: akım tablosu yok). Çift ve batarya seçimi 20/20 aynı; toplam kütle 0–0.27 kg arttı (6S'de ALPHA 40A),
 itki oranı 0.297–0.527 (kapı içinde). Engineering 20/20 geçiyor.
 
+
+## K84 – Hardpoint z tek tanım: motor yuvası yüzeyi (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** K76 çapraz denetiminde taslak ile kayıt arasında 25–31 mm hardpoint z farkı çıktı. İnceleme: (1) mesh hattı
+hizalamada hardpoint çevresindeki (2 cm) en üst noktayı kullanıyordu; motor içeren mesh'te bu motor tepesi, vida başı
+olan yuvada vida başıdır. (2) F450 Open-UAV DAE motorları içeriyor (yuva üstünde 2 cm boyunca r 14.2 mm silindir) ama
+kayıt motor_dahil değildi ve hardpoint z yuva yüzüydü (0.019): motor tepesi 0.019'a oturduğu için gövde plakaları
+base_link'in 24.9 mm altında kalıyor, temsili motor çanı mesh motorunun üstüne çiziliyordu. (3) Tarot 650 kaydı
+hardpoint z'ye motor tepesini (0.032) yazmıştı, parçalarda motor yok: plakalar 30.3 mm yukarıda kalıyordu.
+**Karar:** Hardpoint z = motor yuvası yüzeyi (K45); yalnız mesh motorları içeriyorsa (`motor_dahil`, K65) motor
+tepesi. Hat hizalaması bunu izler: `motor_dahil` değilse K61 yuva katmanının z'si (`hat.yuva_yuksekligi`: her
+hardpoint'in 2 cm içinde yüksek güvenli yuva, medyan), yoksa eski en üst nokta. `cad-taslak` adlandırılmış motor
+parçası yoksa aynı yuva z'sini kullanır. Kayıtlar: F450 `motor_dahil: true`, hardpoint z 0.0471 (CAD ölçümü motor
+üstü, veri/katalog/cad/dji_f450.json), çarpışma merkezi z −0.0211; Tarot 650 hardpoint z 0.0023 (CAD ölçümü motor
+taban yüzü), çarpışma merkezi −0.108, otopilot/batarya üst/alt plaka yüzleri (+0.0147/−0.0129), payload aynı
+geometriye göre −0.1374 (hepsi tahmin köken korunur).
+**Sonuç (üretilen modelde plaka yığını orta düzlemi, base_link'e göre):** F330 −0.2, F550 0.0, S500 −0.7, X500 −1.7,
+Tarot +0.9 (önce +30.3), F450 +3.2 mm (önce −24.9; 3. plaka alt PCB). K76'daki X500 Δz (+24 mm) taslağın PX4 HGD
+mesh'inde tek plaka bulmasından: üretilen modelde X500 plakaları zaten yerinde. Testler: vida başlı yuva sentetik
+mesh'i yuva yüzüne hizalanır; F450 paketinde temsili motor çizilmez.
+**SITL (VM, GUI açık):** F450 / Tarot 650 / S500 yeniden üretilip uçtu, üçü geçti; seçimler ve hover gazları K66 ile
+aynı (F450 0.4634, Tarot 0.4656, S500 0.465), z std 7.6–10.4 mm, xy maks 3.7–5.1 cm, yerde ivme std 0.0044–0.0046,
+temas kopması 0. Görsel: F450'de yalnız mesh motoru + hemen üstünde pervane (ikinci çan yok); Tarot/S500'de temsili
+çan yuva üst yüzünde, gömülme yok. Not: F450 iniş sonrası gyro tepesi 0.14 → 0.47 (tek tepe, ivme std ve temas
+değişmedi; S500 K66'da da 0.46).

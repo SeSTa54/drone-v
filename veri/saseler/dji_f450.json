@@ -20,7 +20,7 @@
   "carpisma_merkezi_m": [
     0.0,
     0.0,
-    -0.0492
+    -0.0211
   ],
   "mesh_yolu": null,
   "max_pervane_inc": 10,
@@ -35,7 +35,7 @@
       "xyz_m": [
         0.1597,
         -0.1597,
-        0.019
+        0.0471
       ],
       "yon": "CCW"
     },
@@ -44,7 +44,7 @@
       "xyz_m": [
         -0.1597,
         0.1597,
-        0.019
+        0.0471
       ],
       "yon": "CCW"
     },
@@ -53,7 +53,7 @@
       "xyz_m": [
         0.1597,
         0.1597,
-        0.019
+        0.0471
       ],
       "yon": "CW"
     },
@@ -62,7 +62,7 @@
       "xyz_m": [
         -0.1597,
         -0.1597,
-        0.019
+        0.0471
       ],
       "yon": "CW"
     }
@@ -112,7 +112,8 @@
     "lisans": "MIT",
     "kaynak": "https://github.com/Open-UAV/sitl_gazebo/tree/master/models/f450-1 (MIT, Copyright (c) 2016 Jnaneshwar Das); CAD değerlendirmesi: veri/katalog/cad/dji_f450.json",
     "carpisma": "konveks",
-    "max_konveks": 16
+    "max_konveks": 16,
+    "motor_dahil": true
   },
   "koken": {
     "batarya_montaj": "tahmin",
