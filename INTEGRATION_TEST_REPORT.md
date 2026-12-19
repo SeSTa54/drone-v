@@ -244,9 +244,10 @@ Diğer koşuların tam tabloları: `python3 -m dronev_e2e ozet <koşu klasörü>
    12–16 ms. uav-sim'deki Python ROS 2 düğümleri (copilot) yüksek hızlı `/fmu/out` topic'lerine abone oluyorsa aynı
    etki beklenir; bu depo kapsamında değil, uav-sim için not.
 3. **EKF yaw kestirimi yerde Gazebo gerçeğinden ~7° sapıyor (T06c, 23/23).** Yerde 6.85–7.24°, uçuşta azalıyor
-   (A2'de 0.1–3.0°). Eksen dönüşümü kaynaklı değil: dönüşüm sabittir, fark zamanla değişiyor; ayrıca konum ve yaw
-   değişimi testleri (T06b) geçiyor ve fark bütün gövdelerde (PX4'ün kendi x500'ü dahil) aynı. Olası kaynaklar: Gazebo
-   manyetometre modeli / sapma (declination) ile EKF2 başlangıç hizalaması. Ölçüt gevşetilmedi; açık iş.
+   (A2'de 0.1–3.0°). Eksen dönüşümü kaynaklı değil (T06b geçiyor, fark bütün gövdelerde, PX4'ün kendi x500'ünde de
+   aynı). **Neden bulundu (bkz. 6.1):** Gazebo Harmonic manyetometresi sapmayı (declination) kendi kaba tablosundan ve
+   ters işaretle üretiyor; PX4 EKF2 ise WMM'den +3.41° kullanıyor. Simülasyon yapımı bir tutarsızlık; dönüşüm ya da
+   drone-v modeli hatası değil. Ölçüt gevşetilmedi, T06c "kaldı" olarak kalıyor.
 4. **uXRCE zaman senkronu ofseti oturuma göre değişiyor (T05c, 1/23 kaldı).** Odometri "alış − timestamp" medyanı
    koşudan koşuya 8–573 ms (gidiş-dönüş gecikmesi hep ~13 ms). hexsoon_edu450 2. turda 573 ms ile 500 ms ölçütünü
    aştı. Bu bir iletim gecikmesi değil, lockstep simülasyonda ajan saati ile PX4 saati arasındaki senkron filtresinin
@@ -267,6 +268,58 @@ Diğer koşuların tam tabloları: `python3 -m dronev_e2e ozet <koşu klasörü>
    (release/1.18, 103e05c) PX4 v1.18.0'dan yalnız bir sabitle önde (`VEHICLE_CMD_DO_SET_MISSION_CURRENT`), wire
    uyumlu. PX4 ROS 2'de düğüm olarak görünmez (yayıncı `_CREATED_BY_BARE_DDS_APP_`); keşif topic üzerinden yapılmalı.
    PX4 yayıncı QoS'u BEST_EFFORT/TRANSIENT_LOCAL: RELIABLE abonelik hiç veri almaz (T05b'de doğrulandı).
+
+### 6.1 EKF yaw sapmasının nedeni (yalnız simülasyon deneyi)
+
+Deney aracı: `python -m dronev_e2e.yaw_deney` (dal `claude/ekf-yaw-deney`). Araç yerde, gerçek yaw NED 90° (gz pozu).
+HIGHRES_IMU manyetometresinden eğim düzeltmeli manyetik yön (`yaw_mag`) ve EKF yaw'ı (ATTITUDE) karşılaştırılır.
+`D_sim = yaw_gerçek − yaw_mag`, simülasyonun PX4'e gösterdiği etkin sapmadır. VM: PX4 v1.18.0, gz-sim 8.15.0.
+
+| Koşu | Model / ayar | D_sim (°) | EKF2_MAG_DECL (°) | EKF yaw hatası (°) | Beklenen = DECL − D_sim |
+|---|---|---|---|---|---|
+| Y1 | gz_x500 4001, varsayılan (DECL_TYPE=3) | −3.58 ±0.05 | 3.406 (WMM) | 7.01 | 6.99 |
+| Y3 | X500 V2 4947, varsayılan | −3.66 ±0.06 | 3.406 | 7.09 | 7.07 |
+| Y4 | gz_x500 4001, varsayılan (geri yüklemeden sonra) | −3.57 ±0.06 | 3.406 | 6.99 | 6.97 |
+| Y2 | DECL_TYPE=0, MAG_DECL=−3.58 | −3.80 | −3.58 (kullanılmadı) | 3.91 | EKF sapmayı 0 aldı: 0 − (−3.80) = 3.80 |
+| Y5 | DECL_TYPE=2, MAG_DECL=−3.58 | −3.61 | 3.406 (açılışta WMM ile ezildi) | 7.04 | 7.02 |
+| Y6 | DECL_TYPE=2, koşu ortasında MAG_DECL=−3.6 | −4.58 ±0.98 | −3.6 | önce 7.05 → sonra 5.52 | 0.98 (yakınsamadı, aşağıya bkz.) |
+
+Sonuç: EKF yaw hatası her koşuda `EKF2_MAG_DECL − D_sim` ile 0.03° içinde örtüşüyor. 7°'nin iki bileşeni:
+
+1. **PX4 tarafı (+3.41°):** EKF2 sapmayı WMM'den (47.398°K, 8.546°D için 3.406°) alıyor. Bu gerçek dünyaya göre doğru.
+2. **Gazebo tarafı (−3.6°):** gz-sim 8 `Magnetometer` sistemi dünyada `spherical_coordinates` varken dünya
+   SDF'indeki `<magnetic_field>` değerini kullanmıyor. Alanı kendi 10° ızgaralı tablosundan hesaplıyor (aynı konum
+   için sapma +2.56°, eğim 63.25°, 0.481 G). Vektörü NED olarak kuruyor (`use_earth_frame_ned` varsayılanı true),
+   ama sensör bunu ENU dünya pozuyla döndürüyor. PX4 köprüsü de (`GZBridge::magnetometerCallback`, "weird left
+   handed" notu) bunu `(−y, −x, z)` ile FRD'ye çeviriyor. Analitik olarak, her yaw için ölçülen yön
+   `ψ_gerçek + d` çıkıyor, yani PX4 sapmayı **−d = −2.56°** görüyor (dönüş doğru, yalnız sapmanın işareti ters).
+   Model SDF'indeki "TODO: fix units and coordinate system … gz-sim PR 2460" notu bu sorunu işaret ediyor. Kalan
+   −1.05°'yi VM'de önceki koşularda öğrenilip kalıcı yazılmış `CAL_MAG0_XOFF = 0.004 G` açıklıyor (0.004/0.217 rad).
+   EKF, sapma tutarsızlığının bir kısmını manyetometre ofseti olarak öğrenmiş. Düzeltilmiş tahmini FRD vektörü
+   (−0.0137, −0.2171) G, ölçülen (−0.0136, −0.2172) G ile örtüşüyor. z bileşeni (0.380 tahmin, 0.405 ölçüm) açıklanmadı;
+   yatay yönü etkilemiyor.
+
+PX4 v1.18 parametre davranışı (kaynakta doğrulandı, `mag_control.cpp::getMagDeclination`,
+`EKF2.cpp::UpdateMagCalibration`, `estimator_interface.h::get_mag_decl_deg`):
+
+- `EKF2_MAG_DECL` yalnız `EKF2_DECL_TYPE` bit 1 (SAVE) açıkken kullanılıyor. DECL_TYPE=0 sapmayı 0 yapıyor (Y2).
+  Bu, parametre açıklamasındaki "bit 0 kapalıysa hep EKF2_MAG_DECL kullanılır" ifadesiyle çelişiyor.
+- Bit 1 açıkken GPS gelince WMM değeri açılışta bir kez `EKF2_MAG_DECL`'e yazılıyor (Y5). Bu yüzden açılışta sabit
+  bir kullanıcı sapması verilemiyor.
+- Koşu ortasında verilen değer tutuyor ve EKF yaw'ı gerçeğe doğru çekiyor (Y6: 7.05° → 5.52°). Ama aynı anda
+  manyetometrenin kalibre edilmiş çıktısı kayıyor (D_sim std 0.98°). Neden doğrulanmadı; olası açıklama, EKF'nin
+  çevrim içi ofset öğrenmesinin tutarsızlığı yeniden emmesi. Tam yakınsama gösterilemedi.
+
+Geri yükleme: Y2/Y5/Y6'nın kalıcı yazdığı parametreler her seferinde 4001 için `EKF2_DECL_TYPE=3`,
+`EKF2_MAG_DECL=0` ile açılışla geri alındı. `param show` sonrası değerler: DECL_TYPE 3, MAG_DECL 3.4058 (WMM, varsayılan
+davranış). `CAL_MAG0_*` ofsetlerine dokunulmadı (bu deneyden önce de vardı). PX4 kaynağı, dünyalar ve x500 modelleri
+değiştirilmedi.
+
+Neden düzeltilmedi: Bu tutarsızlığı kaldırmanın üç yolu var ve hepsi çekirdek koruma kuralının (PX4 kaynakları,
+varsayılan dünyalar ve x500 modelleri değiştirilmez) dışında kalıyor. Bu yollar: GZBridge eşlemesini düzeltmek,
+gz-sim'in sonraki sürümündeki (PR 2460) birim/eksen düzeltmesini almak, ya da dünya konumunu/manyetometre eklentisini
+değiştirmek. Gerçek araçta bu hata yok. ROS 2 tarafında mutlak yönelimi Gazebo ile karşılaştıran bir test, bu
+ortamda yerde ~7° fark bekleyecek.
 
 ## 7. Bulut ön denemesi (hedef ortam değil)
 
@@ -291,9 +344,9 @@ Eşik değerleri hiç değiştirilmedi. Yöntem değişiklikleri:
 
 ## 9. Açık problemler ve sonraki adımlar
 
-1. EKF yaw sapması (bulgu 3): PX4 x500'de de var; `EKF2_MAG_*`/Gazebo manyetik alan ve dünya `spherical_coordinates`
-   ayarları incelenmeli. Gerçek araçta değil simülasyonda; ROS 2 tarafında yönelimi Gazebo ile karşılaştıran
-   testler ilk ~30 s'de bu farkı görür.
+1. EKF yaw sapması (bulgu 3): neden bulundu (6.1). Kalan iş: Gazebo'da sapma işaretinin düzelmesi upstream'e bağlı
+   (gz-sim PR 2460 / GZBridge eşlemesi). Y6'daki manyetometre kayması ve z bileşeni farkı açıklanmadı. İstenirse
+   uav-sim'e ait olmayan ayrı bir test dünyasında `spherical_coordinates` olmadan deneme yapılabilir (karar gerekir).
 2. Barometrenin ROS 2'ye yayınlanması isteniyorsa PX4 `dds_topics.yaml` değişikliği (çekirdek koruma istisnası,
    karar gerekir).
 3. Zaman senkronu ofseti (bulgu 4): uav-sim'de tazelik kontrolü yapan düğümler için 0.5–1 s pay veya

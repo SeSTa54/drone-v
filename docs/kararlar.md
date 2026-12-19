@@ -1244,3 +1244,19 @@ p95 12–17 ms), px4_msgs, sensörler, QoS, frekans/kayıp, ENU/NED eksen kural�
 performans (RTF ort 0.94–1.02) her koşuda geçti; QGC referansta geçti. Kalanlar: EKF yaw yerde Gazebo'dan ~7° sapıyor
 (T06c, 23/23; dönüşüm hatası değil), bir koşuda senkron ofseti 573 ms (T05c). Barometre PX4 v1.18'de ROS 2'ye
 yayınlanmıyor (atlandı; MAVLink ile doğrulandı). Rapor `INTEGRATION_TEST_REPORT.md`.
+
+## K86 – EKF yaw ~7° sapması: neden simülasyonda, düzeltme çekirdek dışında (2026-12-19)
+
+**Bağlam:** K85 entegrasyon testlerinde T06c (mutlak yönelim, EKF ↔ Gazebo) 23/23 koşuda yerde ~7° ile kaldı.
+
+**Bulgu (yalnız SITL, `dronev_e2e.yaw_deney`, rapor `INTEGRATION_TEST_REPORT.md` 6.1):** EKF yaw hatası her
+koşuda `EKF2_MAG_DECL − D_sim` ile 0.03° içinde örtüşüyor. PX4 WMM sapması +3.41°. gz-sim 8.15 manyetometresi,
+`spherical_coordinates` varken kendi tablosunu kullanıyor (+2.56°). NED vektörünü ENU pozla döndürdüğü ve GZBridge
+`(−y, −x, z)` eşlemesi yaptığı için PX4 sapmayı −2.56° görüyor. VM'de öğrenilmiş `CAL_MAG0_XOFF` buna −1.05° ekliyor.
+PX4 v1.18'de `EKF2_MAG_DECL` yalnız DECL_TYPE bit 1 ile kullanılıyor ve açılışta WMM ile bir kez eziliyor.
+
+**Karar:** T06c ölçütü gevşetilmez ve "kaldı" kalır; neden raporda yazılı. PX4 kaynağı, dünya ve x500 modelleri
+değiştirilmez (çekirdek koruma). Düzeltme upstream'e bağlı (gz-sim PR 2460 / GZBridge). Deneyler kalıcı yazdığı
+EKF2 parametrelerini geri alır.
+
+**Açık:** Y6'da koşu ortasında sapma verilince manyetometre çıktısının kayması ve z bileşeni farkı açıklanmadı.
