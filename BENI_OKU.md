@@ -44,7 +44,7 @@ dronev koken-ozeti                                           # kataloğun alan k
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
 dronev itki-rapor --hepsi --cikti /tmp/rapor                 # CAD-to-SIM static_run raporları ve durum özeti (K69)
-pytest                                                       # 383 test; Gazebo/SITL testleri kurulum yoksa atlanır
+pytest                                                       # 411 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -161,4 +161,5 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: Kesin hacim kontrolü gerçek X500 V2 montajında denendi (K71 VM sonucu): kullandığımız hesap CAD'in kesin hacminden yalnız %0,7 küçük, 244 parçanın 223'ü birebir eşleşti. Kalan farklar açık yüzeyli 5 parça ve konumu iki okuyucuda farklı çıkan 16 vida; kütleye etkileri ihmal edilebilir.
 - 2026-12-19: Depoya otomatik test eklendi (K73, `ci-is-akisi` dalı). GitHub'a her gönderimde ve her PR'da bütün testler hem ARM64 (VM'e en yakın ortam) hem x86_64 Ubuntu 24.04'te, NumPy 1.26 ile çalışıyor.
 - 2026-12-19: Fizik kontrollerine "atalet zarfı" eklendi (K74, `atalet-zarfi` dalı): hesaplanan atalet, aracın boyutlarına göre fiziksel olarak mümkün olandan büyükse üretim durur. Bütün katalog gövdeleri sınırın %10–19'unda. CAD-to-SIM test listesinden dört sınama daha drone-v testlerine girdi.
+- 2026-12-19: CAD'den otomatik model üretimi tek parça 3D modellerde de çalışıyor (K75, `cad-taslak-tek-mesh` dalı). DJI F450'nin açık lisanslı modelinden motor yerleri katalog değeriyle aynı (±0.1597 m) çıktı, motor/pervane/batarya seçimi de katalog kaydıyla aynı.
 - 2026-12-19: ros2-agent-kit (fujitatomoya, Apache-2.0) incelendi ve uygun parçaları proje düzeyinde uyarlandı (K72, `docs/arastirma/ros2-agent-kit-degerlendirme.md`). Eklenti kurulmadı, global ayar değişmedi, ROS 2 bağımlılığı eklenmedi. Etkin olanlar: `.claude/settings.json` kancaları + `araclar/ajan_kapisi.py` (kanıt defteri; commit'te kişisel yol/IP/anahtar engeli, `main`/`ajan-tasarimi`'ne zorla push engeli, PR açma/birleştirme için tam test kanıtı, üretilmiş SDF'nin elle düzenlenmesi engeli, ruff ve veri `kaynak` uyarısı, kanıtsız "testler geçti" iddiasının geri çevrilmesi), skill'ler `dogrulama`, `kod-inceleme`, `pr-hazirla`, `dal-temizlik`, alt ajan `denetci`. DCO, insan onaylı PR, ROS stil ve bakımcı skill'leri drone-v'ye uymadığı için alınmadı.

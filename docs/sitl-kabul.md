@@ -88,3 +88,13 @@ Taslak seçimi (T-Motor Air2213 + 4S 10000 mAh, 1.91 kg) katalog seçiminden (Su
 farklı. Neden: taslağa `--mtow 3.35` beyan olarak verildi; katalogda aynı değer `tahmin` olduğu için K58 MTOW cezası
 uygulanmıyor. X2212 seçimi 3.35 kg'da itki oranı ≈0.93 verdiğinden taslakta cezalanıyor. İki seçim de kendi
 girdisine göre doğru; Holybro'nun beyan ettiği bir MTOW bulunmadıkça katalog kaydı değişmez.
+
+### Tek parça açık lisanslı mesh'ten (K75, DJI F450, Open-UAV DAE, MIT)
+
+| Kayıt | Hardpoint xy (m) | Toplam (kg) | Hover (üretim / PX4) | z std (m) | xy maks (m) | RTF ort / min | Sonuç |
+|---|---|---|---|---|---|---|---|
+| Taslak (K75) | ±0.1597 | 1.092 | 0.4634 / 0.4625 | 0.0099 | 0.057 | 1.01 / 0.93 | geçti |
+| Katalog dji_f450 (K66) | ±0.1597 | 1.092 | 0.4634 / 0.4625 | 0.0075 | 0.047 | 0.99 / 0.87 | geçti |
+
+Seçim aynı (MN2212 920KV 9.5" + 3S 3300). Taslak orijini katalogdan 2.49 cm aşağıda (plaka orta düzlemi); yerde
+Gazebo z farkı da 2.49 cm, kayıt kendi içinde tutarlı. Yerde ivme std 0.0045, temas kopması 0, iniş sonrası aynı.
