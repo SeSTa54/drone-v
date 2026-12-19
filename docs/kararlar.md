@@ -866,3 +866,16 @@ orijini alt plaka altı, model orijini plaka yığını orta düzlemi (z −0.01
 hesap. Belirsizlik: kamera tutucu, kol yuvası kalıpları ve bağlantılar (~150 g) adlardan malzemesi çıkmadığı için
 karbon sayıldı (alüminyumsa Ixx/Iyy birkaç % artar).
 
+## K64 – CAD montajından şase kaydı taslağı (`dronev cad-taslak`) (2026-12-19)
+**Durum:** Kabul (uçtan uca test; gerçek STEP ile VM'de GUI açık uçuş aşağıda)
+**Bağlam:** K60–K62 ile STEP'ten kütle, motor yuvası ve çarpışma ayrı ayrı çıkıyordu; şase kaydı yine elle ya da ürün
+sayfasından kuruluyordu. CAD-to-SIM'in amacı montaj dosyasından doğrudan simülasyon modeli.
+**Karar:** `cad_taslagi()` / `dronev cad-taslak DOSYA --id --ad --lisans --kaynak [--kutle] [--mtow] [--vida]
+[--yukari/--ileri] [--yaz]`. Çerçeve mesh hattıyla aynı (xy sınır kutusu merkezi, z motor yuvası = hardpoint z);
+motor/aviyonik parçaları yuva aramasından çıkarılır; kol açılarından X/+ düzen; ArduPilot sırası ve dönüş yönü en yakın
+kanonik konuma eşlenerek; merkez gövde (kol ucu yarıçapının %35'i içi) → govde_kutu/yarıçap; kol kütle oranı
+malzemeden; atalet/CoG K53 kapısından geçerse; çarpışma konveks (K62). Köken: geometri hesap, kurallar (pervane sınırı,
+otopilot/batarya yeri, beyan yoksa vida/MTOW) tahmin, verilen değerler beyan. Taslak şemayla doğrulanır; var olan
+kaydın üzerine yazılmaz. Sentetik STEP'ten paket üretimi testte; motor yuvası çizilmemiş montajda yuva boru ucunun üst
+yüzüne düşer (not edilir).
+

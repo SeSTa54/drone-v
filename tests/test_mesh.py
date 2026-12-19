@@ -502,3 +502,30 @@ def test_zemine_degen_parcalar_ortak_tabanli_kutu():
     assert [x["tur"] for x in c] == ["kutu", "kutu", "mesh"]
     for k in c[:2]:
         assert k["merkez"][2] - k["boyut"][2] / 2 == pytest.approx(-0.200)
+
+
+def test_cad_taslagi_uctan_uca(tmp_path):
+    """K64: STEP montajından şase taslağı → katalog → fizik → Gazebo paketi."""
+    pytest.importorskip("cascadio")
+    import shutil
+
+    from dronev.cli import main
+    from dronev.mesh.cad_taslak import cad_taslagi
+    step = yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step"
+    s, _ = cad_taslagi(step, "ornek_quad", "Örnek quad", lisans="MIT", kaynak="test", bos_kutle_kg=0.25)
+    assert s["frame_duzeni"] == "quad_x" and len(s["hardpointler"]) == 4
+    assert {h["yon"] for h in s["hardpointler"]} == {"CW", "CCW"}
+    assert s["koken"]["bos_kutle_kg"] == "beyan" and s["koken"]["hardpointler"] == "hesap"
+    assert s["govde_kutu_m"][:2] == pytest.approx([0.14, 0.14], abs=1e-3)
+    assert s["atalet_3x3"] is not None and s["kol_kutle_orani"] == pytest.approx(0.356, abs=0.01)
+    # motor yuvası çizilmemiş montajda yuva, boru ucunun üst yüzü: kol ekseninde
+    for h in s["hardpointler"]:
+        assert abs(abs(h["xyz_m"][0]) - abs(h["xyz_m"][1])) < 1e-3
+    veri = tmp_path / "veri"
+    shutil.copytree(yollar.VERI, veri)
+    main(["cad-taslak", str(step), "--id", "ornek_quad", "--ad", "Örnek quad", "--lisans", "MIT", "--kaynak", "test",
+          "--kutle", "0.25", "--veri", str(veri), "--yaz"])
+    main(["olustur", "ornek_quad", "--veri", str(veri), "--cikti", str(tmp_path / "c"), "--build-dizini",
+          str(tmp_path / "b")])
+    paket = next((tmp_path / "c").iterdir())
+    assert (paket / "model.sdf").exists() and list((paket / "meshes").glob("ornek_quad_carpisma*"))
