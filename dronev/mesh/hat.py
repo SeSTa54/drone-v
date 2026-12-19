@@ -36,6 +36,10 @@ class MeshRaporu:
     atalet_3x3: tuple | None       # boş şase, kendi CoG'sinde (base_link eksenleri)
     cog_m: tuple | None
     hardpoint_sapma_m: float       # her hardpoint'in en yakın mesh noktasına uzaklığının en büyüğü
+    # K50: su geçirmez olmayan mesh için düzgün alan yoğunluklu ince kabuk ataleti (yalnız karşılaştırma, kayda yazılmaz)
+    atalet_kabuk_3x3: tuple | None = None
+    cog_kabuk_m: tuple | None = None
+    atalet_parametrik_3x3: tuple | None = None   # aynı şasenin parametrik (kutu + çubuk kol) ataleti
     uyarilar: list = field(default_factory=list)
 
     def sozluk(self) -> dict:
@@ -61,6 +65,27 @@ def yukle(yol: Path):
     if mesh is None or len(mesh.faces) == 0:
         raise MeshHatasi(f"{yol.name}: üçgen içermiyor")
     return mesh
+
+
+KABUK_UYUMSUZLUK = 0.25  # K50: kabuk ve parametrik atalet köşegenleri bu orandan fazla ayrışırsa uyarı
+
+
+def kabuk_ataleti(mesh, kutle: float) -> tuple[np.ndarray, np.ndarray]:
+    """K50: kütle yüzeye alanla orantılı dağılmış ince kabuk; kendi CoG'sinde atalet ve CoG. Üçgen başına ikinci
+    moment kapalı formdadır: ∫ r rᵀ dA = A (Σ vᵢvᵢᵀ + (Σvᵢ)(Σvᵢ)ᵀ) / 12. Plaka ve borudan oluşan sabit kalınlıklı
+    karbon şaselerde hacim yoğunluğundan iyi bir yaklaşım; kalın dolu parçalar (motor yuvası) eksik ağırlanır."""
+    A = mesh.area_faces
+    w = kutle * A / A.sum()
+    cog = (w[:, None] * mesh.triangles.mean(axis=1)).sum(axis=0) / kutle
+    t = mesh.triangles - cog
+    s = t.sum(axis=1)
+    C = (np.einsum("fij,fik->fjk", t, t) + np.einsum("fj,fk->fjk", s, s)) / 12
+    J = (w[:, None, None] * C).sum(axis=0)
+    return np.trace(J) * np.eye(3) - J, cog
+
+
+def _m3(I) -> tuple:
+    return tuple(tuple(float(v) for v in r) for r in (np.asarray(I) + np.asarray(I).T) / 2)
 
 
 def _poz_matrisi(xyz, rpy) -> np.ndarray:
@@ -264,6 +289,13 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
             cog = tuple(float(v) for v in m.center_mass)
     else:
         uyarilar.append("mesh su geçirmez değil: atalet mesh'ten hesaplanmadı, parametrik yaklaşım kullanılır")
+    from ..fizik.kutle import sase_parametrik_ataleti
+    I_k, cog_k = kabuk_ataleti(mesh, sase.bos_kutle_kg)
+    I_p, _ = sase_parametrik_ataleti(sase)
+    oran = np.diag(I_k) / np.diag(I_p)
+    if atalet is None and np.max(np.abs(oran - 1)) > KABUK_UYUMSUZLUK:
+        uyarilar.append("parametrik şase ataleti mesh kabuk tahmininden ayrışıyor (kabuk/parametrik Ixx, Iyy, Izz = "
+                        + ", ".join(f"{x:.2f}" for x in oran) + "): şase ataleti belirsiz, ölçüm gerekir")
 
     # 7) Sadeleştirme (görsel)
     if len(mesh.faces) > mk.max_ucgen:
@@ -285,4 +317,5 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
         su_gecirmez=bool(mesh.is_watertight), gorsel_dosya=gorsel.name,
         carpisma_kutusu_m=tuple(float(x) for x in boyut),
         carpisma_merkezi_m=tuple(float(x) for x in merkez), atalet_3x3=atalet, cog_m=cog,
-        hardpoint_sapma_m=sapma, uyarilar=uyarilar)
+        hardpoint_sapma_m=sapma, uyarilar=uyarilar, atalet_kabuk_3x3=_m3(I_k),
+        cog_kabuk_m=tuple(float(v) for v in cog_k), atalet_parametrik_3x3=_m3(I_p))

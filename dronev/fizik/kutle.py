@@ -3,8 +3,8 @@
 import numpy as np
 
 from ..sabitler import AVIYONIK_BOYUT_M, AVIYONIK_KUTLE_KG
-from ..sema import BilesenKutle, CozulmusBuild
-from .atalet import cubuk_ataleti, kutu_ataleti
+from ..sema import BilesenKutle, CozulmusBuild, Sase
+from .atalet import ataletleri_topla, cubuk_ataleti, kutu_ataleti
 
 
 def _m3(I):
@@ -15,10 +15,11 @@ def _v3(v):
     return tuple(float(x) for x in v)
 
 
-def bilesenleri_olustur(cb: CozulmusBuild) -> list[BilesenKutle]:
-    s, it, bat = cb.sase, cb.itki, cb.batarya
+def sase_bilesenleri(s: Sase, parametrik: bool = False) -> list[BilesenKutle]:
+    """Boş şasenin kütle bileşenleri. Kayıtta atalet varsa tek parça; yoksa (veya parametrik=True) gövde kutusu +
+    hardpoint'e uzanan çubuk kollar."""
     b: list[BilesenKutle] = []
-    if s.atalet_3x3 is not None:
+    if s.atalet_3x3 is not None and not parametrik:
         b.append(BilesenKutle(ad="sase", kutle_kg=s.bos_kutle_kg, konum_m=(0.0, 0.0, 0.0),
                               atalet_kendi_3x3=s.atalet_3x3, model="olculmus"))
     else:
@@ -32,6 +33,19 @@ def bilesenleri_olustur(cb: CozulmusBuild) -> list[BilesenKutle]:
             I, merkez = cubuk_ataleti(kol_m, (0.0, 0.0, h.xyz_m[2]), h.xyz_m)
             b.append(BilesenKutle(ad=f"kol_{h.motor_no}", kutle_kg=kol_m, konum_m=_v3(merkez),
                                   atalet_kendi_3x3=_m3(I), model="cubuk"))
+    return b
+
+
+def sase_parametrik_ataleti(s: Sase) -> tuple[np.ndarray, np.ndarray]:
+    """Parametrik boş şase ataleti kendi CoG'sinde ve o CoG (K50 karşılaştırması için)."""
+    b = sase_bilesenleri(s, parametrik=True)
+    _, cog = kutle_ve_cog(b)
+    return ataletleri_topla(b, cog), cog
+
+
+def bilesenleri_olustur(cb: CozulmusBuild) -> list[BilesenKutle]:
+    s, it, bat = cb.sase, cb.itki, cb.batarya
+    b = sase_bilesenleri(s)
     sifir = _m3(np.zeros((3, 3)))
     for h in s.hardpointler:
         m = it.motor_kutle_kg + it.pervane_kutle_kg + it.esc_kutle_kg

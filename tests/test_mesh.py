@@ -200,3 +200,29 @@ def test_parcali_mesh_birlestirilir(f450, tmp_path, monkeypatch):
     bozuk = mk.model_copy(update={"parcalar": [parcalar[0].model_copy(update={"sha256": "0" * 64})]})
     with pytest.raises(MeshHatasi, match="sha256"):
         kaynak_mesh(bozuk, tmp_path)
+
+
+def test_kabuk_ataleti_ince_plaka():
+    """K50: ince plaka kabuğu analitik plaka ataletini verir; ince halka kabuğu (boru) m·r² eksen ataleti."""
+    from dronev.mesh.hat import kabuk_ataleti
+    a, b, m = 0.3, 0.2, 0.5
+    I, cog = kabuk_ataleti(trimesh.creation.box(extents=(a, b, 1e-5)), m)
+    assert np.allclose(np.diag(I), [m * b * b / 12, m * a * a / 12, m * (a * a + b * b) / 12], rtol=1e-3)
+    assert np.allclose(cog, 0, atol=1e-9)
+    boru = trimesh.creation.cylinder(radius=0.01, height=0.4, sections=256)
+    boru.update_faces(np.abs(boru.face_normals[:, 2]) < 0.5)  # yalnız yan yüzey: açık boru (su geçirmez değil)
+    I, _ = kabuk_ataleti(boru, m)
+    assert I[2, 2] == pytest.approx(m * 0.01 ** 2, rel=1e-3)
+    assert I[0, 0] == pytest.approx(m * (0.01 ** 2 / 2 + 0.4 ** 2 / 12), rel=1e-3)
+
+
+def test_kabuk_ve_parametrik_atalet_raporda(f450, tmp_path):
+    """K50: su geçirmez olmayan mesh'te kabuk ve parametrik atalet raporlanır, kayda öneri (atalet_3x3) yazılmaz."""
+    yol = tmp_path / "acik.stl"
+    m = parametrik_mesh(f450.sase)
+    m.update_faces(np.arange(len(m.faces) - 2))
+    m.export(yol)
+    r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "o")
+    assert r.atalet_3x3 is None and r.atalet_kabuk_3x3 and r.atalet_parametrik_3x3
+    I = np.diag(r.atalet_kabuk_3x3)
+    assert I[0] + I[1] >= I[2] and min(I) > 1e-6

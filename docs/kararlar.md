@@ -572,3 +572,21 @@ Parçalar ayrı dosyalar; montaj pozları depo içindeki `t650.sdf.jinja` şablo
   ayaklar tam, ayak uçları zeminde, gömülme yok.
 - Dingil 600 mm (merkez–rotor 0.30 m): ad "650" olsa da satıcı ölçüsü ve iki bağımsız CAD 600 mm veriyor
   (docs/arastirma/govde/tarot_650_sport.md); hardpoint'ler değiştirilmedi.
+
+## K50 – Su geçirmez olmayan mesh için kabuk ataleti: karşılaştırma, kayda yazılmaz (2026-12-19)
+**Durum:** Kabul (SITL duyarlılık uçuşu bekliyor)
+**Bağlam:** Katalogdaki gerçek mesh'lerin hiçbiri su geçirmez değil (F450, X500 V2, Tarot 650), bu yüzden K26 hacim
+ataleti hiç üretilemedi ve şase ataleti parametrik (gövde kutusu + hardpoint'e uzanan çubuk kollar, `kol_kutle_orani`
+tahmin) kaldı. Voksel doldurma denendi: 2 mm plakalar voksel boyutunda kalın sayıldığı için çözünürlükle yakınsamadı
+(Tarot Izz 150/250/400 bölmede 0.0315/0.0341/0.0355, %13 kayma), elendi.
+**Karar:**
+- `kabuk_ataleti`: kütle yüzeye alanla orantılı (ince kabuk), üçgen başına kapalı form ikinci moment; sadeleştirmeden
+  önceki tam mesh'te hesaplanır. Sabit kalınlıklı karbon plaka/boru şasede makul; kalın dolu parçaları eksik ağırlar,
+  çift yüzlü plakada iki yüzü eşit sayar (oran değişmez). Analitik plaka ve açık boru testleriyle %0.1 içinde.
+- Mesh raporu `atalet_kabuk_3x3`, `cog_kabuk_m`, `atalet_parametrik_3x3` taşır; köşegenler %25'ten fazla ayrışırsa uyarı.
+  Kabuk ataleti **kayda yazılmaz ve fiziğe girmez**: kütlenin yüzeye dağılımı da bir varsayım, iki tahminden hangisinin
+  doğru olduğunu yalnız ölçüm (bifilar sarkaç) söyler; düzenekte ölçüm yok.
+- Bulgular (boş şase, kabuk/parametrik Ixx, Iyy, Izz): F450 1.26/1.44/1.20, X500 V2 3.12/2.74/1.50, Tarot 650
+  2.46/2.45/2.11. Ayrışmanın büyük kısmı parametrik modelde olmayan iniş takımı ve geniş plakalardan geliyor.
+- Duyarlılık (tam araç, şase ataleti kabukla değiştirilince): F450 3S +%3–6, Tarot 650 4S +%34–41. Hafif gövdeli
+  F450'de önemsiz, Tarot'ta belirgin. Şase ataletinin tahmini olduğu köken sisteminde zaten işaretli (`kol_kutle_orani`).
