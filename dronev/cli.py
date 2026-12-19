@@ -266,13 +266,27 @@ def _katsayi_denetim(a):
     print(a.cikis)
 
 
+def _veriye_gore(dosya: Path, veri: Path) -> str:
+    """K77: `olustur` yerel mesh yolunu veri köküne göre çözer. Dosya veri kökü altındaysa göreli, değilse mutlak yol
+    yazılır (göreli yazılan yol yanlış dizinde aranıyordu)."""
+    d = Path(dosya).resolve()
+    try:
+        return str(d.relative_to(Path(veri).resolve()))
+    except ValueError:
+        return str(d)
+
+
 def _cad_taslak(a):
     from .mesh.cad_taslak import cad_taslagi
 
     vida = [float(v) for v in a.vida.split(",")] if a.vida else None
     sase, notlar = cad_taslagi(a.dosya, a.id, a.ad, lisans=a.lisans, kaynak=a.kaynak, yukari=a.yukari, ileri=a.ileri,
-                               bos_kutle_kg=a.kutle, mtow_kg=a.mtow, vida_mm=vida, yol_kaydi=a.yol_kaydi)
+                               bos_kutle_kg=a.kutle, mtow_kg=a.mtow, vida_mm=vida,
+                               yol_kaydi=a.yol_kaydi or _veriye_gore(a.dosya, a.veri), max_pervane_inc=a.pervane)
     metin = json.dumps(sase, ensure_ascii=False, indent=2) + "\n"
+    if Path(sase["mesh"]["yol_veya_url"]).is_absolute():
+        notlar.append("mesh yolu mutlak (dosya veri kökü dışında): kaydı depoya eklemeden önce dosyayı veri/ altına "
+                      "taşıyın ya da --yol-kaydi verin (depo herkese açık, kişisel yol yazılmaz)")
     for n in notlar:
         print(f"! {n}", file=sys.stderr)
     if not a.yaz:
@@ -500,6 +514,7 @@ def main(argv=None) -> int:
     s.add_argument("--kutle", type=float, help="üreticinin beyan ettiği boş şase kütlesi (kg)")
     s.add_argument("--mtow", type=float, help="üreticinin beyan ettiği azami kalkış kütlesi (kg)")
     s.add_argument("--vida", help="motor vida aralıkları mm, virgülle (ör. 16,19)")
+    s.add_argument("--pervane", type=float, help="üreticinin beyan ettiği en büyük pervane çapı (inç)")
     s.add_argument("--yukari", default="+z", help="kaynağın yukarı ekseni; eksi işaretli değerde --yukari=-z")
     s.add_argument("--ileri", default="+x", help="kaynağın ileri ekseni; eksi işaretli değerde --ileri=-x")
     s.add_argument("--yol-kaydi", help="kayda yazılacak mesh yolu (varsayılan dosyanın yolu; veri köküne göre de olabilir)")

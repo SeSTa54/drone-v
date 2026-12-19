@@ -654,3 +654,30 @@ def test_cad_capraz_parcali_katalog(f450, tmp_path, monkeypatch):
     kayik = s.model_copy(update={"hardpointler": [h.model_copy(update={"xyz_m": (h.xyz_m[0] * 1.1, h.xyz_m[1] * 1.1,
                                                                                   h.xyz_m[2])}) for h in hp]})
     assert not capraz_denetim(kayik, tmp_path)["gecti"]
+
+
+def test_pervane_ust_siniri_ve_beyan(tmp_path):
+    """K77: beyan yokken pervane sınırı komşu mesafe − 15 mm (hexa F550 beyan 10" ile tutarlı); beyan verilirse o."""
+    from dronev.cli import _veriye_gore
+    from dronev.mesh.cad_taslak import cad_taslagi
+    from dronev.sabitler import pervane_ust_siniri_inc
+    assert pervane_ust_siniri_inc(0.2735) == 10.0           # DJI F550 kayıt: 6 motor, r = komşu mesafe
+    assert pervane_ust_siniri_inc(0.3194) == 11.5           # F450: yalnız üst sınır, beyan 10"
+    parcalar = [trimesh.creation.box((0.14, 0.14, 0.002)).apply_translation((0, 0, z)) for z in (0.0, 0.03)]
+    for i in range(4):
+        a = math.radians(45 + 90 * i)
+        kol = trimesh.creation.box((0.22, 0.016, 0.016))
+        kol.apply_transform(trimesh.transformations.rotation_matrix(a, (0, 0, 1)))
+        kol.apply_translation((0.15 * math.cos(a), 0.15 * math.sin(a), 0.015))
+        parcalar.append(kol)
+    s = trimesh.Scene()
+    for i, p in enumerate(parcalar):
+        s.add_geometry(p, node_name=f"carbon_{i}", geom_name=f"carbon_{i}")
+    s.export(str(tmp_path / "q.glb"))
+    t, notlar = cad_taslagi(tmp_path / "q.glb", "q", "Q", lisans="MIT", kaynak="test", bos_kutle_kg=0.3)
+    assert t["koken"]["max_pervane_inc"] == "tahmin" and any("pervane tahmini" in n for n in notlar)
+    t, _ = cad_taslagi(tmp_path / "q.glb", "q", "Q", lisans="MIT", kaynak="test", bos_kutle_kg=0.3, max_pervane_inc=9)
+    assert t["max_pervane_inc"] == 9 and t["koken"]["max_pervane_inc"] == "beyan"
+    (tmp_path / "veri" / "cad").mkdir(parents=True)
+    assert _veriye_gore(tmp_path / "veri" / "cad" / "q.glb", tmp_path / "veri") == "cad/q.glb"
+    assert _veriye_gore(tmp_path / "q.glb", tmp_path / "veri") == str((tmp_path / "q.glb").resolve())
