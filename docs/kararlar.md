@@ -1099,3 +1099,20 @@ kaybetmesinin önlenmesini istedi. Rapor: `PHYSICAL_ASSUMPTIONS_AUDIT.md`; anali
 **Açık (onay gerekir):** kol oranı malzeme sınıfı değerleri; boş kütle regresyonu `1.96·D^2.04`; ESC konumu ve
 S1000/S900 ESC çift sayımı; pervane ataleti m·r²/3; Strict/Engineering/Prototype doğruluk modları; `rpm_dayanagi:
 kv_tutarli`.
+
+## K79 – Doğruluk modları ve ESC kütle kapsamı/konumu (2026-12-19)
+**Durum:** Kabul (birim test); S1000/S900 VM SITL tekrarı açık
+**Bağlam:** K78 denetiminin önerileri. Koordinatör kararı: ESC çift sayımı düzeltilir; Strict/Engineering/Prototype
+modları varsayılanı değiştirmeden eklenir; kol oranı, boş kütle formülü ve ESC konumu varsayılanları ölçüm gelene
+kadar değişmez.
+**Karar:**
+- `DroneBuild.dogruluk_modu` (yoksa prototype) ve `--dogruluk` (`fizik`, `uret`, `olustur`). strict: kritik
+  alanların etkin kökeni (K78) tahminse `dogruluk_strict` kalır. engineering: Monte Carlo (n=400, tohum 79) ile
+  bütün kapıları geçme olasılığı ≥ 0.95 (`dogruluk_engineering`). prototype: ek kontrol yok, sonuç birebir eski.
+  Monte Carlo `dronev/fizik/belirsizlik.py`'ye taşındı.
+- `Sase.esc_bos_kutlede` (varsayılan false): true ise itki çiftinin ESC kütlesi eklenmez. DJI S1000 ve S900 kayıtları
+  true (boş kütle üreticinin "ESC dahil" toplamından türetilmişti): S1000 5.100 → 4.908 kg (itki oranı 0.328 → 0.313),
+  S900 4.638 → 4.542 kg (0.440 → 0.431); seçilen itki/batarya aynı.
+- `Sase.esc_konumu` (hardpoint | kol_ortasi | govde, varsayılan hardpoint = önceki model).
+**Bugünkü katalog:** strict hiçbir gövdede geçmez (batarya, ESC, pervane kütlesi tahmin); engineering F450, X500,
+S900, S1000'de P = 1.00, F550'de 0.83 (hover alt sınırı).

@@ -47,10 +47,18 @@ def bilesenleri_olustur(cb: CozulmusBuild) -> list[BilesenKutle]:
     s, it, bat = cb.sase, cb.itki, cb.batarya
     b = sase_bilesenleri(s)
     sifir = _m3(np.zeros((3, 3)))
+    # K79: ESC şase boş kütlesine dahilse eklenmez; hardpoint'teyse (varsayılan) motorla tek nokta kütle (önceki model)
+    esc_ayri = 0.0 if s.esc_bos_kutlede else it.esc_kutle_kg
+    esc_motorda = s.esc_konumu == "hardpoint"
     for h in s.hardpointler:
-        m = it.motor_kutle_kg + it.pervane_kutle_kg + it.esc_kutle_kg
+        m = it.motor_kutle_kg + it.pervane_kutle_kg + (esc_ayri if esc_motorda else 0.0)
         b.append(BilesenKutle(ad=f"motor_{h.motor_no}", kutle_kg=m, konum_m=_v3(h.xyz_m),
                               atalet_kendi_3x3=sifir, model="nokta"))
+        if esc_ayri > 0 and not esc_motorda:
+            x, y, z = h.xyz_m
+            konum = (x / 2, y / 2, z) if s.esc_konumu == "kol_ortasi" else (0.0, 0.0, 0.0)
+            b.append(BilesenKutle(ad=f"esc_{h.motor_no}", kutle_kg=esc_ayri, konum_m=_v3(konum),
+                                  atalet_kendi_3x3=sifir, model="nokta"))
     b.append(BilesenKutle(ad="batarya", kutle_kg=bat.kutle_kg, konum_m=_v3(s.batarya_montaj.xyz_m),
                           atalet_kendi_3x3=_m3(kutu_ataleti(bat.kutle_kg, bat.boyut_m)), model="kutu"))
     av_boyut = s.otopilot_montaj.boyut_m or AVIYONIK_BOYUT_M

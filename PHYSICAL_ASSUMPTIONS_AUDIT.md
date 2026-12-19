@@ -2,12 +2,14 @@
 
 **Tarih:** 2026-12-19 · **Kapsam:** `dronev` paketi, `sablonlar/`, `veri/` (main 9e43d61: K75–K77 dahil) ·
 **Yeniden üretim:** `python3 araclar/belirsizlik_analizi.py --n 2000 --tohum 7 --cikti docs/arastirma/fiziksel-varsayim-denetimi/belirsizlik-sonuclari.md`
-(≈20 s) · **İlgili karar:** K78 (köken yayılımı, `docs/kararlar.md`).
+(≈20 s) · **İlgili kararlar:** K78 (köken yayılımı), K79 (doğruluk modları, ESC kapsamı/konumu) (`docs/kararlar.md`).
 
 Bu rapor, framework'ün fiziksel sonuçlarını (kütle, ağırlık merkezi, atalet tensörü, itki/tork katsayıları,
 SDF motor parametreleri) belirleyen her sabit, sezgisel kural ve tamamlama yöntemini dosya ve satırıyla listeler;
 dayanağını, alternatifini ve simülasyona etkisini nicel olarak verir. Çalışan algoritmaların hiçbiri bu denetimde
-değiştirilmedi; tek kod değişikliği köken yayılımıdır (§8) ve sayısal sonuçları değiştirmez.
+değiştirilmedi. Kod değişiklikleri: köken yayılımı (§8, sayısal sonucu değiştirmez), eklemeli doğruluk modları
+(§7.1, varsayılan prototype bugünkü sonucu verir) ve S1000/S900 ESC çift sayımının düzeltilmesi (§9.1, bu iki
+gövdenin kütlesi değişti).
 
 ---
 
@@ -44,12 +46,14 @@ değiştirilmedi; tek kod değişikliği köken yayılımıdır (§8) ve sayısa
 8. **K40'ın açık sorusu (tablo devri mekanik mi elektriksel mi) matematiksel olarak kapatılabildi.** 60/60 ham tabloda
    en yüksek devir / (KV·V) oranı 0.53–0.92; elektriksel devir kutup çifti sayısı kadar (≥3×) büyük çıkardı. Bütün
    tablolar mekanik devirle tutarlı (§4.4). `rpm_dayanagi: bilinmiyor` etiketi bu kanıtla `kv_tutarli` olabilir.
-9. **Bulunan tutarsızlıklar:** S1000/S900 boş kütlesi ESC'leri içeriyor ve itki çifti ESC'yi bir kez daha ekliyor
-   (çift sayım: S1000 +0.19 kg, S900 +0.10 kg); S1000/S900 türetilmiş kütle ve kol oranı `beyan` etiketliydi (K78'da `hesap`
+9. **Bulunan tutarsızlıklar:** S1000/S900 boş kütlesi ESC'leri içeriyor ve itki çifti ESC'yi bir kez daha ekliyordu
+   (çift sayım: S1000 +0.19 kg, S900 +0.10 kg; **K79'da düzeltildi**, §9.1); S1000/S900 türetilmiş kütle ve kol oranı `beyan` etiketliydi (K78'da `hesap`
    yapıldı); PA66-GF kollu F330/F550 kesif kuralında "cam_elyaf" eşleşip 0.6 yerine 0.45 alıyor; pervane ataleti
    dolu disk (m·r²/2) olarak modelleniyor, ince kanat için m·r²/3 (×1.5 fazla).
 10. **Strict modda bugünkü katalogdan hiçbir build geçemez**: batarya kütlesi, ESC kütlesi ve motor zaman sabitleri
-    her kayıtta tahmin. Bu, veri toplanmadan Strict modun anlamsız olduğunu gösterir (§7, §10).
+    her kayıtta tahmin. Modlar K79'da eklemeli olarak uygulandı (`--dogruluk strict|engineering|prototype`,
+    varsayılan prototype); Strict veri toplandıkça anlam kazanır (§7, §10). Engineering modda F550 seçimi kalıyor
+    (kapıyı geçme olasılığı 0.83).
 
 ---
 
@@ -396,10 +400,17 @@ bağımlılık eklemek bantları biraz genişletir, baskın girdi sıralamasın�
 itki `kf`, `km`, `omega_max_rad_s`, `motor_kutle_kg`, `pervane_kutle_kg`, `esc_kutle_kg`. Zaman sabitleri Strict'te
 "bilinmeyen" olarak açıkça raporlanır ve PX4 varsayılanı kullanıldığı yazılır (veri olmadan çözümü yok, §5.4).
 
-**Uygulama önerisi (onay bekliyor, framework mimarisini etkiler):** `DroneBuild.dogruluk_modu: strict|engineering|
-prototype` (varsayılan `prototype`, bugünkü davranış), K78 etkin kökeniyle çalışan bir `dogruluk_kapisi`, Engineering
-için `araclar/belirsizlik_analizi.py`'deki Monte Carlo'nun `dronev/fizik/belirsizlik.py` modülüne taşınması ve
-kayıtlarda isteğe bağlı `belirsizlik: {alan: [alt, üst]}` alanı (yoksa §6 sınıf varsayılanı).
+### 7.1 Uygulama (K79)
+
+- `DroneBuild.dogruluk_modu` (isteğe bağlı; yoksa prototype) ve `dronev fizik|uret|olustur --dogruluk <mod>`.
+  `olustur` adayları prototype ile sıralar, seçilen build kendi modunda kapıdan geçer.
+- `dronev/fizik/dogruluk.py`: **strict** → `dogruluk_strict` kontrolü (kritik alanların K78 etkin kökeni tahmin
+  olamaz; aviyonik ve motor zaman sabiti için ayrıca uyarı). **engineering** → `dogruluk_engineering` kontrolü:
+  `dronev/fizik/belirsizlik.py` Monte Carlo (n=400, sabit tohum, ≈0.2 s) ile bütün kapıları geçme olasılığı ≥ 0.95;
+  mesaj itki oranı ve Ixx bantlarını verir. **prototype** → ek kontrol yok, sonuç birebir eski.
+- Monte Carlo modeli `araclar/belirsizlik_analizi.py`'den `dronev/fizik/belirsizlik.py`'ye taşındı (betik onu
+  kullanıyor). Kayıt başına `belirsizlik` aralığı alanı henüz yok; §6 sınıf varsayılanları kullanılıyor.
+- Bugünkü katalogla: strict hiçbir gövdede geçmiyor; engineering F450, X500, S900, S1000'de P = 1.00, F550'de 0.83.
 
 ---
 
@@ -433,16 +444,17 @@ geri alındı: §4.4'teki KV sınırı kanıtı bu riski kaba hata düzeyinde d�
 
 | # | Bulgu | Yer | Etki | Öneri |
 |---|---|---|---|---|
-| 9.1 | **S1000/S900 ESC çift sayımı:** boş kütle "ESC ve iniş takımı dahil" türetilmiş, itki çifti `esc_kutle_kg`'yi motor başına tekrar ekliyor | veri/saseler/dji_s1000.json, dji_s900.json `kaynak`; fizik/kutle.py:51 | Kayıttaki ESC tahminiyle S1000 +0.19 kg (tam aracın %4), S900 +0.10 kg (%2); itki oranı aynı oranda yüksek | Boş kütleden ESC'leri çıkarmak (beyan ESC kütlesi gerekir) veya bu gövdelerde itki ESC payını sıfırlamak; SITL kabulü tekrarlanmalı |
+| 9.1 | **Düzeltildi (K79).** **S1000/S900 ESC çift sayımı:** boş kütle "ESC ve iniş takımı dahil" türetilmiş, itki çifti `esc_kutle_kg`'yi motor başına tekrar ekliyor | veri/saseler/dji_s1000.json, dji_s900.json `kaynak`; fizik/kutle.py:51 | Kayıttaki ESC tahminiyle S1000 +0.19 kg (tam aracın %4), S900 +0.10 kg (%2); itki oranı aynı oranda yüksek | `Sase.esc_bos_kutlede: true` (yalnız bu iki kayıtta); fizik itki çiftinin ESC payını eklemez. S1000 5.100 → 4.908 kg, itki oranı 0.328 → 0.313; S900 4.638 → 4.542 kg, 0.440 → 0.431. Seçim aynı kaldı. VM'deki iki SITL modeli eski kütleyle kurulu: yeniden kurulup uçurulmalı |
 | 9.2 | S1000/S900 türetilmiş alanlar `beyan` etiketliydi | aynı | Köken özeti yanıltıcı | **Düzeltildi** (K78) |
 | 9.3 | PA66-GF kollu gövdeler "cam_elyaf" eşleşiyor, kol oranı 0.45 kalıyor | kesif/olcu.py:225–229, kesif/taslak.py:104 | F330/F550 parametrik atalet −%4–6 | Kalıp plastik kol sınıfı (plastik + cam_elyaf) → 0.62 |
 | 9.4 | Boş kütle kuralı tek gövdeye ayarlı, ort. −%19 | kesif/taslak.py:33–36 | Tahmini gövdelerde itki oranı düşük, MTOW tahmini de düşük | `1.96·D^2.04` (n=18) + ×/÷1.48 bant; kaynak kapsamı (ESC/iniş takımı) ayrı tutulmalı |
 | 9.5 | Pervane ataleti dolu disk | sdf/sablon.py:75 | Rotor ataleti ×1.5 | `m·r²/3` (ince kanat) veya ölçüm; motor çanı ayrıca eklenebilir |
-| 9.6 | ESC her zaman hardpoint'te | fizik/kutle.py:51 | I +%7–13 fazla (ESC kol ortasındaysa) | Şase kaydına `esc_konumu: hardpoint|kol_ortasi|govde` (tahmin) |
+| 9.6 | ESC her zaman hardpoint'te | fizik/kutle.py | I +%7–13 fazla (ESC kol ortasındaysa) | K79: `Sase.esc_konumu: hardpoint|kol_ortasi|govde` seçimlik alanı eklendi, varsayılan hardpoint (değer değişmedi); ölçüm/fotoğraf gelince kayda yazılır |
 | 9.7 | Batarya `kapasite_mah` tahmin etiketli | veri/bataryalar/*.json | Anlamsal | Kapasite tanımdır; kütle/boyut tahmin kalabilir |
 | 9.8 | Zaman sabitleri tüm motorlara x500 değeri | katsayi.py:117–118 | Büyük pervanede kontrol bant genişliği iyimser | Ölçüm (§10) |
 
-Hiçbiri bu PR'da düzeltilmedi (9.2 hariç); SITL kabul modellerini değiştirdikleri için ayrı karar ister.
+9.1 ve 9.2 düzeltildi, 9.6 için seçimlik alan eklendi. Kalanlar (kol oranı sınıf değerleri, boş kütle regresyonu,
+pervane ataleti) varsayılanı değiştireceğinden ölçüm verisi gelene kadar uygulanmadı.
 
 ---
 
@@ -469,8 +481,8 @@ ayrı bir belge olarak hazırlanabilir.
 
 ## 11. Açık problemler ve sonraki adımlar
 
-1. **Onay gerektiren kararlar:** kol oranı sınıf değerleri (§2.4), boş kütle regresyonu (9.4), ESC konumu ve çift
-   sayım düzeltmesi (9.1, 9.6), doğruluk modları (§7), `rpm_dayanagi: kv_tutarli` (§4.4).
+1. **Veriye bağlı bekleyenler:** kol oranı sınıf değerleri (§2.4), boş kütle regresyonu (9.4), gerçek ESC konumları
+   (9.6), pervane ataleti (9.5), `rpm_dayanagi: kv_tutarli` (§4.4). S1000/S900 VM SITL'i yeni kütleyle tekrarlanmalı.
 2. K78 dayanağı şimdilik yalnız CAD hattında ve elle 4 kayıtta. Keşif taslağı (`kesif/taslak.py`) kuralları zaten
    `tahmin` yazıyor; dayanak gerekmez. `dronev mesh` önerisini kayda geçirmek elle bir adım olarak kaldı.
 3. `MERKEZ_ORANI` (0.35) duyarlılığı X500 STEP üzerinde ölçülmedi (STEP depo dışında, VM'de).

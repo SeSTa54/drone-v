@@ -14,10 +14,13 @@ from .kurulum import kur
 from .sdf import paket_yaz
 from .sema import SEMA_SURUMU, DroneBuild, Katalog, MotorModeli, build_oku
 from .sema.disa_aktar import disa_aktar
+from .sema.ortak import DogrulukModu
 
 
 def _coz(a):
     build = build_oku(a.build)
+    if getattr(a, "dogruluk", None):   # K79
+        build = build.model_copy(update={"dogruluk_modu": DogrulukModu(a.dogruluk)})
     if getattr(a, "motor_modeli", None):
         try:
             build = DroneBuild.model_validate(build.model_dump() | {"motor_modeli": a.motor_modeli})
@@ -77,12 +80,13 @@ def _olustur(a):
         bataryalar = [k.batarya(a.batarya)] if a.batarya else [b for b in k._batarya.values() if b.hucre == it.hucre]
         for bat in bataryalar:
             build = DroneBuild(sema_surumu=SEMA_SURUMU, model_adi=a.ad or f"{sase.id}_{bat.id}"[:60],
-                               sase_id=sase.id, itki_cifti_id=it.id, batarya_id=bat.id, otopilot=a.otopilot)
+                               sase_id=sase.id, itki_cifti_id=it.id, batarya_id=bat.id, otopilot=a.otopilot,
+                               dogruluk_modu=a.dogruluk)
             try:
                 cb = k.coz(build)
             except DronevHatasi:
                 continue
-            fs = fizik_hesapla(cb, kati=False)
+            fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.PROTOTYPE)   # seçim prototype, son build kendi modunda
             if fs.gecti:
                 adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg), build, cb, fs))
     if not adaylar:
@@ -396,6 +400,8 @@ def main(argv=None) -> int:
         s.add_argument("build", type=Path, help="drone_build.json")
         s.add_argument("--veri", type=Path, default=yollar.VERI)
         s.add_argument("--motor-modeli", choices=[m.value for m in MotorModeli])
+        s.add_argument("--dogruluk", choices=[m.value for m in DogrulukModu],
+                       help="K79 doğruluk modu (varsayılan prototype: bugünkü davranış)")
         s.set_defaults(f=f)
         if ad == "uret":
             s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR)
@@ -420,6 +426,7 @@ def main(argv=None) -> int:
     s.add_argument("--batarya")
     s.add_argument("--ad", help="model adı (varsayılan <sase>_<batarya>)")
     s.add_argument("--otopilot", choices=["px4", "ardupilot"], default="px4")
+    s.add_argument("--dogruluk", choices=[m.value for m in DogrulukModu], help="K79 doğruluk modu (varsayılan prototype)")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR)
     s.add_argument("--sablonlar", type=Path, default=yollar.SABLONLAR)

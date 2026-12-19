@@ -11,8 +11,8 @@ Her şase için `en_iyi_build` seçimi (dronev olustur ile aynı) taban alınır
 | dji_f330 | sunnysky_x2216iii_1250kv_apc8060_3s + lipo_3s_5000 | 0.298 | 0.275–0.324 | -7% / +7% | -11% / +11% | -10% / +10% | 3.9 | mtow %4 |
 | dji_f450 | tmotor_mn2212v2_920kv_9545_3s + lipo_3s_3300 | 0.459 | 0.426–0.493 | -6% / +5% | -10% / +10% | -10% / +10% | 0.0 | – |
 | dji_f550 | tmotor_air2216ii_920kv_t1045_4s + lipo_4s_10000 | 0.262 | 0.241–0.285 | -7% / +7% | -11% / +10% | -10% / +10% | 19.6 | hover_kapisi %20 |
-| dji_s1000 | sunnysky_v4008_600kv_cn15x5_5_4s + lipo_4s_10000 | 0.325 | 0.301–0.351 | -6% / +6% | -8% / +8% | -8% / +8% | 0.0 | – |
-| dji_s900 | sunnysky_v3508_380kv_cn15x5_5_6s + lipo_6s_10000 | 0.440 | 0.406–0.477 | -6% / +7% | -7% / +8% | -7% / +7% | 0.0 | – |
+| dji_s1000 | sunnysky_v4008_600kv_cn15x5_5_4s + lipo_4s_10000 | 0.313 | 0.289–0.338 | -6% / +6% | -7% / +7% | -7% / +6% | 0.0 | – |
+| dji_s900 | sunnysky_v3508_380kv_cn15x5_5_6s + lipo_6s_10000 | 0.431 | 0.397–0.466 | -6% / +7% | -7% / +8% | -7% / +7% | 0.0 | – |
 | foxtech_hover1 | tmotor_mn2806_400kv_12x4_6s + lipo_6s_5000 | 0.445 | 0.384–0.511 | -14% / +13% | -13% / +14% | -12% / +14% | 0.0 | – |
 | hexsoon_edu450 | tmotor_air2213_1000kv_9_5x4_5_4s + lipo_4s_10000 | 0.443 | 0.410–0.478 | -6% / +6% | -13% / +15% | -12% / +12% | 0.0 | – |
 | hexsoon_edu650 | tmotor_air2216ii_920kv_t1045_4s + lipo_4s_2200 | 0.451 | 0.423–0.480 | -4% / +4% | -13% / +12% | -14% / +12% | 0.0 | – |
@@ -44,12 +44,12 @@ Her şase için `en_iyi_build` seçimi (dronev olustur ile aynı) taban alınır
 | dji_f550 | itki_orani | batarya.kutle_kg 0.46, itki.kf 0.31, itki.esc_kutle_kg 0.18 |
 | dji_f550 | Ixx | itki.esc_kutle_kg 0.71, sase.atalet_3x3 (ölçek) 0.14, itki.pervane_kutle_kg 0.07 |
 | dji_f550 | Izz | itki.esc_kutle_kg 0.74, sase.atalet_3x3 (ölçek) 0.15, itki.pervane_kutle_kg 0.07 |
-| dji_s1000 | itki_orani | sase.bos_kutle_kg 0.46, itki.kf 0.34, batarya.kutle_kg 0.11 |
-| dji_s1000 | Ixx | itki.esc_kutle_kg 0.41, itki.pervane_kutle_kg 0.22, sase.bos_kutle_kg 0.13 |
-| dji_s1000 | Izz | itki.esc_kutle_kg 0.42, itki.pervane_kutle_kg 0.22, sase.bos_kutle_kg 0.13 |
-| dji_s900 | itki_orani | itki.kf 0.38, sase.bos_kutle_kg 0.35, batarya.kutle_kg 0.27 |
-| dji_s900 | Ixx | itki.pervane_kutle_kg 0.29, itki.esc_kutle_kg 0.21, sase.govde_kutu_m (ölçek) 0.14 |
-| dji_s900 | Izz | itki.pervane_kutle_kg 0.32, itki.esc_kutle_kg 0.23, sase.bos_kutle_kg 0.13 |
+| dji_s1000 | itki_orani | sase.bos_kutle_kg 0.49, itki.kf 0.35, batarya.kutle_kg 0.12 |
+| dji_s1000 | Ixx | itki.pervane_kutle_kg 0.40, sase.bos_kutle_kg 0.19, sase.govde_kutu_m (ölçek) 0.17 |
+| dji_s1000 | Izz | itki.pervane_kutle_kg 0.42, sase.bos_kutle_kg 0.19, sase.govde_kutu_m (ölçek) 0.15 |
+| dji_s900 | itki_orani | itki.kf 0.38, sase.bos_kutle_kg 0.36, batarya.kutle_kg 0.28 |
+| dji_s900 | Ixx | itki.pervane_kutle_kg 0.40, sase.govde_kutu_m (ölçek) 0.19, sase.bos_kutle_kg 0.16 |
+| dji_s900 | Izz | itki.pervane_kutle_kg 0.44, sase.bos_kutle_kg 0.17, sase.govde_kutu_m (ölçek) 0.17 |
 | foxtech_hover1 | itki_orani | sase.bos_kutle_kg 0.66, batarya.kutle_kg 0.25, itki.kf 0.13 |
 | foxtech_hover1 | Ixx | sase.bos_kutle_kg 0.42, sase.kol_kutle_orani 0.19, sase.batarya_montaj.z (m) 0.12 |
 | foxtech_hover1 | Izz | sase.bos_kutle_kg 0.47, sase.kol_kutle_orani 0.22, itki.pervane_kutle_kg 0.13 |
@@ -128,23 +128,23 @@ Göreli değişim (üst − alt) / taban; CoG z mutlak (mm).
 | dji_f550 | itki.pervane_kutle_kg | +2.1% | +2.1% | +5.4% | +5.1% | +5.4% | +0.4 |
 | dji_f550 | itki.esc_kutle_kg | +7.2% | +7.2% | +18.8% | +17.8% | +18.6% | +1.4 |
 | dji_f550 | itki.kf | +0.0% | -10.0% | +0.0% | +0.0% | +0.0% | +0.0 |
-| dji_s1000 | sase.bos_kutle_kg | +11.1% | +11.1% | +5.5% | +5.5% | +5.5% | +0.4 |
-| dji_s1000 | sase.kol_kutle_orani | +0.0% | +0.0% | +4.0% | +4.0% | +4.1% | +1.4 |
-| dji_s1000 | sase.govde_kutu_m (ölçek) | +0.0% | +0.0% | +4.9% | +4.9% | +4.6% | +0.0 |
-| dji_s1000 | batarya.kutle_kg | +5.0% | +5.0% | +0.3% | +0.5% | +0.1% | -2.5 |
-| dji_s1000 | sase.batarya_montaj.z (m) | +0.0% | +0.0% | -1.4% | -1.4% | +0.0% | +6.7 |
-| dji_s1000 | itki.motor_kutle_kg | +1.6% | +1.6% | +4.7% | +4.7% | +4.8% | +0.3 |
-| dji_s1000 | itki.pervane_kutle_kg | +2.8% | +2.8% | +8.0% | +7.9% | +8.1% | +0.6 |
-| dji_s1000 | itki.esc_kutle_kg | +3.8% | +3.8% | +10.9% | +10.8% | +11.0% | +0.8 |
+| dji_s1000 | sase.bos_kutle_kg | +11.5% | +11.5% | +6.2% | +6.1% | +6.1% | +0.6 |
+| dji_s1000 | sase.kol_kutle_orani | +0.0% | +0.0% | +4.5% | +4.5% | +4.6% | +1.5 |
+| dji_s1000 | sase.govde_kutu_m (ölçek) | +0.0% | +0.0% | +5.5% | +5.5% | +5.1% | +0.0 |
+| dji_s1000 | batarya.kutle_kg | +5.2% | +5.2% | +0.3% | +0.6% | +0.2% | -2.5 |
+| dji_s1000 | sase.batarya_montaj.z (m) | +0.0% | +0.0% | -1.5% | -1.5% | +0.0% | +6.9 |
+| dji_s1000 | itki.motor_kutle_kg | +1.7% | +1.7% | +5.3% | +5.3% | +5.4% | +0.4 |
+| dji_s1000 | itki.pervane_kutle_kg | +2.9% | +2.9% | +8.9% | +8.9% | +9.1% | +0.6 |
+| dji_s1000 | itki.esc_kutle_kg | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0 |
 | dji_s1000 | itki.kf | +0.0% | -10.0% | +0.0% | +0.0% | +0.0% | +0.0 |
-| dji_s900 | sase.bos_kutle_kg | +9.8% | +9.8% | +5.8% | +5.7% | +5.7% | +1.1 |
-| dji_s900 | sase.kol_kutle_orani | +0.0% | +0.0% | +4.1% | +4.0% | +4.2% | +1.1 |
-| dji_s900 | sase.govde_kutu_m (ölçek) | +0.0% | +0.0% | +6.3% | +6.1% | +5.7% | +0.0 |
-| dji_s900 | batarya.kutle_kg | +8.7% | +8.7% | +0.8% | +1.4% | +0.5% | -3.6 |
-| dji_s900 | sase.batarya_montaj.z (m) | +0.0% | +0.0% | -3.4% | -3.4% | +0.0% | +11.6 |
-| dji_s900 | itki.motor_kutle_kg | +1.3% | +1.3% | +4.7% | +4.6% | +4.8% | +0.4 |
-| dji_s900 | itki.pervane_kutle_kg | +2.3% | +2.3% | +8.4% | +8.3% | +8.6% | +0.7 |
-| dji_s900 | itki.esc_kutle_kg | +2.1% | +2.1% | +7.7% | +7.5% | +7.9% | +0.6 |
+| dji_s900 | sase.bos_kutle_kg | +10.0% | +10.0% | +6.3% | +6.1% | +6.2% | +1.1 |
+| dji_s900 | sase.kol_kutle_orani | +0.0% | +0.0% | +4.4% | +4.3% | +4.5% | +1.2 |
+| dji_s900 | sase.govde_kutu_m (ölçek) | +0.0% | +0.0% | +6.8% | +6.6% | +6.2% | +0.0 |
+| dji_s900 | batarya.kutle_kg | +8.9% | +8.9% | +0.8% | +1.5% | +0.5% | -3.6 |
+| dji_s900 | sase.batarya_montaj.z (m) | +0.0% | +0.0% | -3.7% | -3.6% | +0.0% | +11.9 |
+| dji_s900 | itki.motor_kutle_kg | +1.3% | +1.3% | +5.1% | +4.9% | +5.2% | +0.4 |
+| dji_s900 | itki.pervane_kutle_kg | +2.3% | +2.3% | +9.2% | +8.9% | +9.4% | +0.7 |
+| dji_s900 | itki.esc_kutle_kg | +0.0% | +0.0% | +0.0% | +0.0% | +0.0% | +0.0 |
 | dji_s900 | itki.kf | +0.0% | -10.0% | +0.0% | +0.0% | +0.0% | +0.0 |
 | foxtech_hover1 | sase.bos_kutle_kg | +23.5% | +23.5% | +17.5% | +16.4% | +17.3% | +4.4 |
 | foxtech_hover1 | sase.kol_kutle_orani | +0.0% | +0.0% | +12.7% | +11.9% | +12.8% | +3.1 |

@@ -581,6 +581,21 @@
       "title": "Dayanak",
       "type": "object"
     },
+    "esc_bos_kutlede": {
+      "default": false,
+      "title": "Esc Bos Kutlede",
+      "type": "boolean"
+    },
+    "esc_konumu": {
+      "default": "hardpoint",
+      "enum": [
+        "hardpoint",
+        "kol_ortasi",
+        "govde"
+      ],
+      "title": "Esc Konumu",
+      "type": "string"
+    },
     "frame_duzeni": {
       "$ref": "#/$defs/FrameDuzeni"
     },

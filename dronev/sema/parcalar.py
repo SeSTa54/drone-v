@@ -210,6 +210,12 @@ class Sase(KokenliKayit):
     otopilot_montaj: MontajNoktasi
     batarya_montaj: MontajNoktasi
     payload_mount: MontajNoktasi | None = None
+    # K79: ESC kütlesi beyan boş kütlenin içinde mi (ör. DJI S1000/S900 "ESC dahil" toplam kütle). True ise itki
+    # çiftinin esc_kutle_kg'si fiziğe ikinci kez eklenmez (çift sayım).
+    esc_bos_kutlede: bool = False
+    # K79: ESC'nin konumu. Varsayılan hardpoint (bugünkü model: motorla aynı nokta). Ölçüm/fotoğrafla kol_ortasi
+    # (hardpoint'in yarısı) veya govde (orijin) yazılabilir; atalet farkı F450'de %13 (denetim §3.2 F4).
+    esc_konumu: Literal["hardpoint", "kol_ortasi", "govde"] = "hardpoint"
     kaynak: str = Field(min_length=1)
     # K78: hesap alanlarının girdileri (alan:<ad>, sabit:<AD>, varsayim:<ad>); dronev/sema/dayanak.py
     dayanak: dict[str, list[str]] = {}

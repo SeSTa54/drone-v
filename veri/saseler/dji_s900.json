@@ -110,6 +110,7 @@
     ],
     "boyut_m": null
   },
+  "esc_bos_kutlede": true,
   "kaynak": "DJI S900 kılavuzu/spesifikasyonu: https://www.colorado.edu/iriss/s900, https://manualmachine.com/dji/s900/1380066-user-manual (dingil 900 mm, kol 358 mm, merkez gövde Ø272 mm, toplam 3.3 kg, kalkış 4.7-8.2 kg, kol 316 g motor+ESC+pervane dahil, motor 158 g, pervane 13 g). bos_kutle = 3.3 - 6x(0.158+0.013) kg (ESC ve iniş takımı dahil); hardpoint dingilden türetildi, CAD yok. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_s900.json, docs/arastirma/govde/dji_s900.md",
   "dayanak": {
     "kol_kutle_orani": [
