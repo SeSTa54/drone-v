@@ -693,3 +693,15 @@ parça adından malzeme çıkmıyor ve birleşik PLY parça kimliğini taşımı
   59k üçgen, hardpoint sapması 4.6 mm. Malzemeden 528 g, beyan 478 g (oran 0.91): kapı içi, atalet ve şase CoG'si
   kayda yazıldı (Ixx/Iyy/Izz 0.00638/0.00638/0.01254). Ayaklar alınmadı.
 - İçi boş borular (Tarot) için duvar kalınlığı verisi yok; kalınlık uydurulmadı, Tarot parametrik kalır.
+
+## K55 – OpenSCAD polyhedron okuma; Holybro S500 V2 gerçek mesh (2026-12-19)
+**Durum:** Kabul (SITL teyidi katalog kabul uçuşunda)
+**Bağlam:** S500 V2 için tek açık lisanslı model colgecen/DroneSkeleton (MIT): parçalar son konumlarında, her biri tek
+`polyhedron` içeren .scad dosyası. trimesh .scad okumuyor; VM'de OpenSCAD kurulu değil (kurmak ek bağımlılık).
+**Karar:**
+- `yukle` tek polyhedron içeren .scad'ı doğrudan okur (points/faces JSON uyumlu; OpenSCAD saat yönü sarımı çevrilir,
+  çokgen yüzler yelpazelenir). Modül/CSG içeren .scad reddedilir.
+- S500 V2 (commit 15d139b): kollar, ayaklar, üst/alt plaka; drone.scad renkleri; batarya tablası, raylar, pervane
+  koruması alınmadı. 195k üçgen, hardpoint sapması 5.5 mm. Çarpışma kutusu/merkezi mesh'ten (ayaklar 4.3 cm gömülecekti).
+- S500 V2'nin boş kütlesi tahmin (0.311 kg): malzemeden hesap (0.332 kg, karbon varsayımı) ile kıyas anlamsız; kütlesi
+  tahmin olan şasede hacim ataleti önerilmez (yeni kural). Atalet parametrik.
