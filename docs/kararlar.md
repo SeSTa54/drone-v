@@ -724,3 +724,13 @@ reddetti: üçü dronev'in daha önce kurduğu test modelleriyle, biri (zd850_he
 gerekmedi. Testler: `test_kurulum.py` (çakışmada boş id, yeniden kurulumda id korunur, elle id çakışması durur,
 aralık dolu, katalog içi çakışma).
 
+## K57 – Parametrik gövdelere temsili iniş takımı görseli (2026-12-19)
+**Durum:** Kabul (birim test; GUI teyidi VM'de)
+**Bağlam:** Kabul turunun görünüm kontrolünde (ekran kilidi kapatıldıktan sonra, 23 model, GUI açık) bozulma,
+eksik parça veya gömülme yok; ancak 3D modeli olmayan parametrik gövdeler zeminden 1.9–14 cm yukarıda asılı
+görünüyordu. Çarpışma kutusu iniş takımı yüksekliğini içeriyor (fizik doğru, kutu zemine değiyor), görselde ayak yoktu.
+**Karar:** `inis_takimi_mesh`: gövde kutusunun altından çarpışma kutusunun tabanına inen 4 dikme (gövde ölçüsünün
+±%40'ında) ve iki kızak borusu (r 5 mm, boy min(1.6·gövde x, kutu x)). Boşluk 1 cm'den azsa çizilmez. Yalnız görsel;
+kütle/atalet/çarpışma değişmez. Gerçek iniş takımı şekli bilinmiyor, temsilidir (uydurulmuş ölçü yok: yükseklik
+çarpışma kutusundan). Katalogda 15 parametrik gövdede kızak çiziliyor, QAV250'de boşluk yok.
+

@@ -1,6 +1,8 @@
 """Lisanslı CAD'i olmayan şaseler için ölçülerden görsel mesh (docs/arastirma/3d-sdf-donusum.md §10, yol 2).
 
 Gövde plakası (govde_kutu_m) + her hardpoint'e kol. Motor ve pervane görselleri şablonda (K51). Birim ve eksen zaten doğru (ENU, m).
+K57: çarpışma kutusu iniş takımını içerdiği halde görselde ayak yoktu; paket görseline kutunun tabanına inen
+basit bir kızak (`inis_takimi_mesh`) eklenir. Yalnız gösterim: ölçüsü çarpışma kutusundan gelir, fiziğe girmez.
 """
 
 import os
@@ -12,6 +14,8 @@ from ..sema import Sase
 from .hat import _trimesh
 
 KOL_KESIT_M = (0.022, 0.012)   # genişlik, yükseklik
+AYAK_YARICAP_M = 0.005
+AYAK_MIN_BOSLUK_M = 0.01       # gövde altı ile zemin arası bundan azsa kızak çizilmez
 
 
 def parametrik_mesh(sase: Sase):
@@ -28,10 +32,43 @@ def parametrik_mesh(sase: Sase):
     return trimesh.util.concatenate(parcalar)
 
 
+def inis_takimi_mesh(sase: Sase):
+    """K57: gövde kutusunun altından çarpışma kutusunun tabanına (zemin teması) inen 4 dikme + 2 kızak borusu.
+    Boşluk AYAK_MIN_BOSLUK_M'den azsa None. Gerçek iniş takımı geometrisi bilinmiyor; şekil temsilidir."""
+    trimesh = _trimesh()
+    gx, gy, gz = sase.govde_kutu_m
+    cz = (sase.carpisma_merkezi_m or (0.0, 0.0, 0.0))[2]
+    zemin = cz - sase.carpisma_kutusu_m[2] / 2
+    ust = -gz / 2
+    if ust - zemin < AYAK_MIN_BOSLUK_M:
+        return None
+    r = AYAK_YARICAP_M
+    x0, y0 = 0.4 * gx, 0.4 * gy
+    kizak_z = zemin + r
+    kizak_L = min(1.6 * gx, sase.carpisma_kutusu_m[0])
+    parcalar = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            h = ust - kizak_z
+            d = trimesh.creation.cylinder(radius=r, height=h, sections=12)
+            d.apply_translation((sx * x0, sy * y0, kizak_z + h / 2))
+            parcalar.append(d)
+    for sy in (-1, 1):
+        k = trimesh.creation.cylinder(radius=r, height=kizak_L, sections=12)
+        k.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, (0, 1, 0)))
+        k.apply_translation((0.0, sy * y0, kizak_z))
+        parcalar.append(k)
+    return trimesh.util.concatenate(parcalar)
+
+
 def parametrik_yaz(sase: Sase, hedef_dizin: Path) -> Path:
+    trimesh = _trimesh()
     hedef_dizin.mkdir(parents=True, exist_ok=True)
     yol = hedef_dizin / f"{sase.id}.dae"
-    parametrik_mesh(sase).export(yol)
+    m = parametrik_mesh(sase)
+    if (ayak := inis_takimi_mesh(sase)) is not None:
+        m = trimesh.util.concatenate([m, ayak])
+    m.export(yol)
     return yol
 
 
