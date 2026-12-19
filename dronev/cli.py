@@ -238,11 +238,12 @@ def _katsayi_denetim(a):
 def _kutle_ozellikleri(a):
     from .mesh.hat import parca_kutle_ozellikleri
 
-    r = parca_kutle_ozellikleri(a.dosya, a.kutle)
+    r = parca_kutle_ozellikleri(a.dosya, a.kutle, a.yukari, a.ileri)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
         return
-    print(f"{r['kaynak']}: {len(r['parcalar'])} parça (yoğunluklar tipik değer, köken tahmin)")
+    print(f"{r['kaynak']}: {len(r['parcalar'])} parça (yoğunluklar tipik değer, köken tahmin); kaynak yukarı "
+          f"{r['eksen']['yukari']}, ileri {r['eksen']['ileri']} → ENU")
     print(f"  {'parça':32s} {'malzeme':18s} {'hacim cm³':>10s} {'kütle g':>9s}")
     for p in r["parcalar"]:
         h = f"{p['hacim_m3'] * 1e6:10.2f}" if p["hacim_m3"] is not None else f"{'açık':>10s}"
@@ -386,6 +387,8 @@ def main(argv=None) -> int:
                        help="montaj dosyasından (STEP/DAE/GLB/STL/.scad) parça başına hacim, malzeme, kütle, CoG ve atalet (K60)")
     s.add_argument("dosya", type=Path)
     s.add_argument("--kutle", type=float, help="toplamı bu kütleye (kg) ölçekle, ör. beyan boş şase kütlesi")
+    s.add_argument("--yukari", default="+z", help="kaynağın yukarı ekseni (+z, +y, ...) veya 'otomatik' (en kısa eksen)")
+    s.add_argument("--ileri", default="+x", help="kaynağın ileri ekseni")
     s.add_argument("--json", action="store_true")
     s.set_defaults(f=_kutle_ozellikleri)
     s = alt.add_parser("sema-disa-aktar", help="JSON Schema dosyalarını yaz")
