@@ -5,7 +5,7 @@
   "kategori": "multirotor",
   "frame_duzeni": "hexa_x",
   "bos_kutle_kg": 0.478,
-  "kol_kutle_orani": 0.45,
+  "kol_kutle_orani": 0.614,
   "govde_kutu_m": [
     0.22,
     0.207,
@@ -235,8 +235,7 @@
   },
   "max_pervane_inc": 10.0,
   "motor_vida_araligi_mm": [
-    19.0,
-    25.0
+    16.0
   ],
   "mtow_kg": 2.4,
   "hardpointler": [
@@ -323,13 +322,17 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "DJI F550 kılavuzu (dingil 550 mm, şase 478 g, kalkış 1200-2400 g, pervane 10x3.8/8x4.5): https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) F550 plaka + kol mesh montaj ölçümü (dingil 547.1 mm, spec -%0.5). CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f550.json, docs/arastirma/govde/dji_f550.md",
+  "kaynak": "DJI F550 kılavuzu (dingil 550 mm, şase 478 g, kalkış 1200-2400 g, pervane 10x3.8/8x4.5): https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) F550 plaka + kol mesh montaj ölçümü (dingil 547.1 mm, spec -%0.5). CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f550.json, docs/arastirma/govde/dji_f550.md; K81: motor vida aralığı 16 mm kare ctu-mrs dji_f550_arm.dae (BSD-3) ölçümü (veri/katalog/cad/dji_f550.json; önceki [19,25] tahmini bu ölçümle çelişiyordu); kol kütle oranı 0.614 aynı parça mesh'lerinden malzeme yoğunluklu hacimle (PHYSICAL_ASSUMPTIONS_AUDIT.md §2)",
   "dayanak": {
     "atalet_3x3": [
       "alan:bos_kutle_kg",
       "sabit:YOGUNLUK"
     ],
     "atalet_cog_m": [
+      "alan:bos_kutle_kg",
+      "sabit:YOGUNLUK"
+    ],
+    "kol_kutle_orani": [
       "alan:bos_kutle_kg",
       "sabit:YOGUNLUK"
     ]
@@ -344,9 +347,9 @@
     "govde_kutu_m": "beyan",
     "govde_yaricap_m": "hesap",
     "hardpointler": "hesap",
-    "kol_kutle_orani": "tahmin",
+    "kol_kutle_orani": "hesap",
     "max_pervane_inc": "beyan",
-    "motor_vida_araligi_mm": "tahmin",
+    "motor_vida_araligi_mm": "hesap",
     "mtow_kg": "beyan",
     "otopilot_montaj": "tahmin",
     "payload_mount": "tahmin"

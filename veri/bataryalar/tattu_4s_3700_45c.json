@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tattu_4s_3700_45c",
+  "hucre": "4S",
+  "kapasite_mah": 3700,
+  "kutle_kg": 0.361,
+  "boyut_m": [
+    0.136,
+    0.044,
+    0.029
+  ],
+  "kaynak": "https://grepow.com/uav-battery/tattu-4s-lipo-drone-battery.html (Tattu G-Tech TAA37004S45X6, üretici Grepow): 3700mAh 45C, 361 g, 136×44×29 mm; ürün sayfası https://www.grepow.com/uav-battery/tattu-g-tech-4s-3700mah-14-8v-45c-lipo-drone-battery.html; erişim 2026-12-19 (K81)",
+  "koken": {
+    "boyut_m": "beyan",
+    "kapasite_mah": "beyan",
+    "kutle_kg": "beyan"
+  }
+}

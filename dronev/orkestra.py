@@ -82,7 +82,10 @@ def mtow_itki_orani(itki_orani: float, toplam_kutle_kg: float, sase) -> float | 
     return itki_orani * sase.mtow_kg / toplam_kutle_kg
 
 
-def secim_puani(itki_orani: float, itki, sase=None, toplam_kutle_kg: float | None = None) -> float:
+BATARYA_TAHMIN_CEZASI = 0.05  # K81: kütlesi tahmin olan genel batarya, beyanlı ürün kaydına göre geri düşer
+
+
+def secim_puani(itki_orani: float, itki, sase=None, toplam_kutle_kg: float | None = None, batarya=None) -> float:
     """Küçük daha iyi. Hedef itki oranı 0.45. Ceza alan bazlı kökenden (K34, K44): kf tahminse 0.1 (datasheet'e
     dayanmayan kayıt), km ve ω_max'ın her biri tahminse 0.02 (tork ölçümü yok / tam gaz satırı yok).
     K58: şasenin beyan MTOW'unda itki oranı 0.70'i aşıyorsa aşım kadar ceza (gövde sınıfının taşıyamayacağı
@@ -93,6 +96,8 @@ def secim_puani(itki_orani: float, itki, sase=None, toplam_kutle_kg: float | Non
     ceza += sum(0.02 for a in ("km", "omega_max_rad_s") if itki.koken_of(a) is Koken.TAHMIN)
     if toplam_kutle_kg and (mr := mtow_itki_orani(itki_orani, toplam_kutle_kg, sase)) is not None:
         ceza += max(0.0, mr - MTOW_ITKI_ORANI_MAX)
+    if batarya is not None and batarya.koken_of("kutle_kg") is Koken.TAHMIN:
+        ceza += BATARYA_TAHMIN_CEZASI
     return abs(itki_orani - 0.45) + ceza
 
 
@@ -108,7 +113,7 @@ def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):
             except DronevHatasi:
                 continue
             if fs.gecti:
-                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg), b, fs))
+                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg, bat), b, fs))
     return min(adaylar, key=lambda x: x[0]) if adaylar else None
 
 

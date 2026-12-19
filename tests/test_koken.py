@@ -94,7 +94,7 @@ def test_katalog_goc_yerinde_ve_tekrarlanabilir(tmp_path):
     d.pop("koken")
     hp.write_text(json.dumps(d | {"sema_surumu": "1.0", "tahmini": True}, ensure_ascii=False, indent=2) + "\n")
     yapilan = katalog_goc(veri)
-    assert len(yapilan) == 22 + 8 + 1
+    assert len(yapilan) == 22 + 14 + 1  # K81: 6 Tattu ürün bataryası
     assert {p.name: y for p, y in yapilan}[hp.name].startswith("katsayi")
     for klasor in ("saseler", "bataryalar", "itki"):  # göç depodaki 1.1 dosyalarını aynen üretir
         for y in (veri / klasor).glob("*.json"):

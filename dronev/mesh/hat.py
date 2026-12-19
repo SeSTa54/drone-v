@@ -223,6 +223,13 @@ def hacim_ataleti(govdeler, kutle: float) -> dict:
     return sonuc
 
 
+def yogunluk_dayanagi(malzeme_kutle: dict) -> list[str]:
+    """K81: beyan kütleye ölçeklenen dağılım (atalet, CoG, kütle oranı) yalnız malzemeler arası yoğunluk ORANINA
+    bağlıdır; tek malzemeli gövdede ρ sadeleşir (I = M_beyan/(ρV)·ρ∫r²dV). Bu yüzden YOGUNLUK dayanağı yalnız
+    birden çok malzeme sınıfı kütle taşıdığında yazılır. Mutlak kütle hesabında (beyan yokken) ρ her zaman dayanaktır."""
+    return ["sabit:YOGUNLUK"] if sum(1 for v in malzeme_kutle.values() if v > 0) > 1 else []
+
+
 KONVEKS_UCGEN_SINIRI = 25000  # CoACD girdi mesh'i bu üçgen sayısına sadeleştirilir (süre ~10 s)
 
 

@@ -8,9 +8,9 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 
 | Kayıt | olculmus | beyan | hesap | tahmin | hesap←tahmin | Tahmin alanları |
 |---|---:|---:|---:|---:|---:|---|
-| dji_f330 | 0 | 4 | 4 | 5 | 0 | batarya_montaj, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
+| dji_f330 | 0 | 4 | 5 | 4 | 1 | batarya_montaj, motor_vida_araligi_mm, otopilot_montaj, payload_mount, kol_kutle_orani (hesap←tahmin) |
 | dji_f450 | 0 | 4 | 4 | 5 | 0 | batarya_montaj, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
-| dji_f550 | 0 | 4 | 6 | 5 | 2 | batarya_montaj, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount, atalet_3x3 (hesap←tahmin), atalet_cog_m (hesap←tahmin) |
+| dji_f550 | 0 | 4 | 8 | 3 | 3 | batarya_montaj, otopilot_montaj, payload_mount, atalet_3x3 (hesap←tahmin), atalet_cog_m (hesap←tahmin), kol_kutle_orani (hesap←tahmin) |
 | dji_s1000 | 0 | 2 | 4 | 6 | 0 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_s900 | 0 | 2 | 5 | 5 | 0 | batarya_montaj, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | foxtech_hover1 | 0 | 1 | 2 | 9 | 0 | batarya_montaj, bos_kutle_kg, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
@@ -80,7 +80,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | sunnysky_x5212s_340kv_cn22x6_5_6s | 0 | 5 | 1 | 6 | 0 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_x6215s_350kv_c20x6_2_6s | 0 | 5 | 1 | 6 | 0 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_air2213_1000kv_9_5x4_5_4s | 0 | 6 | 2 | 4 | 0 | esc_kutle_kg, motor_vida_araligi_mm, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
-| tmotor_air2216ii_920kv_t1045_4s | 0 | 5 | 2 | 5 | 0 | esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| tmotor_air2216ii_920kv_t1045_4s | 0 | 7 | 2 | 3 | 0 | motor_vida_araligi_mm, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_f90_1300kv_hq7040x3_6s | 0 | 5 | 1 | 6 | 0 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_fpv2807_1250kv_7_5x4_6x3_6s | 0 | 6 | 2 | 4 | 0 | esc_kutle_kg, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_fpv2810_900kv_9_5x5x3_6s | 0 | 6 | 2 | 4 | 0 | esc_kutle_kg, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
@@ -175,13 +175,19 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | lipo_4s_5000 | 0 | 0 | 0 | 3 | 0 | boyut_m, kapasite_mah, kutle_kg |
 | lipo_6s_10000 | 0 | 0 | 0 | 3 | 0 | boyut_m, kapasite_mah, kutle_kg |
 | lipo_6s_5000 | 0 | 0 | 0 | 3 | 0 | boyut_m, kapasite_mah, kutle_kg |
+| tattu_3s_5300_35c | 0 | 3 | 0 | 0 | 0 | – |
+| tattu_4s_10000_25c | 0 | 3 | 0 | 0 | 0 | – |
+| tattu_4s_3700_45c | 0 | 3 | 0 | 0 | 0 | – |
+| tattu_4s_5200_35c | 0 | 3 | 0 | 0 | 0 | – |
+| tattu_6s_10000_30c | 0 | 3 | 0 | 0 | 0 | – |
+| tattu_6s_6000_35c | 0 | 3 | 0 | 0 | 0 | – |
 
 ## Toplam
 
 | Köken | Alan | Oran |
 |---|---:|---:|
 | olculmus | 0 | %0 |
-| beyan | 505 | %41 |
-| hesap | 134 | %11 |
-| tahmin | 581 | %48 |
-| hesap←tahmin (hesabın alt kümesi, K78) | 4 | %0 |
+| beyan | 525 | %42 |
+| hesap | 137 | %11 |
+| tahmin | 576 | %47 |
+| hesap←tahmin (hesabın alt kümesi, K78) | 6 | %0 |

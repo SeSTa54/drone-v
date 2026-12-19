@@ -1145,3 +1145,19 @@ S900, S1000'de P = 1.00, F550'de 0.83 (hover alt sınırı).
 DJI E305 27 g, S900/S1000 35 g, XRotor 40A 15/18.5 g); batarya kayıtları (boyut beyanı yok; EDU650 6S 12000 1545 g
 var); DJI E300 2212 50 g beyanı katalogdaki `e2212` referans çiftine işlenmedi (faz-1 elle hesap testinin sabiti).
 Hiçbir gövdede üretici itki tablosu yok (Foxtech için T-Motor MN3508 tablosu).
+
+## K81 – Strict veri eksikleri: onaylanan veri ve yöntem düzeltmeleri (2026-12-19)
+**Durum:** Kabul (birim test); seçimi değişen gövdelerin VM SITL kabulü açık
+**Bağlam:** `docs/arastirma/strict-mod-veri-eksikleri.md`. sercan önerilen seçeneği seçti (Ö1, Ö2, Ö3, Ö5, Ö6, Ö7).
+Kabul kriteri gevşetilmedi; hiçbir tahmin yeniden etiketlenmedi.
+**Karar:**
+- Ö1: F550 motor vida aralığı [16] mm (kendi CAD ölçümü; eski [19,25] tahmini 2212 sınıfını dışlıyordu). F550
+  engineering 0.83 → 1.00, seçim MN2212 V2 + Tattu 3S 5300.
+- Ö2: 6 Tattu ürün bataryası (beyan kütle+ölçü). Seçimde kütlesi tahmin olan bataryaya 0.05 ceza (K44 kökeni cezası
+  gibi): 20/20 gövde beyanlı batarya seçiyor.
+- Ö3: yoğunluk dayanağı yalnız çok malzemeli gövdede (tek malzemede ρ ölçekte sadeleşir).
+- Ö5: T1045 13 g ve AIR 20A ESC 21 g (aynı takım sayfası; ham `esc_beyan`). Diğer pervanelerin kütlesi kaynakta yok.
+- Ö6: Monte Carlo batarya tahmini ±%25, beyan ±%2.5; kol oranı 0.30–0.80; engineering kararı Wilson %95 alt sınırı.
+- Ö7: F330 kol oranı 0.743 (parametrik atalet +%3), F550 0.614 (atalet kayıtta, etkisiz).
+**Sonuç:** strict hâlâ geçmez; kalan 4–7 alan montaj noktaları, pervane/ESC kütlesi, kol oranı, gövde kutusu, km.
+Ö4 (ESC ayrı ürün kaydı) ve Ö8 (montaj ölçümü) açık.
