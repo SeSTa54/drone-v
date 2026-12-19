@@ -235,6 +235,28 @@ def _katsayi_denetim(a):
     print(a.cikis)
 
 
+def _kutle_ozellikleri(a):
+    from .mesh.hat import parca_kutle_ozellikleri
+
+    r = parca_kutle_ozellikleri(a.dosya, a.kutle)
+    if a.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2))
+        return
+    print(f"{r['kaynak']}: {len(r['parcalar'])} parça (yoğunluklar tipik değer, köken tahmin)")
+    print(f"  {'parça':32s} {'malzeme':18s} {'hacim cm³':>10s} {'kütle g':>9s}")
+    for p in r["parcalar"]:
+        h = f"{p['hacim_m3'] * 1e6:10.2f}" if p["hacim_m3"] is not None else f"{'açık':>10s}"
+        m = f"{p['kutle_kg'] * 1e3:9.1f}" if p["kutle_kg"] is not None else f"{'-':>9s}"
+        print(f"  {p['ad'][:32]:32s} {p['malzeme']:18s} {h} {m}")
+    t = r["toplam"]
+    print(f"toplam (hariç parçalar dışı): {t['kutle_hesap_kg'] * 1e3:.1f} g, kapalı yüzey payı %{t['kapali_oran'] * 100:.0f}")
+    if t["atalet_3x3"] is not None:
+        I = t["atalet_3x3"]
+        olcek = f", {a.kutle} kg'a ölçekli (×{t['olcek']:.3f})" if t["olcek"] else ""
+        print(f"CoG {[round(c, 4) for c in t['cog_m']]} m; Ixx/Iyy/Izz {I[0][0]:.6g} / {I[1][1]:.6g} / {I[2][2]:.6g} "
+              f"kg·m²{olcek}")
+
+
 def _mesh(a):
     from .mesh import kaynak_mesh, mesh_isle
 
@@ -360,6 +382,12 @@ def main(argv=None) -> int:
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikti", type=Path, default=yollar.CIKTILAR / "mesh")
     s.set_defaults(f=_mesh)
+    s = alt.add_parser("kutle-ozellikleri",
+                       help="montaj dosyasından (STEP/DAE/GLB/STL/.scad) parça başına hacim, malzeme, kütle, CoG ve atalet (K60)")
+    s.add_argument("dosya", type=Path)
+    s.add_argument("--kutle", type=float, help="toplamı bu kütleye (kg) ölçekle, ör. beyan boş şase kütlesi")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(f=_kutle_ozellikleri)
     s = alt.add_parser("sema-disa-aktar", help="JSON Schema dosyalarını yaz")
     s.add_argument("--hedef", type=Path, default=yollar.SEMA)
     s.set_defaults(f=_sema)

@@ -43,7 +43,7 @@ dronev paket-dogrula ciktilar/f450_3s                        # paketi dronev_man
 dronev koken-ozeti                                           # kataloğun alan kökeni dağılımı → docs/katalog/koken-ozeti.md (K42)
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
-pytest                                                       # 350 test; Gazebo/SITL testleri kurulum yoksa atlanır
+pytest                                                       # 353 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -141,3 +141,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: K57 VM'de doğrulandı. 14 parametrik gövde yeniden üretilip kuruldu (airframe numaraları korundu); hepsinde kızak tam zemine iniyor, gövde artık havada durmuyor ve zemine gömülmüyor. S900, EDU650 ve Q680 GUI açık uçtu, sorunsuz.
 - 2026-12-19: Büyük gövdelerde motor seçimi (K58, `secim-mtow` dalı). S1000 ve S900 için seçilen motorlar boş araçta yeterliydi ama üreticinin verdiği azami kalkış ağırlığını (11 kg / 8.2 kg) kaldıramıyordu. Otomatik seçim artık, üretici bu ağırlığı beyan etmişse, o ağırlıkta itki oranı %70'i aşan bileşimleri geride bırakıyor. S1000 artık 15" pervaneli SunnySky V4008 (5.1 kg), S900 SunnySky V3508 6S (4.6 kg) alıyor; diğer gövdelerin seçimi değişmedi. 350 test geçiyor, 2 atlandı.
 - 2026-12-19: Yeni S1000 ve S900 seçimleri VM'de GUI açık uçtu ve geçti (K58 doğrulandı). Atalet deneyi (K59): X500 V2'nin iki farklı ataletli sürümü PX4'ün kendi otomatik ayar aracıyla uçuşta tanımlandı; araç her eksende ataleti %0,5 içinde doğru buldu ve iki sürümü açıkça ayırt etti. Yani modele yazılan atalet simülasyonda gerçekten etkili. Hangisinin gerçek araca uyduğunu ancak aynı deney gerçek araçta yapılınca söyleyebiliriz. Kabul tablosu güncellendi (`docs/sitl-kabul.md`).
+- 2026-12-19: STEP montajından kütle özellikleri (K60, `step-kutle` dalı). `dronev kutle-ozellikleri <dosya>` bir montaj dosyasındaki (STEP, DAE, GLB, STL, OpenSCAD) her parçanın adını, malzemesini, hacmini, kütlesini, ağırlık merkezini ve ataletini çıkarıyor; toplamı istenirse üreticinin verdiği kütleye ölçekliyor. İçi boş karbon borular gerçek CAD'de doğru hacimle hesaplanıyor (analitik örnekle %0,5 içinde). Parça adında "plate" geçen karbon plakaların yanlışlıkla plastik sayılması düzeltildi. 353 test geçiyor, 2 atlandı.

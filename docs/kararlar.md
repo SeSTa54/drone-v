@@ -773,3 +773,21 @@ ataleti doğru taşıyor. Hangi ataletin gerçek araca uyduğunu bu deney söyle
 koşturulup A/B tahminleriyle karşılaştırılırsa (fiziksel düzenek gerektirmeyen, uçuşla ölçüm) ölçülmüş atalet
 elde edilir. Yöntem ve betikler sercan'ın makinesinde (k58 klasörü), gerçek uçuş verisi gelince kullanılacak.
 
+## K60 – STEP montajından parça başına kütle özellikleri (2026-12-19)
+**Durum:** Kabul (birim test; gerçek STEP ile VM doğrulaması aşağıda)
+**Bağlam:** Yol haritasının model oluşturma adımı: üreticinin STEP montajından geometri ve kütle özelliklerinin
+otomatik çıkarılması. Hat STEP'i zaten cascadio ile okuyordu (`[step]` ekstrası) ama parça bazında kütle dökümü
+yoktu; içi boş borular ancak gerçek CAD'de doğru temsil edilir (ctu/PX4 mesh'lerinde dolu).
+**Seçenekler:** (a) OCP/OpenCascade `GProp` ile B-rep üzerinde kesin hacim (doğru ama ~70 MB bağımlılık, VM'de
+ek kurulum); (b) cascadio (OpenCascade tabanlı, aarch64/abi3 tekerleği var, ~10 MB) ile üçgenleyip trimesh ile
+hacim/atalet. Seçilen (b): analitik örnekte hacim sapması <%0.05, atalet <%0.1; ek bağımlılık yok.
+**Karar:**
+- `parca_kutle_ozellikleri(yol, kutle_kg=None)` ve `dronev kutle-ozellikleri DOSYA [--kutle KG] [--json]`: her sahne
+  yerleşimi için ad, malzeme (K53 adlandırma), kapalılık, hacim, kütle, CoG, kendi ataleti; toplam kütle/CoG/atalet
+  (motor ve aviyonik hariç). `--kutle` ile beyan boş kütleye ölçeklenir. Yoğunluklar tahmin kökenli.
+- Malzeme adı eşleşmesinde hata düzeltildi: "plate" içindeki "pla" parçayı PLA (plastik) sayıyordu. Kısa anahtarlar
+  (pla, abs, alu, cf, tpu) artık yalnız tam sözcük; "alumin" eklendi. Katalog etkisi: X500, F550, F330, S500 hacim
+  kütleleri değişmedi (bu adlar katalogdaki parçalarda yoktu).
+- Test montajı `tests/veri/quad_step_ornek.step` dronev'in kendi çizimi (`araclar/step_ornek_uret.py`, OCP yalnız
+  üretimde): içi boş Ø16/14 mm borular hacimde doğru (dolu boru 4.3 kat olurdu).
+

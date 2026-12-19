@@ -332,3 +332,47 @@ def test_parametrik_inis_takimi_zemine_iner(tmp_path):
         yol = parametrik_yaz(sase, tmp_path / sase.id)
         assert yol.stat().st_size > 0
     assert denenen >= 10
+
+
+def test_step_montaj_kutle_ozellikleri():
+    """K60: STEP montajından parça adları, malzeme, hacim ve toplam atalet; analitik değerlerle karşılaştırma.
+    Örnek montaj: araclar/step_ornek_uret.py (2 karbon plaka 140×140×2 mm, 4 içi boş Ø16/14 mm × 230 mm boru, 4 motor)."""
+    pytest.importorskip("cascadio")
+    import math
+
+    from dronev.mesh.hat import YOGUNLUK, parca_kutle_ozellikleri
+
+    r = parca_kutle_ozellikleri(yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step")
+    p = {x["ad"]: x for x in r["parcalar"]}
+    assert len(p) == 10 and all(x["kapali"] for x in p.values())
+    assert p["top_plate_carbon"]["malzeme"] == "karbon" and p["motor_1"]["malzeme"] == "haric"
+    V_boru = math.pi / 4 * (0.016 ** 2 - 0.014 ** 2) * 0.230
+    assert p["arm_tube_carbon_1"]["hacim_m3"] == pytest.approx(V_boru, rel=5e-3)   # içi boş: dolu boru 4.3 kat olurdu
+    assert p["top_plate_carbon"]["hacim_m3"] == pytest.approx(0.14 * 0.14 * 0.002, rel=1e-3)
+    rho = YOGUNLUK["karbon"]
+    m_p, m_b = rho * 0.14 * 0.14 * 0.002, rho * V_boru
+    t = r["toplam"]
+    assert t["kutle_hesap_kg"] == pytest.approx(2 * m_p + 4 * m_b, rel=5e-3)
+    d = 0.040 + 0.115
+    Izz = 2 * m_p * (2 * 0.14 ** 2) / 12 + 4 * m_b * ((0.008 ** 2 + 0.007 ** 2) / 4 + 0.23 ** 2 / 12 + d ** 2)
+    assert t["atalet_3x3"][2][2] == pytest.approx(Izz, rel=5e-3)
+    assert t["atalet_3x3"][0][0] == pytest.approx(t["atalet_3x3"][1][1], rel=1e-6)
+    olcekli = parca_kutle_ozellikleri(yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step", 0.25)["toplam"]
+    assert olcekli["atalet_3x3"][2][2] == pytest.approx(t["atalet_3x3"][2][2] * 0.25 / t["kutle_hesap_kg"], rel=1e-9)
+
+
+def test_malzeme_adi_sozcuk_sinirlari():
+    from dronev.mesh.hat import malzeme_sinifi
+    assert malzeme_sinifi("top_plate_carbon") == "karbon"      # "plate" içindeki "pla" PLA değil
+    assert malzeme_sinifi("TopPlate_CF2") == "karbon"
+    assert malzeme_sinifi("pla_holder") == "plastik"
+    assert malzeme_sinifi("aluminum_mount") == "aluminyum"
+    assert malzeme_sinifi("FMUK66-mesh") == "haric"
+
+
+def test_cli_kutle_ozellikleri(capsys):
+    pytest.importorskip("cascadio")
+    from dronev.cli import main
+    main(["kutle-ozellikleri", str(yollar.DEPO_KOKU / "tests" / "veri" / "quad_step_ornek.step"), "--kutle", "0.25"])
+    cikti = capsys.readouterr().out
+    assert "arm_tube_carbon_1" in cikti and "0.25 kg'a ölçekli" in cikti
