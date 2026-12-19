@@ -277,3 +277,15 @@ def test_pakette_motor_ve_pervane_gorseli(f450, tmp_path):
     for r in sorted(f450.sase.hardpointler, key=lambda h: h.motor_no):
         uri = kok.find(f".//link[@name='rotor_{r.motor_no}']/visual/geometry/mesh/uri").text
         assert uri.endswith(f"pervane_{r.yon.value.lower()}.dae") and (hedef / "meshes" / uri.rsplit("/", 1)[1]).exists()
+
+
+def test_renkli_mesh_sdf_malzemesi_basmaz(f450):
+    """K52: gövde mesh'i kendi malzemelerini taşıyorsa SDF tek tip gri malzeme basmaz."""
+    from dronev.sdf.paket import baglam, ortam
+    bag = baglam(f450, fizik_hesapla(f450))
+    bag["m"] |= {"gorsel_mesh": "g.dae", "pervane_mesh": None, "mesh_uyarilari": []}
+    for renkli, beklenen in ((True, None), (False, "0.3 0.3 0.3 1")):
+        bag["m"]["gorsel_renkli"] = renkli
+        kok = ET.fromstring(ortam(yollar.SABLONLAR).get_template("model.sdf.j2").render(**bag))
+        mat = kok.find(".//visual[@name='govde_gorsel']/material/diffuse")
+        assert (mat.text if mat is not None else None) == beklenen

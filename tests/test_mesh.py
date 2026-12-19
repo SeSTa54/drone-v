@@ -248,3 +248,26 @@ def test_carpisma_kutusu_mesh_disinda_kalirsa_uyarir(f450, tmp_path):
     assert any("kapsamıyor" in u for u in r.uyarilar)
     s = f450.sase.model_copy(update={"carpisma_kutusu_m": r.carpisma_kutusu_m, "carpisma_merkezi_m": r.carpisma_merkezi_m})
     assert not any("kapsamıyor" in u for u in mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), s, tmp_path / "p").uyarilar)
+
+
+def test_parca_renkleri_korunur(f450, tmp_path):
+    """K52: kaynak dosyadaki parça malzeme renkleri işlenmiş DAE'ye ayrı malzemeler olarak taşınır; adı karbon fiber
+    olan parça (dokusu gelmeyen beyaz) koyu griye çevrilir; renksiz kaynak renksiz kalır."""
+    from trimesh.exchange.dae import export_collada
+    from trimesh.visual.material import PBRMaterial
+    govde = parametrik_mesh(f450.sase)
+    govde.visual = trimesh.visual.TextureVisuals(material=PBRMaterial(baseColorFactor=[255] * 4))
+    sari = trimesh.creation.box(extents=(0.05, 0.05, 0.02))
+    sari.apply_translation((0, 0, -0.03))
+    sari.visual = trimesh.visual.TextureVisuals(material=PBRMaterial(name="Tutucu", baseColorFactor=[244, 244, 0, 255]))
+    (tmp_path / "renkli.dae").write_bytes(export_collada([govde, sari]))
+    r = mesh_isle(tmp_path / "renkli.dae", _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "o")
+    assert r.renkli
+    renkler = {tuple(g.visual.material.main_color[:3])
+               for g in trimesh.load(tmp_path / "o" / "dji_f450.dae", force="scene").geometry.values()}
+    assert (244, 244, 0) in renkler and len(renkler) == 2
+    from dronev.mesh.hat import KARBON_RENK, _parca_rengi
+    assert tuple(_parca_rengi("CarbonFiber-mesh", govde)) == KARBON_RENK  # PX4 x500 parça adı
+    govde.visual = trimesh.visual.ColorVisuals(govde)
+    govde.export(tmp_path / "duz.stl")
+    assert not mesh_isle(tmp_path / "duz.stl", _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "p").renkli

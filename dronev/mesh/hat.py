@@ -31,6 +31,7 @@ class MeshRaporu:
     boyut_m: tuple
     su_gecirmez: bool
     gorsel_dosya: str
+    renkli: bool                   # K52: DAE kendi parça malzemelerini taşır (SDF malzeme basmaz)
     carpisma_kutusu_m: tuple
     carpisma_merkezi_m: tuple      # K49: sınır kutusu merkezi (base_link çerçevesi)
     atalet_3x3: tuple | None       # boş şase, kendi CoG'sinde (base_link eksenleri)
@@ -61,10 +62,61 @@ def yukle(yol: Path):
     except Exception as e:  # trimesh çok çeşitli hata türleri fırlatır
         ipucu = " (STEP için `pip install cascadio`)" if yol.suffix.lower() in (".step", ".stp") else ""
         raise MeshHatasi(f"{yol.name} okunamadı{ipucu}: {e}") from e
+    renkli = False
+    for ad, g in sahne.geometry.items():
+        if not hasattr(g, "faces") or len(g.faces) == 0:
+            continue
+        renk = _parca_rengi(ad, g)
+        renkli |= renk is not None
+        g.visual = trimesh.visual.ColorVisuals(g, face_colors=renk if renk is not None else VARSAYILAN_RENK)
     mesh = sahne.to_geometry()
     if mesh is None or len(mesh.faces) == 0:
         raise MeshHatasi(f"{yol.name}: üçgen içermiyor")
+    mesh.metadata["renkli"] = renkli
     return mesh
+
+
+VARSAYILAN_RENK = (77, 77, 82, 255)
+KARBON_RENK = (38, 38, 41, 255)
+
+
+def _parca_rengi(ad: str, g):
+    """K52: kaynak dosyadaki parça rengi (RGBA 0–255) veya None. Doku resmi gelmeyen karbon fiber malzemesi (temel
+    rengi beyaz, desen dokuda) koyu karbon griye çevrilir; yalnız görüntüdür."""
+    v = g.visual
+    if v.kind == "face" and v.defined:
+        renkler = np.unique(v.face_colors, axis=0)
+        if len(renkler) == 1 and tuple(renkler[0]) == tuple(trimesh_varsayilan()):
+            return None
+        return v.face_colors
+    mat = getattr(v, "material", None)
+    if mat is None:
+        return None
+    adi = f"{ad} {getattr(mat, 'name', '') or ''}".lower()
+    if "carbon" in adi or "karbon" in adi:
+        return np.array(KARBON_RENK, dtype=np.uint8)
+    return np.asarray(mat.main_color, dtype=np.uint8)
+
+
+def trimesh_varsayilan():
+    return _trimesh().visual.DEFAULT_COLOR
+
+
+def renkli_disa_aktar(mesh, yol: Path) -> None:
+    """K52: yüzey rengi taşıyan mesh'i her renk için ayrı malzemeli geometri olarak COLLADA'ya yazar (Gazebo SDF'te
+    <material> verilmezse DAE malzemesini kullanır). Renksiz mesh düz yazılır."""
+    trimesh = _trimesh()
+    if not mesh.metadata.get("renkli") or mesh.visual.kind != "face":
+        mesh.export(yol)
+        return
+    from trimesh.exchange.dae import export_collada
+    renkler = mesh.visual.face_colors
+    parcalar = []
+    for renk in np.unique(renkler, axis=0):
+        p = mesh.submesh([np.flatnonzero(np.all(renkler == renk, axis=1))], append=True)
+        p.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(baseColorFactor=renk))
+        parcalar.append(p)
+    yol.write_bytes(export_collada(parcalar))
 
 
 KABUK_UYUMSUZLUK = 0.25  # K50: kabuk ve parametrik atalet köşegenleri bu orandan fazla ayrışırsa uyarı
@@ -115,6 +167,9 @@ def kaynak_mesh(mk: MeshKaynagi, veri_koku: Path) -> Path:
         parcalar = []
         for p, y in zip(mk.parcalar, yollar):
             m = yukle(y)
+            if p.renk is not None:
+                m.visual = trimesh.visual.ColorVisuals(m, face_colors=[int(round(255 * c)) for c in p.renk] + [255])
+                m.metadata["renkli"] = True
             m.apply_scale(p.olcek)
             m.apply_transform(_poz_matrisi(p.xyz_m, p.rpy_rad))
             parcalar.append(m)
@@ -167,6 +222,11 @@ def sadelestir(mesh, hedef: int):
             break
         sapma = yuzey_sapmasi(mesh, aday)
         if sapma <= tol:
+            if mesh.metadata.get("renkli") and mesh.visual.kind == "face":  # K52: renk en yakın özgün yüzeyden
+                from scipy.spatial import cKDTree
+                _, i = cKDTree(mesh.triangles_center).query(aday.triangles_center)
+                aday.visual = _trimesh().visual.ColorVisuals(aday, face_colors=mesh.visual.face_colors[i])
+                aday.metadata["renkli"] = True
             return aday, sapma
     return mesh, None
 
@@ -317,11 +377,11 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
 
     hedef_dizin.mkdir(parents=True, exist_ok=True)
     gorsel = hedef_dizin / f"{sase.id}.dae"
-    mesh.export(gorsel)
+    renkli_disa_aktar(mesh, gorsel)
     return MeshRaporu(
         kaynak=mk.yol_veya_url, ucgen_once=once, ucgen_sonra=len(mesh.faces), birim_olcegi=birim_olcegi,
         olcek_yontemi=yontem, yaw_derece=yaw, boyut_m=tuple(float(x) for x in boyut),
-        su_gecirmez=bool(mesh.is_watertight), gorsel_dosya=gorsel.name,
+        su_gecirmez=bool(mesh.is_watertight), gorsel_dosya=gorsel.name, renkli=bool(mesh.metadata.get("renkli")),
         carpisma_kutusu_m=tuple(float(x) for x in boyut),
         carpisma_merkezi_m=tuple(float(x) for x in merkez), atalet_3x3=atalet, cog_m=cog,
         hardpoint_sapma_m=sapma, uyarilar=uyarilar, atalet_kabuk_3x3=_m3(I_k),

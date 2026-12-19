@@ -207,6 +207,31 @@
           "title": "Olcek",
           "type": "number"
         },
+        "renk": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Renk"
+        },
         "rpy_rad": {
           "default": [
             0.0,

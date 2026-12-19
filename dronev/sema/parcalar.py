@@ -116,6 +116,7 @@ class MeshParcasi(BaseModel):
     xyz_m: Vec3 = (0.0, 0.0, 0.0)
     rpy_rad: Vec3 = (0.0, 0.0, 0.0)
     olcek: float = Field(default=1.0, gt=0)  # dosya birimi → montaj birimi (ör. COLLADA <unit meter="0.001">)
+    renk: tuple[float, float, float] | None = None  # K52: montaj dosyasındaki görsel renk (RGB 0–1); None: dosyanınki
 
 
 class MeshKaynagi(BaseModel):

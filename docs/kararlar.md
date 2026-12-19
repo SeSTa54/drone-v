@@ -626,3 +626,19 @@ dronev yalnız gövde mesh'i ve yarı saydam pervane diski çiziyordu.
   yavaşlatmadı. Hover gazı PX4 tahminiyle %0.2 içinde, ULog uyarısı yok. GUI: Tarot plakası temiz, X500 kızakları ve
   F450 ayakları zeminde, motorlar ve iki kanatlı pervaneler yerinde, renkler çapraz eşleşiyor. Kalan: pervane kenarları
   12 kesitli yapı yüzünden basamaklı görünüyor; gövde dokusu yok.
+
+## K52 – Parça renkleri ve düzgün pervane kanadı (2026-12-19)
+**Durum:** Kabul (GUI teyidi bekliyor)
+**Bağlam:** K51 sonrası iki görsel eksik kaldı: şablon gövdeye tek tip gri malzeme basıyordu (PX4 x500'ün parça
+renkleri kayboluyordu), pervane kanadı 12 kutu kesitten oluştuğu için kenarları basamaklıydı.
+**Karar:**
+- `yukle` her kaynak geometrinin malzeme rengini yüz rengine çevirir; renk onarım, birleştirme ve (gerekirse)
+  sadeleştirme boyunca taşınır (sadeleştirmede en yakın özgün yüzeyden). `renkli_disa_aktar` her renk için ayrı PBR
+  malzemeli geometri yazar; rapor `renkli: true` ise SDF `<material>` basmaz ve Gazebo DAE malzemesini kullanır.
+- Doku resmi gelmeyen karbon fiber parça (temel rengi beyaz, desen CF.png dokusunda) adından tanınıp koyu karbon
+  griye (38, 38, 41) çevrilir. Doku dosyası kopyalanmaz: lisansı ve yolu modele göre değişir, görsel kazancı küçük.
+- Parçalı mesh'te `MeshParcasi.renk` (RGB 0–1) montaj dosyasındaki rengi verir. Tarot: ctu-mrs şablonundaki Gazebo
+  malzemeleri (DarkGrey 0.175; arka ayaklar Orange 1/0.509/0.047).
+- Renksiz kaynak (F450 Open-UAV tek geometri) eskisi gibi gri kalır; renk uydurulmaz.
+- Pervane: kanat, 28 istasyon × 16 noktalı mercek kesitlerinden örülmüş kapalı yüzey (veter kökten %35R'ye genişler,
+  uçta yuvarlanır; kalınlık veterin %8'i; hatve atan(p/2πr)). 1 920 üçgen, su geçirmez. Yalnız görüntü.

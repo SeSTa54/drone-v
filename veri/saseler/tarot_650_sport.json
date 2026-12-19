@@ -38,7 +38,7 @@
     ],
     "max_ucgen": 250000,
     "lisans": "BSD-3-Clause (Copyright (c) 2023, Multi-robot Systems group, Czech Technical University in Prague; depo LICENSE)",
-    "kaynak": "ctu-mrs/mrs_uav_gazebo_simulator commit 941ff416, t650.sdf.jinja montaj pozları (arm_length 0.3, body_height 0.15, leg_offset_r 0.05); motor, pervane ve aviyonik parçaları dahil edilmedi",
+    "kaynak": "ctu-mrs/mrs_uav_gazebo_simulator commit 941ff416, t650.sdf.jinja montaj pozları (arm_length 0.3, body_height 0.15, leg_offset_r 0.05); motor, pervane ve aviyonik parçaları dahil edilmedi; renkler şablondaki Gazebo malzemeleri (DarkGrey, arka ayaklar Orange)",
     "parcalar": [
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_bottom_board.dae",
@@ -53,7 +53,12 @@
           0.0,
           0.0
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_top_board.dae",
@@ -68,7 +73,12 @@
           0.0,
           0.0
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_arm_black.dae",
@@ -83,7 +93,12 @@
           0.0,
           -0.785398
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_arm_black.dae",
@@ -98,7 +113,12 @@
           0.0,
           0.785398
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_arm_red.dae",
@@ -113,7 +133,12 @@
           0.0,
           -2.356194
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_arm_red.dae",
@@ -128,7 +153,12 @@
           0.0,
           2.356194
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_leg.dae",
@@ -143,7 +173,12 @@
           0.0,
           -0.785398
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_leg.dae",
@@ -158,7 +193,12 @@
           0.0,
           0.785398
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          0.175,
+          0.175,
+          0.175
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_leg.dae",
@@ -173,7 +213,12 @@
           0.0,
           2.356194
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          1.0,
+          0.5088,
+          0.0468
+        ]
       },
       {
         "yol_veya_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/941ff416755c312e5aed8664e498631dda117777/models/mrs_robots_description/meshes/tarot/t650/tarot_t650_leg.dae",
@@ -188,7 +233,12 @@
           0.0,
           -2.356194
         ],
-        "olcek": 0.001
+        "olcek": 0.001,
+        "renk": [
+          1.0,
+          0.5088,
+          0.0468
+        ]
       }
     ]
   },
