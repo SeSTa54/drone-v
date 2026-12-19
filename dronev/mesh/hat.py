@@ -61,7 +61,9 @@ def yukle(yol: Path):
 
 
 def onar(mesh):
-    mesh.merge_vertices()
+    # K48: CAD dışa aktarımları sert kenarlarda köşeyi her normal için ayrı yazar; normal/doku ayrımı gözetilmeden
+    # birleştirilmezse yüzey yüz binlerce açık kenara bölünür (X500: 122 744 → 124) ve sadeleştirme parçaları çökertir
+    mesh.merge_vertices(merge_tex=True, merge_norm=True)
     mesh.update_faces(mesh.nondegenerate_faces())
     mesh.update_faces(mesh.unique_faces())
     mesh.remove_unreferenced_vertices()
@@ -69,6 +71,39 @@ def onar(mesh):
     if not mesh.is_watertight:
         mesh.fill_holes()
     return mesh
+
+
+SADELESTIRME_TOLERANSI = 0.01   # K48: iki yönlü yüzey sapmasının %99'u ≤ sınır kutusu köşegeninin %1'i
+SADELESTIRME_ORNEK = 30000
+
+
+def yuzey_sapmasi(a, b, n: int = SADELESTIRME_ORNEK) -> float:
+    """İki yüzey arasındaki iki yönlü sapmanın %99'luk değeri (m). Yoğun yüzey örneklemesi + en yakın komşu
+    (rtree gerektirmez; ölçüm tabanı ≈ örnek aralığı)."""
+    from scipy.spatial import cKDTree
+
+    trimesh = _trimesh()
+    pa, _ = trimesh.sample.sample_surface(a, n, seed=1)
+    pb, _ = trimesh.sample.sample_surface(b, n, seed=1)
+    return float(max(np.percentile(cKDTree(pb).query(pa)[0], 99), np.percentile(cKDTree(pa).query(pb)[0], 99)))
+
+
+def sadelestir(mesh, hedef: int):
+    """K48: hedef üçgen sayısına en az üçgenle inen ve geometri toleransını sağlayan sadeleştirme.
+
+    Önceki yöntem (varsayılan agresiflikte art arda geçişler) F450 CAD'inde kolları yok etti: üçgen sayısı tek ölçüt
+    olunca ince parçalar çöküyordu. Agresiflik yüksekten düşüğe denenir; iki yönlü yüzey sapması
+    SADELESTIRME_TOLERANSI × köşegen altında kalan ilk (en az üçgenli) sonuç alınır. Hiçbiri sağlamazsa (None) mesh
+    olduğu gibi döner. Döner: (mesh, sapma_m | None)."""
+    tol = SADELESTIRME_TOLERANSI * float(np.linalg.norm(mesh.extents))
+    for agresiflik in (7, 5, 4, 3, 2, 1):
+        aday = mesh.simplify_quadric_decimation(face_count=hedef, aggression=agresiflik)
+        if len(aday.faces) >= len(mesh.faces):
+            break
+        sapma = yuzey_sapmasi(mesh, aday)
+        if sapma <= tol:
+            return aday, sapma
+    return mesh, None
 
 
 def eksen_matrisi(yukari: str, ileri: str) -> np.ndarray:
@@ -192,12 +227,9 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
     # 7) Sadeleştirme (görsel)
     if len(mesh.faces) > mk.max_ucgen:
         try:
-            # açık kenarlı (su geçirmez olmayan) CAD'de tek geçiş hedefe inmez: birkaç geçiş, ilerleme durunca bırak
-            for _ in range(4):
-                once_n = len(mesh.faces)
-                mesh = mesh.simplify_quadric_decimation(face_count=mk.max_ucgen)
-                if len(mesh.faces) <= mk.max_ucgen * 1.05 or len(mesh.faces) > 0.95 * once_n:
-                    break
+            mesh, sapma = sadelestir(mesh, mk.max_ucgen)
+            if sapma is None:
+                uyarilar.append("hiçbir sadeleştirme geometri toleransını sağlamadı: mesh sadeleştirilmeden kullanıldı")
         except (ImportError, ValueError) as e:
             uyarilar.append(f"sadeleştirilemedi ({e}); `pip install fast-simplification`")
     if len(mesh.faces) > mk.max_ucgen * 1.05:
