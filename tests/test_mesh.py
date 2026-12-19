@@ -517,13 +517,13 @@ def test_cad_taslagi_uctan_uca(tmp_path):
     assert s["frame_duzeni"] == "quad_x" and len(s["hardpointler"]) == 4
     assert {h["yon"] for h in s["hardpointler"]} == {"CW", "CCW"}
     assert s["koken"]["bos_kutle_kg"] == "beyan" and s["koken"]["hardpointler"] == "hesap"
-    assert s["govde_kutu_m"][:2] == pytest.approx([0.14, 0.14], abs=1e-3)
+    assert s["govde_kutu_m"] == pytest.approx([0.14, 0.14, 0.032], abs=1e-3)
     assert s["atalet_3x3"] is not None and s["kol_kutle_orani"] == pytest.approx(0.356, abs=0.01)
-    # K64 ek: adlandırılmış motor parçaları esas; eksen r = 0.256 m, z = motor alt yüzü (yuva düzlemi = 0)
+    # K64 ek: adlandırılmış motor parçaları esas; eksen r = 0.256 m; orijin plaka orta düzlemi, z = motor tepesi
     for h in s["hardpointler"]:
         assert abs(abs(h["xyz_m"][0]) - abs(h["xyz_m"][1])) < 1e-3
         assert math.hypot(h["xyz_m"][0], h["xyz_m"][1]) == pytest.approx(0.256, abs=2e-3)
-        assert h["xyz_m"][2] == pytest.approx(0.0, abs=1e-3)
+        assert h["xyz_m"][2] == pytest.approx(0.028, abs=1e-3)
     veri = tmp_path / "veri"
     shutil.copytree(yollar.VERI, veri)
     main(["cad-taslak", str(step), "--id", "ornek_quad", "--ad", "Örnek quad", "--lisans", "MIT", "--kaynak", "test",
@@ -532,3 +532,38 @@ def test_cad_taslagi_uctan_uca(tmp_path):
           str(tmp_path / "b")])
     paket = next((tmp_path / "c").iterdir())
     assert (paket / "model.sdf").exists() and list((paket / "meshes").glob("ornek_quad_carpisma*"))
+
+
+def test_cad_taslagi_govde_inis_takimi_haric(tmp_path):
+    """K64 ek: gövde kutusu ve orijin yalnız gövde plakalarından; iniş takımı ve GPS direği dışarıda kalır, çarpışma
+    kutusu hepsini kapsar, hardpoint z hattın montaj yüzeyi (motor tepesi) tanımıyla aynı."""
+    trimesh = pytest.importorskip("trimesh")
+    from dronev.mesh.cad_taslak import cad_taslagi
+    s = trimesh.Scene()
+
+    def ekle(ad, g):
+        s.add_geometry(g, node_name=ad, geom_name=ad)
+    for i, z in enumerate((0.0, 0.03)):
+        ekle(f"carbon_plate_{i}", trimesh.creation.box((0.14, 0.14, 0.002)).apply_translation((0, 0, z)))
+    for i in range(4):
+        a = math.radians(45 + 90 * i)
+        kol = trimesh.creation.box((0.22, 0.016, 0.016))
+        kol.apply_transform(trimesh.transformations.rotation_matrix(a, (0, 0, 1)))
+        kol.apply_translation((0.15 * math.cos(a), 0.15 * math.sin(a), 0.015))
+        ekle(f"carbon_arm_{i}", kol)
+        ekle(f"motor_{i}", trimesh.creation.cylinder(0.014, 0.02).apply_translation(
+            (0.256 * math.cos(a), 0.256 * math.sin(a), 0.033)))
+    for i, y in enumerate((-0.05, 0.05)):
+        ekle(f"landing_leg_{i}", trimesh.creation.box((0.01, 0.01, 0.18)).apply_translation((0, y, -0.09)))
+    ekle("gps_mast", trimesh.creation.cylinder(0.004, 0.08).apply_translation((0, 0, 0.07)))
+    yol = tmp_path / "ig.glb"
+    s.export(str(yol))
+    sase, notlar = cad_taslagi(yol, "ig", "IG", lisans="MIT", kaynak="test", bos_kutle_kg=0.4)
+    assert sase["govde_kutu_m"] == pytest.approx([0.14, 0.14, 0.032], abs=1e-3)
+    assert sase["batarya_montaj"]["xyz_m"][2] == pytest.approx(-0.016, abs=1e-3)
+    assert sase["otopilot_montaj"]["xyz_m"][2] == pytest.approx(0.016, abs=1e-3)
+    # motor tepesi: 0.033 + 0.01 − plaka ortası 0.015
+    assert all(h["xyz_m"][2] == pytest.approx(0.028, abs=1e-3) for h in sase["hardpointler"])
+    k, m = np.asarray(sase["carpisma_kutusu_m"]), np.asarray(sase["carpisma_merkezi_m"])
+    assert m[2] - k[2] / 2 == pytest.approx(-0.195, abs=1e-3)      # bacak altı (−0.18 − 0.015)
+    assert any("plaka" in n for n in notlar)

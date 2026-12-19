@@ -530,12 +530,17 @@ def montaj_yuksekligi(mesh, sase: Sase, yaricap_m: float = 0.02, ornek: int = 40
     Mesh üstü her zaman montaj yüzeyi değildir (X500'de GPS direği/üst plaka 2.6 cm yukarıda). Bir hardpoint'in
     yakınında yeterli yüzey yoksa None (çağıran sınır kutusu üstüne geri düşer).
     """
+    return montaj_yuksekligi_xy(mesh, [h.xyz_m[:2] for h in sase.hardpointler], yaricap_m, ornek)
+
+
+def montaj_yuksekligi_xy(mesh, noktalar_xy, yaricap_m: float = 0.02, ornek: int = 40000) -> float | None:
+    """montaj_yuksekligi'nin Sase'siz biçimi (K64 ek: CAD taslağı aynı tanımla hizalanır)."""
     trimesh = _trimesh()
     yuzey, _ = trimesh.sample.sample_surface(mesh, ornek, seed=0)
     bulut = np.vstack([mesh.vertices, yuzey])
     tepeler = []
-    for h in sase.hardpointler:
-        yakin = bulut[np.hypot(bulut[:, 0] - h.xyz_m[0], bulut[:, 1] - h.xyz_m[1]) < yaricap_m]
+    for x, y in noktalar_xy:
+        yakin = bulut[np.hypot(bulut[:, 0] - x, bulut[:, 1] - y) < yaricap_m]
         if len(yakin) < 20:
             return None
         tepeler.append(float(yakin[:, 2].max()))
