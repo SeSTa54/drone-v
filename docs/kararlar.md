@@ -725,7 +725,8 @@ gerekmedi. Testler: `test_kurulum.py` (çakışmada boş id, yeniden kurulumda i
 aralık dolu, katalog içi çakışma).
 
 ## K57 – Parametrik gövdelere temsili iniş takımı görseli (2026-12-19)
-**Durum:** Kabul (birim test; GUI teyidi VM'de)
+**Durum:** Kabul; GUI teyitli (VM: 14 parametrik gövdede görsel alt = çarpışma alt, boşluk 1.9–14 cm → 0, gömülme
+yok; S900, EDU650, Q680 GUI açık uçtu: hover gazı tahminle %0.1 içinde, maks eğim < 0.7°, RTF min 0.85, ULog uyarısı yok)
 **Bağlam:** Kabul turunun görünüm kontrolünde (ekran kilidi kapatıldıktan sonra, 23 model, GUI açık) bozulma,
 eksik parça veya gömülme yok; ancak 3D modeli olmayan parametrik gövdeler zeminden 1.9–14 cm yukarıda asılı
 görünüyordu. Çarpışma kutusu iniş takımı yüksekliğini içeriyor (fizik doğru, kutu zemine değiyor), görselde ayak yoktu.
