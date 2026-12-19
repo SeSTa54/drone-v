@@ -175,6 +175,25 @@ def test_manifest_elle_duzenlemeyi_yakalar(f450, tmp_path):
     assert any("model.sdf" in s and "değişmiş" in s for s in sorunlar) and any("elle.txt" in s for s in sorunlar)
 
 
+def test_manifest_revizyon_yayin_ve_itki_raporu(f450, tmp_path):
+    """K70: içerik revizyonu (aynı içerik → aynı revizyon), politika revizyonu, local_only, itki raporu özeti."""
+    import json
+
+    from dronev.sdf.paket import MANIFEST, paket_dogrula
+
+    a = paket_yaz(f450, fizik_hesapla(f450), tmp_path / "a", yollar.SABLONLAR)
+    b = paket_yaz(f450, fizik_hesapla(f450), tmp_path / "b", yollar.SABLONLAR)
+    ma = json.loads((a / MANIFEST).read_text(encoding="utf-8"))
+    mb = json.loads((b / MANIFEST).read_text(encoding="utf-8"))
+    assert ma["revizyon"] == mb["revizyon"] and len(ma["revizyon"]) == 16
+    assert ma["yayin_durumu"] == "local_only" and ma["politika_revizyonu"].startswith("dronev-")
+    if (yollar.VERI / "ham" / f"{f450.itki.id}.json").is_file():
+        assert ma["itki_raporu"]["status_by_use"]["gazebo_mapping"] in {"incomplete", "rejected", "review"}
+    ma["revizyon"] = "0" * 16
+    (a / MANIFEST).write_text(json.dumps(ma), encoding="utf-8")
+    assert any("revizyon" in s for s in paket_dogrula(a))
+
+
 def test_basarisiz_uretim_eski_paketi_bozmaz(f450, tmp_path, monkeypatch):
     from dronev.sdf import paket as paket_mod
 

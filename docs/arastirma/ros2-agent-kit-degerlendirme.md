@@ -1,4 +1,4 @@
-# ros2-agent-kit değerlendirmesi ve drone-v'ye uyarlama (K69)
+# ros2-agent-kit değerlendirmesi ve drone-v'ye uyarlama (K71)
 
 İncelenen: https://github.com/fujitatomoya/ros2-agent-kit (sürüm 0.4.1, Apache-2.0, 2026-12-19'da
 `main` sığ klonu). Bir ROS 2 bakımcısının kişisel projesi; resmi ROS projesi değil.

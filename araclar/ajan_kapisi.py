@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""drone-v ajan kapıları ve kanıt defteri (K69).
+"""drone-v ajan kapıları ve kanıt defteri (K71).
 
 Claude Code proje kancaları (`.claude/settings.json`) bu betiği çağırır; elle de çalışır.
 Yalnız standart kütüphane kullanır, ROS 2 gerektirmez.

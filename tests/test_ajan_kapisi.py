@@ -1,4 +1,4 @@
-"""araclar/ajan_kapisi.py: kanıt defteri ve ajan kapıları (K69)."""
+"""araclar/ajan_kapisi.py: kanıt defteri ve ajan kapıları (K71)."""
 
 import importlib.util
 import json
