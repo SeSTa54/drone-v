@@ -1,0 +1,68 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "hexsoon_edu450",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": "Hexsoon HS2216",
+    "kv": 920,
+    "kutle_g": null,
+    "stator": "2216 (model adından)",
+    "vida_araligi_mm": null,
+    "kaynak": "https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html",
+    "alinti": "4x Motors HS2216 920KV"
+  },
+  "esc": {
+    "model": "Hexsoon 20A (CubePilot dokümanı: 'CubePilot 20A')",
+    "surekli_akim_a": 20,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html",
+    "alinti": "4xESCs Hexsoon 20A"
+  },
+  "pervane": {
+    "model": "T-MOTOR T1045 II",
+    "cap_inc": 10,
+    "adim_inc": 4.5,
+    "kutle_g": 17,
+    "kaynak": "https://rcdrone.top/products/t-motor-t1045-ii-version",
+    "alinti": "Weight 17g ... Material Nylon+Glass fiber",
+    "not": "çap/adım model adından (1045 = 10x4.5); sayfa alanı etiketsiz '10\" 4,5'. 17 g'nin tek pervane mi çift mi olduğu yazmıyor"
+  },
+  "batarya": {
+    "hucre": "3S (ArduPilot) / 4S (CubePilot) - çatışma",
+    "kapasite_mah": [
+      3300,
+      5300
+    ],
+    "kutle_g": null,
+    "kaynak": "https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html",
+    "alinti": "3300mAh to 5300mAh 3S battery; CubePilot: 'Recommended battery: 4S 5300mah'"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "ARF (motor+ESC+pervane dahil), bataryasız",
+      "kutle_g": 870,
+      "kaynak": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "alinti": "Weight: 870g (without battery)"
+    },
+    {
+      "ne": "maks faydalı yük (bataryasız)",
+      "kutle_g": 960,
+      "kaynak": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "alinti": "Max payload: 960g (without battery)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.kutle_g",
+    "esc.konum",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "870 g'ye otopilot/GPS dahil mi"
+  ],
+  "notlar": "rcdrone paket listesi '4 motors (2 CW, 2 CCW)' -> ARF. Hücre sayısı kaynaklar arası çatışıyor: ArduPilot 3S, CubePilot 4S 5300, Altigator '45/5000 mAh' (muhtemelen 4S, belirsiz). HS2216 kütlesi hiçbir sayfada yok."
+}

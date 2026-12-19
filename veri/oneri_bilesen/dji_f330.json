@@ -1,0 +1,70 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "dji_f330",
+  "koken": "beyan",
+  "kit_tipi": "belirsiz",
+  "kit_notu": "belirsiz",
+  "motor": {
+    "model": null,
+    "kv": 920,
+    "kutle_g": null,
+    "stator": "22x12 mm",
+    "vida_araligi_mm": null,
+    "kaynak": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+    "alinti": "Motor Stator Size: 22×12mm; Motor KV: 920rpm/V"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": 18,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+    "alinti": "ESC Current: 18A OPTO"
+  },
+  "pervane": {
+    "model": null,
+    "cap_inc": 8,
+    "adim_inc": 4.5,
+    "kutle_g": null,
+    "kaynak": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+    "alinti": "Propeller: 8 × 4.5in"
+  },
+  "batarya": {
+    "hucre": "3S-4S",
+    "kapasite_mah": null,
+    "kutle_g": null,
+    "kaynak": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+    "alinti": "Battery: 3S ~ 4S LiPo"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "yalnız şase (frame)",
+      "kutle_g": 156,
+      "kaynak": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "alinti": "Frame Weight: 156g"
+    },
+    {
+      "ne": "kalkış kütlesi aralığı (beyan)",
+      "kutle_g": [
+        600,
+        1200
+      ],
+      "kaynak": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "alinti": "Takeoff Weight: 600g ~ 1200g"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.model",
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "esc.kutle_g",
+    "pervane.model",
+    "pervane.kutle_g",
+    "batarya.kapasite_mah",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "ESC akımı çelişkili: kılavuz ve amain 18A OPTO, DJI ARF spec sayfası F330 için '15A OPTO' diyor (https://www-v1.dji.com/flame-wheel-arf/spec.html). ARF kitinin motor+ESC+pervane içerdiği ArduPilot arşiv sayfasında yazıyor ('includes motors, ESCs ... and Propellers', 'stock 8” DJI props'; https://ardupilot.org/copter/docs/dji-f330-flamewheel.html), ama F330 ARF kitinin bileşen kütleleri bulunamadı. ArduPilot sayfası (üretici değil) 3S 1800-2650 mAh öneriyor. E300 sistemi (2212 motor, 15A ESC, 9.4x4.3 pervane, 300 g/eksen) DJI'ya göre '350 ~ 450 model' için; F330'a uygulandığı doğrulanmadı (https://www-v1.dji.com/e300.html)."
+}

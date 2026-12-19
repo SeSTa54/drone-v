@@ -92,7 +92,8 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html; https://drones.altigator.com/hexsoon-edu450-p-42732.html; https://rcdrone.top/products/hex-edu-450-education-rack; https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/hexsoon_edu450.json",
+  "itki_bos_kutlede": true,
+  "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html; https://drones.altigator.com/hexsoon-edu450-p-42732.html; https://rcdrone.top/products/hex-edu-450-education-rack; https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/hexsoon_edu450.json; K80: boş kütle 870 g motor/ESC/pervane dahil ARF kütlesi (itki_bos_kutlede), kit pervanesi T-MOTOR T1045 II 10 inç (https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450, veri/oneri_bilesen/hexsoon_edu450.json)",
   "koken": {
     "batarya_montaj": "tahmin",
     "bos_kutle_kg": "beyan",
@@ -102,7 +103,7 @@
     "hardpointler": "hesap",
     "hardpointler.z": "tahmin",
     "kol_kutle_orani": "tahmin",
-    "max_pervane_inc": "tahmin",
+    "max_pervane_inc": "beyan",
     "motor_vida_araligi_mm": "tahmin",
     "mtow_kg": "tahmin",
     "otopilot_montaj": "tahmin",

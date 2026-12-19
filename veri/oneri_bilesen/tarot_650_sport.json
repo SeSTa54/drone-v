@@ -1,0 +1,91 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "tarot_650_sport",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase",
+  "motor": {
+    "model": "Tarot 4006 620KV (TL68P02)",
+    "kv": 620,
+    "kutle_g": 82,
+    "stator": "40.6 çap (sayfada 'm' yazıyor, yükseklik yok)",
+    "vida_araligi_mm": "27 mm eşkenar üçgen",
+    "kaynak": "https://www.flyingtech.co.uk/product/tarot-4006-620kv-4s-multirotor-brushless-disc-motor-tl68p02",
+    "alinti": "Weight: 82g ... Motor mounting specifications: 27mm equilateral triangle",
+    "notlar_secenek": "Satıcı üç seçenek öneriyor: 4006/620KV (TL68P02), 4114/320KV (TL100B08), 4008 6S 380KV (TL68P07); kütle yalnız TL68P02 için çekildi",
+    "alinti_oneri": "Suggested Brushless Motors: 4S/620KV 4006 motor (TL68P02), 4114/320KV motor (TL100B08), 6S 380KV 4008 motor (TL68P07)",
+    "kaynak_oneri": "https://rcdrone.top/products/tarot-650-sport-quadcopter-frame-tl65s01"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": [
+      20,
+      30
+    ],
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://rcdrone.top/products/tarot-650-sport-quadcopter-frame-tl65s01",
+    "alinti": "ESC: 20-30A (readymaderc: 'Suggested ESC: 20A – 40A')"
+  },
+  "pervane": {
+    "model": "T series carbon fiber",
+    "cap_inc": [
+      12,
+      15
+    ],
+    "adim_inc": null,
+    "kutle_g": null,
+    "kaynak": "https://rcdrone.top/products/tarot-650-sport-quadcopter-frame-tl65s01",
+    "alinti": "Recommended Propeller Size: 12''-15'' T series carbon fiber propellers"
+  },
+  "batarya": {
+    "hucre": "4S-6S",
+    "kapasite_mah": [
+      4000,
+      5000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://rcdrone.top/products/tarot-650-sport-quadcopter-frame-tl65s01",
+    "alinti": "Battery Compatibility: 10-15C, 14.8V-22.2V, 4000-5000mAh"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "şase net",
+      "kutle_g": 700,
+      "kaynak": "https://rcdrone.top/products/tarot-650-sport-quadcopter-frame-tl65s01",
+      "alinti": "Net Weight: 0.7kg"
+    },
+    {
+      "ne": "şase net (readymaderc)",
+      "kutle_g": 750,
+      "kaynak": "https://www.readymaderc.com/products/details/86704-tarot-tl65s01-650-sport-carbon-quad-frame-w-retracting-gear",
+      "alinti": "Net Weight: 0.75kg"
+    },
+    {
+      "ne": "şase toplam (standart konfig., ne içerdiği belirsiz)",
+      "kutle_g": 1000,
+      "kaynak": "https://www.readymaderc.com/products/details/86704-tarot-tl65s01-650-sport-carbon-quad-frame-w-retracting-gear",
+      "alinti": "Total Weight (Standard Config): ~1.00kg"
+    },
+    {
+      "ne": "uçuş kütlesi (AUW)",
+      "kutle_g": [
+        2600,
+        2800
+      ],
+      "kaynak": "https://www.flyingtech.co.uk/product/tarot-650-sport-carbon-fibre-foldable-quadcopter-frame",
+      "alinti": "All-up-weight: about 2.6~2.8kg (depo sayfa kopyası)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "esc.model",
+    "esc.kutle_g",
+    "pervane.adim_inc",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "motor stator yüksekliği"
+  ],
+  "notlar": "Kit yalnız şase + elektrikli iniş takımı (TL8X002). Motor/ESC/pervane önerisi aralık; tek bir kit konfigürasyonu yok. TL68P02 maks itki (1355 pervane) 1.58 kg (flyingtech motor sayfası). Akım aralığı satıcılar arasında çatışıyor (20-30A vs 20-40A); hücre 4S-6S."
+}

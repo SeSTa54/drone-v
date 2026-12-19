@@ -1,0 +1,86 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "dji_s1000",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": null,
+    "kv": 400,
+    "kutle_g": 158,
+    "stator": "41x14 mm",
+    "vida_araligi_mm": null,
+    "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+    "alinti": "Stator Size 41×14mm; KV 400rpm/V; Max Power 500W; Weight(with Cooling Fan) 158g"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": 40,
+    "kutle_g": 35,
+    "konum": "kol",
+    "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+    "alinti": "Working Current 40A; Working Voltage 6S LiPo; Weight(with Radiators) 35g"
+  },
+  "pervane": {
+    "model": "DJI 1552/1552R (katlanır)",
+    "cap_inc": 15,
+    "adim_inc": 5.2,
+    "kutle_g": 13,
+    "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+    "alinti": "Foldable Propeller 1552/1552R; Size 15×5.2inch; Weight 13g"
+  },
+  "batarya": {
+    "hucre": "6S",
+    "kapasite_mah": [
+      10000,
+      20000
+    ],
+    "kutle_g": null,
+    "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+    "alinti": "LiPo (6S、10000mAh~20000mAh、15C(Min))"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "kol (motor+ESC+pervane dahil), tek kol",
+      "kutle_g": 325,
+      "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "alinti": "Frame Arm Weight (Including Motor, ESC, Propeller): 325g"
+    },
+    {
+      "ne": "merkez gövde (iniş takımı tabanı ve servolar dahil)",
+      "kutle_g": 1330,
+      "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "alinti": "Center Frame Weight (with Landing Gear Mounting Base, Servos): 1330g"
+    },
+    {
+      "ne": "toplam (bataryasız)",
+      "kutle_g": 4200,
+      "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "alinti": "Total Weight: 4.2Kg"
+    },
+    {
+      "ne": "kalkış kütlesi aralığı",
+      "kutle_g": [
+        6000,
+        11000
+      ],
+      "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "alinti": "Takeoff Weight: 6.0Kg ~ 11.0Kg"
+    },
+    {
+      "ne": "hover gücü / süresi",
+      "kutle_g": 9500,
+      "kaynak": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "alinti": "Hover Power Consumption 1500W (@9.5Kg); Hover Time 15min (@15000mAh & 9.5Kg)"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.model",
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "ESC konumu 'kol': kol kütlesi ESC'yi içeriyor (DJI spec). Maks güç tüketimi 4000 W. Kol 325 - 158 - 35 - 13 = 119 g çıplak kol (aritmetik)."
+}

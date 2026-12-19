@@ -1,0 +1,68 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "dji_f450",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": null,
+    "kv": 960,
+    "kutle_g": 57,
+    "stator": "23x12 mm",
+    "vida_araligi_mm": null,
+    "kaynak": "https://www.bhphotovideo.com/c/product/1272299-REG/dji_cp_fq_000002_f450_arf_kit_with.html",
+    "alinti": "Stator Size 2.3 x 1.2 cm; Kv 960 rpm/V; Weight 2 oz / 57 g"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": 20,
+    "kutle_g": 27,
+    "konum": "bilinmiyor",
+    "kaynak": "https://www.bhphotovideo.com/c/product/1272299-REG/dji_cp_fq_000002_f450_arf_kit_with.html",
+    "alinti": "Persistent: 20 A maximum ... With Cable: 1 oz / 27 g (Without Cable 12.5 g)"
+  },
+  "pervane": {
+    "model": null,
+    "cap_inc": 9.4,
+    "adim_inc": 5.0,
+    "kutle_g": 13,
+    "kaynak": "https://www.bhphotovideo.com/c/product/1272299-REG/dji_cp_fq_000002_f450_arf_kit_with.html",
+    "alinti": "9.4 x 5.0\" / 24.0 x 12.7 cm; Weight 0.5 oz / 13 g"
+  },
+  "batarya": {
+    "hucre": "3S-4S",
+    "kapasite_mah": null,
+    "kutle_g": null,
+    "kaynak": "https://www.bhphotovideo.com/c/product/1272299-REG/dji_cp_fq_000002_f450_arf_kit_with.html",
+    "alinti": "3-4 S LiPo"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "yalnız şase (frame)",
+      "kutle_g": 282,
+      "kaynak": "https://www.bhphotovideo.com/c/product/1272299-REG/dji_cp_fq_000002_f450_arf_kit_with.html",
+      "alinti": "Frame Weight 9.9 oz / 282 g"
+    },
+    {
+      "ne": "kalkış kütlesi aralığı (beyan)",
+      "kutle_g": [
+        800,
+        1600
+      ],
+      "kaynak": "https://www.bhphotovideo.com/c/product/1272299-REG/dji_cp_fq_000002_f450_arf_kit_with.html",
+      "alinti": "Takeoff Weight 28-56 oz / 800-1600 g"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.model",
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "esc.konum",
+    "pervane.model",
+    "batarya.kapasite_mah",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "B&H ARF kiti 4 motor, 4 ESC, 3 çift pervane içeriyor; değerler DJI E305 sistemiyle (2312E 960KV) uyumlu ama sayfada model adı yok. DJI E305 spec sayfası (https://www-v1.dji.com/e305/spec.html) 800KV/4S varyantı için: motor 56 g, ESC 20A sürekli/12.5 g kablosuz/27 g kablolu, pervane 9.4x5.0 13 g, maks itki 850 g/rotor (14.8 V), önerilen 350~400 g/rotor. Eski ARF nesli E300 tabanlıydı (2212 920KV, 15A OPTO; bkz. dji_f550). Basic kit için DJI önerisi: 22x15/22x12 stator, 15A OPTO, 10x3.8 (3S) / 8x4.5 (4S) (https://www-v1.dji.com/flame-wheel-arf/spec.html)."
+}

@@ -2,8 +2,9 @@
 
 import numpy as np
 
+from ..hatalar import DronevHatasi
 from ..sabitler import AVIYONIK_BOYUT_M, AVIYONIK_KUTLE_KG
-from ..sema import BilesenKutle, CozulmusBuild, Sase
+from ..sema import BilesenKutle, CozulmusBuild, ItkiCifti, Sase
 from .atalet import ataletleri_topla, cubuk_ataleti, kutu_ataleti
 
 
@@ -43,8 +44,29 @@ def sase_parametrik_ataleti(s: Sase) -> tuple[np.ndarray, np.ndarray]:
     return ataletleri_topla(b, cog), cog
 
 
+KIT_SASE_PAYI_MIN = 0.25  # K80: kit kütlesinden itki düşüldükten sonra şaseye en az bu pay kalmalı
+
+
+def kit_disi_sase(s: Sase, it: ItkiCifti) -> Sase:
+    """K80: boş kütle ARF/kit kütlesiyse (motor+pervane+ESC dahil) şasenin kendi kütlesi = beyan − n·(çift bileşenleri).
+    Kalan pay KIT_SASE_PAYI_MIN'in altındaysa seçilen çift kit bileşenlerinden çok ağırdır: bileşim reddedilir."""
+    if not s.itki_bos_kutlede:
+        return s
+    cikan = len(s.hardpointler) * (it.motor_kutle_kg + it.pervane_kutle_kg + it.esc_kutle_kg)
+    kalan = s.bos_kutle_kg - cikan
+    if kalan < KIT_SASE_PAYI_MIN * s.bos_kutle_kg:
+        raise DronevHatasi(f"{s.id}: beyan kit kütlesi {s.bos_kutle_kg:.3f} kg motor/pervane/ESC dahil; {it.id} "
+                           f"bileşenleri {cikan:.3f} kg, şaseye {kalan:.3f} kg kalıyor (< %{KIT_SASE_PAYI_MIN:.0%}): "
+                           "çift kit bileşenlerinden çok ağır")
+    guncel = {"bos_kutle_kg": kalan}
+    if s.atalet_3x3 is not None:   # atalet beyan kütleye ölçeklenmişti; şekil aynı, kütle oranında küçülür
+        k = kalan / s.bos_kutle_kg
+        guncel["atalet_3x3"] = tuple(tuple(v * k for v in satir) for satir in s.atalet_3x3)
+    return s.model_copy(update=guncel)
+
+
 def bilesenleri_olustur(cb: CozulmusBuild) -> list[BilesenKutle]:
-    s, it, bat = cb.sase, cb.itki, cb.batarya
+    s, it, bat = kit_disi_sase(cb.sase, cb.itki), cb.itki, cb.batarya
     b = sase_bilesenleri(s)
     sifir = _m3(np.zeros((3, 3)))
     # K79: ESC şase boş kütlesine dahilse eklenmez; hardpoint'teyse (varsayılan) motorla tek nokta kütle (önceki model)

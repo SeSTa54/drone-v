@@ -1,0 +1,71 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "readytosky_s500",
+  "koken": "beyan",
+  "kit_tipi": "yalniz_sase",
+  "kit_notu": "yalnız şase",
+  "motor": {
+    "model": "önerilen (dahil değil): 2212 KV980; 2216 KV880/KV900; 3108 900KV",
+    "kv": [
+      880,
+      900,
+      980
+    ],
+    "kutle_g": null,
+    "stator": [
+      "2212",
+      "2216",
+      "3108"
+    ],
+    "vida_araligi_mm": null,
+    "kaynak": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+    "alinti": "Motor suggest: 2212 KV980; 2216 KV880 KV900; 3108 900KV (not include)"
+  },
+  "esc": null,
+  "pervane": {
+    "model": "önerilen (dahil değil): 1045/1047/1147/1238",
+    "cap_inc": [
+      10,
+      11,
+      12
+    ],
+    "adim_inc": [
+      4.5,
+      4.7,
+      4.7,
+      3.8
+    ],
+    "kutle_g": null,
+    "kaynak": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+    "alinti": "Prop Suggest: 1045/1047/1147/1238 (not include)"
+  },
+  "batarya": {
+    "hucre": "3S-4S",
+    "kapasite_mah": [
+      2200,
+      5200
+    ],
+    "kutle_g": null,
+    "kaynak": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+    "alinti": "Battery Suggest: 3S-4S 2200mAh-5200mAh (not include)"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "yalnız şase (gimbal hariç)",
+      "kutle_g": 405,
+      "kaynak": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "alinti": "Weight: 405g"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.kutle_g",
+    "motor.vida_araligi_mm",
+    "esc (hiç öneri yok)",
+    "pervane.kutle_g",
+    "batarya.kutle_g",
+    "itki_verisi",
+    "üretici (Readytosky) resmi sayfası/kılavuzu: manuals.plus PDF önceki turda erişilemedi"
+  ],
+  "notlar": "Kaynak yetkili satıcı değil, Readytosky markalı bayi sayfası (evelta). Öneriler birden çok seçenek; tek motor/pervane seçilmedi. adim_inc 1045→4.5, 1047→4.7, 1147→4.7, 1238→3.8 standart isimlendirme okuması (sayfa adım yazmıyor). Resmi Readytosky combo bulunamadı."
+}

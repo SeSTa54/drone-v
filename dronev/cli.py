@@ -259,6 +259,14 @@ def _koken_ozeti(a):
     print(a.cikis)
 
 
+def _oneri_ozeti(a):
+    from .oneri import oneri_ozeti
+
+    a.cikis.parent.mkdir(parents=True, exist_ok=True)
+    a.cikis.write_text(oneri_ozeti(a.veri), encoding="utf-8")
+    print(a.cikis)
+
+
 def _katsayi_denetim(a):
     import datetime
 
@@ -496,6 +504,11 @@ def main(argv=None) -> int:
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "koken-ozeti.md")
     s.set_defaults(f=_koken_ozeti)
+
+    s = alt.add_parser("oneri-ozeti", help="gövdelerin önerilen/kit bileşenlerini bugünkü seçimle karşılaştır (K80)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "oneri-bilesen.md")
+    s.set_defaults(f=_oneri_ozeti)
     s = alt.add_parser("katsayi-denetim", help="bütün ham itki tablolarının uydurma artık denetimi (K37)")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "itki-fit-denetimi.md")

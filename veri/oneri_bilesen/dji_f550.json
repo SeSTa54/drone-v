@@ -1,0 +1,78 @@
+{
+  "sema_surumu": "1.1",
+  "sase_id": "dji_f550",
+  "koken": "beyan",
+  "kit_tipi": "arf",
+  "kit_notu": "ARF (motor+ESC+pervane dahil)",
+  "motor": {
+    "model": "DJI 2212 (E300)",
+    "kv": 920,
+    "kutle_g": 50,
+    "stator": "22x12 mm",
+    "vida_araligi_mm": null,
+    "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f550-arf-hexacopter-drone-kit-dji-fw550/p235234",
+    "alinti": "(6) Motor (2212) ... Stator Size: 22×12mm; KV: 920 rpm/V; Weight: 50g"
+  },
+  "esc": {
+    "model": null,
+    "surekli_akim_a": 15,
+    "kutle_g": null,
+    "konum": "bilinmiyor",
+    "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f550-arf-hexacopter-drone-kit-dji-fw550/p235234",
+    "alinti": "(6) ESC (15A Opto)"
+  },
+  "pervane": {
+    "model": null,
+    "cap_inc": 9.4,
+    "adim_inc": 4.3,
+    "kutle_g": null,
+    "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f550-arf-hexacopter-drone-kit-dji-fw550/p235234",
+    "alinti": "(4) CW Blades (9.4x4.3); Diameter: 24x11cm"
+  },
+  "batarya": {
+    "hucre": "3S-4S",
+    "kapasite_mah": null,
+    "kutle_g": null,
+    "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f550-arf-hexacopter-drone-kit-dji-fw550/p235234",
+    "alinti": "Recommended Battery: 3S~4S LiPo (E300 system: Recommended battery: 3S Lipo)"
+  },
+  "toplam_kutleler": [
+    {
+      "ne": "yalnız şase (frame)",
+      "kutle_g": 478,
+      "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f550-arf-hexacopter-drone-kit-dji-fw550/p235234",
+      "alinti": "Frame Weight: 478g"
+    },
+    {
+      "ne": "kalkış kütlesi aralığı (beyan)",
+      "kutle_g": [
+        1200,
+        2400
+      ],
+      "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f550-arf-hexacopter-drone-kit-dji-fw550/p235234",
+      "alinti": "Takeoff Weight: 1200g ~ 2400g"
+    },
+    {
+      "ne": "E300 önerilen yük / maks itki (eksen başına)",
+      "kutle_g": {
+        "onerilen": 300,
+        "maks_itki": 600
+      },
+      "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f550-arf-hexacopter-drone-kit-dji-fw550/p235234",
+      "alinti": "Recommended load: 300 g/axis; Maximum Thrust: 600 g/axis"
+    }
+  ],
+  "itki_verisi": null,
+  "bulunamadi": [
+    "motor.vida_araligi_mm",
+    "esc.model",
+    "esc.kutle_g",
+    "esc.konum",
+    "pervane.model",
+    "pervane.kutle_g",
+    "batarya.kapasite_mah",
+    "batarya.kutle_g",
+    "itki_verisi"
+  ],
+  "notlar": "DJI kılavuzu (https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7) F550 için 15A OPTO ESC, 22x12 stator, 920KV, pervane 10x3.8 (3S) / 8x4.5 (4S) diyor; ARF kiti ise 9.4x4.3 pervane veriyor. Maks itki 600 g/eksen x6 = 3600 g, beyan MTOW 2400 g."
+}

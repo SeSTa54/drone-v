@@ -216,6 +216,10 @@ class Sase(KokenliKayit):
     # K79: ESC'nin konumu. Varsayılan hardpoint (bugünkü model: motorla aynı nokta). Ölçüm/fotoğrafla kol_ortasi
     # (hardpoint'in yarısı) veya govde (orijin) yazılabilir; atalet farkı F450'de %13 (denetim §3.2 F4).
     esc_konumu: Literal["hardpoint", "kol_ortasi", "govde"] = "hardpoint"
+    # K80: beyan boş kütle motor+pervane+ESC dahil ARF/kit kütlesi mi (ör. Hexsoon EDU450 "870 g without battery").
+    # True ise fizik, şase kütlesinden seçilen itki çiftinin n·(motor+pervane+ESC) kütlesini düşer ve bileşenleri
+    # hardpoint'e koyar: toplam kütle beyan kalır, dağılım için kit bileşenlerinin yerine çiftin kütlesi kullanılır.
+    itki_bos_kutlede: bool = False
     kaynak: str = Field(min_length=1)
     # K78: hesap alanlarının girdileri (alan:<ad>, sabit:<AD>, varsayim:<ad>); dronev/sema/dayanak.py
     dayanak: dict[str, list[str]] = {}
@@ -244,6 +248,8 @@ class Sase(KokenliKayit):
         n = duzen_motor_sayisi(self.frame_duzeni.value)
         if len(self.hardpointler) != n:
             raise ValueError(f"{self.frame_duzeni.value} {n} hardpoint ister, gelen {len(self.hardpointler)}")
+        if self.itki_bos_kutlede and self.esc_bos_kutlede:
+            raise ValueError("itki_bos_kutlede ESC'yi de kapsar; esc_bos_kutlede ile birlikte verilmez (K80)")
         return self
 
 

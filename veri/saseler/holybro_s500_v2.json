@@ -4,7 +4,7 @@
   "ad": "Holybro S500 V2",
   "kategori": "multirotor",
   "frame_duzeni": "quad_x",
-  "bos_kutle_kg": 0.311,
+  "bos_kutle_kg": 0.782,
   "kol_kutle_orani": 0.45,
   "govde_kutu_m": [
     0.12,
@@ -201,10 +201,11 @@
     ],
     "boyut_m": null
   },
-  "kaynak": "https://holybro.com/products/s500-v2-kit ve https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4 (dingil 480 mm, 383x385x240 mm, 2216 KV880, 1045 pervane); motor konumu, z ve vida deseni: colgecen/DroneSkeleton (MIT) S500 montaj geometrisi ölçümü (dingil 469.7 mm, spec -%2.1). CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_s500_v2.json, docs/arastirma/govde/holybro_s500_v2.md",
+  "itki_bos_kutlede": true,
+  "kaynak": "https://holybro.com/products/s500-v2-kit ve https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4 (dingil 480 mm, 383x385x240 mm, 2216 KV880, 1045 pervane); motor konumu, z ve vida deseni: colgecen/DroneSkeleton (MIT) S500 montaj geometrisi ölçümü (dingil 469.7 mm, spec -%2.1). CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_s500_v2.json, docs/arastirma/govde/holybro_s500_v2.md; K80: boş kütle 782 g ARF kit kütlesi (motor/ESC/pervane dahil, bataryasız; https://holybro.com/products/s500-v2-kit 'Weight:782g'), itki_bos_kutlede; önceki 0.311 kg tahmindi",
   "koken": {
     "batarya_montaj": "tahmin",
-    "bos_kutle_kg": "tahmin",
+    "bos_kutle_kg": "beyan",
     "carpisma_kutusu_m": "hesap",
     "carpisma_merkezi_m": "hesap",
     "govde_kutu_m": "beyan",
