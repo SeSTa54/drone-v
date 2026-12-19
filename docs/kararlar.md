@@ -600,7 +600,7 @@ tahmin) kaldı. Voksel doldurma denendi: 2 mm plakalar voksel boyutunda kalın s
   kayda yazılacaksa şase CoG'si de (`cog_kabuk_m` gibi) birlikte yazılmalı. Şimdilik kayda yazılmadığı için etkisi yok.
 
 ## K51 – Mesh sadeleştirme yalnız çok büyük mesh'te; motor çanı ve pervane görseli (2026-12-19)
-**Durum:** Kabul (GUI'de görünüm ve RTF teyidi bekliyor)
+**Durum:** Kabul (SITL ve GUI teyitli)
 **Bağlam:** sercan GUI'de görüntü bozulması ve X500 V2'de eksik parçalar gördü. Gölgeli çizimle karşılaştırma: K48
 toleransına (%1 köşegen, p99) rağmen sadeleştirme Tarot üst plakasının oyuklarını yıldız biçimli artefakta, X500 iniş
 takımı kızaklarını ve batarya tablasını buruşuk yüzeye çeviriyordu (p99.9 sapma Tarot 8.7 mm, X500 5.7 mm; p99
@@ -621,3 +621,8 @@ dronev yalnız gövde mesh'i ve yarı saydam pervane diski çiziyordu.
   raporunun kutusu ve merkezi yazıldı (X500 0.396×0.396×0.279 m, z −0.102; F450 z −0.049; köken hesap). Mesh hattı artık
   kayıttaki kutu mesh'i 1 cm'den fazla kapsamıyorsa uyarır.
 - Bilinen eksik: şablon gövdeye tek tip gri malzeme basıyor; PX4 x500'deki karbon dokusu ve beyaz kızak rengi yok.
+- SITL teyidi (GUI açık, n=1, 2.5 m kalkış + 30 s hover + 1 m adım + iniş): Tarot 19k üçgen RTF 0.98/0.88, X500 178k
+  0.99/0.90 (K48 30k'da 0.99/0.87), F450 175k 0.99/0.87 (K48 26k'da 0.97/0.85): sadeleştirmesiz mesh VirGL'de
+  yavaşlatmadı. Hover gazı PX4 tahminiyle %0.2 içinde, ULog uyarısı yok. GUI: Tarot plakası temiz, X500 kızakları ve
+  F450 ayakları zeminde, motorlar ve iki kanatlı pervaneler yerinde, renkler çapraz eşleşiyor. Kalan: pervane kenarları
+  12 kesitli yapı yüzünden basamaklı görünüyor; gövde dokusu yok.
