@@ -42,6 +42,8 @@ SECILENLER = (
     "tmotor_fpv2807_1250kv_7_5x4_6x3_6s",
     "tmotor_fpv2810_900kv_9_5x5x3_6s",
     "tmotor_fpv3110_1580kv_7_5x4_6x3_6s",
+    # K44 (2026-12-19): 3S/4S boşluğu, katalogda olmayan motorlardan, dilim uyarısı vermeyenler
+    "tmotor_mn5006_450kv_17x5_8_4s",
 )
 
 

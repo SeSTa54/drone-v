@@ -1,0 +1,90 @@
+{
+  "id": "sunnysky_v2806_650kv_cn12x5_4s",
+  "motor_id": "sunnysky_v2806_kv650",
+  "pervane_inc": 12,
+  "pervane_adim_inc": 5,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.047,
+  "pervane_kutle_kg": 0.0179,
+  "esc_kutle_kg": 0.015,
+  "motor_vida_araligi_mm": 19,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm",
+    "omega_max_rad_s"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1077.html (V2806 KV650 + EOLO CN12*5, 14.8 V; motor 47 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz olarak işaretli değil; ω_max tablodaki en yüksek rpm.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 2886,
+      "itki_g": 200,
+      "voltaj_v": 14.8,
+      "akim_a": 1
+    },
+    {
+      "gaz": null,
+      "rpm": 3545,
+      "itki_g": 300,
+      "voltaj_v": 14.8,
+      "akim_a": 1.7
+    },
+    {
+      "gaz": null,
+      "rpm": 4050,
+      "itki_g": 400,
+      "voltaj_v": 14.8,
+      "akim_a": 2.7
+    },
+    {
+      "gaz": null,
+      "rpm": 4446,
+      "itki_g": 500,
+      "voltaj_v": 14.8,
+      "akim_a": 3.7
+    },
+    {
+      "gaz": null,
+      "rpm": 4884,
+      "itki_g": 600,
+      "voltaj_v": 14.8,
+      "akim_a": 4.8
+    },
+    {
+      "gaz": null,
+      "rpm": 5226,
+      "itki_g": 700,
+      "voltaj_v": 14.8,
+      "akim_a": 6.2
+    },
+    {
+      "gaz": null,
+      "rpm": 5537,
+      "itki_g": 800,
+      "voltaj_v": 14.8,
+      "akim_a": 7.7
+    },
+    {
+      "gaz": null,
+      "rpm": 5904,
+      "itki_g": 900,
+      "voltaj_v": 14.8,
+      "akim_a": 9.3
+    },
+    {
+      "gaz": null,
+      "rpm": 6194,
+      "itki_g": 1000,
+      "voltaj_v": 14.8,
+      "akim_a": 11.3
+    },
+    {
+      "gaz": null,
+      "rpm": 6448,
+      "itki_g": 1100,
+      "voltaj_v": 14.8,
+      "akim_a": 12.8
+    }
+  ]
+}

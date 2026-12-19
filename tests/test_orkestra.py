@@ -90,6 +90,12 @@ def test_datasheetli_itki_tercih_edilir():
     from types import SimpleNamespace
 
     from dronev.orkestra import secim_puani
+    from dronev.sema.ortak import Koken
 
-    tahmin, olcum = SimpleNamespace(kaynak="tahmini: C_T≈0.10"), SimpleNamespace(kaynak="https://store.tmotor.com")
+    def kayit(**k):
+        return SimpleNamespace(koken_of=lambda a: k.get(a, Koken.BEYAN))
+
+    tahmin, olcum = kayit(kf=Koken.TAHMIN, km=Koken.TAHMIN), kayit(kf=Koken.HESAP, km=Koken.HESAP)
     assert secim_puani(0.45, tahmin) > secim_puani(0.40, olcum)
+    # K44: tork ölçümü olmayan (km tahmin) çift, eşit itki oranında ölçümlü çiftin gerisinde kalır
+    assert secim_puani(0.45, kayit(kf=Koken.HESAP, km=Koken.TAHMIN)) > secim_puani(0.45, olcum)

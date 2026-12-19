@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_v4008_kv380",
+  "uretici": "sunnysky",
+  "kv": 380,
+  "kutle_kg": 0.105,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti sunnysky_v4008_380kv_cn17x6_2_4s: https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1082.html (V4008 KV380 + EOLO CN17*6.2, 14.8 V; motor 105 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

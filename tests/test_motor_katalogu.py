@@ -62,3 +62,14 @@ def test_iki_ciftten_daha_kesin_koken_kalir(katalog):
     tahminli = ciftler[1].model_copy(update={"koken": ciftler[1].koken | {"motor_kutle_kg": Koken.TAHMIN}})
     m = motorlari_turet([ciftler[0], tahminli])["hobbywing_m4006highprot_kv330"]
     assert m["koken"]["kutle_kg"] == "beyan"
+
+
+def test_otomatik_secim_kucuk_pervaneyi_dislar(katalog):
+    """K44: 10 inçlik X500'e 5 inçlik FPV pervanesi otomatik seçimde önerilmez; açık seçimde reddedilmez."""
+    x500 = katalog.sase("holybro_x500_v2")
+    capler = {i.pervane_inc for i in katalog.uyumlu_itki_ciftleri(x500)}
+    assert capler and min(capler) >= 6.0
+    from dronev.sema import DroneBuild
+    b = DroneBuild(sema_surumu="1.1", model_adi="x", sase_id=x500.id,
+                   itki_cifti_id="sunnysky_er2205_2500kv_gf5040x3_4s", batarya_id="lipo_4s_5000")
+    assert katalog.coz(b).itki.pervane_inc == 5

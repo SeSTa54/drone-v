@@ -46,15 +46,27 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | hobbywing_xrotor3110_1150kv_hq8x4x3_6s | 0 | 6 | 1 | 5 | esc_kutle_kg, km, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | hobbywing_xrotor3115_1050kv_hq8x4_5x3_6s | 0 | 6 | 1 | 5 | esc_kutle_kg, km, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | hobbywing_xrotor3115_900kv_hq10x5x3_6s | 0 | 6 | 1 | 5 | esc_kutle_kg, km, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_er2205_2500kv_gf5040x3_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_er2207_1800kv_gf5045x3_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_m4006_740kv_cn15x5_5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_r2205_2300kv_gf5045x3_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_r2207_2580kv_gf5040x3_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_v2806_400kv_cn12x5_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v2806_650kv_cn12x5_4s | 0 | 4 | 1 | 7 | esc_kutle_kg, km, motor_vida_araligi_mm, omega_max_rad_s, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v3506_400kv_cn15x5_5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v3506_650kv_cn13x5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_v3508_380kv_cn15x5_5_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v3508_580kv_cn15x5_5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v3508_700kv_cn15x5_5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_v4006_380kv_cn15x5_5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v4006_740kv_cn13x5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v4008_380kv_cn17x6_2_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_v4008_600kv_cn15x5_5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_v4014_400kv_cn15x5_5_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_v5208_340kv_c18x6_5_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_x3510s_700kv_13x5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_x4110s_400kv_cn15x5_5_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| sunnysky_x4110s_680kv_cn13x5_4s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_x4112s_400kv_cn16x6_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_x5212s_340kv_cn22x6_5_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | sunnysky_x6215s_350kv_c20x6_2_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
@@ -73,6 +85,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | tmotor_mn4014_330kv_17x5_8_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_mn4014_400kv_15x5_6s | 0 | 5 | 1 | 6 | esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_mn4110_300kv_17x5_8_6s | 0 | 5 | 2 | 5 | esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
+| tmotor_mn5006_450kv_17x5_8_4s | 0 | 5 | 2 | 5 | esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_mn5008_400kv_16x5_4_6s | 0 | 5 | 2 | 5 | esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_mn605s_320kv_22x6_6_6s | 0 | 5 | 2 | 5 | esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 
@@ -90,15 +103,27 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | hobbywing_xrotor3110_kv1150 | 0 | 3 | 0 | 0 | – |
 | hobbywing_xrotor3115_kv1050 | 0 | 3 | 0 | 0 | – |
 | hobbywing_xrotor3115_kv900 | 0 | 3 | 0 | 0 | – |
+| sunnysky_er2205_kv2500 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_er2207_kv1800 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_m4006_kv740 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_r2205_kv2300 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_r2207_kv2580 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_v2806_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v2806_kv650 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v3506_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v3506_kv650 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_v3508_kv380 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v3508_kv580 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v3508_kv700 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_v4006_kv380 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v4006_kv740 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v4008_kv380 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v4008_kv600 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_v4014_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_v5208_kv340 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_x3510s_kv700 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_x4110s_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_x4110s_kv680 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_x4112s_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_x5212s_kv340 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | sunnysky_x6215s_kv350 | 0 | 2 | 0 | 1 | vida_araligi_mm |
@@ -117,6 +142,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | tmotor_mn4014_kv330 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | tmotor_mn4014_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | tmotor_mn4110_kv300 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn5006_kv450 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | tmotor_mn5008_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 | tmotor_mn605s_kv320 | 0 | 2 | 0 | 1 | vida_araligi_mm |
 
@@ -138,6 +164,6 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | Köken | Alan | Oran |
 |---|---:|---:|
 | olculmus | 0 | %0 |
-| beyan | 355 | %40 |
-| hesap | 93 | %11 |
-| tahmin | 435 | %49 |
+| beyan | 445 | %41 |
+| hesap | 107 | %10 |
+| tahmin | 526 | %49 |

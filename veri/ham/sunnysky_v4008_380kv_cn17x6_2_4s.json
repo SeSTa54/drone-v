@@ -1,0 +1,103 @@
+{
+  "id": "sunnysky_v4008_380kv_cn17x6_2_4s",
+  "motor_id": "sunnysky_v4008_kv380",
+  "pervane_inc": 17,
+  "pervane_adim_inc": 6.2,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.105,
+  "pervane_kutle_kg": 0.0386,
+  "esc_kutle_kg": 0.015,
+  "motor_vida_araligi_mm": 25,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1082.html (V4008 KV380 + EOLO CN17*6.2, 14.8 V; motor 105 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 1545,
+      "itki_g": 200,
+      "voltaj_v": 14.8,
+      "akim_a": 0.7
+    },
+    {
+      "gaz": null,
+      "rpm": 1873,
+      "itki_g": 300,
+      "voltaj_v": 14.8,
+      "akim_a": 1.2
+    },
+    {
+      "gaz": null,
+      "rpm": 2142,
+      "itki_g": 400,
+      "voltaj_v": 14.8,
+      "akim_a": 1.7
+    },
+    {
+      "gaz": null,
+      "rpm": 2403,
+      "itki_g": 500,
+      "voltaj_v": 14.8,
+      "akim_a": 2.4
+    },
+    {
+      "gaz": null,
+      "rpm": 2579,
+      "itki_g": 600,
+      "voltaj_v": 14.8,
+      "akim_a": 3.1
+    },
+    {
+      "gaz": null,
+      "rpm": 2770,
+      "itki_g": 700,
+      "voltaj_v": 14.8,
+      "akim_a": 3.8
+    },
+    {
+      "gaz": null,
+      "rpm": 2956,
+      "itki_g": 800,
+      "voltaj_v": 14.8,
+      "akim_a": 4.6
+    },
+    {
+      "gaz": null,
+      "rpm": 3090,
+      "itki_g": 900,
+      "voltaj_v": 14.8,
+      "akim_a": 5.5
+    },
+    {
+      "gaz": null,
+      "rpm": 3294,
+      "itki_g": 1000,
+      "voltaj_v": 14.8,
+      "akim_a": 6.5
+    },
+    {
+      "gaz": null,
+      "rpm": 3548,
+      "itki_g": 1200,
+      "voltaj_v": 14.8,
+      "akim_a": 8.5
+    },
+    {
+      "gaz": null,
+      "rpm": 3859,
+      "itki_g": 1400,
+      "voltaj_v": 14.8,
+      "akim_a": 10.8
+    },
+    {
+      "gaz": null,
+      "rpm": 4078,
+      "itki_g": 1570,
+      "voltaj_v": 14.8,
+      "akim_a": 13
+    }
+  ]
+}

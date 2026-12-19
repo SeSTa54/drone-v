@@ -42,6 +42,19 @@ SECILENLER = (
     "sunnysky_v5208_340kv_c18x6_5_6s",
     "sunnysky_x6215s_350kv_c20x6_2_6s",
     "sunnysky_x5212s_340kv_cn22x6_5_6s",
+    # K44 (2026-12-19): 3S/4S boşluğu, katalogda olmayan motorlardan, dilim uyarısı vermeyenler
+    "sunnysky_r2205_2300kv_gf5045x3_4s",
+    "sunnysky_er2205_2500kv_gf5040x3_4s",
+    "sunnysky_m4006_740kv_cn15x5_5_4s",
+    "sunnysky_v2806_650kv_cn12x5_4s",
+    "sunnysky_v3506_400kv_cn15x5_5_4s",
+    "sunnysky_v3506_650kv_cn13x5_4s",
+    "sunnysky_v3508_580kv_cn15x5_5_4s",
+    "sunnysky_v3508_700kv_cn15x5_5_4s",
+    "sunnysky_v4006_740kv_cn13x5_4s",
+    "sunnysky_v4008_380kv_cn17x6_2_4s",
+    "sunnysky_v4008_600kv_cn15x5_5_4s",
+    "sunnysky_x4110s_680kv_cn13x5_4s",
 )
 
 

@@ -456,3 +456,21 @@ hiçbir şey engellemiyordu. faz-2 §3.1 ayrı parça kayıtlarını öngörüyo
 - Pervane ve ESC için ayrı kayıt şimdilik açılmadı: 38 çiftin 37'sinde pervane kütlesi, 40'ının 40'ında ESC kütlesi tahmin;
   ayrı kayıt bilgi eklemez, yalnız tahmini çoğaltır. Ölçülmüş ya da beyan edilmiş pervane/ESC verisi geldiğinde aynı
   desenle (`veri/pervaneler`, `veri/escler`) eklenir. Pervane aerodinamiği zaten çifte özgüdür (kf/km çiftten ölçülür).
+
+## K44 – 3S/4S itki verisi, köken tabanlı seçim cezası, pervane alt sınırı (2026-12-19)
+**Durum:** Kabul (alt madde "küçük şaseler" açık soru)
+**Bağlam:** Katalogda 40 itki çiftinin yalnız 10'u 3S/4S idi. Kaydedilmiş SunnySky ve T-Motor sayfalarında ayrıştırılmış ama
+seçilmemiş 100'den fazla 4S tablo vardı (yeni sayfa indirilmedi).
+**Karar:**
+- Katalogda olmayan motorlardan, nominal voltajlı, ≥5 noktalı, K37 dilim uyarısı vermeyen ve motor başına en çok noktalı
+  13 çift eklendi (SunnySky 12, T-Motor MN5006 1, ayrıştırıcı `SECILENLER`). 3S/4S: 10 → 23 çift, motor 39 → 52.
+  SunnySky tablolarında tork yok: km K16 oranıyla (tahmin).
+- `secim_puani` cezası alan kökeninden: kf tahminse 0.1 (K34 ile aynı), km ve ω_max'ın her biri tahminse 0.02. Eskiden
+  yalnız kaynağı "tahmini" ile başlayan kayıt cezalanıyordu; tork ölçümü olmayan elle kayıt ölçümlü kayıtla eşit sayılıyordu.
+- Otomatik seçimde pervane çapı ≥ 0.6 × `max_pervane_inc` (`MIN_PERVANE_ORANI`). Yeni 5" FPV çiftleri 10"lik X500'ün üst
+  sınırına uyduğu için seçiliyordu. Açıkça verilen `--itki` bu sınıra tabi değil.
+- Toplu seçimde değişen şaseler: ZD680, ZD550, XS690, S500 (Readytosky), Tarot 690. Hepsi tork ölçümlü T-Motor MN2806
+  çiftlerine geçti (km hesap). F450 ve X500 seçimi aynı.
+**Açık soru (sercan):** F330, QAV250 ve Chimera7 hâlâ seçimsiz. Uyumlu 3S/4S/6S FPV çiftlerinin hepsinde hover itki oranı
+0.11–0.21; K28 alt sınırı %25. Yarış/FPV gövdeleri doğaları gereği bu aralıkta. Ya K28 bu sınıf için gevşetilir, ya bu
+gövdeler kapsam dışı sayılır, ya da F330 için 8" düşük KV (2212 sınıfı, 3S) tablo verisi eklenir (yalnız sonuncusu veri işi).

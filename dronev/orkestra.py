@@ -70,8 +70,13 @@ def sase_bul(katalog: Katalog, hedef: str):
 
 
 def secim_puani(itki_orani: float, itki) -> float:
-    """Küçük daha iyi. Hedef itki oranı 0.45; datasheet'e dayanmayan (yalnız tahmin) itki kaydı 0.1 ceza alır (K34)."""
-    return abs(itki_orani - 0.45) + (0.1 if itki.kaynak.lower().startswith("tahmini") else 0.0)
+    """Küçük daha iyi. Hedef itki oranı 0.45. Ceza alan bazlı kökenden (K34, K44): kf tahminse 0.1 (datasheet'e
+    dayanmayan kayıt), km ve ω_max'ın her biri tahminse 0.02 (tork ölçümü yok / tam gaz satırı yok)."""
+    from .sema.ortak import Koken
+
+    ceza = 0.1 if itki.koken_of("kf") is Koken.TAHMIN else 0.0
+    ceza += sum(0.02 for a in ("km", "omega_max_rad_s") if itki.koken_of(a) is Koken.TAHMIN)
+    return abs(itki_orani - 0.45) + ceza
 
 
 def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):

@@ -9,6 +9,8 @@ from ..hatalar import KatalogHatasi, SemaHatasi
 from .build import CozulmusBuild, DroneBuild
 from .parcalar import BataryaProfili, ItkiCifti, Motor, Sase
 
+MIN_PERVANE_ORANI = 0.6  # K44
+
 _KLASORLER = {"saseler": Sase, "itki": ItkiCifti, "bataryalar": BataryaProfili, "motorlar": Motor}
 
 
@@ -76,9 +78,14 @@ class Katalog:
         return self._al(self._batarya, id_, "batarya")
 
     def uyumlu_itki_ciftleri(self, sase: Sase) -> list[ItkiCifti]:
-        """Şasenin pervane ve motor vida aralığı kısıtına uyan itki çiftleri (doküman 2B)."""
+        """Şasenin pervane ve motor vida aralığı kısıtına uyan itki çiftleri (doküman 2B).
+
+        K44: otomatik seçimde pervane çapı alt sınırı MIN_PERVANE_ORANI × max_pervane_inc. Şase üreticileri bir pervane
+        aralığı önerir; yalnız üst sınırla 10"lik X500'e 5"lik FPV pervanesi seçilebiliyordu (disk yükü 4 kat, verim
+        düşük, gerçek bir yapılandırma değil). `--itki` ile açıkça verilen çift bu sınıra tabi değildir (`coz`)."""
+        alt = MIN_PERVANE_ORANI * sase.max_pervane_inc
         return [i for i in self._itki.values()
-                if i.pervane_inc <= sase.max_pervane_inc
+                if alt <= i.pervane_inc <= sase.max_pervane_inc
                 and any(abs(i.motor_vida_araligi_mm - v) < 0.5 for v in sase.motor_vida_araligi_mm)]
 
     def coz(self, build: DroneBuild) -> CozulmusBuild:
