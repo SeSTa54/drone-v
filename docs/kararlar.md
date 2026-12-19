@@ -679,7 +679,7 @@ değen parçalar ortak köşe alıp kapalılığı bozuyordu (X500 kapalı yüze
   görüntüsü alınırken), tekrarlanmadı.
 
 ## K54 – F330 ve F550'ye parçalı gerçek mesh; parça malzemesi (2026-12-19)
-**Durum:** Kabul (SITL teyidi katalog kabul uçuşunda)
+**Durum:** Kabul; SITL teyitli (katalog kabul uçuşu, GUI açık: F330 ve F550 mesh'li sürümler kalktı, hover etti, indi; ULog uyarısı yok)
 **Bağlam:** Araştırma kayıtlarında (docs/arastirma/govde) F330 ve F550 için ctu-mrs BSD-3 parçalı DAE'ler "kullanılabilir"
 işaretliydi; K49 parçalı mesh desteğiyle bağlanabilir hale geldi. DJI kolları karbon değil PA66-GF30, plakalar FR-4 PCB;
 parça adından malzeme çıkmıyor ve birleşik PLY parça kimliğini taşımıyor.
@@ -695,7 +695,7 @@ parça adından malzeme çıkmıyor ve birleşik PLY parça kimliğini taşımı
 - İçi boş borular (Tarot) için duvar kalınlığı verisi yok; kalınlık uydurulmadı, Tarot parametrik kalır.
 
 ## K55 – OpenSCAD polyhedron okuma; Holybro S500 V2 gerçek mesh (2026-12-19)
-**Durum:** Kabul (SITL teyidi katalog kabul uçuşunda)
+**Durum:** Kabul; SITL teyitli (katalog kabul uçuşu, GUI açık: S500 V2 mesh'li sürüm kalktı, hover etti, indi; ULog uyarısı yok)
 **Bağlam:** S500 V2 için tek açık lisanslı model colgecen/DroneSkeleton (MIT): parçalar son konumlarında, her biri tek
 `polyhedron` içeren .scad dosyası. trimesh .scad okumuyor; VM'de OpenSCAD kurulu değil (kurmak ek bağımlılık).
 **Karar:**
