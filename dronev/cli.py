@@ -84,9 +84,10 @@ def _olustur(a):
                                dogruluk_modu=a.dogruluk)
             try:
                 cb = k.coz(build)
+                # seçim prototype, son build kendi modunda; K82: kit kütlesine sığmayan çift (K80) burada elenir
+                fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.PROTOTYPE)
             except DronevHatasi:
                 continue
-            fs = fizik_hesapla(cb, kati=False, mod=DogrulukModu.PROTOTYPE)   # seçim prototype, son build kendi modunda
             if fs.gecti:
                 adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg, bat), build, cb, fs))
     if not adaylar:

@@ -1147,7 +1147,7 @@ var); DJI E300 2212 50 g beyanı katalogdaki `e2212` referans çiftine işlenmed
 Hiçbir gövdede üretici itki tablosu yok (Foxtech için T-Motor MN3508 tablosu).
 
 ## K81 – Strict veri eksikleri: onaylanan veri ve yöntem düzeltmeleri (2026-12-19)
-**Durum:** Kabul (birim test); seçimi değişen gövdelerin VM SITL kabulü açık
+**Durum:** Kabul; VM SITL 18/20 geçti, EDU450 ve S500 V2 üretimde durdu → K82
 **Bağlam:** `docs/arastirma/strict-mod-veri-eksikleri.md`. sercan önerilen seçeneği seçti (Ö1, Ö2, Ö3, Ö5, Ö6, Ö7).
 Kabul kriteri gevşetilmedi; hiçbir tahmin yeniden etiketlenmedi.
 **Karar:**
@@ -1161,3 +1161,15 @@ Kabul kriteri gevşetilmedi; hiçbir tahmin yeniden etiketlenmedi.
 - Ö7: F330 kol oranı 0.743 (parametrik atalet +%3), F550 0.614 (atalet kayıtta, etkisiz).
 **Sonuç:** strict hâlâ geçmez; kalan 4–7 alan montaj noktaları, pervane/ESC kütlesi, kol oranı, gövde kutusu, km.
 Ö4 (ESC ayrı ürün kaydı) ve Ö8 (montaj ölçümü) açık.
+
+## K82 – Kit kütlesine sığmayan çift seçimde elenir (2026-12-19)
+**Durum:** Kabul (birim test); iki gövdenin VM SITL'i bu düzeltmeyle tekrar
+**Bağlam:** K81 VM kabulünde Hexsoon EDU450 ve Holybro S500 V2 `dronev olustur`da durdu: K80'in `kit_disi_sase`
+denetimi (kit kütlesinden çift düşülünce şaseye < %25 kalıyorsa ret) `fizik_hesapla` içinde hata fırlatıyor, ama
+`olustur`'un aday döngüsü yalnız `Katalog.coz` hatasını yakalıyordu. Seçici kit kütlesine sığmayan ağır 6S çifti
+(EDU450: XRotor 3115, 0.792 kg; S500 V2: XRotor 2812, 0.603 kg) en iyi aday sanıp üretimi durduruyordu.
+`orkestra.en_iyi_build` aynı hatayı zaten yakalıyordu; iki seçim yolu farklıydı.
+**Karar:** `olustur` döngüsünde `fizik_hesapla` da `try` içinde; reddedilen bileşim aday olmaz, sıradaki adaya
+geçilir. Eşik (%25) değişmedi.
+**Sonuç:** EDU450 → SunnySky X2212 980KV + APC 9045 + Tattu 3S 5300 (1.445 kg, itki oranı 0.460); S500 V2 → aynı
+çift (1.357 kg, 0.432).
