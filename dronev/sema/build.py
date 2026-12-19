@@ -25,8 +25,8 @@ class DroneBuild(BaseModel):
     otopilot: Otopilot = Otopilot.PX4  # K23
     motor_modeli: MotorModeli | None = None  # None: otopilotun varsayılanı (K23)
     airframe_id: int | None = Field(default=None, ge=1000, le=99999)  # PX4 SYS_AUTOSTART; None: otomatik
-    # K38: True ise airframe'e THR_MDL_FAC yazılır ve MPC_THR_HOVER itki uzayında verilir (SITL'de doğrulanana kadar kapalı)
-    px4_itki_egrisi: bool = False
+    # K38: True ise airframe'e THR_MDL_FAC yazılır ve MPC_THR_HOVER itki uzayında verilir (F450 SITL ile doğrulandı)
+    px4_itki_egrisi: bool = True
 
     @model_validator(mode="after")
     def _motor_otopilot_uyumu(self):

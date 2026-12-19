@@ -373,8 +373,8 @@ sıralı üç eşit dilimde (alt/orta/üst) yanlılık, RMSE ve ortalama göreli
 **Sonuç:** 38 kayıttan 4'ü alt dilimde −10…−18 % (model fazla itki tahmin ediyor): hobbywing xrotor3110, tmotor F90,
 FPV2810, FPV3110. Bunların hiçbiri şu anki toplu raporda seçili değil. Seçilirse hover ω'nın alt dilime düşüp düşmediği kontrol edilmeli.
 
-## K38 – PX4 itki eğrisi THR_MDL_FAC, isteğe bağlı (2026-12-19)
-**Durum:** Kabul (varsayılan kapalı; SITL karşılaştırması bekliyor)
+## K38 – PX4 itki eğrisi THR_MDL_FAC (2026-12-19)
+**Durum:** Kabul, varsayılan açık (F450 SITL ile doğrulandı; X500 V2 teyidi sürüyor)
 **Bağlam:** gz_bridge normalize çıktı x'i ω = ω_min + x(ω_max − ω_min) ile doğrusal eşler (SIM_GZ_EC_MIN/MAX), MulticopterMotorModel
 itkiyi ω² ile üretir. PX4 THR_MDL_FAC=0 iken itkiyi x ile doğrusal sanar; kontrol kazancı gazla değişir. PX4 v1.18
 `mixer_module/functions/FunctionMotors.hpp`: bağıl itki = f·x² + (1−f)·x. PX4'ün x500 airframe'i bu parametreyi yazmıyor.
@@ -405,3 +405,11 @@ reddedilir. Değer denetim raporunda ve tabloda görünür; itki kayıtları de�
 38 itki kaydı ham tablolardan yeniden üretildi (yalnız bu alan eklendi). Fizik sonucunda hover ω bu değerin altındaysa
 dışdeğerleme uyarısı verilir (kapı değil). Ham tablosu olmayan tahmini kayıtlarda alan boştur.
 **Sonuç:** Toplu rapordaki 19 seçimin hiçbiri tablonun altında hover etmiyor; hepsi yeni atalet kontrolünden (K36) de geçiyor.
+
+**SITL sonucu (2026-12-19, sercan'ın VM'i: Ubuntu 24.04 ARM64, PX4 v1.18, Gazebo Harmonic, F450 3S, her ayar n=1):**
+- Hover ve 1 m adım: fark yok (hover tahmini/MPC_THR_HOVER farkı −0.05 % / −0.09 %, aşım 0.5 / 0.8 %, aynı fiziksel devir 433.9 rad/s).
+- Dinamik uçuş (8 m tırmanış/iniş, yükseltilmiş hız/ivme sınırları), PX4'ün varsaydığı itki oranı ile gövde ivmesinden ölçülen oran:
+  doğrusal eğim 1.418 → 0.971 (ideal 1), RMS fark 0.054 → 0.007; yüksek gazda kazanç hatası +56…+70 % → ±1 %.
+  z takip RMS/maks 7.6/38 cm → 4.1/18 cm, vz 0.133/0.81 → 0.043/0.24 m/s. Kapalı ayardaki sapma (0.15+0.85x)² modelinin
+  öngörüsüyle örtüşüyor (öngörülen 1.506 ve 0.351, ölçülen 1.532 ve 0.359). Tırmanışta açısal hız RMS'i 2.5 → 3.1 °/s (küçük artış).
+- Karar: `px4_itki_egrisi` varsayılanı true. Sınırlar: tek uçuş, tek araç; X500 V2 dinamik uçuşu ile teyit edilecek.

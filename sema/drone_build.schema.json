@@ -62,7 +62,7 @@
       "default": "px4"
     },
     "px4_itki_egrisi": {
-      "default": false,
+      "default": true,
       "title": "Px4 Itki Egrisi",
       "type": "boolean"
     },

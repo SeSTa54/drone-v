@@ -224,10 +224,11 @@ def test_thr_mdl_fac_analitik():
 
 def test_px4_itki_egrisi_secimli(f450, tmp_path):
     fs = fizik_hesapla(f450)
-    kapali = (next((paket_yaz(f450, fs, tmp_path / "a", yollar.SABLONLAR) / "airframe").iterdir())).read_text()
+    assert f450.build.px4_itki_egrisi  # K38: varsayılan açık
+    kapali_cb = f450.model_copy(update={"build": f450.build.model_copy(update={"px4_itki_egrisi": False})})
+    kapali = (next((paket_yaz(kapali_cb, fs, tmp_path / "a", yollar.SABLONLAR) / "airframe").iterdir())).read_text()
     assert "param set-default THR_MDL_FAC" not in kapali and "önerilen THR_MDL_FAC" in kapali
-    acik_cb = f450.model_copy(update={"build": f450.build.model_copy(update={"px4_itki_egrisi": True})})
-    acik = (next((paket_yaz(acik_cb, fs, tmp_path / "b", yollar.SABLONLAR) / "airframe").iterdir())).read_text()
+    acik = (next((paket_yaz(f450, fs, tmp_path / "b", yollar.SABLONLAR) / "airframe").iterdir())).read_text()
     p = {l.split()[2]: float(l.split()[3]) for l in acik.splitlines() if l.startswith("param set-default")
          and l.split()[3].replace(".", "").replace("-", "").isdigit()}
     q = {l.split()[2]: float(l.split()[3]) for l in kapali.splitlines() if l.startswith("param set-default")
