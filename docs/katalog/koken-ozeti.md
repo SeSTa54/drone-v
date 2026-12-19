@@ -76,6 +76,50 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | tmotor_mn5008_400kv_16x5_4_6s | 0 | 5 | 2 | 5 | esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 | tmotor_mn605s_320kv_22x6_6_6s | 0 | 5 | 2 | 5 | esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabiti_asagi_s, zaman_sabiti_yukari_s |
 
+## Motorlar
+
+| Kayıt | olculmus | beyan | hesap | tahmin | Tahmin alanları |
+|---|---:|---:|---:|---:|---|
+| dji_2212_920kv | 0 | 1 | 0 | 2 | kutle_kg, vida_araligi_mm |
+| hobbywing_m4006highprot_kv330 | 0 | 3 | 0 | 0 | – |
+| hobbywing_m4006light_kv350 | 0 | 3 | 0 | 0 | – |
+| hobbywing_xrotor2807_kv1300 | 0 | 3 | 0 | 0 | – |
+| hobbywing_xrotor2807_kv1700 | 0 | 3 | 0 | 0 | – |
+| hobbywing_xrotor2812_kv1100 | 0 | 3 | 0 | 0 | – |
+| hobbywing_xrotor2812_kv900 | 0 | 3 | 0 | 0 | – |
+| hobbywing_xrotor3110_kv1150 | 0 | 3 | 0 | 0 | – |
+| hobbywing_xrotor3115_kv1050 | 0 | 3 | 0 | 0 | – |
+| hobbywing_xrotor3115_kv900 | 0 | 3 | 0 | 0 | – |
+| sunnysky_er2207_kv1800 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_r2207_kv2580 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v2806_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v3508_kv380 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v4006_kv380 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v4014_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_v5208_kv340 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_x3510s_kv700 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_x4110s_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_x4112s_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_x5212s_kv340 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| sunnysky_x6215s_kv350 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_air2213_kv1000 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_air2216ii_kv920 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_f90_kv1300 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_fpv2807_kv1250 | 0 | 3 | 0 | 0 | – |
+| tmotor_fpv2810_kv900 | 0 | 3 | 0 | 0 | – |
+| tmotor_fpv3110_kv1580 | 0 | 3 | 0 | 0 | – |
+| tmotor_mn2212v2_kv920 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn2806_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn2806_kv650 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn3508_kv380 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn4004_kv300 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn4006_kv380 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn4014_kv330 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn4014_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn4110_kv300 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn5008_kv400 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+| tmotor_mn605s_kv320 | 0 | 2 | 0 | 1 | vida_araligi_mm |
+
 ## Bataryalar
 
 | Kayıt | olculmus | beyan | hesap | tahmin | Tahmin alanları |
@@ -94,6 +138,6 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | Köken | Alan | Oran |
 |---|---:|---:|
 | olculmus | 0 | %0 |
-| beyan | 266 | %35 |
-| hesap | 93 | %12 |
-| tahmin | 407 | %53 |
+| beyan | 355 | %40 |
+| hesap | 93 | %11 |
+| tahmin | 435 | %49 |

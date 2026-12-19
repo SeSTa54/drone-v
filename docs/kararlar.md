@@ -442,3 +442,17 @@ değerin üretici beyanı mı, tablodan uydurma mı, varsayım mı olduğu gör�
 **Sonuç:** Kataloğun 766 zorunlu fiziksel alanından 0'ı ölçülmüş, 266'sı (%35) beyan, 93'ü (%12) hesap, 407'si (%53) tahmin.
 Veri toplama önceliği bu tablodan okunur. JSON Schema'da köken tamlığı ifade edilemez; denetim Pydantic doğrulayıcısında.
 **İlişki:** faz-2 §3.1'deki `tahmini_alanlar: list` önerisinin yerini alır; ayrı motor/pervane/ESC kayıtları (şema 2.0) sonraki adım.
+
+## K43 – Motor kataloğu (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Motor kütlesi ve vida aralığı her itki çiftinde tekrar ediyordu; aynı motorun iki çiftte farklı değerle görünmesini
+hiçbir şey engellemiyordu. faz-2 §3.1 ayrı parça kayıtlarını öngörüyordu.
+**Karar:**
+- `Motor` kaydı (`veri/motorlar`, şema 1.1): `uretici`, `kv` (id'den; yoksa None), `kutle_kg`, `vida_araligi_mm` (liste),
+  `kaynak`, alan bazlı `koken` (K42). `dronev motor-katalogu` kayıtları itki çiftlerinden üretir; aynı motor iki çiftte
+  çelişirse üretim durur, iki çift farklı kökenle aynı değeri veriyorsa daha kesin köken kalır.
+- `Katalog.yukle` her çiftin motorunun katalogda olduğunu ve kütle/vida aralığının motor kaydıyla aynı olduğunu denetler.
+  `Katalog.motor(id)` eklendi. 39 motor üretildi; 40 çift tutarlı.
+- Pervane ve ESC için ayrı kayıt şimdilik açılmadı: 38 çiftin 37'sinde pervane kütlesi, 40'ının 40'ında ESC kütlesi tahmin;
+  ayrı kayıt bilgi eklemez, yalnız tahmini çoğaltır. Ölçülmüş ya da beyan edilmiş pervane/ESC verisi geldiğinde aynı
+  desenle (`veri/pervaneler`, `veri/escler`) eklenir. Pervane aerodinamiği zaten çifte özgüdür (kf/km çiftten ölçülür).

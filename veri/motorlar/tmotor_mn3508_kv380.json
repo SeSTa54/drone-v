@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn3508_kv380",
+  "uretici": "tmotor",
+  "kv": 380,
+  "kutle_kg": 0.103,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti tmotor_mn3508_380kv_15x5_4s: https://store.tmotor.com/goods-354-MN3508.html (KV380, 15*5CF, 14.8 V tablosu: 2600-4500 rpm, 430-1100 g; motor 103 g kablolu). kf orijinden geçen en küçük kareler, R²=0.984; ω_max = 4500 rpm. Tahmini: km (tork ölçümü yok, K16: kf·0.40·D/2π), pervane/ESC kütlesi, vida aralığı, zaman sabitleri. Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

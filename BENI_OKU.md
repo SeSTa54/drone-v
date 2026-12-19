@@ -42,7 +42,8 @@ dronev katsayi-denetim                                       # bütün itki tabl
 dronev paket-dogrula ciktilar/f450_3s                        # paketi dronev_manifest.json ile karşılaştır (K39)
 dronev koken-ozeti                                           # kataloğun alan kökeni dağılımı → docs/katalog/koken-ozeti.md (K42)
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
-pytest                                                       # 289 test; Gazebo/SITL testleri kurulum yoksa atlanır
+dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
+pytest                                                       # 297 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -76,6 +77,7 @@ ArduPilot ikincil hedeftir: `veri/ornekler/f450_3s_ardupilot.json`.
 | Şase keşif/katalog modülü (`dronev kesfet`, K30) | Tamam: 7 şaseyle denendi; hexa/octo çekirdek desteği bekliyor |
 | İlk PX4 SITL uçuşu (F1-24..F1-27) | Tamam: F450 3S ve X500 V2 kalkış + hover (2026-12-12, K31 düzeltmesiyle) |
 | v0.3/v0.4 inceleme bulgularının taşınması (K36–K40) | Kod tamam; THR_MDL_FAC SITL karşılaştırması bekliyor (`docs/arastirma/v03-v04-inceleme.md`) |
+| Motor kataloğu (K43) | Tamam: 39 motor, çiftlerle tutarlılık denetimi; pervane/ESC kaydı veri gelince |
 | Katalog şeması 1.1: alan bazlı köken (K42) | Tamam: 70 kayıt göç etti; %0 ölçülmüş, %35 beyan, %12 hesap, %53 tahmin |
 | CI (F2-01), katsayı modülü, şema 2.0 (ayrı motor/pervane/ESC), uyum filtresi, veritabanı (Faz 2) | Planlandı (`docs/plan/faz-2.md`) |
 | 3D→SDF dönüşüm yöntemi (mesh ajanı, Faz 3) | Araştırıldı (`docs/arastirma/3d-sdf-donusum.md`), K26 ile karar verildi, uygulama Faz 3 |
@@ -120,3 +122,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: K41: itki kayıtlarına tablonun ölçülen en düşük devri (`omega_min_olculmus_rad_s`) eklendi, 38 kayıt ham tablolardan yeniden üretildi; hover devri bu değerin altındaysa fizik sonucu dışdeğerleme uyarısı veriyor. Toplu rapordaki 19 seçimin hiçbiri tablo altında hover etmiyor ve hepsi K36 atalet kontrolünden geçiyor. 277 test geçiyor, 2 atlandı.
 - 2026-12-19: K38 SITL ile doğrulandı (sercan'ın VM'i, F450 3S, GUI açık). Hover'da fark yok; dinamik 8 m tırmanış/inişte THR_MDL_FAC=0.666 ile PX4'ün itki modeli doğrusal hale geldi (eğim 1.418 → 0.971), irtifa takip hatası yaklaşık yarıya indi (z RMS 7.6 → 4.1 cm, maks 38 → 18 cm). `px4_itki_egrisi` varsayılanı true yapıldı. X500 V2 dinamik uçuşunda aynı sonuç: eğim 1.511 → 0.966, z RMS 8.2 → 3.9 cm, RTF ≈0.98 (GUI açık). Ham ULog ve analizler VM'de `~/dronev_run/k38/` altında.
 - 2026-12-19: Katalog aşaması başladı (K42, `katalog-koken` dalı). Şema 1.1: şase, itki çifti ve batarya kayıtlarında her fiziksel alanın kökeni `koken` alanında (olculmus / beyan / hesap / tahmin); eksik veya bilinmeyen köken reddediliyor. 1.0 kayıtlar okunurken otomatik göç ediyor, `dronev katalog-goc` dosyaları yerinde çeviriyor (22 şase, 40 itki, 8 batarya). `dronev katsayi` kökeni ham tablodan yazıyor, 38 itki kaydı yeniden üretildi. `dronev koken-ozeti` kataloğun dağılımını `docs/katalog/koken-ozeti.md`ye yazıyor: hiçbir alan ölçülmüş değil, yarısından fazlası tahmin; veri toplama önceliği buradan okunacak. Fizik sonucu batarya tahminlerini de uyarıyor. 289 test geçiyor, 2 atlandı.
+- 2026-12-19: Motor kataloğu (K43, `katalog-motor` dalı). `veri/motorlar` altında 39 motor kaydı (üretici, KV, kütle, vida aralığı, alan kökeni); `dronev motor-katalogu` bunları itki çiftlerinden üretiyor ve aynı motor iki çiftte farklı değerle görünürse duruyor. Katalog yüklenirken her itki çiftinin motoru ve kütle/vida aralığı motor kaydıyla karşılaştırılıyor. Pervane ve ESC kayıtları, verileri henüz tamamen tahmin olduğu için ertelendi. 297 test geçiyor, 2 atlandı.

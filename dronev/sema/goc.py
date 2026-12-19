@@ -52,7 +52,7 @@ def koken_ozeti(katalog) -> str:
                  "tahmin: varsayım veya mertebe. Alt alan etiketleri (ör. hardpointler.z) ayrıca listelenir."), ""]
     toplam = Counter()
     for baslik, kayitlar in (("Şaseler", katalog._sase), ("İtki çiftleri", katalog._itki),
-                             ("Bataryalar", katalog._batarya)):
+                             ("Motorlar", katalog._motor), ("Bataryalar", katalog._batarya)):
         satirlar += [f"## {baslik}", "", "| Kayıt | " + " | ".join(k.value for k in sira) + " | Tahmin alanları |",
                      "|---|" + "---:|" * len(sira) + "---|"]
         for id_, k in sorted(kayitlar.items()):

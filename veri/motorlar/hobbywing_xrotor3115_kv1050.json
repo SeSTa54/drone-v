@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "hobbywing_xrotor3115_kv1050",
+  "uretici": "hobbywing",
+  "kv": 1050,
+  "kutle_kg": 0.126,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti hobbywing_xrotor3115_1050kv_hq8x4_5x3_6s: https://www.hobbywing.com/en/uploads/file/20251117/127ab936db412e7ed5c1a50d197e2927.pdf (Hobbywing XRotor-3115 1050KV + HQ8x4.5x3, 24 V 6S; motor 126 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor3115_1050kv.txt). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "beyan"
+  }
+}

@@ -7,19 +7,20 @@ from pydantic import ValidationError
 
 from ..hatalar import KatalogHatasi, SemaHatasi
 from .build import CozulmusBuild, DroneBuild
-from .parcalar import BataryaProfili, ItkiCifti, Sase
+from .parcalar import BataryaProfili, ItkiCifti, Motor, Sase
 
-_KLASORLER = {"saseler": Sase, "itki": ItkiCifti, "bataryalar": BataryaProfili}
+_KLASORLER = {"saseler": Sase, "itki": ItkiCifti, "bataryalar": BataryaProfili, "motorlar": Motor}
 
 
 class Katalog:
-    def __init__(self, saseler, itkiler, bataryalar):
+    def __init__(self, saseler, itkiler, bataryalar, motorlar=None):
         self._sase = saseler
         self._itki = itkiler
         self._batarya = bataryalar
+        self._motor = motorlar or {}
 
     @classmethod
-    def yukle(cls, kok: Path) -> "Katalog":
+    def yukle(cls, kok: Path, motor_denetimi: bool = True) -> "Katalog":
         kok = Path(kok)
         tablolar = {}
         for klasor, model in _KLASORLER.items():
@@ -33,7 +34,27 @@ class Katalog:
                     raise KatalogHatasi(f"{klasor}: '{kayit.id}' id'si iki kez tanımlı ({yol.name})")
                 tablo[kayit.id] = kayit
             tablolar[klasor] = tablo
-        return cls(tablolar["saseler"], tablolar["itki"], tablolar["bataryalar"])
+        k = cls(tablolar["saseler"], tablolar["itki"], tablolar["bataryalar"], tablolar["motorlar"])
+        if motor_denetimi:
+            k.motor_denetimi()
+        return k
+
+    def motor_denetimi(self) -> None:
+        """K43: her itki çiftinin motoru katalogda olmalı ve kütle/vida aralığı motor kaydıyla aynı olmalı."""
+        if not self._motor:
+            return  # motor kataloğu olmayan eski veri kökleri (yalnız uyumluluk)
+        hatalar = []
+        for i in self._itki.values():
+            m = self._motor.get(i.motor_id)
+            if m is None:
+                hatalar.append(f"itki çifti '{i.id}': motor '{i.motor_id}' veri/motorlar'da yok")
+            elif abs(m.kutle_kg - i.motor_kutle_kg) > 1e-9 or not any(
+                    abs(v - i.motor_vida_araligi_mm) < 0.5 for v in m.vida_araligi_mm):
+                hatalar.append(f"itki çifti '{i.id}': motor kütlesi {i.motor_kutle_kg} kg / vida "
+                               f"{i.motor_vida_araligi_mm} mm, motor kaydında {m.kutle_kg} kg / {m.vida_araligi_mm} mm")
+        if hatalar:
+            raise KatalogHatasi("motor kataloğu tutarsız (K43; `dronev motor-katalogu` ile yeniden üretin):\n  "
+                                + "\n  ".join(hatalar))
 
     @staticmethod
     def _al(tablo, id_, tur):
@@ -44,6 +65,9 @@ class Katalog:
 
     def sase(self, id_: str) -> Sase:
         return self._al(self._sase, id_, "şase")
+
+    def motor(self, id_: str) -> Motor:
+        return self._al(self._motor, id_, "motor")
 
     def itki_cifti(self, id_: str) -> ItkiCifti:
         return self._al(self._itki, id_, "itki çifti")

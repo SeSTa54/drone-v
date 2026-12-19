@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_x6215s_kv350",
+  "uretici": "sunnysky",
+  "kv": 350,
+  "kutle_kg": 0.35,
+  "vida_araligi_mm": [
+    35.0
+  ],
+  "kaynak": "itki çifti sunnysky_x6215s_350kv_c20x6_2_6s: https://www.rcsunnysky.com/xs-multi-rotorpowered/1091.html (X6215S KV350 + EOLO C20*6.2, 22.2 V; motor 350 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

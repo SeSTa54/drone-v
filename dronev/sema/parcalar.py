@@ -217,6 +217,23 @@ class ItkiCifti(KokenliKayit):
         return any(self.koken.get(a) is Koken.TAHMIN for a in ("kf", "km", "omega_max_rad_s"))
 
 
+class Motor(KokenliKayit):
+    """K43: motor kaydı. İtki çiftleri `motor_id` ile bağlanır; kütle ve vida aralığı tek yerde tutulur."""
+    KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = ("kv", "kutle_kg", "vida_araligi_mm")
+    sema_surumu: SemaSurumu
+    id: str = Field(pattern=ID_DESENI)
+    uretici: str = Field(pattern=ID_DESENI)
+    kv: int | None = Field(default=None, gt=0)  # rpm/V; None: bilinmiyor
+    kutle_kg: float = Pozitif                   # kablolu motor kütlesi
+    vida_araligi_mm: list[float] = Field(min_length=1)
+    kaynak: str = Field(min_length=1)
+    koken: dict[str, Koken] = {}
+
+    @classmethod
+    def goc_1_0(cls, d: dict) -> dict:
+        raise ValueError("motor kayıtları 1.1 ile başladı (K43), 1.0 motor kaydı yok")
+
+
 class BataryaProfili(KokenliKayit):
     KOKEN_ZORUNLU: ClassVar[tuple[str, ...]] = ("kapasite_mah", "kutle_kg", "boyut_m")
     sema_surumu: SemaSurumu

@@ -207,6 +207,13 @@ def _katalog_goc(a):
     print(f"{len(yapilan)} kayıt göç etti" if yapilan else "bütün kayıtlar güncel")
 
 
+def _motor_katalogu(a):
+    from .motor_katalogu import motor_katalogu_yaz
+
+    yazilan = motor_katalogu_yaz(a.veri)
+    print(f"{len(yazilan)} motor kaydı yazıldı → {a.veri / 'motorlar'}")
+
+
 def _koken_ozeti(a):
     from .sema.goc import koken_ozeti
 
@@ -333,6 +340,9 @@ def main(argv=None) -> int:
     s = alt.add_parser("katalog-goc", help="sema_surumu 1.0 katalog kayıtlarını alan bazlı kökenli 1.1'e çevir (K42)")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.set_defaults(f=_katalog_goc)
+    s = alt.add_parser("motor-katalogu", help="itki çiftlerinden veri/motorlar kayıtlarını üret (K43)")
+    s.add_argument("--veri", type=Path, default=yollar.VERI)
+    s.set_defaults(f=_motor_katalogu)
     s = alt.add_parser("koken-ozeti", help="kataloğun alan kökeni dağılımını yaz (K42)")
     s.add_argument("--veri", type=Path, default=yollar.VERI)
     s.add_argument("--cikis", type=Path, default=yollar.DEPO_KOKU / "docs" / "katalog" / "koken-ozeti.md")

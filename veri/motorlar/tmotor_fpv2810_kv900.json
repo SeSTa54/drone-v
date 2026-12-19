@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_fpv2810_kv900",
+  "uretici": "tmotor",
+  "kv": 900,
+  "kutle_kg": 0.065,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti tmotor_fpv2810_900kv_9_5x5x3_6s: https://uav-en.tmotor.com/2026/fpv-motor_0126/1334.html (2810 900KV FPV Brushless Motor for FPV Efficient Cruise: 2810 KV900 + c9.5*5*3, 22.12 V; motor 65 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/uav-en_fpv-motor_0126_1334.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "beyan"
+  }
+}

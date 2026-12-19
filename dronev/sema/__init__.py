@@ -3,11 +3,11 @@
 from .build import CozulmusBuild, DroneBuild, build_oku
 from .katalog import Katalog
 from .ortak import SEMA_SURUMU, FrameDuzeni, Hucre, Kategori, MotorModeli, Otopilot, Yon
-from .parcalar import BataryaProfili, Hardpoint, ItkiCifti, MeshKaynagi, MontajNoktasi, Sase
+from .parcalar import BataryaProfili, Hardpoint, ItkiCifti, MeshKaynagi, MontajNoktasi, Motor, Sase
 from .sonuc import BilesenKutle, FizikSonucu, KontrolSonucu
 
 __all__ = [
     "SEMA_SURUMU", "BataryaProfili", "BilesenKutle", "CozulmusBuild", "DroneBuild", "FizikSonucu",
     "FrameDuzeni", "Hardpoint", "Hucre", "ItkiCifti", "Katalog", "Kategori", "KontrolSonucu",
-    "MeshKaynagi", "MontajNoktasi", "MotorModeli", "Otopilot", "Sase", "Yon", "build_oku",
+    "MeshKaynagi", "MontajNoktasi", "Motor", "MotorModeli", "Otopilot", "Sase", "Yon", "build_oku",
 ]

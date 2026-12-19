@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_fpv2807_kv1250",
+  "uretici": "tmotor",
+  "kv": 1250,
+  "kutle_kg": 0.0526,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti tmotor_fpv2807_1250kv_7_5x4_6x3_6s: https://uav-en.tmotor.com/2026/fpv-motor_0126/1333.html (2807 1250KV Custom Unbranded Motor for High-Speed FPV: 2807 KV1250 + c7.5*4.6*3, 22.09 V; motor 52.6 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/uav-en_fpv-motor_0126_1333.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "beyan"
+  }
+}
