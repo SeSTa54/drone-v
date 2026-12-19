@@ -106,3 +106,13 @@ def test_fizik_kapisi_arf_govdelerinde_gecer(kat):
     for sid in ("hexsoon_edu450", "hexsoon_edu650", "holybro_s500_v2"):
         _, b, _ = en_iyi_build(kat, kat.sase(sid))
         assert fizik_hesapla(kat.coz(b), kati=False).gecti
+
+
+def test_olustur_kit_kutlesine_sigmayan_cifti_secimde_eler(tmp_path, capsys):
+    """K82: kit_disi_sase hatası seçim döngüsünde yakalanır; olustur sıradaki adaya geçer (VM K81 koşusu)."""
+    from dronev.cli import main
+
+    for sase_id in ("hexsoon_edu450", "holybro_s500_v2"):
+        kod = main(["olustur", sase_id, "--cikti", str(tmp_path / "c"), "--build-dizini", str(tmp_path / "b")])
+        assert kod == 0
+        assert "seçilen:" in capsys.readouterr().out
