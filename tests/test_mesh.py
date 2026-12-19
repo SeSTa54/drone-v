@@ -454,3 +454,38 @@ def test_konveks_kapsama_olcusu():
     yarim = trimesh.creation.box((0.1, 0.2, 0.02))
     yarim.apply_translation((-0.05, 0, 0))
     assert 0.4 < konveks_kapsama(m, [yarim]) < 0.65
+
+def test_dolu_boru_ic_boslugu_analitik():
+    """K63: dolu çizilmiş boruya et kalınlığı verilince kütle ve atalet içi boş boruyla aynı (analitik)."""
+    import math
+
+    import trimesh
+    from dronev.mesh.hat import YOGUNLUK, boru_ic_boslugu, hacim_ataleti
+    Ro, t, L = 0.008, 0.001, 0.23
+    dolu = trimesh.creation.cylinder(radius=Ro, height=L, sections=128)
+    T = trimesh.transformations.rotation_matrix(math.radians(60), (1, 1, 0))
+    T[:3, 3] = (0.1, 0.05, 0.02)
+    dolu.apply_transform(T)
+    ic = boru_ic_boslugu(dolu, t)
+    assert ic is not None
+    h = hacim_ataleti([(dolu, "karbon"), (ic, "karbon", -1.0)], 1.0)
+    Ri = Ro - t
+    m = YOGUNLUK["karbon"] * math.pi * (Ro ** 2 - Ri ** 2) * L
+    assert h["kutle_hesap_kg"] == pytest.approx(m, rel=2e-3)
+    I = np.asarray(h["atalet"]) / h["olcek"]                      # ölçeksiz
+    R = T[:3, :3]
+    I_yerel = R.T @ I @ R                                         # silindir ekseni yerel z
+    assert I_yerel[2, 2] == pytest.approx(m * (Ro ** 2 + Ri ** 2) / 2, rel=5e-3)
+    assert I_yerel[0, 0] == pytest.approx(m * (3 * (Ro ** 2 + Ri ** 2) + L ** 2) / 12, rel=5e-3)
+    assert h["kapali_oran"] == 1.0
+    # kısa gövde (kelepçe) boru sayılmaz
+    assert boru_ic_boslugu(trimesh.creation.cylinder(radius=0.01, height=0.03), 0.001) is None
+
+
+def test_boru_et_kaynaksiz_reddedilir():
+    from pydantic import ValidationError
+
+    from dronev.sema.parcalar import MeshParcasi
+    with pytest.raises(ValidationError, match="boru_et_kaynagi"):
+        MeshParcasi(yol_veya_url="a.dae", sha256="0" * 64, boru_et_m=0.001)
+    assert MeshParcasi(yol_veya_url="a.dae", sha256="0" * 64, boru_et_m=0.001, boru_et_kaynagi="elle ölçüm").boru_et_m

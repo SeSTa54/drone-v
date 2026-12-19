@@ -217,6 +217,32 @@
       "additionalProperties": false,
       "description": "K49: parçalı yayımlanan şase modelinin bir parçası. Montaj pozu kaynağın kendi montaj dosyasından alınır\n(ör. SDF <pose>); dönüşüm sırası: olcek → roll-pitch-yaw (sabit eksen, SDF ile aynı) → xyz_m öteleme.",
       "properties": {
+        "boru_et_kaynagi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Boru Et Kaynagi"
+        },
+        "boru_et_m": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 0.01,
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Boru Et M"
+        },
         "malzeme": {
           "anyOf": [
             {

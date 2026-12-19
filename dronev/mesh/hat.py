@@ -188,10 +188,13 @@ def hacim_ataleti(govdeler, kutle: float) -> dict:
     malzeme_kutle (sınıf → kg, ölçeksiz)."""
     M, S1, S2, kapali_alan, toplam_alan = 0.0, np.zeros(3), np.zeros((3, 3)), 0.0, 0.0
     malzeme_kutle: dict[str, float] = {}
-    for g, ad in govdeler:
+    for kayit in govdeler:
+        g, ad = kayit[0], kayit[1]
+        isaret = kayit[2] if len(kayit) > 2 else 1.0   # K63: -1 = boru iç boşluğu (kütle çıkarılır)
         if ad == "haric":
             continue
-        toplam_alan += g.area
+        if isaret > 0:
+            toplam_alan += g.area
         if not g.is_watertight:
             continue
         if g.volume < 0:
@@ -199,10 +202,11 @@ def hacim_ataleti(govdeler, kutle: float) -> dict:
             g.invert()
         if g.volume <= 0:
             continue
-        kapali_alan += g.area
-        m = YOGUNLUK[ad] * g.volume
+        if isaret > 0:
+            kapali_alan += g.area
+        m = isaret * YOGUNLUK[ad] * g.volume
         c = g.center_mass
-        I_c = np.asarray(g.moment_inertia) * YOGUNLUK[ad]        # kendi CoG'sinde; trimesh yoğunluğu 1 → ρ
+        I_c = isaret * np.asarray(g.moment_inertia) * YOGUNLUK[ad]   # kendi CoG'sinde; trimesh yoğunluğu 1 → ρ
         M += m
         S1 += m * c
         S2 += I_c + m * (c @ c * np.eye(3) - np.outer(c, c))     # orijine taşı
@@ -530,13 +534,44 @@ def _yaw(derece: int) -> np.ndarray:
     return T
 
 
+BORU_MIN_NARINLIK = 3.0   # boy / dış çap; altındaki gövdeler (kelepçe, bağlantı) boru sayılmaz
+
+
+def boru_ic_boslugu(g, et_m: float):
+    """K63: dolu çizilmiş boru gövdesinin iç boşluğu. Yönlü sınır kutusunun en uzun ekseni boru eksenidir; gövde bu
+    eksene dik yönde (R−t)/R oranında eksen etrafında küçültülür. Silindirde kesin (iç yarıçap R−t), yuvarlatılmış
+    kesitlerde kesitle orantılı. Boru değilse (narinlik < 3, kapalı değil, et ≥ yarıçap) None."""
+    if not g.is_watertight:
+        return None
+    obb = g.bounding_box_oriented
+    T = np.asarray(obb.primitive.transform)
+    e = np.asarray(obb.primitive.extents)
+    i = int(np.argmax(e))
+    capraz = [j for j in range(3) if j != i]
+    R = float(np.mean(e[capraz])) / 2
+    if e[i] < BORU_MIN_NARINLIK * 2 * R or et_m >= R:
+        return None
+    k = (R - et_m) / R
+    S = np.eye(4)
+    for j in capraz:
+        S[j, j] = k
+    ic = g.copy()
+    ic.apply_transform(T @ S @ np.linalg.inv(T))   # OBB çerçevesine geç, dik eksenlerde ölçekle, geri dön
+    return ic
+
+
 def parca_govdeleri(mk: MeshKaynagi, veri_koku: Path) -> list:
-    """K54: parçalı mesh'in kapalı gövdeleri montaj pozunda, parça malzemesiyle (birleşik PLY parça kimliğini taşımaz)."""
+    """K54: parçalı mesh'in kapalı gövdeleri montaj pozunda, parça malzemesiyle (birleşik PLY parça kimliğini taşımaz).
+    K63: parçada boru_et_m varsa boru gövdelerinin iç boşluğu eksi işaretli gövde olarak eklenir."""
     govdeler = []
     for p in mk.parcalar:
         m = yukle(mesh_dosyasi(p.yol_veya_url, p.sha256, veri_koku))
         T = _poz_matrisi(p.xyz_m, p.rpy_rad) @ np.diag([p.olcek] * 3 + [1.0])
-        govdeler += [(g.apply_transform(T), p.malzeme or ad) for g, ad in m.metadata["govdeler"]]
+        for g, ad in m.metadata["govdeler"]:
+            g = g.apply_transform(T)
+            govdeler.append((g, p.malzeme or ad))
+            if p.boru_et_m and (ic := boru_ic_boslugu(g, p.boru_et_m)) is not None:
+                govdeler.append((ic, p.malzeme or ad, -1.0))
     return govdeler
 
 
@@ -548,7 +583,7 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
 
     def tasi(M):  # K53: gövde listesi de aynı dönüşümü alır
         mesh.apply_transform(M)
-        for g, _ in govdeler:
+        for g, *_ in govdeler:
             g.apply_transform(M)
     once = len(mesh.faces)
     uyarilar = []

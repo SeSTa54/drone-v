@@ -832,4 +832,15 @@ mesh 25k üçgene sadeleştirilip CoACD (eşik 0.05, seed 0) ile ayrıştırıl�
 ve ayrı `<collision>`. Rapor: parça sayısı, toplam hacim, görsel yüzeyin 1 cm içinde kalan payı. Kalkış yüksekliği
 kutu ölçüsünden (parçaların alt sınırı kutuyla ±3 mm). Gerçek mesh'li 6 gövdede açıldı. X500: 16 parça, 1.86 L,
 yüzeyin %94'ü 1 cm, %98'i 2 cm içinde (dışarıda kalanlar gövde ortasındaki ince ayrıntılar), ~15 s (önbellekli).
+## K63 – Dolu çizilmiş borulara et kalınlığı ile içi boş boru ataleti (2026-12-19)
+**Durum:** Kabul (analitik test); katalogda uygulanacak veri yok (açık iş)
+**Bağlam:** Tarot 650 (ctu-mrs) gibi açık modellerde karbon kol/ayak boruları dolu çiziliyor; hacimden kütle ~4 kat
+fazla çıkar (K53'te Tarot bu yüzden kapıdan geçmedi). STEP gibi gerçek CAD'de borular zaten içi boş (K60).
+**Karar:** `MeshParcasi.boru_et_m` + zorunlu `boru_et_kaynagi`. Parçanın narin (boy ≥ 3 çap), kapalı gövdeleri boru
+kabul edilir; iç boşluk, gövdenin yönlü sınır kutusu ekseni etrafında dik yönde (R−t)/R ölçeklenmiş kopyasıdır ve
+hacim ataletine eksi yoğunlukla girer (kütle ve atalet toplanabilir). Silindirde kesin: analitik içi boş boruyla
+kütle %0.2, atalet %0.5 içinde. Kısa gövdeler (kelepçe, bağlantı) dokunulmaz.
+**Veri durumu:** Katalogdaki hiçbir ürün sayfası et kalınlığı vermiyor (yalnız dış çap: Tarot 650 16 mm, ZD850 20 mm,
+Tarot 680Pro "16 mm hollow"). Et kalınlığı uydurulmadı; Tarot ayrıca plakaları açık yüzey olduğundan (%54 kapalı)
+hacim kapısından geçemez. Et kalınlığı ölçülünce (kumpas, "elle ölçüm") kayda yazılıp hat çalıştırılır.
 
