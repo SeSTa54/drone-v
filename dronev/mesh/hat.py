@@ -131,16 +131,27 @@ YOGUNLUK = {"karbon": 1550.0,      # CFRP levha/boru, yarı izotropik ~1500–16
 _ANAHTAR = (("haric", ("fmu", "gps", "pixhawk", "battery", "batarya", "motor", "prop", "pervane")),
             ("kopuk", ("foam", "kopuk", "köpük", "sponge")),
             ("kaucuk", ("rubber", "kaucuk", "kauçuk", "silicone", "damper")),
-            ("aluminyum", ("metal", "alu", "alüminyum", "aluminyum")),
+            ("aluminyum", ("metal", "alu", "alumin", "alüminyum", "aluminyum")),
             ("celik", ("steel", "celik", "çelik", "screw", "vida")),
             ("plastik", ("plastic", "plastik", "holder", "abs", "nylon", "pla", "petg", "tpu")),
             ("karbon", ("carbon", "karbon", "cf")))
 
 
+_TAM_SOZCUK = frozenset({"pla", "abs", "alu", "cf", "tpu"})  # başka sözcüklerin içinde geçen kısa malzeme adları
+
+
+def _sozcukler(ad: str) -> set[str]:
+    """Parça adını sözcüklere böler: ayraçlar, rakamlar ve CamelCase sınırları (ör. "TopPlate_CF2" → top, plate, cf)."""
+    import re
+    return {w.lower() for w in re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])", ad)}
+
+
 def malzeme_sinifi(ad: str) -> str:
-    a = ad.lower()
-    for sinif, sozcukler in _ANAHTAR:
-        if any(s in a for s in sozcukler):
+    """Parça adından malzeme sınıfı. Kısa malzeme anahtarları (pla, abs, alu, cf, tpu) yalnız tam sözcük olarak
+    eşleşir: "plate" PLA, "cable" ABS değildir (K60). Uzun anahtarlar alt dizgi olarak aranır."""
+    a, sozcuk = ad.lower(), _sozcukler(ad)
+    for sinif, anahtarlar in _ANAHTAR:
+        if any((s in sozcuk) if s in _TAM_SOZCUK else (s in a) for s in anahtarlar):
             return sinif
     return "karbon"
 
@@ -185,6 +196,47 @@ def hacim_ataleti(govdeler, kutle: float) -> dict:
     k = kutle / M
     sonuc.update(olcek=k, atalet=k * (I + I.T) / 2, cog=cog)
     return sonuc
+
+
+def parca_kutle_ozellikleri(yol: Path, kutle_kg: float | None = None) -> dict:
+    """K60: montaj dosyasından (STEP/DAE/GLB/...) parça başına kütle özellikleri. Her sahne yerleşimi için ad,
+    malzeme sınıfı, kapalılık, hacim, yoğunlukla kütle, CoG ve kendi CoG'sindeki atalet; toplamda hariç parçalar
+    (motor, aviyonik) dışındaki kütle, CoG ve atalet. kutle_kg verilirse toplam o kütleye ölçeklenir (hacim_ataleti).
+    Yoğunluklar tipik değer (köken tahmin); STEP'te hacim B-rep'in üçgenlenmesinden, sapma <%0.5 (test)."""
+    trimesh = _trimesh()
+    yol = Path(yol)
+    sahne = _scad_polyhedron(yol) if yol.suffix.lower() == ".scad" else trimesh.load(str(yol), force="scene")
+    parcalar, govdeler = [], []
+    for dugum in sahne.graph.nodes_geometry:
+        T, ad = sahne.graph[dugum]
+        g = sahne.geometry.get(ad)
+        if g is None or not hasattr(g, "faces") or len(g.faces) == 0:
+            continue
+        g = g.copy()
+        g.merge_vertices(merge_tex=True, merge_norm=True)
+        g.apply_transform(T)
+        malzeme = malzeme_sinifi(f"{dugum} {ad} {getattr(getattr(g.visual, 'material', None), 'name', '') or ''}")
+        kapali = bool(g.is_watertight)
+        hacim = abs(float(g.volume)) if kapali else None
+        rho = YOGUNLUK.get(malzeme)
+        p = {"ad": str(dugum), "geometri": str(ad), "malzeme": malzeme, "kapali": kapali, "hacim_m3": hacim,
+             "kutle_kg": rho * hacim if (rho and hacim) else None,
+             "cog_m": g.center_mass.tolist() if kapali else None,
+             "atalet_cog_3x3": (np.asarray(g.moment_inertia) * rho * np.sign(g.volume)).tolist()
+             if (rho and kapali) else None}
+        parcalar.append(p)
+        govdeler.append((g, malzeme))
+    toplam = hacim_ataleti(govdeler, kutle_kg if kutle_kg else 1.0)
+    if not kutle_kg and toplam["olcek"]:
+        k = 1.0 / toplam["olcek"]                       # ölçeksiz: malzemeden hesaplanan kütle
+        toplam["atalet"] = toplam["atalet"] * k
+        toplam["olcek"] = None
+    parcalar.sort(key=lambda p: p["ad"])
+    return {"kaynak": yol.name, "parcalar": parcalar,
+            "toplam": {"kutle_hesap_kg": toplam["kutle_hesap_kg"], "kapali_oran": toplam["kapali_oran"],
+                       "malzeme_kutle_kg": toplam["malzeme_kutle"], "olcek": toplam["olcek"],
+                       "cog_m": None if toplam["cog"] is None else np.asarray(toplam["cog"]).tolist(),
+                       "atalet_3x3": None if toplam["atalet"] is None else np.asarray(toplam["atalet"]).tolist()}}
     cog = S1 / M
     I = S2 - M * (cog @ cog * np.eye(3) - np.outer(cog, cog))   # CoG'ye geri
     k = kutle / M
