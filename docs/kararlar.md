@@ -818,3 +818,18 @@ kayıttan farklıysa veya sapma >1 cm ise uyarır.
 Tarot 650 3.0 mm; kol sayıları hepsinde doğru (4/4/6/4/4/4). Sentetik STEP'te motor üst yüzü ±2 mm. Parametrik
 kutu gövdelerde düz kol üstü uca kadar sürdüğünden merkez pencere ortasına (3 cm içeri) düşer: yöntem gerçek CAD için.
 
+## K62 – Konveks ayrıştırılmış çarpışma geometrisi (2026-12-19)
+**Durum:** Kabul (birim test; GUI açık SITL VM'de)
+**Bağlam:** Çarpışma şimdiye dek tek sınır kutusuydu (X500'de 43.7 L; gövdenin gerçek hacmi ~2 L). Kutu, kalkış/iniş
+ve zemin teması için yeterli ama ayaklar arası boşluk, kollar ve yere değen kızaklar temsil edilmiyor.
+**Seçenekler:** (a) Gazebo Harmonic'in kendi `<mesh optimization="convex_decomposition">` özniteliği (sdformat14,
+SDF 1.11; ayrıştırma her yüklemede, 178k üçgenli görsel mesh'le yükleme yavaşlar, sonuç dosyada görünmez, ArduPilot
+ve eski sürümlerde yok); (b) çevrimdışı ayrıştırma, parçalar STL olarak pakette. Seçilen (b): deterministik,
+test edilebilir, motor bağımsız. Algoritma: CoACD (MIT, Wei vd. 2022, arXiv:2205.02961; V-HACD'den daha az parça ile
+çarpışmaya duyarlı), aarch64 tekerleği var, numpy 1.26 ile `--no-deps` kurulur.
+**Karar:** `MeshKaynagi.carpisma: kutu|konveks` (varsayılan kutu), `max_konveks` (16). konveks seçiliyse işlenmiş
+mesh 25k üçgene sadeleştirilip CoACD (eşik 0.05, seed 0) ile ayrıştırılır; her parça `meshes/<sase>_carpisma_NN.stl`
+ve ayrı `<collision>`. Rapor: parça sayısı, toplam hacim, görsel yüzeyin 1 cm içinde kalan payı. Kalkış yüksekliği
+kutu ölçüsünden (parçaların alt sınırı kutuyla ±3 mm). Gerçek mesh'li 6 gövdede açıldı. X500: 16 parça, 1.86 L,
+yüzeyin %94'ü 1 cm, %98'i 2 cm içinde (dışarıda kalanlar gövde ortasındaki ince ayrıntılar), ~15 s (önbellekli).
+

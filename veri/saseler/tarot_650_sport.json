@@ -240,7 +240,9 @@
           0.0468
         ]
       }
-    ]
+    ],
+    "carpisma": "konveks",
+    "max_konveks": 16
   },
   "max_pervane_inc": 15.0,
   "motor_vida_araligi_mm": [

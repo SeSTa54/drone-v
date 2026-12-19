@@ -426,3 +426,31 @@ def test_mesh_raporu_motor_tespiti(tmp_path):
     for t in n:
         assert np.hypot(*t.xyz_m[:2]) == pytest.approx(r, abs=0.002)
         assert t.xyz_m[2] == pytest.approx(0.028, abs=0.001)
+
+
+def test_konveks_ayristirma_l_parca():
+    """K62: konkav (L biçimli) gövde birden çok konveks parçaya ayrılır; parçalar gövdeyi kapsar, hacim kutudan küçük."""
+    pytest.importorskip("coacd")
+    import trimesh
+    from dronev.mesh.hat import konveks_ayristir
+    a = trimesh.creation.box((0.30, 0.04, 0.02))
+    b = trimesh.creation.box((0.04, 0.30, 0.02))
+    b.apply_translation((0.13, 0.13, 0))
+    m = trimesh.boolean.union([a, b]) if trimesh.boolean.engines_available else trimesh.util.concatenate([a, b])
+    hulls = konveks_ayristir(m, 8)
+    assert 2 <= len(hulls) <= 8 and all(h.is_convex for h in hulls)
+    u = trimesh.util.concatenate(hulls)
+    assert np.allclose(u.bounds, m.bounds, atol=0.01)
+    assert sum(h.volume for h in hulls) < 0.5 * np.prod(m.extents)
+    # tekrarlanabilir
+    assert [round(h.volume, 9) for h in konveks_ayristir(m, 8)] == [round(h.volume, 9) for h in hulls]
+
+
+def test_konveks_kapsama_olcusu():
+    import trimesh
+    from dronev.mesh.hat import konveks_kapsama
+    m = trimesh.creation.box((0.2, 0.2, 0.02))
+    assert konveks_kapsama(m, [m.convex_hull]) == 1.0
+    yarim = trimesh.creation.box((0.1, 0.2, 0.02))
+    yarim.apply_translation((-0.05, 0, 0))
+    assert 0.4 < konveks_kapsama(m, [yarim]) < 0.65

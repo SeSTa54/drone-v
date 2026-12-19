@@ -59,7 +59,9 @@
     ],
     "max_ucgen": 250000,
     "lisans": "BSD-3-Clause",
-    "kaynak": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base"
+    "kaynak": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base",
+    "carpisma": "konveks",
+    "max_konveks": 16
   },
   "max_pervane_inc": 10.0,
   "motor_vida_araligi_mm": [

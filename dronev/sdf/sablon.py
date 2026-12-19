@@ -111,6 +111,7 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
             "kalkis_z": sase.carpisma_kutusu_m[2] / 2 - (sase.carpisma_merkezi_m or (0.0, 0.0, 0.0))[2] + 0.01,
             "base": _base_link(fs, rotorlar), "rotorlar": rotorlar,
             "carpisma": sase.carpisma_kutusu_m, "carpisma_merkezi": sase.carpisma_merkezi_m or (0.0, 0.0, 0.0),
+            "carpisma_mesh": [],  # K62: konveks çarpışma STL adları (paket_yaz doldurur)
             "govde_kutu": sase.govde_kutu_m,
             "imu_xyz": sase.otopilot_montaj.xyz_m,
             "toplam_kutle": fs.toplam_kutle_kg, "hover_gazi": fs.hover_gazi,

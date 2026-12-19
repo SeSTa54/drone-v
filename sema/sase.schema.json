@@ -85,6 +85,15 @@
           "title": "Birim",
           "type": "string"
         },
+        "carpisma": {
+          "default": "kutu",
+          "enum": [
+            "kutu",
+            "konveks"
+          ],
+          "title": "Carpisma",
+          "type": "string"
+        },
         "ileri_eksen": {
           "anyOf": [
             {
@@ -115,6 +124,13 @@
           "minLength": 1,
           "title": "Lisans",
           "type": "string"
+        },
+        "max_konveks": {
+          "default": 16,
+          "maximum": 64,
+          "minimum": 1,
+          "title": "Max Konveks",
+          "type": "integer"
         },
         "max_ucgen": {
           "default": 250000,
