@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "MotorModeli": {
+      "enum": [
+        "lift_drag",
+        "multicopter_motor_model"
+      ],
+      "title": "MotorModeli",
+      "type": "string"
+    },
+    "Otopilot": {
+      "enum": [
+        "px4",
+        "ardupilot"
+      ],
+      "title": "Otopilot",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "airframe_id": {
+      "anyOf": [
+        {
+          "maximum": 99999,
+          "minimum": 1000,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Airframe Id"
+    },
+    "batarya_id": {
+      "title": "Batarya Id",
+      "type": "string"
+    },
+    "itki_cifti_id": {
+      "title": "Itki Cifti Id",
+      "type": "string"
+    },
+    "model_adi": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Model Adi",
+      "type": "string"
+    },
+    "motor_modeli": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MotorModeli"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "otopilot": {
+      "$ref": "#/$defs/Otopilot",
+      "default": "px4"
+    },
+    "px4_itki_egrisi": {
+      "default": true,
+      "title": "Px4 Itki Egrisi",
+      "type": "boolean"
+    },
+    "sase_id": {
+      "title": "Sase Id",
+      "type": "string"
+    },
+    "sema_surumu": {
+      "title": "Sema Surumu",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sema_surumu",
+    "model_adi",
+    "sase_id",
+    "itki_cifti_id",
+    "batarya_id"
+  ],
+  "title": "DroneBuild",
+  "type": "object"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "hobbywing_xrotor2807_1300kv_hq7x3_5x3_6s",
+  "motor_id": "hobbywing_xrotor2807_kv1300",
+  "pervane_inc": 7.0,
+  "pervane_adim_inc": 3.5,
+  "pervane_kanat": 3,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.059,
+  "pervane_kutle_kg": 0.0082,
+  "esc_kutle_kg": 0.044,
+  "motor_vida_araligi_mm": 19.0,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/fd94f27f8842dd667fec8a668940d7b2.pdf (Hobbywing XRotor-2807 1300KV + HQ7x3.5x3, 24 V 6S; motor 59 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2807_1300kv.txt). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 10925,
+      "itki_g": 596.0,
+      "voltaj_v": 24.0,
+      "akim_a": 5.3
+    },
+    {
+      "gaz": 50,
+      "rpm": 13198,
+      "itki_g": 913.0,
+      "voltaj_v": 24.0,
+      "akim_a": 9.0
+    },
+    {
+      "gaz": 60,
+      "rpm": 15318,
+      "itki_g": 1258.0,
+      "voltaj_v": 24.0,
+      "akim_a": 13.8
+    },
+    {
+      "gaz": 70,
+      "rpm": 17419,
+      "itki_g": 1635.0,
+      "voltaj_v": 24.0,
+      "akim_a": 20.3
+    },
+    {
+      "gaz": 80,
+      "rpm": 19433,
+      "itki_g": 2053.0,
+      "voltaj_v": 24.0,
+      "akim_a": 28.6
+    },
+    {
+      "gaz": 90,
+      "rpm": 21096,
+      "itki_g": 2482.0,
+      "voltaj_v": 24.0,
+      "akim_a": 38.7
+    },
+    {
+      "gaz": 100,
+      "rpm": 22329,
+      "itki_g": 2824.0,
+      "voltaj_v": 24.0,
+      "akim_a": 48.5
+    }
+  ]
+}

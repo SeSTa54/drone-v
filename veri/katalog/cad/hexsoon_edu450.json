@@ -1,0 +1,145 @@
+{
+  "sase_id": "hexsoon_edu450",
+  "cad_kaynaklari": [
+    {
+      "url": "https://docs.cubepilot.org/3d-printing/hexsoon-multirotor-frame",
+      "bicim": "bilinmiyor (sayfa ekleri /files/7ECRxUyQjkrdPe5y1xlE, llms-full'da /files/TNUZBbuZ55WtsDdm9cZh; görsel adı 'EDU450 3D.jpg')",
+      "tam_govde": false,
+      "lisans_ham": "sayfada lisans yazmıyor",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (ek bağlantısı 404, docs.cubepilot.org curl'e kapalı)",
+      "not": "'CubePilot Multirotor Frame' 3D baskı sayfası; büyük olasılıkla Cube montaj parçası, tam gövde olup olmadığı bilinmiyor. sercan'ın tarayıcısından indirilmeli."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/johncarl81/edu450-lights/main/hardware/design.py",
+      "bicim": "Python sabitleri (gövde Z ölçüleri; ayrı gövde modelinden)",
+      "tam_govde": false,
+      "lisans_ham": "hardware/: CERN-OHL-P-2.0, yazılım: MIT (LICENSE.md)",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (design.py, README)",
+      "not": "PLATE_TOP_Z=-41.7804, PLATE_UNDERSIDE_Z=-43.2804, TOP_PLATE_UNDERSIDE_Z=-1.78 (kit Z, üst plaka üstü 0). docs/BUILDING.md: 'frame meshes come from a separate airframe model that is not in this repository' → asıl gövde modeli erişilemedi."
+    },
+    {
+      "url": "https://docs.cubepilot.org/llms-full.txt/1",
+      "bicim": "poster görselleri ('CubePilot Ecosystem Edu450 Reference Design', 8 dil)",
+      "tam_govde": false,
+      "lisans_ham": "cc-by-NC-nd 4.0",
+      "karar": "uygun_degil",
+      "erisim": "yalnız metin okundu",
+      "not": "NC+ND; yalnız görsel poster."
+    },
+    {
+      "url": "https://cults3d.com/en/3d-model/gadget/hexsoon-edu450-custom-airframe-mount-plates",
+      "bicim": "STL (parça: mount plates)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://github.com/dronsEETAC/GuiaHexsoonEDU450",
+      "bicim": "montaj kılavuzu (metin + görsel)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "README okundu",
+      "not": "Motor yönü teyidi: beyaz noktalı (CCW) pervaneler 1 ve 2 numaralı motorlarda → ArduPilot quad_x."
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 450,
+      "birim": "mm",
+      "kaynak_url": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "yontem": "sayfa metni: 'Wheelbase: 450mm'"
+    },
+    "motor_xy_m": {
+      "deger": 0.1591,
+      "birim": "m",
+      "kaynak_url": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "yontem": "dingilden türetildi: quad_x 45° (altigator: 'Quadrotor (4 motors in X)')"
+    },
+    "boyut_mm": {
+      "deger": [
+        360,
+        360,
+        260
+      ],
+      "birim": "mm",
+      "kaynak_url": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "yontem": "sayfa metni: 'Size: 360*360*260mm'"
+    },
+    "plaka_yigini_m": {
+      "deger": 0.0433,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/johncarl81/edu450-lights/main/hardware/design.py",
+      "yontem": "ölçü dosyası: üst plaka üstü 0, alt plaka altı -43.28 mm"
+    },
+    "stack_delik_mm": {
+      "deger": 30.5,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/johncarl81/edu450-lights/main/hardware/README.md",
+      "yontem": "sayfa metni: '30.5 × 30.5 stack pattern'"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.87,
+      "birim": "kg",
+      "kaynak_url": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "yontem": "sayfa metni: 'Weight: 870g (without battery)' — motor/ESC/pervane DAHİL (toplu-rapor-notlari)"
+    },
+    "max_faydali_yuk_kg": {
+      "deger": 0.96,
+      "birim": "kg",
+      "kaynak_url": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "yontem": "sayfa metni: 'Max Payload: 960g (without battery)'"
+    },
+    "pervane": {
+      "deger": "T-MOTOR T1045II (10x4.5)",
+      "birim": "-",
+      "kaynak_url": "https://docs.cubepilot.org/user-guides/cubepilot-ecosystem/cubepilot-partners/hexsoon/multirotor-frame/edu-450",
+      "yontem": "kit pervanesi; üretici maksimumu bulunamadı"
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": "kg",
+      "kaynak_url": null,
+      "yontem": "bulunamadı (sayfada yalnız boş kütle + max yük var)"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": "mm",
+      "kaynak_url": null,
+      "yontem": "bulunamadı (motor HS2216)"
+    },
+    "motor_ust_z_m": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı (kollar 'teardrop arms with upward tilt', https://www.onedrone.com/store/d-diy/d-frames-and-parachutes/drone-frames/proficnc-hex-hexsoon-edu-450-v2-frame-kit.html)"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    }
+  },
+  "cad_yok": true,
+  "aranan_yerler": [
+    "Gazebo Fuel API https://fuel.gazebosim.org/1.0/models?q=<ad> (tarot, hexsoon, 650, 680, 690, edu, hexa): 0 eşleşme; PX4 hesabındaki 24 modelde Tarot/Hexsoon yok",
+    "GitHub kod araması 'tarot extension:sdf|dae|urdf', 'hexsoon extension:sdf', 'tarot650 extension:xacro'",
+    "GitHub depo araması (tarot 650/680/690, xs690, fy690, hexsoon, edu450/edu650, td650)",
+    "ArduPilot/SITL_Models ve PX4 depolarında 'tarot'/'hexsoon' kod araması: 0",
+    "stlfinder.com toplayıcı (tarot-650, tarot-680-pro, tarot+hexacopter)",
+    "AircraftVerse (Zenodo, CC BY 4.0): tasarım-arama üretimi, ticari şase karşılığı yok, uygulanamaz"
+  ],
+  "tarih": "2026-12-12"
+}

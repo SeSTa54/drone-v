@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn4014_kv330",
+  "uretici": "tmotor",
+  "kv": 330,
+  "kutle_kg": 0.171,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti tmotor_mn4014_330kv_17x5_8_6s: https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html (MN4014 Aerial Photograph UAV Motor - Longer Flight Time: MN4014 KV330 + T-MOTOR 17*5.8CF, 22.2 V; motor 171 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4014-kv330-motor-navigator-type.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "hobbywing_xrotor3110_1150kv_hq8x4x3_6s",
+  "motor_id": "hobbywing_xrotor3110_kv1150",
+  "pervane_inc": 8.0,
+  "pervane_adim_inc": 4.0,
+  "pervane_kanat": 3,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.088,
+  "pervane_kutle_kg": 0.011,
+  "esc_kutle_kg": 0.048,
+  "motor_vida_araligi_mm": 19.0,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/eed32554f67be293e5d47b822a7703e4.pdf (Hobbywing XRotor-3110 1150KV + HQ8x4x3, 24 V 6S; motor 88 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor3110_1150kv.txt). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 9203,
+      "itki_g": 623.0,
+      "voltaj_v": 24.0,
+      "akim_a": 5.5
+    },
+    {
+      "gaz": 50,
+      "rpm": 11309,
+      "itki_g": 997.0,
+      "voltaj_v": 24.0,
+      "akim_a": 9.8
+    },
+    {
+      "gaz": 60,
+      "rpm": 13051,
+      "itki_g": 1379.0,
+      "voltaj_v": 24.0,
+      "akim_a": 14.9
+    },
+    {
+      "gaz": 70,
+      "rpm": 14853,
+      "itki_g": 1832.0,
+      "voltaj_v": 24.0,
+      "akim_a": 21.7
+    },
+    {
+      "gaz": 80,
+      "rpm": 16966,
+      "itki_g": 2432.0,
+      "voltaj_v": 24.0,
+      "akim_a": 31.6
+    },
+    {
+      "gaz": 90,
+      "rpm": 18980,
+      "itki_g": 3116.0,
+      "voltaj_v": 24.0,
+      "akim_a": 44.2
+    },
+    {
+      "gaz": 100,
+      "rpm": 20074,
+      "itki_g": 3523.0,
+      "voltaj_v": 24.0,
+      "akim_a": 53.9
+    }
+  ]
+}

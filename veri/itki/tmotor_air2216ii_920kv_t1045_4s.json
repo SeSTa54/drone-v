@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_air2216ii_920kv_t1045_4s",
+  "motor_id": "tmotor_air2216ii_kv920",
+  "pervane_inc": 10,
+  "pervane_adim_inc": 4.5,
+  "hucre": "4S",
+  "kf": 1.225e-05,
+  "km": 1.68e-07,
+  "omega_max_rad_s": 1032.22,
+  "omega_min_olculmus_rad_s": 423.28,
+  "motor_kutle_kg": 0.064,
+  "pervane_kutle_kg": 0.012,
+  "esc_kutle_kg": 0.025,
+  "motor_vida_araligi_mm": 19,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://store.tmotor.com/goods.php?id=1220 (AIR2216II KV920 + T1045, 16 V, tork ölçümlü; motor 64 g kablolu). Erişim 2026-12-12. | dronev katsayi: 4 nokta, kf R²=1.000, km tork tablosu, R²=1.000, ω_max = tablodaki en yüksek rpm (9857). Tahmini: esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "hesap",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

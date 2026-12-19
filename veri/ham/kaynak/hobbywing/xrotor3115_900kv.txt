@@ -1,0 +1,158 @@
+# kaynak: https://www.hobbywing.com/en/uploads/file/20251117/d033a5d81f23ba27cb86ab0c6b29bc31.pdf
+# erişim 2026-12-12; pdftotext -layout (poppler 24.02) çıktısı, değiştirilmeden
+# --- pdf: https://www.hobbywing.com/en/uploads/file/20251117/d033a5d81f23ba27cb86ab0c6b29bc31.pdf ---
+XRotor-3115 900KV Specification (规格)
+Rated Voltage(LiPo)                                                                                                   KV
+                                     4-6S                                                                                                                                900KV
+工作额定电压 (LiPo)                                                                                                         KV值
+
+No-Load Current                                                                                                       Resistance
+                                     2.0A/24V                                                                                                                            41mΩ
+空载电流                                                                                                                  相间内阻
+
+Rated power output                                                                                                    Motor Weight
+                                     300W                                                                                                                                125g
+额定输出功率                                                                                                                电机重量
+
+Maximum Current                                                                                                       Pole/Slot
+                                     81A/10s                                                                                                                             12N14P
+最大电流                                                                                                                  槽极数
+
+Maximum Rating                                                                                                        Motor Lead Type
+                                     1940W/9s                                                                                                                            16AWG
+最大功率                                                                                                                  线号
+
+Maximum propeller pull                                                                                                Motor Lead Length
+                                     5177g                                                                                                                               300mm
+最大螺旋桨拉力                                                                                                               出线长度
+                                                                                                                      Enamelled Wire Insulation
+Motor Size
+                                     Φ37.2 *32mm                                                                      Class                                              耐220℃高温 C级
+电机尺寸
+                                                                                                                      漆包线绝缘等级
+Shaft Diameter                                                                                                        Recommended ESC
+                                     D5+M5                                                                                                                               Xrotor FPV-G2-65A-4in ECS
+出轴轴径                                                                                                                  推荐电调
+
+Shaft Lenght                                                                                                          Propeller
+                                     16mm                                                                                                                                6S:HQ9x4x3;HQ9x5x3;HQ10x4.5x3;HQ10x5x3
+出轴长度                                                                                                                  螺旋桨
+
+Screw Diameter     / Thread
+                                     Φ19mm-4*M3
+底座螺纹
+
+
+
+
+Load Performance
+负载性能参数
+                                                                                                                                                                                                          Recommended full load
+                                                                                           Voltage (V)    Propeller   Throttle（%)    Thrust(g)   Current(A)   Power(W)   Speed(RPM)   Efficiency(g/W)
+                                                                                                                                                                                                          continuous running time
+                                                                                           工作电压            螺旋桨            油门           拉力          电流         输入功率          转速              效率
+                                                                    Pout(W)   T(g/rotor)                                                                                                                推荐满载满油门连续运行时间
+
+                                                                                                                         40%           560          3.3         80         7382            6.97
+                                                                    900       4000
+
+                                                                                                                         50%           937          7.4         178        9556            5.25
+                                                                    720       3200
+
+                                                                                                                         60%          1274         11.9         286        11190           4.46
+                                                                    540       2400
+                                                                                              24V         HQ9*4x3
+                                                                                           (6S LIPO)      Propeller
+                                                                                                                         70%          1690         17.2         414        12749           4.08                  2min7s
+                                                                    360       1600
+
+                                                                                                                         80%          2327         24.7         594        14398           3.92
+                                                                    180       800
+
+                                                                                                                         90%          3099         35.5         852        16069           3.64
+                                                                    0         0
+
+                                                                                                                         100%         3432         41.8        1003        16934           3.42
+
+                                                                                                                                                                                                          Recommended full load
+                                                                                           Voltage (V)    Propeller   Throttle（%)    Thrust(g)   Current(A)   Power(W)   Speed(RPM)   Efficiency(g/W)
+                                                                                                                                                                                                          continuous running time
+                                                                                           工作电压            螺旋桨            油门           拉力          电流         输入功率          转速              效率
+                                                                    Pout(W)   T(g/rotor)                                                                                                                推荐满载满油门连续运行时间
+
+                                                                                                                         40%           784          5.4         129        7106            6.06
+                                                                    1400      5000
+
+                                                                                                                         50%          1263         11.1         267        9016            4.74
+                                                                    1120      4000
+
+                                                                                                                         60%          1736         18.1         435        10509           3.99
+                                                                    840       3000
+                                                                                              24V         HQ9x5x3
+                                                                                                                         70%          2300         27.0         649        11932           3.54                    30s
+                                                                    560       2000
+                                                                                           (6S LIPO)      Propeller
+
+                                                                                                                         80%          3062         39.0         935        13400           3.27
+                                                                    280       1000
+
+                                                                                                                         90%          3910         54.3        1304        14738           3.00
+                                                                    0         0
+
+                                                                                                                         100%         4279         64.0        1535        15438           2.79
+
+                                                                                                                                                                                                          Recommended full load
+                                                                                           Voltage (V)    Propeller   Throttle（%)    Thrust(g)   Current(A)   Power(W)   Speed(RPM)   Efficiency(g/W)
+                                                                                                                                                                                                          continuous running time
+                                                                                           工作电压            螺旋桨            油门           拉力          电流         输入功率          转速              效率
+                                                                    Pout(W)   T(g/rotor)                                                                                                                推荐满载满油门连续运行时间
+
+                                                                                                                         40%           761          5.1         124        7052            6.16
+                                                                    1400      5000
+
+                                                                                                                         50%          1336         10.9         262        9142            5.10
+                                                                    1120      4000
+
+                                                                                                                         60%          1871         17.5         421        10582           4.44
+                                                                    840       3000
+                                                                                              24V        HQ10x4.5x3
+                                                                                                                         70%          2451         25.7         617        11958           3.97                    29s
+                                                                    560       2000
+                                                                                           (6S LIPO)      Propeller
+
+                                                                                                                         80%          3242         37.2         894        13565           3.63
+                                                                    280       1000
+
+                                                                                                                         90%          4181         51.7        1242        14900           3.37
+                                                                    0         0
+
+                                                                                                                         100%         4648         61.6        1477        15606           3.15
+
+                                                                                           Voltage (V)    Propeller   Throttle（%)    Thrust(g)   Current(A)   Power(W)   Speed(RPM)   Efficiency(g/W)
+                                                                                           工作电压            螺旋桨            油门           拉力          电流         输入功率          转速              效率                Temperature (℃)
+                                                                    Pout(W)   T(g/rotor)                                                                                                                       电机机壳温度
+
+                                                                                                                         40%          1089          7.5         180        6999            6.04
+                                                                    1400      6000
+
+                                                                                                                         50%          1728         14.2         341        8663            5.07
+                                                                    1120      4800
+
+                                                                                                                         60%          2403         23.0         551        10072           4.36
+                                                                    840       3600
+                                                                                              24V        HQ10x5x3
+                                                                                           (6S LIPO)      Propeller
+                                                                                                                         70%          3152         34.4         825        11403           3.82                     9s
+                                                                    560       2400
+
+                                                                                                                         80%          4006         49.9        1197        12713           3.35
+                                                                    280       1200
+
+                                                                                                                         90%          4831         69.8        1674        13779           2.89
+                                                                    0         0
+
+                                                                                                                         100%         5177         80.9        1940        14171           2.67
+
+               The above data is measured at room temperature 25°C and sea level height. If the throttle input adjustment tensile force is measured, the full-load full throttle running time should be controlled,
+                                                                                 otherwise there is a risk of burning the motor.
+                                   (以上数据为室温 25°C、 海平面高度的环境下 ,变化油门输入调节拉力测得 ，应控制满载全油门运行时间 ， 否则有烧毁电机的危险 。)

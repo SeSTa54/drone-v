@@ -1,0 +1,246 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "DJI Flame Wheel F330",
+  "sase_id": "dji_f330",
+  "ad": "DJI Flame Wheel F330",
+  "tarih": "2026-12-12",
+  "durum": "hazir",
+  "entegrasyon_yolu": "parametrik",
+  "adimlar": [
+    "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur dji_f330",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://www.dji.com/downloads/products/flame-wheel-arf",
+      "durum": "erisilemedi",
+      "hata": "çevrimdışı ve önbellekte yok: https://www.dji.com/downloads/products/flame-wheel-arf"
+    },
+    {
+      "url": "https://ardupilot.org/copter/docs/dji-f330-flamewheel.html",
+      "durum": "erisilemedi",
+      "hata": "çevrimdışı ve önbellekte yok: https://ardupilot.org/copter/docs/dji-f330-flamewheel.html"
+    },
+    {
+      "url": "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 8
+    },
+    {
+      "url": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 6
+    }
+  ],
+  "olculer": {
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 8,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231",
+        "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7"
+      ],
+      "alinti": "akeoff Weight: 600g ~ 1200g Recommended Propeller: 8 x 4.5\" Recommended Motor: 22 x 12mm (Stator s",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 330.0,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231",
+        "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7"
+      ],
+      "alinti": "Basic Quadcopter Kit Frame Weight: 156g Diagonal Wheelbase: 330mm Takeoff Weight: 600g ~ 1200g Recommende",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        3,
+        4
+      ],
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231",
+        "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7"
+      ],
+      "alinti": "nded ESC: 18A OPTO Recommended Battery: 3S~4S LiPo Needed to complete: (4) ESC (18A),",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": [
+            4
+          ],
+          "kaynak": "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231",
+          "alinti": "d ESC: 18A OPTO Recommended Battery: 3S~4S LiPo Needed to complete: (4) ESC (18A), (4)"
+        },
+        {
+          "deger": [
+            4
+          ],
+          "kaynak": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+          "alinti": "l Frequency: 30Hz ~ 450Hz Battery: 3S ~ 4S LiPo Motor Stator Size: 22x12mm Motor KV: 92"
+        }
+      ]
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 156.0,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231",
+        "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7"
+      ],
+      "alinti": "I Flame Wheel F330 Basic Quadcopter Kit Frame Weight: 156g Diagonal Wheelbase: 330mm Takeoff Weigh",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231"
+      ],
+      "alinti": "i-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "mtow_g": {
+      "alan": "mtow_g",
+      "deger": 1200.0,
+      "kaynaklar": [
+        "https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231",
+        "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7"
+      ],
+      "alinti": "Weight: 156g Diagonal Wheelbase: 330mm Takeoff Weight: 600g ~ 1200g Recommended Propeller: 8 x 4.5\" Recomme",
+      "guven": "yuksek",
+      "catisma": []
+    }
+  },
+  "modeller": [],
+  "secilen_model": null,
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "dji_f330",
+    "ad": "DJI Flame Wheel F330",
+    "kategori": "multirotor",
+    "frame_duzeni": "quad_x",
+    "bos_kutle_kg": 0.156,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.083,
+      0.083,
+      0.038
+    ],
+    "govde_yaricap_m": 0.035,
+    "carpisma_kutusu_m": [
+      0.253,
+      0.253,
+      0.126
+    ],
+    "mesh_yolu": null,
+    "mesh": null,
+    "max_pervane_inc": 8.0,
+    "motor_vida_araligi_mm": [
+      16.0,
+      19.0
+    ],
+    "mtow_kg": 1.2,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.1167,
+          -0.1167,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          -0.1167,
+          0.1167,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.1167,
+          0.1167,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.1167,
+          -0.1167,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.076
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: https://www.amainhobbies.com/dji-flame-wheel-f330-basic-quadcopter-kit-dji-fw330bas/p235231; https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "carpisma_kutusu_m",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/dji_f330.json",
+  "fizik_denemesi": {
+    "durum": "itki_yok",
+    "mesaj": "8.0\" ve [16.0, 19.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli"
+  },
+  "karar_noktalari": [
+    {
+      "kod": "fizik_itki_yok",
+      "ciddiyet": "soru",
+      "alan": null,
+      "mesaj": "8.0\" ve [16.0, 19.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli",
+      "varsayilan": "şase kataloğa yazıldı; itki verisi orkestratörün sonraki adımı"
+    }
+  ],
+  "hatalar": []
+}

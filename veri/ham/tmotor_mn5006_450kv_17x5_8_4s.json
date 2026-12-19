@@ -1,0 +1,107 @@
+{
+  "id": "tmotor_mn5006_450kv_17x5_8_4s",
+  "motor_id": "tmotor_mn5006_kv450",
+  "pervane_inc": 17.0,
+  "pervane_adim_inc": 5.8,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.106,
+  "pervane_kutle_kg": 0.0386,
+  "esc_kutle_kg": 0.021,
+  "motor_vida_araligi_mm": 30.0,
+  "tahmini_alanlar": [
+    "motor_vida_araligi_mm",
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://store.tmotor.com/product/mn5006-kv300-motor-antigravity-type.html (Antigravity MN5006 KV300 UAV Motor for Longer Flight Time: MN5006 KV450 + T-MOTOR P17*5.8” CF, 15.5 V; motor 106 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn5006-kv300-motor-antigravity-type.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 2353,
+      "itki_g": 438.0,
+      "voltaj_v": 15.69,
+      "akim_a": 2.15,
+      "tork_nm": 0.09
+    },
+    {
+      "gaz": 45,
+      "rpm": 2614,
+      "itki_g": 562.0,
+      "voltaj_v": 15.67,
+      "akim_a": 2.85,
+      "tork_nm": 0.11
+    },
+    {
+      "gaz": 50,
+      "rpm": 2912,
+      "itki_g": 694.0,
+      "voltaj_v": 15.63,
+      "akim_a": 3.78,
+      "tork_nm": 0.14
+    },
+    {
+      "gaz": 55,
+      "rpm": 3206,
+      "itki_g": 840.0,
+      "voltaj_v": 15.58,
+      "akim_a": 4.91,
+      "tork_nm": 0.17
+    },
+    {
+      "gaz": 60,
+      "rpm": 3477,
+      "itki_g": 987.0,
+      "voltaj_v": 15.55,
+      "akim_a": 6.09,
+      "tork_nm": 0.2
+    },
+    {
+      "gaz": 65,
+      "rpm": 3711,
+      "itki_g": 1144.0,
+      "voltaj_v": 15.5,
+      "akim_a": 7.41,
+      "tork_nm": 0.23
+    },
+    {
+      "gaz": 70,
+      "rpm": 3942,
+      "itki_g": 1294.0,
+      "voltaj_v": 15.45,
+      "akim_a": 8.84,
+      "tork_nm": 0.25
+    },
+    {
+      "gaz": 75,
+      "rpm": 4167,
+      "itki_g": 1453.0,
+      "voltaj_v": 15.4,
+      "akim_a": 10.49,
+      "tork_nm": 0.28
+    },
+    {
+      "gaz": 80,
+      "rpm": 4377,
+      "itki_g": 1603.0,
+      "voltaj_v": 15.35,
+      "akim_a": 12.13,
+      "tork_nm": 0.31
+    },
+    {
+      "gaz": 90,
+      "rpm": 4800,
+      "itki_g": 1934.0,
+      "voltaj_v": 15.23,
+      "akim_a": 15.95,
+      "tork_nm": 0.38
+    },
+    {
+      "gaz": 100,
+      "rpm": 5153,
+      "itki_g": 2228.0,
+      "voltaj_v": 15.11,
+      "akim_a": 19.85,
+      "tork_nm": 0.44
+    }
+  ]
+}

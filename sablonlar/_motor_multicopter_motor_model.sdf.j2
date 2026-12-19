@@ -1,0 +1,19 @@
+    <!-- Motor modeli (b) multicopter_motor_model, PX4 (K23): motorConstant = kf, momentConstant = km/kf (K12) -->
+{% for r in m.rotorlar %}
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_{{ r.no }}_joint</jointName>
+      <linkName>rotor_{{ r.no }}</linkName>
+      <turningDirection>{{ r.yon|lower }}</turningDirection>
+      <timeConstantUp>{{ m.mmm.t_yukari|f }}</timeConstantUp>
+      <timeConstantDown>{{ m.mmm.t_asagi|f }}</timeConstantDown>
+      <maxRotVelocity>{{ m.mmm.max_hiz|f }}</maxRotVelocity>
+      <motorConstant>{{ m.mmm.motor_sabiti|f }}</motorConstant>
+      <momentConstant>{{ m.mmm.moment_sabiti|f }}</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>{{ r.kanal }}</motorNumber>
+      <rotorDragCoefficient>{{ m.mmm.surukleme|f }}</rotorDragCoefficient>
+      <rollingMomentCoefficient>{{ m.mmm.yuvarlanma|f }}</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>{{ m.mmm.yavaslatma }}</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+{% endfor %}

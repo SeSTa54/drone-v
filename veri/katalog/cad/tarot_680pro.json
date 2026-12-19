@@ -1,0 +1,186 @@
+{
+  "sase_id": "tarot_680pro",
+  "cad_kaynaklari": [
+    {
+      "url": "https://grabcad.com/library/tarot-680-hexacopter-frame-1",
+      "bicim": "Fusion 360, STEP/IGES",
+      "tam_govde": true,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403); bilgi stlfinder'dan: https://www.stlfinder.com/model/tarot-680-hexacopter-frame/8122451",
+      "not": "Yazar Cole B, açıklama 'Model of the Tarot 680 drone frame kit'. sercan'ın makinesinden indirilip ölçülmeli."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zahirmahammad/rotorSv1/main/CrazyS/rotors_description/meshes/tarot680.stl",
+      "bicim": "STL ikili ('STLB ATF 12.9.0.99' Autodesk, mm, 720 044 üçgen)",
+      "tam_govde": true,
+      "lisans_ham": "Depo alt klasörü CrazyS/LICENSE: Apache License 2.0; mesh için ayrı lisans/yazar yok",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Motorlar r=357.3 mm (4 adet, 60° adım) ve r=343.4 mm (2 adet, ±x) → tutarsız yerleşim, köşegen 687–715 mm (ort. 705). Plakalar 195x194.7 mm, z 219.4/243.8; kol boruları Ø16x275 mm; motor üstü plaka ortasından +37 mm, motor tabanı +7 mm."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arthurgomes4/hexacopter_models/main/models/tarot_680/components/hexacopter_tarot680/meshes/tarot680.stl",
+      "bicim": "STL ('Exported from Blender-2.92.0', m, 121 516 üçgen, motorsuz)",
+      "tam_govde": true,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "rotorSv1 modeliyle aynı geometri (plakalar 194.7x195, boru 275, iniş takımı 280x10). SDF rotor pozları r=0.3425 m, z=0.235 (plakalar 217.2/240.8 mm)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/musyafaarif/workspace/master/simulator_extras/models/hexacopter_tarot680/meshes/tarot680.stl",
+      "bicim": "STL (yukarıdakiyle aynı dosya, sha256 b385b27d…)",
+      "tam_govde": true,
+      "lisans_ham": "MIT License, Copyright (c) 2021 Musyafa Arif Huda (depo LICENSE)",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "lisans.py 'MIT'i uygun sayar, ama dosya lisanssız depodaki ve Autodesk-başlıklı modelle aynı geometride (muhtemel kök GrabCAD): lisans zinciri belirsiz, kullanılmadı. İnsan kararı gerekir."
+    },
+    {
+      "url": "https://github.com/gerardvalade/tarot680pro",
+      "bicim": "STL (parçalar: clamper, XT90Holder, GPS bracket, px4-controller-plate, pillar...)",
+      "tam_govde": false,
+      "lisans_ham": "GPL-3.0",
+      "karar": "uygun_degil",
+      "erisim": "yalnız dosya adları (GitHub kod araması)",
+      "not": "Parça + GPL (depoya kopyalanmaz)."
+    },
+    {
+      "url": "https://www.thingiverse.com/thing:2560954",
+      "bicim": "STL (parça: Tarot 680 Pro canopy)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": "Üst plaka ölçüsü için."
+    },
+    {
+      "url": "https://www.stlfinder.com/model/tarot-680pro-centre-mounting-plate/7745472",
+      "bicim": "STL (parça: centre mounting plate, Thingiverse)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız toplayıcı sayfası",
+      "not": "Merkez plaka delik deseni için."
+    },
+    {
+      "url": "https://www.thingiverse.com/thing:619718",
+      "bicim": "STL (parça: ESC mounts)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.thingiverse.com/thing:2008434",
+      "bicim": "STL (parça: Pixhawk mount)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 695,
+      "birim": "mm",
+      "kaynak_url": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00 ; https://qwinout.com/products/tarot-680pro-six-axle-6-axle-folding-hexacopter-aircraft-frame ; http://hobbywowcom.blogspot.com/2014/01/tarot-680pro-6-axis-folding-rack.html",
+      "yontem": "sayfa metni: 'Wheelbase Diameter: 695mm' (HobbyKing: 'Size motor to motor: 685mm' → çatışma)"
+    },
+    "motor_xy_m": {
+      "deger": 0.3475,
+      "birim": "m",
+      "kaynak_url": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+      "yontem": "dingilden türetildi: hexa_x, 60° adım; CAD çapraz kontrolü 0.343–0.357 m"
+    },
+    "motor_ust_z_m": {
+      "deger": 0.037,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/zahirmahammad/rotorSv1/main/CrazyS/rotors_description/meshes/tarot680.stl",
+      "yontem": "CAD'den ölçüldü (lisanssız ölçü referansı): plaka ortası 231.2 mm, motor üstü 268.4 mm"
+    },
+    "govde_plaka_mm": {
+      "deger": [
+        195.0,
+        194.7
+      ],
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/zahirmahammad/rotorSv1/main/CrazyS/rotors_description/meshes/tarot680.stl",
+      "yontem": "CAD'den ölçüldü (iki türev model aynı)"
+    },
+    "govde_yukseklik_m": {
+      "deger": 0.027,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/zahirmahammad/rotorSv1/main/CrazyS/rotors_description/meshes/tarot680.stl",
+      "yontem": "CAD'den ölçüldü: 217.85–244.6 mm"
+    },
+    "kol_boru": {
+      "deger": "Φ16 x 262 mm (katlanır kol), Φ16 x 275 mm, Φ16 x 185 mm (iniş), Φ10 x 280 mm",
+      "birim": "mm",
+      "kaynak_url": "http://hobbywowcom.blogspot.com/2014/01/tarot-680pro-6-axis-folding-rack.html",
+      "yontem": "sayfa metni (parça listesi)"
+    },
+    "yerden_alt_cubuklar_mm": {
+      "deger": 180,
+      "birim": "mm",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+      "yontem": "sayfa metni: 'Height from ground to lower rods: 180mm'"
+    },
+    "yerden_ust_mm": {
+      "deger": 220,
+      "birim": "mm",
+      "kaynak_url": "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+      "yontem": "sayfa metni: 'Height from ground to top: 220mm'"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.81,
+      "birim": "kg",
+      "kaynak_url": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+      "yontem": "sayfa metni: 'Net Weight: 0.81kg' (HobbyKing 780 g)"
+    },
+    "max_pervane_inc": {
+      "deger": 13,
+      "birim": "inc",
+      "kaynak_url": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+      "yontem": "sayfa metni: '12-13 inch carbon fiber propeller'"
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": "kg",
+      "kaynak_url": null,
+      "yontem": "bulunamadı (qwinout/hobbywow: 'total weight 2.76KG' test uçuşu, MTOW değil)"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": "mm",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    }
+  },
+  "cad_yok": true,
+  "aranan_yerler": [
+    "Gazebo Fuel API https://fuel.gazebosim.org/1.0/models?q=<ad> (tarot, hexsoon, 650, 680, 690, edu, hexa): 0 eşleşme; PX4 hesabındaki 24 modelde Tarot/Hexsoon yok",
+    "GitHub kod araması 'tarot extension:sdf|dae|urdf', 'hexsoon extension:sdf', 'tarot650 extension:xacro'",
+    "GitHub depo araması (tarot 650/680/690, xs690, fy690, hexsoon, edu450/edu650, td650)",
+    "ArduPilot/SITL_Models ve PX4 depolarında 'tarot'/'hexsoon' kod araması: 0",
+    "stlfinder.com toplayıcı (tarot-650, tarot-680-pro, tarot+hexacopter)",
+    "AircraftVerse (Zenodo, CC BY 4.0): tasarım-arama üretimi, ticari şase karşılığı yok, uygulanamaz"
+  ],
+  "tarih": "2026-12-12"
+}

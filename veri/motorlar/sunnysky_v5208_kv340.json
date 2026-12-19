@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_v5208_kv340",
+  "uretici": "sunnysky",
+  "kv": 340,
+  "kutle_kg": 0.175,
+  "vida_araligi_mm": [
+    30.0
+  ],
+  "kaynak": "itki çifti sunnysky_v5208_340kv_c18x6_5_6s: https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1084.html (V5208 KV340 + EOLO C18*6.5, 22.2 V; motor 175 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

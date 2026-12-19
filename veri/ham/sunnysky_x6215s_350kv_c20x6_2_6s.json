@@ -1,0 +1,82 @@
+{
+  "id": "sunnysky_x6215s_350kv_c20x6_2_6s",
+  "motor_id": "sunnysky_x6215s_kv350",
+  "pervane_inc": 20,
+  "pervane_adim_inc": 6.2,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.35,
+  "pervane_kutle_kg": 0.0551,
+  "esc_kutle_kg": 0.041,
+  "motor_vida_araligi_mm": 35,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/xs-multi-rotorpowered/1091.html (X6215S KV350 + EOLO C20*6.2, 22.2 V; motor 350 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 2571,
+      "itki_g": 1000,
+      "voltaj_v": 22.2,
+      "akim_a": 4.1
+    },
+    {
+      "gaz": null,
+      "rpm": 3146,
+      "itki_g": 1500,
+      "voltaj_v": 22.2,
+      "akim_a": 6.9
+    },
+    {
+      "gaz": null,
+      "rpm": 3639,
+      "itki_g": 2000,
+      "voltaj_v": 22.2,
+      "akim_a": 10.1
+    },
+    {
+      "gaz": null,
+      "rpm": 4100,
+      "itki_g": 2500,
+      "voltaj_v": 22.2,
+      "akim_a": 14
+    },
+    {
+      "gaz": null,
+      "rpm": 4416,
+      "itki_g": 3000,
+      "voltaj_v": 22.2,
+      "akim_a": 18.1
+    },
+    {
+      "gaz": null,
+      "rpm": 4776,
+      "itki_g": 3500,
+      "voltaj_v": 22.2,
+      "akim_a": 22.6
+    },
+    {
+      "gaz": null,
+      "rpm": 5114,
+      "itki_g": 4000,
+      "voltaj_v": 22.2,
+      "akim_a": 27.5
+    },
+    {
+      "gaz": null,
+      "rpm": 5680,
+      "itki_g": 5000,
+      "voltaj_v": 22.2,
+      "akim_a": 38
+    },
+    {
+      "gaz": null,
+      "rpm": 6087,
+      "itki_g": 5600,
+      "voltaj_v": 22.2,
+      "akim_a": 44.8
+    }
+  ]
+}

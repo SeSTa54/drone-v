@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn2212v2_kv920",
+  "uretici": "tmotor",
+  "kv": 920,
+  "kutle_kg": 0.065,
+  "vida_araligi_mm": [
+    16.0
+  ],
+  "kaynak": "itki çifti tmotor_mn2212v2_920kv_9545_3s: https://store.tmotor.com/goods-388-MN2212-V20.html (MN2212 V2.0 KV920 + 9545B, 11.1 V; motor 65 g kablolu). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

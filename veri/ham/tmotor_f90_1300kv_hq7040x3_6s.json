@@ -1,0 +1,75 @@
+{
+  "id": "tmotor_f90_1300kv_hq7040x3_6s",
+  "motor_id": "tmotor_f90_kv1300",
+  "pervane_inc": 7,
+  "pervane_adim_inc": 4,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.0466,
+  "pervane_kutle_kg": 0.006,
+  "esc_kutle_kg": 0.01,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "zaman_sabiti_yukari_s": 0.01,
+  "zaman_sabiti_asagi_s": 0.02,
+  "kaynak": "https://store.tmotor.com/goods.php?id=1064 (F90 2806.5 KV1300 + HQ 7040x3, ~24 V; motor 46.6 g kablolu). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 30,
+      "rpm": 8192,
+      "itki_g": 353.46
+    },
+    {
+      "gaz": 35,
+      "rpm": 9342,
+      "itki_g": 478.74
+    },
+    {
+      "gaz": 40,
+      "rpm": 10488,
+      "itki_g": 596.38
+    },
+    {
+      "gaz": 45,
+      "rpm": 11716,
+      "itki_g": 758.3
+    },
+    {
+      "gaz": 50,
+      "rpm": 12801,
+      "itki_g": 947.57
+    },
+    {
+      "gaz": 55,
+      "rpm": 13891,
+      "itki_g": 1131.8
+    },
+    {
+      "gaz": 60,
+      "rpm": 14807,
+      "itki_g": 1290.19
+    },
+    {
+      "gaz": 70,
+      "rpm": 16402,
+      "itki_g": 1585.74
+    },
+    {
+      "gaz": 80,
+      "rpm": 17739,
+      "itki_g": 1865.32
+    },
+    {
+      "gaz": 90,
+      "rpm": 18865,
+      "itki_g": 2210.2
+    },
+    {
+      "gaz": 100,
+      "rpm": 19617,
+      "itki_g": 2360.61
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_v3506_kv650",
+  "uretici": "sunnysky",
+  "kv": 650,
+  "kutle_kg": 0.084,
+  "vida_araligi_mm": [
+    25.0
+  ],
+  "kaynak": "itki çifti sunnysky_v3506_650kv_cn13x5_4s: https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1078.html (V3506 KV650 + EOLO CN13*5, 14.8 V; motor 84 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

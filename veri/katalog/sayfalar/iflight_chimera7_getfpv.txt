@@ -1,0 +1,8 @@
+# https://www.getfpv.com/iflight-chimera7-pro-v2-7-5-lr-frame-kit.html
+iFlight Chimera7 Pro V2 O4 7.5" LR Frame Kit
+Wheelbase: 327mm
+Weight: 355g (+-5g)
+Motor Mounting: 16x16mm / 19x19mm (3mm holes)
+Arm Thickness: 6mm
+Frame Dimension: L270 x W199 x H34 mm
+Prop Length: 7.5"

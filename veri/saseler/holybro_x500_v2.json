@@ -1,0 +1,125 @@
+{
+  "sema_surumu": "1.1",
+  "id": "holybro_x500_v2",
+  "ad": "Holybro X500 V2",
+  "kategori": "multirotor",
+  "frame_duzeni": "quad_x",
+  "bos_kutle_kg": 0.61,
+  "kol_kutle_orani": 0.45,
+  "govde_kutu_m": [
+    0.144,
+    0.144,
+    0.032
+  ],
+  "govde_yaricap_m": 0.102,
+  "atalet_3x3": null,
+  "carpisma_kutusu_m": [
+    0.374,
+    0.374,
+    0.215
+  ],
+  "mesh_yolu": null,
+  "mesh": {
+    "yol_veya_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
+    "sha256": "7321861b113866996dfa79b403def5666d4b796810840d2c057c7b51fc315b0a",
+    "birim": "m",
+    "yukari_eksen": "+z",
+    "ileri_eksen": "otomatik",
+    "olcek_carpani": 1.0,
+    "ofset_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ucgen": 10000,
+    "lisans": "BSD-3-Clause",
+    "kaynak": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base"
+  },
+  "max_pervane_inc": 10.0,
+  "motor_vida_araligi_mm": [
+    16.0,
+    19.0
+  ],
+  "mtow_kg": 3.35,
+  "hardpointler": [
+    {
+      "motor_no": 1,
+      "xyz_m": [
+        0.1784,
+        -0.1784,
+        0.011
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 2,
+      "xyz_m": [
+        -0.1784,
+        0.1784,
+        0.011
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 3,
+      "xyz_m": [
+        0.1784,
+        0.1784,
+        0.011
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 4,
+      "xyz_m": [
+        -0.1784,
+        -0.1784,
+        0.011
+      ],
+      "yon": "CW"
+    }
+  ],
+  "otopilot_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      0.016
+    ],
+    "boyut_m": [
+      0.06,
+      0.06,
+      0.03
+    ]
+  },
+  "batarya_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.016
+    ],
+    "boyut_m": null
+  },
+  "payload_mount": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.129
+    ],
+    "boyut_m": null
+  },
+  "kaynak": "https://holybro.com/products/x500-v2-kits ve https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2 (dingil 500 mm, motor deseni 16x16 & 19x19 mm, gövde 144x144 mm 2 mm, plaka arası 28 mm, iniş takımı 215 mm, 610 g, 1045 pervane); z: ctu-mrs/mrs_uav_gazebo_simulator x500v2 mesh (BSD-3); PX4 x500 rotorları 0.174/0.174 m ile çapraz kontrol. CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_x500_v2.json, docs/arastirma/govde/holybro_x500_v2.md; hardpoint xy ±0.1784 m ve montaj z 0.011 m üreticinin X500 V2 STEP montajından ölçüldü (lisans belirsiz, yalnız ölçü; 2026-12-12)",
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "hesap",
+    "hardpointler": "hesap",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "beyan",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
+}

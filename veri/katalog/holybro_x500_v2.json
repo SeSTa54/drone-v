@@ -1,0 +1,273 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "Holybro X500 V2",
+  "sase_id": "holybro_x500_v2",
+  "ad": "Holybro X500 V2",
+  "tarih": "2026-12-12",
+  "durum": "insan_incelemesi",
+  "entegrasyon_yolu": "hazir_mesh",
+  "adimlar": [
+    "mesh indir + sha256 (https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae)",
+    "dronev mesh holybro_x500_v2 (birim/eksen/orijin, sadeleştirme, çarpışma kutusu, atalet önerisi)",
+    "mesh sınır kutusu ↔ ölçülen dingil karşılaştırması",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur holybro_x500_v2",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2",
+      "durum": "erisilemedi",
+      "hata": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    },
+    {
+      "url": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_x500V2_pixhawk5x",
+      "durum": "erisilemedi",
+      "hata": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_x500V2_pixhawk5x: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    }
+  ],
+  "olculer": {},
+  "modeller": [
+    {
+      "kaynak": "referans",
+      "baslik": "PX4 x500_base gövde (NXP HoverGames karbon şase)",
+      "sayfa_url": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base",
+      "dosya_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
+      "bicim": ".dae",
+      "lisans": {
+        "ham": "BSD-3-Clause",
+        "kimlik": "bsd",
+        "karar": "uygun",
+        "gerekce": "BSD",
+        "atif_gerekir": true
+      },
+      "tam_govde": true,
+      "birim": "m",
+      "olcek_carpani": 1.0,
+      "not_": "PX4 SDF'te scale 1 1 1 (teyit 2026-12-12). Gerçek X500 V2'nin birebir kopyası değil (NXP HGD gövdesi); ölçü karşılaştırması şart."
+    },
+    {
+      "kaynak": "github",
+      "baslik": "vishnuprasadva/Autonomous-seed-dispenser-UAV",
+      "sayfa_url": "https://github.com/vishnuprasadva/Autonomous-seed-dispenser-UAV",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": null,
+        "kimlik": "belirsiz",
+        "karar": "belirsiz",
+        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
+        "atif_gerekir": false
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "depoda 3D dosya bulunamadı veya ağaç okunamadı"
+    },
+    {
+      "kaynak": "elle_bakilacak",
+      "baslik": "Printables araması",
+      "sayfa_url": "https://www.printables.com/search/models?q=x500%20frame",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": null,
+        "kimlik": "belirsiz",
+        "karar": "belirsiz",
+        "gerekce": "lisans belirtilmemiş: belirsiz, depoya alınmaz",
+        "atif_gerekir": false
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "API yok; lisans model başına, yalnız CC0/CC-BY/CC-BY-SA alınır"
+    },
+    {
+      "kaynak": "elle_bakilacak",
+      "baslik": "GrabCAD araması",
+      "sayfa_url": "https://grabcad.com/library?query=x500%20frame",
+      "dosya_url": null,
+      "bicim": null,
+      "lisans": {
+        "ham": "grabcad",
+        "kimlik": "grabcad",
+        "karar": "uygun_degil",
+        "gerekce": "GrabCAD: ticari kullanım tasarımcının açık iznini ister",
+        "atif_gerekir": false
+      },
+      "tam_govde": null,
+      "birim": "otomatik",
+      "olcek_carpani": 1.0,
+      "not_": "yalnız ölçü referansı; model depoya/ürüne girmez"
+    }
+  ],
+  "secilen_model": {
+    "kaynak": "referans",
+    "baslik": "PX4 x500_base gövde (NXP HoverGames karbon şase)",
+    "sayfa_url": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base",
+    "dosya_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
+    "bicim": ".dae",
+    "lisans": {
+      "ham": "BSD-3-Clause",
+      "kimlik": "bsd",
+      "karar": "uygun",
+      "gerekce": "BSD",
+      "atif_gerekir": true
+    },
+    "tam_govde": true,
+    "birim": "m",
+    "olcek_carpani": 1.0,
+    "not_": "PX4 SDF'te scale 1 1 1 (teyit 2026-12-12). Gerçek X500 V2'nin birebir kopyası değil (NXP HGD gövdesi); ölçü karşılaştırması şart."
+  },
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "holybro_x500_v2",
+    "ad": "Holybro X500 V2",
+    "kategori": "multirotor",
+    "frame_duzeni": "quad_x",
+    "bos_kutle_kg": 0.338,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.125,
+      0.125,
+      0.048
+    ],
+    "govde_yaricap_m": 0.053,
+    "carpisma_kutusu_m": [
+      0.374,
+      0.374,
+      0.16
+    ],
+    "mesh_yolu": null,
+    "mesh": {
+      "yol_veya_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
+      "sha256": null,
+      "birim": "m",
+      "olcek_carpani": 1.0,
+      "lisans": "BSD-3-Clause",
+      "kaynak": "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500_base"
+    },
+    "max_pervane_inc": 11.0,
+    "motor_vida_araligi_mm": [
+      16.0,
+      19.0
+    ],
+    "mtow_kg": 1.86,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.1768,
+          -0.1768,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          -0.1768,
+          0.1768,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.1768,
+          0.1768,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.1768,
+          -0.1768,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.096
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: kaynak yok (yalnız ad)",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "bos_kutle_kg",
+      "carpisma_kutusu_m",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
+      "mtow_kg",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/holybro_x500_v2.json (mevcut, korundu; taslak: veri/katalog/taslaklar/holybro_x500_v2.json)",
+  "fizik_denemesi": {
+    "durum": "gecti",
+    "itki": "e2212_920kv_1045_3s",
+    "batarya": "lipo_3s_5000",
+    "toplam_kutle_kg": 1.27,
+    "itki_orani": 0.374
+  },
+  "karar_noktalari": [
+    {
+      "kod": "sayfa_yok",
+      "ciddiyet": "soru",
+      "alan": null,
+      "mesaj": "hiçbir ürün sayfası okunamadı (2 URL denendi)",
+      "varsayilan": "ürün adından sınıf ölçüsü tahmini; ajan sayfayı kendi araçlarıyla okuyup --metin ile verebilir"
+    },
+    {
+      "kod": "kutle_tahmini",
+      "ciddiyet": "soru",
+      "alan": "bos_kutle_kg",
+      "mesaj": "boş şase kütlesi bulunamadı, 0.338 kg tahmin edildi",
+      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
+    },
+    {
+      "kod": "mesh_olcu_karsilastir",
+      "ciddiyet": "soru",
+      "alan": "mesh",
+      "mesaj": "PX4 x500_base gövde (NXP HoverGames karbon şase) (bsd) seçildi; mesh sınır kutusu ölçülen dingille karşılaştırılmalı",
+      "varsayilan": "dronev mesh raporundaki uyarılara göre; fark >%5 ise parametrik görsele dön"
+    }
+  ],
+  "hatalar": [
+    "model kaynağı sketchfab: https://api.sketchfab.com/v3/search?type=models&q=x500+drone+frame&downloadable=true&count=12: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  ]
+}

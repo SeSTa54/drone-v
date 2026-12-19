@@ -1,0 +1,8 @@
+# https://www.amainhobbies.com/dji-flame-wheel-f550-basic-hexacopter-drone-kit-dji-fw550bas/p235235
+DJI Flame Wheel F550 Basic Hexacopter Drone Kit
+Frame Weight: 478g
+Diagonal Wheelbase: 550mm
+Takeoff Weight: 1200g ~ 2400g
+Recommended Propeller: 10 x 4" or 8 x 4.5"
+Recommended Motor: 22x15 or 22x12mm (Stator size)
+Needed to Complete: (6) Motor (22x15 or 22x12mm Stator size)

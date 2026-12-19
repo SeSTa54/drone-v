@@ -1,0 +1,178 @@
+{
+  "sase_id": "dji_s1000",
+  "cad_kaynaklari": [
+    {
+      "url": "https://www.3dcadbrowser.com/3d-model/dji-s1000-spreading-wings",
+      "bicim": "STEP AP214/IGES/MAX/OBJ/FBX/C4D/BLEND",
+      "tam_govde": true,
+      "lisans_ham": "Royalty-free (site lisansı; yeniden dağıtım yasak)",
+      "karar": "uygun_degil",
+      "erisim": "yalnız sayfa okundu (indirme hesap ister)",
+      "not": "Yükleyen air_kicha, 2019."
+    },
+    {
+      "url": "https://www.cgtrader.com/3d-models/electronics/other/multicopter-dji-s800",
+      "bicim": "görsel model (S800, S1000 değil)",
+      "tam_govde": true,
+      "lisans_ham": "ücretli pazar",
+      "karar": "uygun_degil",
+      "erisim": "yalnız arama sonucu",
+      "not": ""
+    },
+    {
+      "url": "https://github.com/P3dr1x/Aerial-Pendulum",
+      "bicim": "kod (S1000 deneyleri)",
+      "tam_govde": false,
+      "lisans_ham": "MIT",
+      "karar": "olcu_referansi",
+      "erisim": "dosya listesi okundu",
+      "not": "Mesh/CAD yok."
+    },
+    {
+      "url": "https://manualmachine.com/dji/s1000/1380064-user-manual",
+      "bicim": "Kılavuz (metin)",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız sayfa okundu (WebFetch)",
+      "not": "Kol vidası M4x35; motor vidası M3x4.5 (parça listesi)."
+    },
+    {
+      "url": "https://www.manualsdir.com/manuals/585904/dji-s1000.html",
+      "bicim": "Kılavuz (sayfa sayfa)",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız içindekiler okundu; curl engelli",
+      "not": "Özellikler s.23."
+    },
+    {
+      "url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "bicim": "Spesifikasyon",
+      "tam_govde": false,
+      "lisans_ham": "DJI",
+      "karar": "olcu_referansi",
+      "erisim": "önceki keşifte okundu (veri/katalog/sayfalar/dji_s1000_dji.txt); bu oturumda host engelli",
+      "not": ""
+    },
+    {
+      "url": "https://fuel.gazebosim.org/1.0/models?q=s1000",
+      "bicim": "Gazebo Fuel araması",
+      "tam_govde": null,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "API okundu: 0 sonuç",
+      "not": ""
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 1045,
+      "birim": "mm",
+      "kaynak_url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "yontem": "sayfa metni: \"Diagonal Wheelbase: 1045mm\""
+    },
+    "motor_yaricap_m": {
+      "deger": 0.5225,
+      "birim": "m",
+      "kaynak_url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "yontem": "dingilden türetildi: octo_x ±22.5/±67.5/±112.5/±157.5°"
+    },
+    "motor_montaj_z_m": {
+      "deger": "bulunamadı",
+      "birim": "m",
+      "kaynak_url": "https://manualmachine.com/dji/s1000/1380064-user-manual",
+      "yontem": "kayıtta 0.03 tahmini kaldı"
+    },
+    "kol_uzunlugu_mm": {
+      "deger": 386,
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s1000/1380064-user-manual",
+      "yontem": "sayfa metni"
+    },
+    "merkez_govde_cap_mm": {
+      "deger": 337.5,
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s1000/1380064-user-manual",
+      "yontem": "sayfa metni → govde_yaricap_m 0.169"
+    },
+    "motor_yonleri": {
+      "deger": "DJI: M1,M3,M5,M7 CCW; M2,M4,M6,M8 CW; M1-M2 burun, M5-M6 kuyruk",
+      "birim": "-",
+      "kaynak_url": "https://manualmachine.com/dji/s1000/1380064-user-manual",
+      "yontem": "sayfa metni; kayıt ArduPilot octo_x düzenini kullanır, DJI numaralandırma yönü doğrulanamadı"
+    },
+    "batarya_tepsisi_mm": {
+      "deger": "80x120x200 (en büyük)",
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s1000/1380064-user-manual",
+      "yontem": "sayfa metni"
+    },
+    "inis_takimi_mm": {
+      "deger": "460x511x305",
+      "birim": "mm",
+      "kaynak_url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "yontem": "sayfa metni → carpisma_kutusu yüksekliği 0.305"
+    },
+    "max_pervane_inc": {
+      "deger": 15,
+      "birim": "inç",
+      "kaynak_url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "yontem": "DJI 1552 (15x5.2)"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": "bulunamadı",
+      "birim": "mm",
+      "kaynak_url": "https://manualmachine.com/dji/s1000/1380064-user-manual",
+      "yontem": "motor 4114; desen yazmıyor; kayıtta [19,25] tahmini"
+    },
+    "mtow_kg": {
+      "deger": 11.0,
+      "birim": "kg",
+      "kaynak_url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "yontem": "sayfa metni: \"Takeoff Weight: 6.0Kg ~ 11.0Kg\""
+    },
+    "bos_kutle_kg": {
+      "deger": 2.832,
+      "birim": "kg",
+      "kaynak_url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "yontem": "türetildi: \"Total Weight: 4.2Kg\" − 8×(158 + 13 g); ESC ve iniş takımı dahil"
+    },
+    "kol_kutle_orani": {
+      "deger": 0.435,
+      "birim": "-",
+      "kaynak_url": "https://www-v1.dji.com/spreading-wings-s1000/spec.html",
+      "yontem": "türetildi: 8×(325 − 171 g) / 2832 g"
+    }
+  },
+  "cad_yok": true,
+  "tarih": "2026-12-12"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "hobbywing_xrotor2807_1700kv_hq7x4x3_4s",
+  "motor_id": "hobbywing_xrotor2807_kv1700",
+  "pervane_inc": 7.0,
+  "pervane_adim_inc": 4.0,
+  "pervane_kanat": 3,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.0584,
+  "pervane_kutle_kg": 0.0082,
+  "esc_kutle_kg": 0.048,
+  "motor_vida_araligi_mm": 19.0,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/986a3b74ff9f5f971bb8a84ba58f4777.pdf (Hobbywing XRotor-2807 1700KV + HQ7x4x3, 16 V 4S; motor 58.4 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2807_1700kv.txt). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 40,
+      "rpm": 9085,
+      "itki_g": 453.0,
+      "voltaj_v": 16.0,
+      "akim_a": 5.8
+    },
+    {
+      "gaz": 50,
+      "rpm": 11030,
+      "itki_g": 695.0,
+      "voltaj_v": 16.0,
+      "akim_a": 10.2
+    },
+    {
+      "gaz": 60,
+      "rpm": 12742,
+      "itki_g": 959.0,
+      "voltaj_v": 16.0,
+      "akim_a": 15.8
+    },
+    {
+      "gaz": 70,
+      "rpm": 14381,
+      "itki_g": 1253.0,
+      "voltaj_v": 16.0,
+      "akim_a": 22.9
+    },
+    {
+      "gaz": 80,
+      "rpm": 16007,
+      "itki_g": 1586.0,
+      "voltaj_v": 16.0,
+      "akim_a": 32.1
+    },
+    {
+      "gaz": 90,
+      "rpm": 17463,
+      "itki_g": 1934.0,
+      "voltaj_v": 16.0,
+      "akim_a": 43.5
+    },
+    {
+      "gaz": 100,
+      "rpm": 18503,
+      "itki_g": 2205.0,
+      "voltaj_v": 16.0,
+      "akim_a": 53.9
+    }
+  ]
+}

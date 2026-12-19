@@ -1,0 +1,10 @@
+# https://www.colorado.edu/iriss/s900
+DJI S900 Specs
+Diagonal Wheelbase 900mm
+Frame Arm Length 358mm
+Frame Arm Weight (Including Motor, ESC, Propeller ) 316g
+Center Frame Diameter 272mm
+Center Frame Weight (with Landing Gear Mounting Base, Servos) 1185g
+Landing Gear Size 460mm(Length)×450mm(Width)×360mm(Height)
+Takeoff Weight 4.7Kg ~ 8.2Kg
+Total Weight 3.3Kg

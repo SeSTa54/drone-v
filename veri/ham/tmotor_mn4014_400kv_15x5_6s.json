@@ -1,0 +1,43 @@
+{
+  "id": "tmotor_mn4014_400kv_15x5_6s",
+  "motor_id": "tmotor_mn4014_kv400",
+  "pervane_inc": 15,
+  "pervane_adim_inc": 5,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.171,
+  "pervane_kutle_kg": 0.03,
+  "esc_kutle_kg": 0.06,
+  "motor_vida_araligi_mm": 25,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://store.tmotor.com/product/mn4014-kv400-motor-navigator-type.html (KV400 + 15x5CF, 22.2 V; motor 171 g kablolu). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 50,
+      "rpm": 4500,
+      "itki_g": 1250
+    },
+    {
+      "gaz": 65,
+      "rpm": 5200,
+      "itki_g": 1630
+    },
+    {
+      "gaz": 75,
+      "rpm": 5800,
+      "itki_g": 1950
+    },
+    {
+      "gaz": 85,
+      "rpm": 6400,
+      "itki_g": 2370
+    },
+    {
+      "gaz": 100,
+      "rpm": 6700,
+      "itki_g": 2620
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "sunnysky_v4006_380kv_cn15x5_5_4s",
+  "motor_id": "sunnysky_v4006_kv380",
+  "pervane_inc": 15,
+  "pervane_adim_inc": 5.5,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.066,
+  "pervane_kutle_kg": 0.0293,
+  "esc_kutle_kg": 0.011,
+  "motor_vida_araligi_mm": 25,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1081.html (V4006 KV380 + EOLO CN15*5.5, 14.8 V; motor 66 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 1920,
+      "itki_g": 200,
+      "voltaj_v": 14.8,
+      "akim_a": 0.7
+    },
+    {
+      "gaz": null,
+      "rpm": 2335,
+      "itki_g": 300,
+      "voltaj_v": 14.8,
+      "akim_a": 1.3
+    },
+    {
+      "gaz": null,
+      "rpm": 2726,
+      "itki_g": 400,
+      "voltaj_v": 14.8,
+      "akim_a": 1.9
+    },
+    {
+      "gaz": null,
+      "rpm": 2912,
+      "itki_g": 500,
+      "voltaj_v": 14.8,
+      "akim_a": 2.7
+    },
+    {
+      "gaz": null,
+      "rpm": 3270,
+      "itki_g": 600,
+      "voltaj_v": 14.8,
+      "akim_a": 3.4
+    },
+    {
+      "gaz": null,
+      "rpm": 3524,
+      "itki_g": 700,
+      "voltaj_v": 14.8,
+      "akim_a": 4.3
+    },
+    {
+      "gaz": null,
+      "rpm": 3760,
+      "itki_g": 800,
+      "voltaj_v": 14.8,
+      "akim_a": 5.3
+    },
+    {
+      "gaz": null,
+      "rpm": 4000,
+      "itki_g": 900,
+      "voltaj_v": 14.8,
+      "akim_a": 6.3
+    },
+    {
+      "gaz": null,
+      "rpm": 4190,
+      "itki_g": 1022,
+      "voltaj_v": 14.8,
+      "akim_a": 7.5
+    }
+  ]
+}

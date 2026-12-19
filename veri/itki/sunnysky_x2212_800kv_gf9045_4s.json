@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_x2212_800kv_gf9045_4s",
+  "motor_id": "sunnysky_x2212_kv800",
+  "pervane_inc": 9,
+  "pervane_adim_inc": 4.5,
+  "hucre": "4S",
+  "kf": 8.322e-06,
+  "km": 1.211e-07,
+  "omega_max_rad_s": 1029.19,
+  "omega_min_olculmus_rad_s": 362.85,
+  "motor_kutle_kg": 0.059,
+  "pervane_kutle_kg": 0.0095,
+  "esc_kutle_kg": 0.015,
+  "motor_vida_araligi_mm": 16,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/38.html (X2212 KV800 + GF 9045, 14.8 V; motor 59 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 8 nokta, kf R²=0.997, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (9828). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "sunnysky_er2205_2500kv_gf5040x3_4s",
+  "motor_id": "sunnysky_er2205_kv2500",
+  "pervane_inc": 5,
+  "pervane_adim_inc": 4,
+  "pervane_kanat": 3,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.03,
+  "pervane_kutle_kg": 0.0039,
+  "esc_kutle_kg": 0.03,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/r-fpvracingmachineseries/1062.html (E-R2205 KV2500 + GF5040*3, 14.8 V; motor 30 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 8769,
+      "itki_g": 100,
+      "voltaj_v": 14.8,
+      "akim_a": 1.2
+    },
+    {
+      "gaz": null,
+      "rpm": 12422,
+      "itki_g": 200,
+      "voltaj_v": 14.8,
+      "akim_a": 2.8
+    },
+    {
+      "gaz": null,
+      "rpm": 15352,
+      "itki_g": 300,
+      "voltaj_v": 14.8,
+      "akim_a": 4.9
+    },
+    {
+      "gaz": null,
+      "rpm": 17680,
+      "itki_g": 400,
+      "voltaj_v": 14.8,
+      "akim_a": 7.2
+    },
+    {
+      "gaz": null,
+      "rpm": 19990,
+      "itki_g": 500,
+      "voltaj_v": 14.8,
+      "akim_a": 9.9
+    },
+    {
+      "gaz": null,
+      "rpm": 21753,
+      "itki_g": 600,
+      "voltaj_v": 14.8,
+      "akim_a": 12.7
+    },
+    {
+      "gaz": null,
+      "rpm": 23598,
+      "itki_g": 700,
+      "voltaj_v": 14.8,
+      "akim_a": 15.9
+    },
+    {
+      "gaz": null,
+      "rpm": 25202,
+      "itki_g": 800,
+      "voltaj_v": 14.8,
+      "akim_a": 19.3
+    },
+    {
+      "gaz": null,
+      "rpm": 26800,
+      "itki_g": 900,
+      "voltaj_v": 14.8,
+      "akim_a": 22.8
+    },
+    {
+      "gaz": null,
+      "rpm": 27936,
+      "itki_g": 1000,
+      "voltaj_v": 14.8,
+      "akim_a": 26.6
+    },
+    {
+      "gaz": null,
+      "rpm": 29573,
+      "itki_g": 1120,
+      "voltaj_v": 14.8,
+      "akim_a": 30.9
+    }
+  ]
+}

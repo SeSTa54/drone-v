@@ -1,0 +1,9 @@
+# https://rcdrone.top/products/hex-edu-450-education-rack
+Hexsoon EDU-450 Specifications
+Wheelbase: 450MM/17.7 inch
+Dimensions: 360x*360x*260MM
+Motor: HS2216 KV:920
+Propeller: T-MOTOR T1045 II
+Weight (frame): 870g (excluding battery)
+Max Payload: 960g (excluding battery)
+Package Listing: 4 motors (2 CW, 2 CCW)

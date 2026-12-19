@@ -1,0 +1,56 @@
+    <!-- Motor modeli (a) lift_drag (K13): her pervane iki LiftDrag kanadı, alan kf'ye kalibre:
+         F ≈ ρ·cp²·area·cla·a0·ω²  =>  area = kf / (ρ·cp²·cla·a0) -->
+{% for r in m.rotorlar %}
+{% for kanat in r.kanatlar %}
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>{{ m.ld.a0|f }}</a0>
+      <alpha_stall>{{ m.ld.alpha_stall|f }}</alpha_stall>
+      <cla>{{ m.ld.cla|f }}</cla>
+      <cda>{{ m.ld.cda|f }}</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
+      <area>{{ m.ld.area|f }}</area>
+      <air_density>{{ m.ld.rho|f }}</air_density>
+      <cp>{{ kanat.cp|v }}</cp>
+      <forward>{{ kanat.ileri|v }}</forward>
+      <upward>0 0 1</upward>
+      <link_name>rotor_{{ r.no }}</link_name>
+    </plugin>
+{% endfor %}
+{% endfor %}
+{% for r in m.rotorlar %}
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
+      <joint_name>rotor_{{ r.no }}_joint</joint_name>
+    </plugin>
+{% endfor %}
+    <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+      <lock_step>1</lock_step>
+      <have_32_channels>0</have_32_channels>
+      <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+      <imuName>base_link::imu_sensor</imuName>
+{% for r in m.rotorlar %}
+      <control channel="{{ r.kanal }}">
+        <jointName>rotor_{{ r.no }}_joint</jointName>
+        <useForce>1</useForce>
+        <multiplier>{{ r.carpan|f }}</multiplier>
+        <offset>0</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <type>VELOCITY</type>
+        <p_gain>{{ m.pid.p|f }}</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>{{ m.pid.cmd_max|f }}</cmd_max>
+        <cmd_min>-{{ m.pid.cmd_max|f }}</cmd_min>
+        <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+      </control>
+{% endfor %}
+    </plugin>

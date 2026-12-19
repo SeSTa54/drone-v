@@ -1,0 +1,6 @@
+# https://ardupilot.org/copter/docs/reference-frames-hexsoon-edu450.html
+Hexsoon EDU-450
+4x Motors HS2216 920KV
+4x Propellers T-MOTOR T1045II
+4x ESCs Hexsoon 20A
+3300mAh to 5300mAh 3S battery

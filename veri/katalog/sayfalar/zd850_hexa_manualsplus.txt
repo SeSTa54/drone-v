@@ -1,0 +1,8 @@
+# https://manuals.plus/asin/B08QZ83BXT
+ZD850 hexacopter frame
+Diagonal Wheelbase: 850mm
+Net Weight (Frame Kit): Approximately 1210g
+Max Propeller Size Support: 16-inch
+Arm Tube Diameter: 20mm (Carbon Fiber)
+Landing Gear Height: 350mm
+Center Plate Height: Approximately 35mm

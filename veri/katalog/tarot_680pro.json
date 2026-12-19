@@ -1,0 +1,296 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "Tarot 680PRO hexacopter",
+  "sase_id": "tarot_680pro",
+  "ad": "Tarot 680PRO hexacopter",
+  "tarih": "2026-12-12",
+  "durum": "insan_incelemesi",
+  "entegrasyon_yolu": "parametrik",
+  "adimlar": [
+    "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur tarot_680pro",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://www.robotshop.com/en/tarot-680-pro-folding-hexacopter-frame.html",
+      "durum": "erisilemedi",
+      "hata": "çevrimdışı ve önbellekte yok: https://www.robotshop.com/en/tarot-680-pro-folding-hexacopter-frame.html"
+    },
+    {
+      "url": "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 9
+    },
+    {
+      "url": "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 14
+    }
+  ],
+  "olculer": {
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "s/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html Tarot 680PRO HexaCopter",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "katlanir": {
+      "alan": "katlanir",
+      "deger": true,
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "yking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html Tarot 680PRO H",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "yukseklik_mm": {
+      "alan": "yukseklik_mm",
+      "deger": 220.0,
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html"
+      ],
+      "alinti": "Height from ground to lower rods: 180mm Height from ground to top: 220mm The 16mm 3K hollow pure carbon fiber tu",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 180.0,
+          "kaynak": "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+          "alinti": "Size motor to motor: 685mm Weight: 780g Height from ground to lower rods: 180mm Height from ground to top: 220mm The 16"
+        }
+      ]
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 6,
+      "kaynaklar": [
+        "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "tarot 680pro hexacopter",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        4
+      ],
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "ess motor (TL68P02) Power Requirements: 14.8V 4000-5000mAh battery ESC Compatibility:",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "4006 KV620",
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "ropeller (TL2829) Recommended Motor: 4S/620KV 4006 brushless motor (TL68P02) Power Require",
+      "guven": "orta",
+      "catisma": []
+    },
+    "max_pervane_inc": {
+      "alan": "max_pervane_inc",
+      "deger": 13.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "Net Weight: 0.81kg Full Weight: 1.05kg Propeller Compatibility: 12-13 inch carbon fiber propeller (TL2829) Recomme",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 810.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "odel: 680 PRO Wheelbase Diameter: 695mm Net Weight: 0.81kg Full Weight: 1.05kg Propeller Compatibi",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 780.0,
+          "kaynak": "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+          "alinti": "Carbon (KIT) Size motor to motor: 685mm Weight: 780g Height from ground to lower rods: 180mm"
+        }
+      ]
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 12.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "Weight: 1.05kg Propeller Compatibility: 12-13 inch carbon fiber propeller (TL2829) Recommended Motor: 4S/620KV 40",
+      "guven": "orta",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 695.0,
+      "kaynaklar": [
+        "https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00"
+      ],
+      "alinti": "craft Frame Brand: TAROT Model: 680 PRO Wheelbase Diameter: 695mm Net Weight: 0.81kg Full Weight: 1.05kg",
+      "guven": "yuksek",
+      "catisma": []
+    }
+  },
+  "modeller": [],
+  "secilen_model": null,
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "tarot_680pro",
+    "ad": "Tarot 680PRO hexacopter",
+    "kategori": "multirotor",
+    "frame_duzeni": "hexa_x",
+    "bos_kutle_kg": 0.81,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.174,
+      0.174,
+      0.066
+    ],
+    "govde_yaricap_m": 0.074,
+    "carpisma_kutusu_m": [
+      0.576,
+      0.576,
+      0.22
+    ],
+    "mesh_yolu": null,
+    "mesh": null,
+    "max_pervane_inc": 13.0,
+    "motor_vida_araligi_mm": [
+      19.0,
+      25.0
+    ],
+    "mtow_kg": 4.46,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.0,
+          -0.3475,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          0.0,
+          0.3475,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.3009,
+          0.1737,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.3009,
+          -0.1737,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 5,
+        "xyz_m": [
+          0.3009,
+          -0.1737,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 6,
+        "xyz_m": [
+          -0.3009,
+          0.1737,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.132
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html; https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "frame_duzeni",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "motor_vida_araligi_mm",
+      "mtow_kg",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/tarot_680pro.json",
+  "fizik_denemesi": {
+    "durum": "gecti",
+    "itki": "tmotor_air2216ii_920kv_t1045_4s",
+    "batarya": "lipo_4s_10000",
+    "toplam_kutle_kg": 2.426,
+    "itki_orani": 0.304
+  },
+  "karar_noktalari": [
+    {
+      "kod": "catisma",
+      "ciddiyet": "soru",
+      "alan": "bos_kutle_g",
+      "mesaj": "kaynaklar farklı değer veriyor: seçilen 810.0, diğerleri [780.0]",
+      "varsayilan": "810.0 kullanıldı (kaynak önceliği + tekrar sayısı)"
+    }
+  ],
+  "hatalar": []
+}

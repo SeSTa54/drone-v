@@ -1,0 +1,130 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tarot_680pro",
+  "ad": "Tarot 680PRO hexacopter",
+  "kategori": "multirotor",
+  "frame_duzeni": "hexa_x",
+  "bos_kutle_kg": 0.81,
+  "kol_kutle_orani": 0.45,
+  "govde_kutu_m": [
+    0.195,
+    0.195,
+    0.027
+  ],
+  "govde_yaricap_m": 0.074,
+  "atalet_3x3": null,
+  "carpisma_kutusu_m": [
+    0.576,
+    0.576,
+    0.22
+  ],
+  "mesh_yolu": null,
+  "mesh": null,
+  "max_pervane_inc": 13.0,
+  "motor_vida_araligi_mm": [
+    19.0,
+    25.0
+  ],
+  "mtow_kg": 4.46,
+  "hardpointler": [
+    {
+      "motor_no": 1,
+      "xyz_m": [
+        0.0,
+        -0.3475,
+        0.03
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 2,
+      "xyz_m": [
+        0.0,
+        0.3475,
+        0.03
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 3,
+      "xyz_m": [
+        0.3009,
+        0.1737,
+        0.03
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 4,
+      "xyz_m": [
+        -0.3009,
+        -0.1737,
+        0.03
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 5,
+      "xyz_m": [
+        0.3009,
+        -0.1737,
+        0.03
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 6,
+      "xyz_m": [
+        -0.3009,
+        0.1737,
+        0.03
+      ],
+      "yon": "CW"
+    }
+  ],
+  "otopilot_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      0.035
+    ],
+    "boyut_m": [
+      0.06,
+      0.06,
+      0.03
+    ]
+  },
+  "batarya_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.04
+    ],
+    "boyut_m": null
+  },
+  "payload_mount": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.132
+    ],
+    "boyut_m": null
+  },
+  "kaynak": "dronev kesfet: https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html; https://rcdrone.top/products/tarot-680-pro-hexacopter-frame-kit-tl68p00; CAD/çizim araştırması 2026-12-12: veri/katalog/cad/tarot_680pro.json",
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "frame_duzeni": "tahmin",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
+}

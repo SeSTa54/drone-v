@@ -9,10 +9,11 @@ Kurallar: `CLAUDE.md`. Tanımlar: `.claude/agents/*.md` (Claude Code alt ajan bi
 | mimar | Tümü | Faz planları, arayüz sözleşmeleri, kararlar | Her faz |
 | sema | 1, 2A–2C | Pydantic modelleri, JSON şemaları, örnek veri, uyum filtresi | 1 |
 | fizik | 3 | Kütle, CoG, atalet, hover kapısı, güvenlik kontrolleri | 1 |
-| sdf-uretici | 4–5 | Jinja2 şablonları, model.sdf paketi, ArduPilot köprüsü | 1 |
-| test-ucus | Doğrulama | Statik testler + Gazebo/SITL kalkış-hover testi | 1 |
+| sdf-uretici | 4–5 | Jinja2 şablonları, model.sdf paketi, PX4 airframe (ArduPilot köprüsü ikincil) | 1 |
+| test-ucus | Doğrulama | Statik testler + PX4 SITL/Gazebo kalkış-hover testi | 1 |
 | katsayi | 1B, Problem 3 | kf, km, ω_max eğri uydurma | 2 |
 | mesh | 1A, Problem 2 | trimesh boru hattı, .dae ve çarpışma geometrisi | 3 |
+| katalog | 1A, Bölüm 3.1 | Şase keşfi: ölçü çıkarma, açık 3D model + lisans filtresi, şase taslağı, keşif raporu (`dronev kesfet`, K30) | 2–4 |
 
 Faz 4 (scraping, PX4, faydalı yük) için ajanlar Faz 3 sonunda `mimar` tarafından tanımlanacak.
 
@@ -35,11 +36,10 @@ katsayi ─┐            mesh ─┐
 3. trimesh boru hattı + hardpoint işaretleme web arayüzü.
 4. Seçili kaynaklar için veri çekme adaptörleri + ikinci otopilot + faydalı yük.
 
-## Açık teknik soru (Faz 1'in ilk işi)
-Doküman motorlar için `MulticopterMotorModel` (kf/km) öneriyor. ArduPilot'un resmi Gazebo örneği
-(`ardupilot_gazebo/models/iris_with_ardupilot`) ise pervane başına LiftDrag + `ArduPilotPlugin` VELOCITY
-kontrolü kullanıyor. `ArduPilotPlugin` COMMAND tipiyle konu (topic) üzerinden komut da gönderebiliyor.
-`sdf-uretici` iki yolu F450 ile SITL'de deneyip seçecek, karar `docs/kararlar.md`'ye yazılacak.
+## Hedef ortam ve kapsam (K23–K25)
+Birincil hedef sercan'ın uav-sim ortamı: UTM Ubuntu 24.04 ARM64, Gazebo Harmonic, PX4 v1.18 SITL, ROS 2 Jazzy.
+PX4 modelleri MulticopterMotorModel kullanır (kf/km doğrudan); ArduPilot ikincil hedef, LiftDrag ile (K13).
+`dronev kur` üretilen modeli PX4 ağacına yalnız ekleme yaparak kurar. Copilot (SafeMAV-MCP) uav-sim'de kalır.
 
 ## Bir ajanı kullanmak
 Claude Code bu depoda açıldığında ajanları otomatik tanır. Örnek: "sema ajanını kullanarak F450 kaydını oluştur".

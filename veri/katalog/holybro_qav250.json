@@ -1,0 +1,239 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "Holybro QAV250",
+  "sase_id": "holybro_qav250",
+  "ad": "Holybro QAV250",
+  "tarih": "2026-12-12",
+  "durum": "hazir",
+  "entegrasyon_yolu": "parametrik",
+  "adimlar": [
+    "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur holybro_qav250",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_qav250_pixhawk4_mini",
+      "durum": "erisilemedi",
+      "hata": "çevrimdışı ve önbellekte yok: https://docs.px4.io/v1.18/en/frames_multicopter/holybro_qav250_pixhawk4_mini"
+    },
+    {
+      "url": "https://holybro.com/products/spare-parts-qav250-kit",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 4
+    },
+    {
+      "url": "https://holybro.com/products/qav250-kit",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 5
+    }
+  ],
+  "olculer": {
+    "yukseklik_mm": {
+      "alan": "yukseklik_mm",
+      "deger": 37.0,
+      "kaynaklar": [
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "Frame Kit Wheelbase: 250mm Weight:148g Height: 37mm Carbon fiber-ARM: 3mm",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "eelbase: 250mm Weight:148g Height: 37mm Carbon fiber-ARM: 3mm",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": "plastik",
+          "kaynak": "https://holybro.com/products/qav250-kit",
+          "alinti": "ns:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props Recommended Battery Specification"
+        }
+      ]
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 250.0,
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit",
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "s-qav250-kit SKU510073 QAV250 Frame Kit Wheelbase: 250mm Weight:148g Height: 37mm Carbon fiber-A",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 148.0,
+      "kaynaklar": [
+        "https://holybro.com/products/spare-parts-qav250-kit"
+      ],
+      "alinti": "10073 QAV250 Frame Kit Wheelbase: 250mm Weight:148g Height: 37mm Carbon fiber-ARM: 3mm",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 5.0,
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit"
+      ],
+      "alinti": "sions:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props Recommended Battery Specification: 4S 2",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "2207 KV1950",
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit"
+      ],
+      "alinti": "Wheelbase:250mm Dimensions:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props Recommended Battery Sp",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "boyut_mm": {
+      "alan": "boyut_mm",
+      "deger": [
+        198,
+        235,
+        85
+      ],
+      "kaynaklar": [
+        "https://holybro.com/products/qav250-kit"
+      ],
+      "alinti": "Complete Kit Wheelbase:250mm Dimensions:198*235*85mm Motors - 2207 KV1950 5\" Plastic Props R",
+      "guven": "yuksek",
+      "catisma": []
+    }
+  },
+  "modeller": [],
+  "secilen_model": null,
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "holybro_qav250",
+    "ad": "Holybro QAV250",
+    "kategori": "multirotor",
+    "frame_duzeni": "quad_x",
+    "bos_kutle_kg": 0.148,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.08,
+      0.08,
+      0.011
+    ],
+    "govde_yaricap_m": 0.034,
+    "carpisma_kutusu_m": [
+      0.197,
+      0.197,
+      0.037
+    ],
+    "mesh_yolu": null,
+    "mesh": null,
+    "max_pervane_inc": 5.5,
+    "motor_vida_araligi_mm": [
+      16.0,
+      19.0
+    ],
+    "mtow_kg": 0.95,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.0884,
+          -0.0884,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          -0.0884,
+          0.0884,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.0884,
+          0.0884,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.0884,
+          -0.0884,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.022
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: https://holybro.com/products/qav250-kit; https://holybro.com/products/spare-parts-qav250-kit",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
+      "mtow_kg",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/holybro_qav250.json",
+  "fizik_denemesi": {
+    "durum": "itki_yok",
+    "mesaj": "5.5\" ve [16.0, 19.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli"
+  },
+  "karar_noktalari": [
+    {
+      "kod": "fizik_itki_yok",
+      "ciddiyet": "soru",
+      "alan": null,
+      "mesaj": "5.5\" ve [16.0, 19.0] mm'ye uyan itki çifti yok: katsayi ajanı yeni motor-pervane kaydı eklemeli",
+      "varsayilan": "şase kataloğa yazıldı; itki verisi orkestratörün sonraki adımı"
+    }
+  ],
+  "hatalar": []
+}

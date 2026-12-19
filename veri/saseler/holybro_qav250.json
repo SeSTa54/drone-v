@@ -1,0 +1,110 @@
+{
+  "sema_surumu": "1.1",
+  "id": "holybro_qav250",
+  "ad": "Holybro QAV250",
+  "kategori": "multirotor",
+  "frame_duzeni": "quad_x",
+  "bos_kutle_kg": 0.148,
+  "kol_kutle_orani": 0.45,
+  "govde_kutu_m": [
+    0.18,
+    0.065,
+    0.0446
+  ],
+  "govde_yaricap_m": 0.034,
+  "atalet_3x3": null,
+  "carpisma_kutusu_m": [
+    0.197,
+    0.197,
+    0.037
+  ],
+  "mesh_yolu": null,
+  "mesh": null,
+  "max_pervane_inc": 5.0,
+  "motor_vida_araligi_mm": [
+    16.0,
+    19.0
+  ],
+  "mtow_kg": 0.95,
+  "hardpointler": [
+    {
+      "motor_no": 1,
+      "xyz_m": [
+        0.0772,
+        -0.0987,
+        -0.0177
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 2,
+      "xyz_m": [
+        -0.0772,
+        0.0987,
+        -0.0177
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 3,
+      "xyz_m": [
+        0.0772,
+        0.0987,
+        -0.0177
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 4,
+      "xyz_m": [
+        -0.0772,
+        -0.0987,
+        -0.0177
+      ],
+      "yon": "CW"
+    }
+  ],
+  "otopilot_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.0074
+    ],
+    "boyut_m": [
+      0.036,
+      0.036,
+      0.015
+    ]
+  },
+  "batarya_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      0.0223
+    ],
+    "boyut_m": null
+  },
+  "payload_mount": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.022
+    ],
+    "boyut_m": null
+  },
+  "kaynak": "https://holybro.com/products/spare-parts-qav250-kit (çerçeve 148 g, dingil 250 mm, yükseklik 37 mm, 3 mm karbon kol), https://holybro.com/products/qav250-kit (198x235x85 mm, 5 inç pervane); motor konumu ve z: Imcab/ros2_px4 QAV250.STL ölçümü (lisanssız, yalnız ölçü referansı; dosya depoya girmedi). CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_qav250.json, docs/arastirma/govde/holybro_qav250.md",
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
+}

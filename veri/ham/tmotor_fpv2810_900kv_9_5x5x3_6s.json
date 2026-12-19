@@ -1,0 +1,98 @@
+{
+  "id": "tmotor_fpv2810_900kv_9_5x5x3_6s",
+  "motor_id": "tmotor_fpv2810_kv900",
+  "pervane_inc": 9.5,
+  "pervane_adim_inc": 5.0,
+  "pervane_kanat": 3,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.065,
+  "pervane_kutle_kg": 0.0161,
+  "esc_kutle_kg": 0.036,
+  "motor_vida_araligi_mm": 19.0,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://uav-en.tmotor.com/2026/fpv-motor_0126/1334.html (2810 900KV FPV Brushless Motor for FPV Efficient Cruise: 2810 KV900 + c9.5*5*3, 22.12 V; motor 65 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/uav-en_fpv-motor_0126_1334.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 10,
+      "rpm": 1654,
+      "itki_g": 34.0,
+      "voltaj_v": 22.27,
+      "akim_a": 0.17,
+      "tork_nm": 0.01
+    },
+    {
+      "gaz": 20,
+      "rpm": 3307,
+      "itki_g": 159.0,
+      "voltaj_v": 22.25,
+      "akim_a": 0.8,
+      "tork_nm": 0.03
+    },
+    {
+      "gaz": 30,
+      "rpm": 4842,
+      "itki_g": 375.0,
+      "voltaj_v": 22.23,
+      "akim_a": 2.25,
+      "tork_nm": 0.07
+    },
+    {
+      "gaz": 40,
+      "rpm": 6247,
+      "itki_g": 650.0,
+      "voltaj_v": 22.18,
+      "akim_a": 4.76,
+      "tork_nm": 0.11
+    },
+    {
+      "gaz": 50,
+      "rpm": 7502,
+      "itki_g": 955.0,
+      "voltaj_v": 22.12,
+      "akim_a": 8.35,
+      "tork_nm": 0.16
+    },
+    {
+      "gaz": 60,
+      "rpm": 8603,
+      "itki_g": 1269.0,
+      "voltaj_v": 22.03,
+      "akim_a": 12.84,
+      "tork_nm": 0.22
+    },
+    {
+      "gaz": 70,
+      "rpm": 9603,
+      "itki_g": 1590.0,
+      "voltaj_v": 21.94,
+      "akim_a": 18.26,
+      "tork_nm": 0.27
+    },
+    {
+      "gaz": 80,
+      "rpm": 10421,
+      "itki_g": 1888.0,
+      "voltaj_v": 21.82,
+      "akim_a": 24.61,
+      "tork_nm": 0.32
+    },
+    {
+      "gaz": 90,
+      "rpm": 11067,
+      "itki_g": 2138.0,
+      "voltaj_v": 21.7,
+      "akim_a": 31.28,
+      "tork_nm": 0.36
+    },
+    {
+      "gaz": 100,
+      "rpm": 11576,
+      "itki_g": 2345.0,
+      "voltaj_v": 21.57,
+      "akim_a": 38.35,
+      "tork_nm": 0.4
+    }
+  ]
+}

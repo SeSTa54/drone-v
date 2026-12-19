@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_air2213_kv1000",
+  "uretici": "tmotor",
+  "kv": 1000,
+  "kutle_kg": 0.052,
+  "vida_araligi_mm": [
+    16.0
+  ],
+  "kaynak": "itki çifti tmotor_air2213_1000kv_9_5x4_5_4s: https://store.tmotor.com/product/air-gear-355-combo-set.html (Air Gear 355 UAV Power Combo Set for Training & DIY Drones: AIR2213 KV1000 + MF9545, 16 V; motor 52 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/air-gear-355-combo-set.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

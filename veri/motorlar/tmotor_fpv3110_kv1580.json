@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_fpv3110_kv1580",
+  "uretici": "tmotor",
+  "kv": 1580,
+  "kutle_kg": 0.0794,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti tmotor_fpv3110_1580kv_7_5x4_6x3_6s: https://uav-en.tmotor.com/2026/fpv-motor_0126/1337.html (3110 1580KV Unmarked Brushless for FPV High-Speed Punch: 3110 KV1580 + C7.5*4.6*3, 21.75 V; motor 79.4 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/uav-en_fpv-motor_0126_1337.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "beyan"
+  }
+}

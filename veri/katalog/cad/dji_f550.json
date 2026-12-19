@@ -1,0 +1,181 @@
+{
+  "sase_id": "dji_f550",
+  "cad_kaynaklari": [
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_central_board.dae",
+      "bicim": "DAE (Blender 2.72, m; plaka 220x207x2.5 mm)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Kol bağlantı delikleri her kol ekseninde 84 mm (±8) ve 104 mm (±12)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+      "bicim": "DAE (FBX, mm; 8458 üçgen)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Kök delikleri -25.3 (±8.1) ve -6.1 (±11.5) mm; motor deseni 16 mm kare, merkez 163.8 mm; pad üstü +0.7 mm."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/sdf/drones/f550.sdf.jinja",
+      "bicim": "Jinja SDF şablonu",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (git)",
+      "not": "arm_length 0.275; motor 0 (0,-r) CW = ArduPilot hexa_x M1."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CPS2018/Simulation_F651/master/simulation_control/src/models/f550_amazing/f550_amazing.sdf",
+      "bicim": "SDF + STL parçalar (Arm_CG, Top/Lower_plate_CG)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 2-Clause License, Copyright (c) 2018, CPS2018 Challenge by TeamHalmstad",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Rotorlar r=0.323 m'de (özel \"F651\" düzeni, F550 değil) → ölçüde kullanılmadı. arthurgomes4/hexacopter_models aynı mesh'lerin lisanssız kopyası."
+    },
+    {
+      "url": "https://github.com/zainhaider626/f550-hexacopter-frame",
+      "bicim": "STEP/STL (yalnız Pixhawk.step görüldü)",
+      "tam_govde": null,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "dosya listesi okundu",
+      "not": "Gövde CAD'i depoda görülmedi."
+    },
+    {
+      "url": "https://www.printables.com/model/1436460-dji-flame-wheel-f550",
+      "bicim": "bilinmiyor",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (WebFetch client_error, curl 403)",
+      "not": "Başlık \"DJI Flame Wheel F550\"; sercan'ın makinesinde açılmalı."
+    },
+    {
+      "url": "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
+      "bicim": "Kılavuz (metin)",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız sayfa okundu (metin: veri/katalog/sayfalar/dji_f550_manual.txt)",
+      "not": "Dingil 550, 478 g, kalkış 1200–2400 g, 10x3.8 / 8x4.5."
+    },
+    {
+      "url": "https://www.scribd.com/document/395847364/F550-User-Manual-v2-0-en-pdf",
+      "bicim": "Kılavuz PDF",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "erişilmedi (Scribd giriş ister)",
+      "not": ""
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "cad_olcum",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 547.1,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/",
+      "yontem": "CAD'den ölçüldü: plaka–kol delik eşleşmesi 109.7 mm + kol motor deseni merkezi 163.8 mm = 273.5 mm (x2)"
+    },
+    "dingil_mm_uretici": {
+      "deger": 550,
+      "birim": "mm",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
+      "yontem": "sayfa metni: \"Frame Diagonal Wheelbase: 550 mm\""
+    },
+    "motor_yaricap_m": {
+      "deger": 0.2735,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/",
+      "yontem": "CAD'den ölçüldü; hexa_x açıları ±30/±90/±150°"
+    },
+    "motor_montaj_z_m": {
+      "deger": 0.0197,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/sdf/drones/f550.sdf.jinja",
+      "yontem": "CAD'den ölçüldü: pad üstü -11.3 mm, plakalar -51.2..-10.8 mm (şablon z), orta düzlem -31.0 mm"
+    },
+    "motor_yonleri": {
+      "deger": "M1 sağ CW, M2 sol CCW, M3 ön-sol CW, M4 arka-sağ CCW, M5 ön-sağ CCW, M6 arka-sol CW",
+      "birim": "-",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/sdf/drones/f550.sdf.jinja",
+      "yontem": "ArduPilot hexa_x (dronev/sabitler.py); MRS motor 0..5 ile birebir"
+    },
+    "otopilot_montaj_z_m": {
+      "deger": 0.0202,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_central_board.dae",
+      "yontem": "CAD: üst plaka üst yüzeyi (tahmini kalır)"
+    },
+    "batarya_montaj_z_m": {
+      "deger": -0.0202,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_central_board.dae",
+      "yontem": "CAD: alt plaka alt yüzeyi (tahmini kalır)"
+    },
+    "govde_plaka_mm": {
+      "deger": "220x207x2.5 (iki adet); yığın 40.4",
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_central_board.dae",
+      "yontem": "CAD'den ölçüldü"
+    },
+    "max_pervane_inc": {
+      "deger": 10,
+      "birim": "inç",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
+      "yontem": "sayfa metni: \"10 × 3.8in (@3S); 8 × 4.5in (@4S)\""
+    },
+    "motor_vida_araligi_mm": {
+      "deger": "bulunamadı",
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f550/dji_f550_arm.dae",
+      "yontem": "resmî değer yok; CAD 16 mm kare; kayıtta [19,25] tahmini kaldı (önceki keşif değeri)"
+    },
+    "mtow_kg": {
+      "deger": 2.4,
+      "birim": "kg",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
+      "yontem": "sayfa metni: \"Takeoff Weight: 1200g ~ 2400g\""
+    },
+    "bos_kutle_kg": {
+      "deger": 0.478,
+      "birim": "kg",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7",
+      "yontem": "sayfa metni: \"Frame Weight: 478 g\""
+    }
+  },
+  "cad_yok": false,
+  "tarih": "2026-12-12"
+}

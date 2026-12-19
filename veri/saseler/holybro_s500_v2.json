@@ -1,0 +1,111 @@
+{
+  "sema_surumu": "1.1",
+  "id": "holybro_s500_v2",
+  "ad": "Holybro S500 V2",
+  "kategori": "multirotor",
+  "frame_duzeni": "quad_x",
+  "bos_kutle_kg": 0.311,
+  "kol_kutle_orani": 0.45,
+  "govde_kutu_m": [
+    0.12,
+    0.12,
+    0.0215
+  ],
+  "govde_yaricap_m": 0.085,
+  "atalet_3x3": null,
+  "carpisma_kutusu_m": [
+    0.359,
+    0.359,
+    0.24
+  ],
+  "mesh_yolu": null,
+  "mesh": null,
+  "max_pervane_inc": 10.0,
+  "motor_vida_araligi_mm": [
+    16.0,
+    19.0,
+    25.0
+  ],
+  "mtow_kg": 1.71,
+  "hardpointler": [
+    {
+      "motor_no": 1,
+      "xyz_m": [
+        0.1661,
+        -0.1661,
+        0.0262
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 2,
+      "xyz_m": [
+        -0.1661,
+        0.1661,
+        0.0262
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 3,
+      "xyz_m": [
+        0.1661,
+        0.1661,
+        0.0262
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 4,
+      "xyz_m": [
+        -0.1661,
+        -0.1661,
+        0.0262
+      ],
+      "yon": "CW"
+    }
+  ],
+  "otopilot_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      0.0108
+    ],
+    "boyut_m": [
+      0.06,
+      0.06,
+      0.03
+    ]
+  },
+  "batarya_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.0573
+    ],
+    "boyut_m": null
+  },
+  "payload_mount": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.144
+    ],
+    "boyut_m": null
+  },
+  "kaynak": "https://holybro.com/products/s500-v2-kit ve https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4 (dingil 480 mm, 383x385x240 mm, 2216 KV880, 1045 pervane); motor konumu, z ve vida deseni: colgecen/DroneSkeleton (MIT) S500 montaj geometrisi ölçümü (dingil 469.7 mm, spec -%2.1). CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_s500_v2.json, docs/arastirma/govde/holybro_s500_v2.md",
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "tahmin",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "hesap",
+    "hardpointler": "hesap",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "beyan",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
+}

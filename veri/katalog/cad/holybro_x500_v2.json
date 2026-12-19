@@ -1,0 +1,259 @@
+{
+  "sase_id": "holybro_x500_v2",
+  "cad_kaynaklari": [
+    {
+      "url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
+      "bicim": "DAE (m, Z_UP; 179 000 üçgen; NXP HoverGames gövdesi, motor tabanları ayrı)",
+      "tam_govde": true,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2022, PX4 Autopilot for Drones (depo LICENSE); Fuel PX4/x500: CC BY 4.0",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp), sha256 7321861b113866996dfa79b403def5666d4b796810840d2c057c7b51fc315b0a",
+      "not": "Kayıtta zaten mesh. Motor pad merkezleri ±0.174 m (mesh ölçümü; model.sdf rotor pozlarıyla aynı). Gerçek X500 V2 değil, aynı sınıf gövde."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/model.sdf",
+      "bicim": "SDF (x500_base)",
+      "tam_govde": false,
+      "lisans_ham": "BSD-3",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi",
+      "not": "rotor_0 (0.174,-0.174,0.06) ccw, rotor_1 (-0.174,0.174) ccw, rotor_2 (0.174,0.174) cw, rotor_3 (-0.174,-0.174) cw = ArduPilot quad_x M1..M4; motor tabanı z 0.025, rotor z 0.06."
+    },
+    {
+      "url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "bicim": "STEP (üreticinin çerçeve CAD'i, holybro.com \"3D CAD File\" bağlantısı)",
+      "tam_govde": true,
+      "lisans_ham": "sayfada lisans yok",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (sercan'ın makinesi, yalnız ölçü; depoya girmedi), 24.6 MB, sha256 e7ccd422cf7825b61ad8270a98d8fbbbc12aced102cc6a20ed17ee66b816c360",
+      "not": "Gerçek X500 V2 montajı (244 parça, Y-up, m). Lisans belirsiz → yalnız ölçü alındı (2026-12-12)."
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0604/5905/7341/files/Holybro_X500_V2_3D_Print.rar?v=1665561017",
+      "bicim": "RAR (3D baskı parçaları)",
+      "tam_govde": false,
+      "lisans_ham": "sayfada lisans yok",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (cdn.shopify.com 403)",
+      "not": ""
+    },
+    {
+      "url": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2/download",
+      "bicim": "GitBook dosya ekleri (3 adet, ad/biçim yok)",
+      "tam_govde": null,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (docs.holybro.com/files/... çözülmedi)",
+      "not": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/x500v2/",
+      "bicim": "STL/DAE parçalar (kol karbon/plastik, plakalar, motor)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Parçalar mutlak konumda: plakalar 0–2 ve 30–32 mm, motor tabanı z 28 mm, motor merkezi (±181.2, ±181.2) mm."
+    },
+    {
+      "url": "https://github.com/ctu-mrs/3D_models",
+      "bicim": "STEP (X500 aksesuarları: bacak, pil tutucu, uzatılmış motor yuvası)",
+      "tam_govde": false,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız kod araması",
+      "not": "Gövde değil."
+    },
+    {
+      "url": "https://fuel.gazebosim.org/1.0/models?q=x500",
+      "bicim": "Fuel (PX4/x500, x500_base ve kullanıcı kopyaları)",
+      "tam_govde": true,
+      "lisans_ham": "CC BY 4.0 / CC0 (Fuel kaydı)",
+      "karar": "kullanilabilir",
+      "erisim": "API okundu",
+      "not": "PX4 deposuyla aynı mesh."
+    },
+    {
+      "url": "https://cdn.shopifycdn.net/s/files/1/0604/5905/7341/files/X500_V2_Assembly_Guide_en.pdf?v=1720853913",
+      "bicim": "Montaj kılavuzu PDF",
+      "tam_govde": false,
+      "lisans_ham": "Holybro telifli",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız WebFetch ile okundu",
+      "not": "Motor tabanı vidaları M2.5x12/M2.5x10; boyut tablosu yok."
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "cad_olcum",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 500,
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "sayfa metni: \"Wheelbase: 500mm\""
+    },
+    "dingil_mm_px4": {
+      "deger": 492.1,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/model.sdf",
+      "yontem": "SDF rotor pozları ±0.174 m (çapraz kontrol)"
+    },
+    "dingil_mm_mrs": {
+      "deger": 512.6,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/x500v2/motor_bottom_mesh_file.stl",
+      "yontem": "CAD'den ölçüldü: motor tabanı çember merkezi ±0.1812 m (çapraz kontrol)"
+    },
+    "motor_xy_m": {
+      "deger": 0.1768,
+      "birim": "m",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "dingilden türetildi"
+    },
+    "motor_montaj_z_m": {
+      "deger": 0.012,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/x500v2/",
+      "yontem": "CAD'den ölçüldü: motor tabanı 28 mm, plakalar 0–32 mm, orta düzlem 16 mm"
+    },
+    "pervane_duzlemi_z_m": {
+      "deger": 0.047,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/model.sdf",
+      "yontem": "PX4: rotor z 0.06, motor tabanı 0.025 → montajın 35 mm üstü (motor modeline bağlı)"
+    },
+    "motor_yonleri": {
+      "deger": "M1 ön-sağ CCW, M2 arka-sol CCW, M3 ön-sol CW, M4 arka-sağ CW",
+      "birim": "-",
+      "kaynak_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/model.sdf",
+      "yontem": "PX4 rotor_0..3 = ArduPilot quad_x M1..M4"
+    },
+    "govde_plaka_mm": {
+      "deger": "144x144x2 (üst/alt), plaka arası 28",
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "sayfa metni"
+    },
+    "otopilot_montaj_z_m": {
+      "deger": 0.016,
+      "birim": "m",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "üst plaka üstü (plaka arası 28 + 2 + 2 mm, orta düzlemden +16 mm); FC merkezi tahmini"
+    },
+    "batarya_montaj_z_m": {
+      "deger": -0.016,
+      "birim": "m",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "alt plaka altı; gerçek pil tahtası raylarda daha aşağıda (ölçü yok) → tahmini"
+    },
+    "max_pervane_inc": {
+      "deger": 10,
+      "birim": "inç",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "sayfa metni: \"1045 Propellers\"; üst sınır yazmıyor"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": [
+        16,
+        19
+      ],
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "sayfa metni: \"Motor mount pattern: 16x16mm & 19x19mm\""
+    },
+    "mtow_kg": {
+      "deger": "bulunamadı",
+      "birim": "kg",
+      "kaynak_url": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2",
+      "yontem": "yalnız \"Max payload ~1 kg (4S 5000 mAh, %70 gaz)\" yazıyor; kayıtta 3.35 tahmini"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.61,
+      "birim": "kg",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "sayfa metni: \"Weight: 610g\" (çerçeve kiti)"
+    },
+    "iniş_takimi_mm": {
+      "deger": 215,
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/x500-v2-kits",
+      "yontem": "sayfa metni: \"Landing gear height: 215mm\""
+    },
+    "mesh_hatti": {
+      "deger": {
+        "hardpoint_sapma_m": 0.0023,
+        "ucgen": "216303 -> 14166",
+        "yaw_derece": 0,
+        "boyut_m": [
+          0.3957,
+          0.396,
+          0.279
+        ],
+        "uyarilar": [
+          "montaj yüzeyi mesh üstünden +2.6 cm kaydırıldı",
+          "su geçirmez değil",
+          "üçgen 14166 > 10000"
+        ]
+      },
+      "birim": "-",
+      "kaynak_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/main/models/x500_base/meshes/NXP-HGD-CF.dae",
+      "yontem": "python -m dronev.cli mesh holybro_x500_v2 (çıktı /tmp); önerilen carpisma_kutusu [0.3957, 0.396, 0.279] NXP gövdesine ait, kayda yazılmadı"
+    },
+    "motor_xy_m_step": {
+      "deger": 0.1784,
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP'ten ölçüldü: 4 adet DJ-2216-KV880 motor gövdesi sınır kutusu merkezi ±178.4 mm (dingil 504.6 mm)"
+    },
+    "motor_montaj_z_m_step": {
+      "deger": 0.011,
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP'ten ölçüldü: motor yuvası (HMX5V-ZUO-DJ-MUJU) üst yüzü, alt/üst plaka orta düzlemine (plaka arası 28 mm) göre +11 mm"
+    },
+    "motor_ust_z_m_step": {
+      "deger": 0.0475,
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP'ten ölçüldü: motor üst yüzü, plaka orta düzlemine göre"
+    },
+    "govde_plaka_m_step": {
+      "deger": [
+        0.1437,
+        0.1437,
+        0.002
+      ],
+      "birim": "m",
+      "kaynak_url": "https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2F8i7OGwxNrtr6nOP4BgQ0%2Fx500v2-frame.step?alt=media&token=c06776fd-bd31-40e5-aaa3-9fb56c6ccf5a",
+      "yontem": "STEP: TOP/BOTTOM-PLATE-X500-V5, plaka arası 28 mm, iniş takımı alt ucu alt plakadan 215 mm aşağıda (sayfa değerleriyle aynı)"
+    }
+  },
+  "cad_yok": false,
+  "tarih": "2026-12-12"
+}

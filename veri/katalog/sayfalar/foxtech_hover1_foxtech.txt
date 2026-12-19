@@ -1,0 +1,11 @@
+# https://store.foxtech.com/hover-1-quadcopter
+Foxtech Hover 1 Quadcopter
+Wheelbase 610 mm
+Folding Size 285*285*175 mm
+Take-off Weight 1.4 kg (battery excluded)
+Flying Time >50 Minutes
+Max Fly Speed 10 m/s
+4x T-Motor MN 3508 KV380 Motor
+4x Hobbywing XRotor 40A ESC (no BEC)
+2x Foxtech 1552 Folding Propeller
+Foxtech Supreme C/F Propeller (15x5.0) V2

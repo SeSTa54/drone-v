@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn4004_300kv_15x5_6s",
+  "motor_id": "tmotor_mn4004_kv300",
+  "pervane_inc": 15.0,
+  "pervane_adim_inc": 5.0,
+  "hucre": "6S",
+  "kf": 5.218e-05,
+  "km": 9.842e-07,
+  "omega_max_rad_s": 493.33,
+  "omega_min_olculmus_rad_s": 299.5,
+  "motor_kutle_kg": 0.053,
+  "pervane_kutle_kg": 0.0293,
+  "esc_kutle_kg": 0.011,
+  "motor_vida_araligi_mm": 25.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://store.tmotor.com/product/mn4004-kv300-motor-antigravity-type.html (Antigravity MN4004 KV300 UAV Motor - Ultralight & Efficient Cooling: MN4004 KV300 + T-MOTOR 15*5” CF, 24 V; motor 53 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4004-kv300-motor-antigravity-type.html). Erişim 2026-12-12. | dronev katsayi: 7 nokta, kf R²=0.999, km tork tablosu, R²=0.993, ω_max = tablodaki en yüksek rpm (4711). Tahmini: esc_kutle_kg, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "hesap",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

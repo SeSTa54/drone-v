@@ -1,0 +1,12 @@
+# https://www-v1.dji.com/spreading-wings-s1000/spec.html
+DJI Spreading Wings S1000 octocopter Specs
+Diagonal Wheelbase: 1045mm
+Frame Arm Length: 386mm
+Frame Arm Weight (Including Motor, ESC, Propeller): 325g
+Center Frame Diameter: 337.5mm
+Center Frame Weight (with Landing Gear Mounting Base, Servos): 1330g
+Landing Gear Size: 460mm (Length) ×511mm (Width) ×305mm (Height)
+Takeoff Weight: 6.0Kg ~ 11.0Kg
+Total Weight: 4.2Kg
+Propeller: Foldable 1552/1552R, 15×5.2inch, Weight 13g
+Motor: Stator Size 41×14mm, KV 400rpm/V, Max Power 500W, Weight 158g (with cooling fan)

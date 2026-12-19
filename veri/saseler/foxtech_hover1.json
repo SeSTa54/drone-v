@@ -1,0 +1,111 @@
+{
+  "sema_surumu": "1.1",
+  "id": "foxtech_hover1",
+  "ad": "Foxtech Hover 1",
+  "kategori": "multirotor",
+  "frame_duzeni": "quad_x",
+  "bos_kutle_kg": 0.502,
+  "kol_kutle_orani": 0.45,
+  "govde_kutu_m": [
+    0.152,
+    0.152,
+    0.052
+  ],
+  "govde_yaricap_m": 0.064,
+  "atalet_3x3": null,
+  "carpisma_kutusu_m": [
+    0.451,
+    0.451,
+    0.175
+  ],
+  "mesh_yolu": null,
+  "mesh": null,
+  "max_pervane_inc": 15.0,
+  "motor_vida_araligi_mm": [
+    19.0,
+    25.0
+  ],
+  "mtow_kg": 2.76,
+  "hardpointler": [
+    {
+      "motor_no": 1,
+      "xyz_m": [
+        0.2157,
+        -0.2157,
+        0.03
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 2,
+      "xyz_m": [
+        -0.2157,
+        0.2157,
+        0.03
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 3,
+      "xyz_m": [
+        0.2157,
+        0.2157,
+        0.03
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 4,
+      "xyz_m": [
+        -0.2157,
+        -0.2157,
+        0.03
+      ],
+      "yon": "CW"
+    }
+  ],
+  "otopilot_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      0.035
+    ],
+    "boyut_m": [
+      0.06,
+      0.06,
+      0.03
+    ]
+  },
+  "batarya_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.04
+    ],
+    "boyut_m": null
+  },
+  "payload_mount": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.105
+    ],
+    "boyut_m": null
+  },
+  "kaynak": "dronev kesfet: https://store.foxtech.com/hover-1-quadcopter | CAD araştırması 2026-12-12: veri/katalog/cad/foxtech_hover1.json, docs/arastirma/govde/foxtech_hover1.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "tahmin",
+    "carpisma_kutusu_m": "hesap",
+    "govde_kutu_m": "tahmin",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "tahmin",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
+}

@@ -1,0 +1,7 @@
+# https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html
+Tarot 680PRO HexaCopter Folding Frame 3K Carbon (KIT)
+Size: 685mm motor to motor
+Weight: 780g
+Height: 180mm (ground to lower rods), 220mm to top
+Foldable 3K carbon, folding landing gear
+Required: 12-13 inch carbon fiber propellers, 620KV 4006 brushless motor, 14.8V 4000-5000mAh battery, 20-30A ESC

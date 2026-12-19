@@ -1,0 +1,214 @@
+{
+ "aciklama": "Keşif modülünün erişebileceği alan adları (K20 izinli liste) ve güven önceliği. oncelik: 3 üretici, 2 resmî doküman/açık depo, 1 bayi, 0 diğer. model: 3D model kaynağı mı. Listeye ekleme insan kararıdır (PR).",
+ "kaynaklar": [
+  {
+   "alan": "dji.com",
+   "tur": "uretici",
+   "oncelik": 3
+  },
+  {
+   "alan": "holybro.com",
+   "tur": "uretici",
+   "oncelik": 3
+  },
+  {
+   "alan": "docs.holybro.com",
+   "tur": "uretici",
+   "oncelik": 3,
+   "not": "GitBook sayfalarında yapay zekâ ajanlarına gömülü talimat metni görüldü; yalnız veri olarak işlenir"
+  },
+  {
+   "alan": "shop.iflight.com",
+   "tur": "uretici",
+   "oncelik": 3
+  },
+  {
+   "alan": "hexsoon.com",
+   "tur": "uretici",
+   "oncelik": 3
+  },
+  {
+   "alan": "tarotrc.com",
+   "tur": "uretici",
+   "oncelik": 3
+  },
+  {
+   "alan": "foxtechfpv.com",
+   "tur": "uretici",
+   "oncelik": 3
+  },
+  {
+   "alan": "docs.px4.io",
+   "tur": "dokuman",
+   "oncelik": 2
+  },
+  {
+   "alan": "ardupilot.org",
+   "tur": "dokuman",
+   "oncelik": 2
+  },
+  {
+   "alan": "getfpv.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "robotshop.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "rotorama.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "hobbyking.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "unmannedtechshop.co.uk",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "evelta.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "robocraze.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "rcdrone.top",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "flyingtech.co.uk",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "amainhobbies.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "robu.in",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "newbeedrone.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "racedayquads.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "github.com",
+   "tur": "acik_depo",
+   "oncelik": 2,
+   "model": true
+  },
+  {
+   "alan": "api.github.com",
+   "tur": "acik_depo",
+   "oncelik": 2,
+   "model": true
+  },
+  {
+   "alan": "raw.githubusercontent.com",
+   "tur": "acik_depo",
+   "oncelik": 2,
+   "model": true
+  },
+  {
+   "alan": "api.sketchfab.com",
+   "tur": "model_sitesi",
+   "oncelik": 0,
+   "model": true
+  },
+  {
+   "alan": "api.thingiverse.com",
+   "tur": "model_sitesi",
+   "oncelik": 0,
+   "model": true
+  },
+  {
+   "alan": "api.search.brave.com",
+   "tur": "arama",
+   "oncelik": 0
+  },
+  {
+   "alan": "pyrodrone.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "readymaderc.com",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "mybotshop.de",
+   "tur": "bayi",
+   "oncelik": 1
+  },
+  {
+   "alan": "wiki.openelab.io",
+   "tur": "bayi",
+   "oncelik": 1
+  }
+ ],
+ "liste_sayfalari_aciklama": "Toplu keşifte (dronev kesfet --hepsi) aday şase bulunan katalog sayfaları. shopify: /products.json uç noktası (başlık + açıklama HTML'i, ek sayfa gerekmez). html: ürün bağlantıları sayfadan ayrıştırılır. Yeni mağaza eklemek için buraya satır eklenir.",
+ "liste_sayfalari": [
+  {
+   "tur": "shopify",
+   "url": "https://www.unmannedtechshop.co.uk/collections/multirotor-frames"
+  },
+  {
+   "tur": "shopify",
+   "url": "https://pyrodrone.com/collections/all-frames"
+  },
+  {
+   "tur": "shopify",
+   "url": "https://racedayquads.com/collections/frames"
+  },
+  {
+   "tur": "shopify",
+   "url": "https://www.readymaderc.com/collections/multi-rotors"
+  },
+  {
+   "tur": "shopify",
+   "url": "https://holybro.com/collections/all"
+  },
+  {
+   "tur": "html",
+   "url": "https://getfpv.com/multi-rotor-frames.html"
+  },
+  {
+   "tur": "html",
+   "url": "https://www.getfpv.com/commercial-industry-drones/cinematography-drones/frames.html"
+  },
+  {
+   "tur": "html",
+   "url": "https://robotshop.com/en/hexacopters-octocopters.html"
+  }
+ ],
+ "arama_sorgulari": [
+  "quadcopter frame kit wheelbase weight",
+  "hexacopter frame kit wheelbase specifications",
+  "octocopter frame kit carbon specifications",
+  "folding carbon fiber drone frame 680mm",
+  "px4 development kit frame",
+  "ardupilot reference frame kit"
+ ]
+}

@@ -1,0 +1,223 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "Readytosky S500 (cam elyaf)",
+  "sase_id": "readytosky_s500",
+  "ad": "Readytosky S500 (cam elyaf)",
+  "tarih": "2026-12-12",
+  "durum": "hazir",
+  "entegrasyon_yolu": "parametrik",
+  "adimlar": [
+    "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur readytosky_s500",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 8
+    }
+  ],
+  "olculer": {
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "2212 KV980",
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "eadytoSky Wheelbase: 500mm Weight: 405g Motor suggest: 2212 KV980; 2216 KV880 KV900; 3108 900KV (not incl",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": "3108 KV900",
+          "kaynak": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+          "alinti": "suggest: 2212 KV980; 2216 KV880 KV900; 3108 900KV (not include) Prop Suggest: 1045/1047/1"
+        }
+      ]
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "velta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear Technical Specificat",
+      "guven": "orta",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 500.0,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "hnical Specifications Brand: ReadytoSky Wheelbase: 500mm Weight: 405g Motor suggest: 2212 KV980;",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        3,
+        4
+      ],
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "147/1238 (not include) Battery Suggest: 3S-4S 2200mAh-5200mAh (not include)",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 405.0,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "ions Brand: ReadytoSky Wheelbase: 500mm Weight: 405g Motor suggest: 2212 KV980; 2216 KV880 K",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "https://evelta.com/s500-quadcopter-pcb-frame-kit-carb",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 10,
+      "kaynaklar": [
+        "https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear"
+      ],
+      "alinti": "6 KV880 KV900; 3108 900KV (not include) Prop Suggest: 1045/1047/1147/1238 (not include) Battery Su",
+      "guven": "orta",
+      "catisma": []
+    }
+  },
+  "modeller": [],
+  "secilen_model": null,
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "readytosky_s500",
+    "ad": "Readytosky S500 (cam elyaf)",
+    "kategori": "multirotor",
+    "frame_duzeni": "quad_x",
+    "bos_kutle_kg": 0.405,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.125,
+      0.125,
+      0.048
+    ],
+    "govde_yaricap_m": 0.053,
+    "carpisma_kutusu_m": [
+      0.374,
+      0.374,
+      0.16
+    ],
+    "mesh_yolu": null,
+    "mesh": null,
+    "max_pervane_inc": 11.0,
+    "motor_vida_araligi_mm": [
+      16.0,
+      19.0
+    ],
+    "mtow_kg": 2.23,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.1768,
+          -0.1768,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          -0.1768,
+          0.1768,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.1768,
+          0.1768,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.1768,
+          -0.1768,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.096
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: https://evelta.com/s500-quadcopter-pcb-frame-kit-carbon-fiber-landing-gear",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "carpisma_kutusu_m",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
+      "mtow_kg",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/readytosky_s500.json",
+  "fizik_denemesi": {
+    "durum": "gecti",
+    "itki": "tmotor_mn2212v2_920kv_9545_3s",
+    "batarya": "lipo_3s_2200",
+    "toplam_kutle_kg": 1.13,
+    "itki_orani": 0.475
+  },
+  "karar_noktalari": [],
+  "hatalar": []
+}

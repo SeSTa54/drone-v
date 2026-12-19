@@ -1,0 +1,51 @@
+"""Bileşen ayrıştırması, toplam kütle ve ağırlık merkezi (K3)."""
+
+import numpy as np
+
+from ..sabitler import AVIYONIK_BOYUT_M, AVIYONIK_KUTLE_KG
+from ..sema import BilesenKutle, CozulmusBuild
+from .atalet import cubuk_ataleti, kutu_ataleti
+
+
+def _m3(I):
+    return tuple(tuple(float(v) for v in satir) for satir in I)
+
+
+def _v3(v):
+    return tuple(float(x) for x in v)
+
+
+def bilesenleri_olustur(cb: CozulmusBuild) -> list[BilesenKutle]:
+    s, it, bat = cb.sase, cb.itki, cb.batarya
+    b: list[BilesenKutle] = []
+    if s.atalet_3x3 is not None:
+        b.append(BilesenKutle(ad="sase", kutle_kg=s.bos_kutle_kg, konum_m=(0.0, 0.0, 0.0),
+                              atalet_kendi_3x3=s.atalet_3x3, model="olculmus"))
+    else:
+        govde_m = s.bos_kutle_kg * (1 - s.kol_kutle_orani)
+        b.append(BilesenKutle(ad="sase_govde", kutle_kg=govde_m, konum_m=(0.0, 0.0, 0.0),
+                              atalet_kendi_3x3=_m3(kutu_ataleti(govde_m, s.govde_kutu_m)), model="kutu"))
+        kol_m = s.bos_kutle_kg * s.kol_kutle_orani / len(s.hardpointler)
+        for h in s.hardpointler:
+            if kol_m <= 0:
+                break
+            I, merkez = cubuk_ataleti(kol_m, (0.0, 0.0, h.xyz_m[2]), h.xyz_m)
+            b.append(BilesenKutle(ad=f"kol_{h.motor_no}", kutle_kg=kol_m, konum_m=_v3(merkez),
+                                  atalet_kendi_3x3=_m3(I), model="cubuk"))
+    sifir = _m3(np.zeros((3, 3)))
+    for h in s.hardpointler:
+        m = it.motor_kutle_kg + it.pervane_kutle_kg + it.esc_kutle_kg
+        b.append(BilesenKutle(ad=f"motor_{h.motor_no}", kutle_kg=m, konum_m=_v3(h.xyz_m),
+                              atalet_kendi_3x3=sifir, model="nokta"))
+    b.append(BilesenKutle(ad="batarya", kutle_kg=bat.kutle_kg, konum_m=_v3(s.batarya_montaj.xyz_m),
+                          atalet_kendi_3x3=_m3(kutu_ataleti(bat.kutle_kg, bat.boyut_m)), model="kutu"))
+    av_boyut = s.otopilot_montaj.boyut_m or AVIYONIK_BOYUT_M
+    b.append(BilesenKutle(ad="aviyonik", kutle_kg=AVIYONIK_KUTLE_KG, konum_m=_v3(s.otopilot_montaj.xyz_m),
+                          atalet_kendi_3x3=_m3(kutu_ataleti(AVIYONIK_KUTLE_KG, av_boyut)), model="kutu"))
+    return b
+
+
+def kutle_ve_cog(bilesenler):
+    m = sum(b.kutle_kg for b in bilesenler)
+    cog = sum(b.kutle_kg * np.array(b.konum_m) for b in bilesenler) / m
+    return m, cog

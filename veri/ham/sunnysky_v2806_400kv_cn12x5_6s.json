@@ -1,0 +1,75 @@
+{
+  "id": "sunnysky_v2806_400kv_cn12x5_6s",
+  "motor_id": "sunnysky_v2806_kv400",
+  "pervane_inc": 12,
+  "pervane_adim_inc": 5,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.047,
+  "pervane_kutle_kg": 0.0179,
+  "esc_kutle_kg": 0.01,
+  "motor_vida_araligi_mm": 19,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1077.html (V2806 KV400 + EOLO CN12*5, 22.2 V; motor 47 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 2895,
+      "itki_g": 200,
+      "voltaj_v": 22.2,
+      "akim_a": 0.6
+    },
+    {
+      "gaz": null,
+      "rpm": 3533,
+      "itki_g": 300,
+      "voltaj_v": 22.2,
+      "akim_a": 1.2
+    },
+    {
+      "gaz": null,
+      "rpm": 4005,
+      "itki_g": 400,
+      "voltaj_v": 22.2,
+      "akim_a": 1.7
+    },
+    {
+      "gaz": null,
+      "rpm": 4445,
+      "itki_g": 500,
+      "voltaj_v": 22.2,
+      "akim_a": 2.4
+    },
+    {
+      "gaz": null,
+      "rpm": 4828,
+      "itki_g": 600,
+      "voltaj_v": 22.2,
+      "akim_a": 3.2
+    },
+    {
+      "gaz": null,
+      "rpm": 5203,
+      "itki_g": 700,
+      "voltaj_v": 22.2,
+      "akim_a": 4
+    },
+    {
+      "gaz": null,
+      "rpm": 5577,
+      "itki_g": 800,
+      "voltaj_v": 22.2,
+      "akim_a": 5
+    },
+    {
+      "gaz": null,
+      "rpm": 6050,
+      "itki_g": 950,
+      "voltaj_v": 22.2,
+      "akim_a": 6.4
+    }
+  ]
+}

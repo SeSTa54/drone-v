@@ -1,0 +1,50 @@
+{
+  "dji_s900": [
+    "boş şase kütlesi DJI sayılarından türetildi: 3.3 kg toplam − 6×(158+13 g) motor+pervane (docs/arastirma/govde/dji_s900.md)",
+    "DJI'nin kendi itki sistemi (4114 400KV, 15x5.2, 6S) katalogda yok; en yakın datasheet'li ikili seçildi"
+  ],
+  "dji_s1000": [
+    "boş şase kütlesi DJI sayılarından türetildi: 4.2 kg toplam − 8×(motor+pervane) (docs/arastirma/govde/dji_s1000.md)",
+    "DJI'nin kendi itki sistemi (4114 400KV, 15x5.2, 6S) katalogda yok; en yakın datasheet'li ikili seçildi"
+  ],
+  "hexsoon_edu450": [
+    "870 g 'bataryasız, motor/ESC/pervane takılı' kütle; fizik motorları ayrıca eklediği için toplam fazla sayılıyor"
+  ],
+  "hexsoon_edu650": [
+    "1595 g 'bataryasız, motor/ESC/pervane takılı' kütle (çift sayım)",
+    "dingil sayfada sayı olarak yok, addan 650 mm",
+    "gerçek yapı 6S + 4010/4012 370KV; katalogdaki seçim 4S AIR2216"
+  ],
+  "hobbyking_q680_v3": [
+    "sayfa yalnız 'Width: 680mm' veriyor; dingil addan 680 mm"
+  ],
+  "readytosky_s500": [
+    "tohum adı 'cam elyaf' diyor ama bulunan sayfa PCB + karbon iniş takımlı sürüm"
+  ],
+  "tarot_680pro": [
+    "boş kütle 0.81 kg (Net Weight) seçildi; HobbyKing 780 g diyor",
+    "hardpoint z tahmini: lisanssız CAD motor ÜST yüzünü veriyor (0.037 m), katalog tanımı motor MONTAJ yüzeyi (K35)"
+  ],
+  "tarot_xs690": [
+    "Flyingtech 'Weight: 675' birimsiz yazıyor; tartım değeri gerekli"
+  ],
+  "iflight_chimera7": [
+    "kütle çatışması: iFlight 175 g (TPU hariç), GetFPV 355 g",
+    "7\" F90 1300KV 6S itki sistemi bu hafif şasede itki oranını %25 altına düşürüyor (fazla güçlü); daha uygun itki tablosu gerekli"
+  ],
+  "foxtech_hover1": [
+    "hazır uçak (RTF), çıplak şase değil; 'Take-off Weight 1.4 kg (battery excluded)' MTOW sayılmadı"
+  ],
+  "dji_f330": [
+    "8\" pervane + 16/19 mm vida için 3S/4S itki tablosu katalogda yok; yalnız 7\" 6S F90 uyuyor ve fazla güçlü"
+  ],
+  "holybro_qav250": [
+    "5\" pervane için itki tablosu katalogda yok (T-Motor sayfaları pervane belirtmiyor)"
+  ],
+  "dji_f450": [
+    "MIT lisanslı tam gövde mesh'i var (Open-UAV f450.dae, 12.7 MB); kayda bağlanmadı, karar bekliyor (docs/arastirma/govde-modelleri.md)"
+  ],
+  "tarot_650_sport": [
+    "BSD-3 parçalı mesh seti var (CTU-MRS T650); dronev mesh tek dosya aldığı için bağlanmadı"
+  ]
+}

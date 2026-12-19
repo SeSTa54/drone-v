@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn605s_kv320",
+  "uretici": "tmotor",
+  "kv": 320,
+  "kutle_kg": 0.35,
+  "vida_araligi_mm": [
+    35.0
+  ],
+  "kaynak": "itki çifti tmotor_mn605s_320kv_22x6_6_6s: https://store.tmotor.com/product/mn605-s-kv170-motor-navigator-type.html (MN605-S KV170 UAV Motor SET for Aerial Photograph Drones: MN605S KV320 + T-MOTOR P22*6.6, 23.56 V; motor 350 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn605-s-kv170-motor-navigator-type.html). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

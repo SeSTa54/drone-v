@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "hobbywing_xrotor2807_1300kv_hq7x3_5x3_6s",
+  "motor_id": "hobbywing_xrotor2807_kv1300",
+  "pervane_inc": 7.0,
+  "pervane_adim_inc": 3.5,
+  "hucre": "6S",
+  "kf": 4.934e-06,
+  "km": 5.585e-08,
+  "omega_max_rad_s": 2338.29,
+  "omega_min_olculmus_rad_s": 1144.06,
+  "motor_kutle_kg": 0.059,
+  "pervane_kutle_kg": 0.0082,
+  "esc_kutle_kg": 0.044,
+  "motor_vida_araligi_mm": 19.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20251117/fd94f27f8842dd667fec8a668940d7b2.pdf (Hobbywing XRotor-2807 1300KV + HQ7x3.5x3, 24 V 6S; motor 59 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/xrotor2807_1300kv.txt). Erişim 2026-12-12. | dronev katsayi: 7 nokta, kf R²=0.996, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (22329). Tahmini: esc_kutle_kg, km, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "beyan",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

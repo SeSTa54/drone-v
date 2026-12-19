@@ -1,0 +1,96 @@
+{
+  "id": "sunnysky_v5208_340kv_c18x6_5_6s",
+  "motor_id": "sunnysky_v5208_kv340",
+  "pervane_inc": 18,
+  "pervane_adim_inc": 6.5,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.175,
+  "pervane_kutle_kg": 0.0437,
+  "esc_kutle_kg": 0.024,
+  "motor_vida_araligi_mm": 30,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1084.html (V5208 KV340 + EOLO C18*6.5, 22.2 V; motor 175 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 2186,
+      "itki_g": 500,
+      "voltaj_v": 22.2,
+      "akim_a": 1.6
+    },
+    {
+      "gaz": null,
+      "rpm": 2663,
+      "itki_g": 750,
+      "voltaj_v": 22.2,
+      "akim_a": 2.7
+    },
+    {
+      "gaz": null,
+      "rpm": 3022,
+      "itki_g": 1000,
+      "voltaj_v": 22.2,
+      "akim_a": 4.1
+    },
+    {
+      "gaz": null,
+      "rpm": 3459,
+      "itki_g": 1250,
+      "voltaj_v": 22.2,
+      "akim_a": 5.6
+    },
+    {
+      "gaz": null,
+      "rpm": 3740,
+      "itki_g": 1500,
+      "voltaj_v": 22.2,
+      "akim_a": 7.3
+    },
+    {
+      "gaz": null,
+      "rpm": 4043,
+      "itki_g": 1750,
+      "voltaj_v": 22.2,
+      "akim_a": 9.1
+    },
+    {
+      "gaz": null,
+      "rpm": 4294,
+      "itki_g": 2000,
+      "voltaj_v": 22.2,
+      "akim_a": 11.05
+    },
+    {
+      "gaz": null,
+      "rpm": 4513,
+      "itki_g": 2250,
+      "voltaj_v": 22.2,
+      "akim_a": 13.4
+    },
+    {
+      "gaz": null,
+      "rpm": 4783,
+      "itki_g": 2500,
+      "voltaj_v": 22.2,
+      "akim_a": 15.7
+    },
+    {
+      "gaz": null,
+      "rpm": 5019,
+      "itki_g": 2750,
+      "voltaj_v": 22.2,
+      "akim_a": 18.3
+    },
+    {
+      "gaz": null,
+      "rpm": 5479,
+      "itki_g": 3300,
+      "voltaj_v": 22.2,
+      "akim_a": 23.6
+    }
+  ]
+}

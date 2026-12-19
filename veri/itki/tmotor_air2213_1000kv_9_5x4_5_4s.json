@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_air2213_1000kv_9_5x4_5_4s",
+  "motor_id": "tmotor_air2213_kv1000",
+  "pervane_inc": 9.5,
+  "pervane_adim_inc": 4.5,
+  "hucre": "4S",
+  "kf": 1.424e-05,
+  "km": 1.873e-07,
+  "omega_max_rad_s": 918.18,
+  "omega_min_olculmus_rad_s": 358.04,
+  "motor_kutle_kg": 0.052,
+  "pervane_kutle_kg": 0.00336,
+  "esc_kutle_kg": 0.017,
+  "motor_vida_araligi_mm": 16.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://store.tmotor.com/product/air-gear-355-combo-set.html (Air Gear 355 UAV Power Combo Set for Training & DIY Drones: AIR2213 KV1000 + MF9545, 16 V; motor 52 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/air-gear-355-combo-set.html). Erişim 2026-12-12. | dronev katsayi: 15 nokta, kf R²=1.000, km tork tablosu, R²=0.998, ω_max = tablodaki en yüksek rpm (8768). Tahmini: esc_kutle_kg, motor_vida_araligi_mm, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "hesap",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "beyan",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

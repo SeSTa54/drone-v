@@ -1,0 +1,105 @@
+{
+  "sase_id": "tarot_690",
+  "cad_kaynaklari": [
+    {
+      "url": "https://www.thingiverse.com/thing:1614606",
+      "bicim": "STL (parça: Tarot FY 650/680/690 camera mount)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://manuals.plus/asin/B01D0ZDHUG",
+      "bicim": "kılavuz sayfası (TAROT FY690S)",
+      "tam_govde": false,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (site hatası)",
+      "not": "Ölçülü çizim içerip içermediği bilinmiyor."
+    },
+    {
+      "url": "https://www.tarotrc.com/",
+      "bicim": "üretici sitesi",
+      "tam_govde": false,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (ağ politikası 403)",
+      "not": "TL68C01 kılavuzu bulunamadı."
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 690,
+      "birim": "mm",
+      "kaynak_url": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+      "yontem": "sayfa başlığı: 'Wheelbase 690mm' (aynı sayfa gövdesi 'Wheelbase 680MM' → çatışma)"
+    },
+    "motor_xy_m": {
+      "deger": 0.345,
+      "birim": "m",
+      "kaynak_url": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+      "yontem": "dingilden türetildi: hexa_x, 60° adım"
+    },
+    "motor_tutucu": {
+      "deger": "Φ16mm new multi-axis motor mount",
+      "birim": "-",
+      "kaynak_url": "https://www.robotshop.com/en/tarot-690-folding-carbon-fiber-hexacopter-frame.html",
+      "yontem": "sayfa metni"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.6,
+      "birim": "kg",
+      "kaynak_url": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone ; https://rcdrone.top/products/tarot-fy690s-hexacopter-drone-tl68c01",
+      "yontem": "sayfa metni: 'the entire chassis weighs only 600 grams', 'Weight 600g'"
+    },
+    "max_pervane_inc": {
+      "deger": 13,
+      "birim": "inc",
+      "kaynak_url": "https://qwinout.com/products/tarot-fy690s-tl68c01-3k-carbon-fiber-6-axle-aircraft-folding-rc-hexacopter-frame-kit-wheelbase-690mm-for-diy-fpv-drone",
+      "yontem": "sayfa metni: 'Propellers: 11-13 inch carbon fiber'"
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": "kg",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": "mm",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "motor_ust_z_m": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    }
+  },
+  "cad_yok": true,
+  "aranan_yerler": [
+    "Gazebo Fuel API https://fuel.gazebosim.org/1.0/models?q=<ad> (tarot, hexsoon, 650, 680, 690, edu, hexa): 0 eşleşme; PX4 hesabındaki 24 modelde Tarot/Hexsoon yok",
+    "GitHub kod araması 'tarot extension:sdf|dae|urdf', 'hexsoon extension:sdf', 'tarot650 extension:xacro'",
+    "GitHub depo araması (tarot 650/680/690, xs690, fy690, hexsoon, edu450/edu650, td650)",
+    "ArduPilot/SITL_Models ve PX4 depolarında 'tarot'/'hexsoon' kod araması: 0",
+    "stlfinder.com toplayıcı (tarot-650, tarot-680-pro, tarot+hexacopter)",
+    "AircraftVerse (Zenodo, CC BY 4.0): tasarım-arama üretimi, ticari şase karşılığı yok, uygulanamaz"
+  ],
+  "tarih": "2026-12-12"
+}

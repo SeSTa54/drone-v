@@ -1,0 +1,527 @@
+# Mimari kararlar
+
+Biçim: kısa ADR. Durum: Önerildi | Kabul | Değiştirildi (yerine Kn) | Reddedildi.
+Sahibi: `mimar`. Kayıtlar silinmez; değişen karar yeni kayıtla geçersiz kılınır.
+
+---
+
+## K1 – Dil, simülatör ve otopilot (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** MVP'nin tek bir hedef ortamda uçtan uca çalışması gerekiyor; kullanıcı seçimi bize bıraktı.
+**Karar:** Python 3.10+ (pydantic v2, numpy, jinja2, pytest); Gazebo Harmonic (LTS, `gz-sim-*-system` eklenti adları);
+yalnızca ArduPilot SITL, köprü `ArduPilot/ardupilot_gazebo` içindeki `ArduPilotPlugin` (JSON arabirimi).
+**Sonuç:** Gazebo Classic, `ignition-*` adları, ROS 1/RotorS ve PX4 MVP dışı. Jetty uyumu ve ikinci otopilot Faz 4.
+CI yalnızca saf Python testlerini koşar; Gazebo/SITL testleri `gazebo`/`sitl` işaretiyle, kurulum yoksa SKIP.
+
+## K2 – Motor modeli: iki şablon seçeneği, varsayılan (b) (2026-12-12)
+**Durum:** Değiştirildi (yerine K13)
+**Bağlam:** Mimari doküman kf/km katsayılarına dayalı `MulticopterMotorModel` öneriyor; ArduPilot'un resmi
+örneği (`iris_with_ardupilot`) pervane başına LiftDrag + `ArduPilotPlugin` VELOCITY kontrolü kullanıyor.
+**Karar:** `DroneBuild.motor_modeli` alanıyla iki yaklaşım da şablon seçeneği olarak desteklenir:
+- (a) `lift_drag`: pervane başına `gz-sim-lift-drag-system`, rotor eklemi `ArduPilotPlugin` VELOCITY (PID) ile sürülür.
+  Lift-drag katsayıları, statik itki kf·ω²'ye uyacak şekilde kalibre edilir (F1-20).
+- (b) `multicopter_motor_model` (**varsayılan**): `gz-sim-multicopter-motor-model-system`
+  (motorConstant = kf, momentConstant = km/kf (K12), maxRotVelocity = ω_max) + `ArduPilotPlugin` COMMAND tipi.
+Varsayılan (b), çünkü veri modelimiz ve `katsayi` ajanının çıktısı doğrudan kf/km/ω_max; (a) yedek.
+**Doğrulama:** F1-04/F1-05'te F450 ile arm + 2 m kalkış + 10 s hover. Bilinen risk: COMMAND tipinin yayınladığı
+mesaj türü ile motor modelinin beklediği komut türü uyuşmayabilir (gz-sim ve ardupilot_gazebo kaynağından teyit
+edilecek). Uyuşmazlık süreç dışı bir köprü gerektirirse (lockstep riski) varsayılan (a)'ya çevrilir ve (b) Faz 2 işi olur.
+**Sonuç:** Şablon katmanı strateji arayüzüyle (`MotorStratejisi`) yazılır; fizik ve şema katmanı motor modelinden bağımsız kalır.
+
+## K3 – Atalet: basit katı yaklaşımı (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** MVP'de mesh tabanlı atalet yok (Faz 3); yine de gerçekçi ve tekrarlanabilir bir tensör gerekiyor.
+**Karar:** Bileşenler `base_link` çerçevesinde basit katılarla modellenir, Paralel Eksen Teoremi ile ortak CoG'ye taşınıp toplanır:
+- Şase: `bos_kutle_kg × (1 − kol_kutle_orani)` merkez kutusu (`govde_kutu_m`) + kalan kütle n eşit ince çubuk
+  (merkezden her hardpoint'e). `Sase.atalet_3x3` verilmişse (ölçülmüş) bu ayrıştırmanın yerine geçer.
+- Motor + pervane + ESC: hardpoint'te nokta kütle.
+- Batarya: `batarya_montaj` merkezinde kutu (`BataryaProfili.boyut_m`).
+- Sanal aviyonik 0.160 kg: `otopilot_montaj` merkezinde kutu (her zaman dahil).
+Üçgen eşitsizliği göreli toleransla denetlenir: `Ixx + Iyy ≥ Izz·(1 − 1e-9)` (düzlemsel quad'da eşitliğe çok yakın).
+**Sonuç:** Gazebo'ya bağımlılık yok, el hesabıyla doğrulanabilir (F450 referans testi, tolerans %1).
+
+## K4 – Hover kapısı hover_gazi = √itki_orani üzerinden (2026-12-12)
+**Durum:** Değiştirildi (yerine K28)
+**Bağlam:** Doküman "itki oranı"nı tanımlıyor, CLAUDE.md "hover gaz oranı %25–%70" diyor; itki ∝ ω² olduğundan ikisi farklı.
+**Karar:** itki_orani = (m·g/n) / (kf·ω_max²); hover_gazi = ω_hover/ω_max = √itki_orani. Kapı hover_gazi'ne uygulanır:
+0.25 ≤ hover_gazi ≤ 0.70 değilse `FizikKapisiHatasi`, mesaj iki değeri ve sınırı sayıyla yazar. İkisi de FizikSonucu'nda raporlanır.
+**Sonuç:** "Gaz", PWM/RC gazı değil rotor hızı oranıdır; ölçüm de buna göre yapılır (K8).
+
+## K5 – İtki çifti tek gerilime bağlı (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** kf ve özellikle ω_max batarya gerilimine bağlı; 2212 920KV + 10" pervane 3S için tasarlanmış.
+**Karar:** `ItkiCifti.hucre` zorunlu; `Katalog.coz` batarya hücresi farklıysa reddeder (çıkış kodu 3). Gerilim ölçekleme Faz 2.
+**Sonuç:** `f450_4s.json` Faz 1'de bilinçli negatif örnektir.
+
+## K6 – Çerçeve ve orijin kuralları (2026-12-12)
+**Durum:** Kabul
+**Karar:** Tüm veri koordinatları `base_link` çerçevesinde ENU. `base_link` orijini şasenin geometrik merkezi; CoG
+`FizikSonucu.cog_m` olarak ayrı tutulur ve SDF'de `<inertial><pose>` ile yazılır. Motor numarası 1 tabanlı ArduPilot
+numarasıdır; `ArduPilotPlugin` kanalı = motor_no − 1. Quad-X (ENU): M1 ön-sağ CCW, M2 arka-sol CCW, M3 ön-sol CW, M4 arka-sağ CW.
+ENU→NED dönüşümü yalnızca `ArduPilotPlugin` etiketlerinde (`gazeboXYZToNED`, `modelXYZToAirplaneXForwardZDown`).
+
+## K7 – Sanal sensörler (2026-12-12)
+**Durum:** Önerildi (F1-04'te teyit)
+**Bağlam:** `ArduPilotPlugin` JSON köprüsü IMU sensörünü ve model durumunu kullanır; GPS/baro/manyetometre SDF sensörlerini
+okuduğu varsayılmamalı.
+**Karar:** IMU zorunlu ve adı `ArduPilotPlugin` `imuName` ile eşleşir. NavSat, AirPressure, Magnetometer doküman gereği SDF'de
+bulunur (ilgili `gz-sim-*-system` dünya şablonunda), ancak MVP uçuş kabulü bunlara dayanmaz.
+
+## K8 – Hover gazının ölçümü (2026-12-12)
+**Durum:** Kabul
+**Karar:** Simülasyonda ölçülen hover gazı = hover sırasında Gazebo'dan okunan ortalama rotor ω / ω_max (gerekirse
+`rotorVelocitySlowdownSim` ile düzeltilmiş). MAVLink gaz/PWM değeri karşılaştırmada kullanılmaz (ArduPilot itki
+doğrusallaştırması ve MOT_SPIN_* nedeniyle farklıdır). Ölçüt: fizik tahmininin ±%15'i.
+
+## K9 – Sözleşmelerin yeri ve sürümü (2026-12-12)
+**Durum:** Kabul
+**Karar:** Tüm ajanlar arası modeller (`Sase`, `Hardpoint`, `MontajNoktasi`, `ItkiCifti`, `BataryaProfili`, `DroneBuild`,
+`CozulmusBuild`, `FizikSonucu`) `dronev/sema/` altında; `sdf` paketi `fizik`'i değil yalnızca `sema` modellerini içe aktarır.
+Her kayıt ve çıktıda `sema_surumu` (ilk: "1.0"); JSON Schema `sema/*.schema.json` depoda tutulur ve testle senkron.
+Modeller `extra="forbid"`, `frozen=True`. Değişiklik `mimar` onayı ve yeni K kaydı gerektirir.
+
+## K10 – Veri ve şablon yerleşimi (2026-12-12)
+**Durum:** Kabul
+**Karar:** `veri/` ve `sablonlar/` depo kökünde; MVP `pip install -e .` (editable) ile kullanılır, yollar `dronev/yollar.py`
+üzerinden (CLI `--veri` ile geçersiz kılınabilir). Wheel paketleme (şablonları paket verisine taşıma) Faz 2 sonrası.
+Üretilen paketler `ciktilar/` altında, depoya girmez; her üretimde hedef dizin silinip yeniden yazılır.
+
+## K11 – Faz 1 kapsam sınırı (2026-12-12)
+**Durum:** Kabul
+**Karar:** Faz 1'de yalnızca multirotor/quad_x ve tek örnek (F450). Tam uyum filtresi ve geniş veritabanı Faz 2;
+sabit kanat şablonu Faz 2 sonrası; mesh boru hattı Faz 3; CLAUDE.md "Kapsam dışı" listesi reddedilir.
+Faz 1 kayıtlarındaki tahmini değerler `tahmini`/`tahmini_alanlar` ile işaretlenir ve Faz 2'de `katsayi` ile değiştirilir.
+
+## K12 – km'den momentConstant'a dönüşüm (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** Projede km, τ = km·ω² olarak tanımlı (N·m/(rad/s)²). `gz-sim` MulticopterMotorModel'deki `momentConstant`
+ise tork/itki oranıdır (m).
+**Karar:** Şablona `momentConstant = km / kf` yazılır; dönüşüm yalnızca `dronev/sdf/motor_modeli.py` içinde yapılır ve testlenir.
+Veride km'nin anlamı değişmez.
+
+## K13 – Motor modeli varsayılanı (a) lift_drag (2026-12-12)
+**Durum:** Kabul (SITL uçuşuyla teyit edilecek: F1-26)
+**Bağlam:** K2'deki risk kaynak koddan doğrulandı: `ardupilot_gazebo/src/ArduPilotPlugin.cc` COMMAND tipinde
+`gz.msgs.Double` yayınlıyor; `gz-sim` `MulticopterMotorModel.cc` ise `gz.msgs.Actuators` bekliyor. Doğrudan bağlanamazlar.
+**Karar:** Faz 1 varsayılanı ve tek desteklenen yol (a) `lift_drag`. Her pervane iki LiftDrag kanadıyla modellenir;
+profil (a0=0.3, cla=4.25, cda=0.10) iris örneğinden, basınç merkezi cp = 0.66·r, kanat alanı kf'ye kalibre edilir:
+`area = kf / (ρ·cp²·cla·a0)` (hover'da dikey hız ≈ 0 varsayımı). `ArduPilotPlugin` VELOCITY, multiplier = ±ω_max (CCW +, CW −).
+(b) seçilirse `SdfHatasi` (çıkış kodu 5) verilir. (b) için ileride Double→Actuators çeviren küçük bir gz-sim sistemi
+(C++) gerekir; Faz 2 adayı. km/kf (K12) (b) gelene kadar yalnızca fizik raporunda kullanılır.
+**Sonuç:** Yaw torku LiftDrag sürüklemesinden gelir, km ile birebir eşleşmez; F1-26'da yaw davranışı ayrıca gözlenir.
+
+---
+Faz 2 kararları (plan: `docs/plan/faz-2.md`)
+
+## K14 – Gerilim: her hücre için ayrı kayıt, otomatik ölçekleme yok (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** K5 ölçeklemeyi Faz 2'ye bırakmıştı. Seçenekler: (a) K5'i genişletip ω_max'ı KV·V ile çözümleme anında
+ölçeklemek, (b) her (motor, pervane, hücre) için ölçülmüş ayrı kayıt.
+**Karar:** (b). K5 aynen geçerli: `ItkiCifti.hucre` ölçüm hücresidir, farklı hücreli batarya `Katalog.coz`'da reddedilir.
+Çözümleme anında ölçekleme yapılmaz.
+**Gerekçe:** ω_max yük altında gerilimle doğrusal değil (motor direnci, ESC, akım sınırı); ω_max'taki %10 hata itki
+oranında ~%20 hataya dönüşüp hover kapısı kararını çevirebilir. Üreticiler gerilim başına ayrı tablo yayımlıyor.
+Üst hücrede akım/ısı sınırı aşılabilir; ölçekleme güvensiz kombinasyonu "uyumlu" gösterir.
+**Sonuç:** Kayıt sayısı artar; aynı `motor_id`'li kayıtların kütle/KV/vida tutarlılığı testle korunur (F2-26).
+Ölçekleme gerekirse ileride `tahmini` işaretli türetilmiş kayıt üreten ayrı bir araç olarak düşünülür (Faz 4 adayı).
+
+## K15 – Şema 2.0: ItkiCifti genişletmesi (2026-12-12)
+**Durum:** Kabul
+**Karar:** `SEMA_SURUMU = "2.0"` (yalnız 2.0 kabul, 1.0 göç mesajıyla reddedilir). `ItkiCifti`: `motor_kv` eklenir;
+`motor_vida_araligi_mm` float → list (motorun sunduğu desenler; uyum = şaseyle kesişim, tolerans 0.5 mm);
+`tahmini: bool` alanı yerine `tahmini_alanlar: list[str]` (Sase ile aynı) ve `tahmini` salt-okunur özellik;
+`uydurma: Uydurma | None` (ham tablo yolu, nokta sayısı, R², km yöntemi, km/kf, ölçüm voltajı, araç sürümü).
+`uydurma` yoksa kf/km/ω_max tahmini işaretli olmak zorunda. `FrameDuzeni.HEXA_X` eklenir (K18).
+`Sase` `kategori: sabit_kanat` kayıtlarını reddeder (K19). Faz 1 verisi F2-02'de göç ettirilir; Faz 1 tahmini F450
+kayıtları el hesabı referans testi için `tests/veri/`'de dondurulur.
+**Sonuç:** Ayrı `Motor` kaydı (normalizasyon) Faz 2'de yok; tekrar eden motor alanları tutarlılık testiyle korunur.
+
+## K16 – Katsayı uydurma yöntemi ve ham tablo biçimi (2026-12-12)
+**Durum:** Kabul
+**Karar:**
+- Ham CSV `veri/ham/<itki_id>.csv`, meta `veri/ham/<itki_id>.meta.yaml`. Değerler kaynaktaki birimle değiştirilmeden
+  yazılır; birim sütun sonekinde (`itki_g|kgf|n|lbf|ozf`, `tork_nm|kgfcm|gcm|ozfin`, `rpm`). Zorunlu: `rpm` + tek itki
+  sütunu; opsiyonel: `gaz_yuzde`, `voltaj_v`, `akim_a`, tork (boş hücre olabilir). Bilinmeyen sütun hata.
+  Kaynak PDF/görseli depoya girmez. Dönüşümler yalnız `dronev/katsayi/birimler.py`'de.
+- F = kf·ω² ve τ = km·ω² orijinden geçen en küçük karelerle; R² merkezli tanımla (1 − SS_res/SS_tot, SS_tot ortalamaya
+  göre); eşik 0.98, CLI'dan gevşetilemez. En az 4 nokta, ω kapsamı ≥ 1.5×, gaz artarken rpm azalamaz, voltaj ortalaması
+  hücreyle tutarlı ([3.0·n, 4.35·n] V), verilmişse üretici max itkisiyle ±%5.
+- ω_max = tablodaki en yüksek ω (yük altında, %100 gaz). %100 gaz satırı yoksa `omega_max_rad_s` tahmini işaretlenir.
+- Tork yoksa (veya < 4 dolu nokta): km = kf·(C_P/C_T)·D/(2π) (statik pervane katsayılarından türetilir);
+  C_P/C_T meta'da kaynağıyla verilir, yoksa `VARSAYILAN_CP_CT = 0.40` (UIUC statik verisi mertebesi, F2-06'da kaynakla
+  sabitlenir). Her iki durumda `"km"` `tahmini_alanlar`'a girer, `uydurma.km_yontemi = "oran"`.
+- Çıkış kodu 6 (`KatsayiHatasi`) uydurma reddi içindir; biçim hataları 2.
+**Sonuç:** Her ölçülmüş kayıt ham tablodan bayt bayt yeniden üretilebilir olmalı (F2-09); kayıt elle düzeltilmez,
+ham tablo veya meta düzeltilip yeniden üretilir (CLAUDE.md "elle düzenlenmez" kuralının veri karşılığı).
+
+## K17 – Uyum filtresi katmanları ve sıralama (2026-12-12)
+**Durum:** Kabul (hedef hover gazı: Önerildi, F2-28 sonrası gözden geçirilir)
+**Karar:** Aşamalar ucuzdan pahalıya: HUCRE → PERVANE → VIDA (saf veri, `dronev/sema/uyum_kurallari.py`, `Katalog.coz`
+ile ortak) → GEOMETRI (pervane–pervane, pervane–gövde) → FIZIK (`fizik_hesapla(kati=False)`; hover kapısı, MTOW,
+atalet, sıra, tork kontrollerinin hepsi geçmeli). Fizik içeren filtre `dronev/uyum/` paketinde; `sema` paketi `fizik`'i
+içe aktarmaz (K9 yönü korunur). Sonuç sözleşmesi `UyumRaporu` (`sema/uyum_raporu.schema.json`).
+Sıralama: geçenler `|hover_gazi − 0.50|` artan, eşitlikte itki/ağırlık azalan, sonra id. 0.50 ≈ itki/ağırlık 4,
+kapının (0.25–0.70) ortasına yakın; `--hedef-gaz` ile değiştirilebilir. Geçen aday yoksa çıkış kodu 3.
+**Sonuç:** Tek ölçütlü, açıklanabilir sıralama; çok ölçütlü puanlama (uçuş süresi, akım) Faz 2 dışı.
+
+## K18 – Frame düzenleri: Faz 2'de hexa_x, octa/X8/H dışarıda (2026-12-12)
+**Durum:** Kabul (hexa_x SITL teyidi F2-28)
+**Karar:** Motor sırası `sabitler.FRAME_TANIMLARI` tablosundan gelir (frame_class, frame_type, motor_no → açı, yön;
+açı önden saat yönünde, ArduPilot gösterimi). `motor_sirasi_kontrol` işaret yerine açıya bakar (±20°). Quad-X tablosu
+K6 ile aynı. Hexa-X (FRAME_CLASS 2, TYPE 1): M1 90° CW, M2 −90° CCW, M3 −30° CW, M4 150° CCW, M5 30° CCW, M6 −150° CW
+(ArduPilot wiki ile F2-17'de teyit; AP_MotorsMatrix GPL-3, yalnız referans). `ardupilot.parm.j2` FRAME_CLASS/TYPE'ı
+tablodan alır.
+**Gerekçe:** Hexa, motor sırası kodunu genelleştirmeye zorlar ve yeni fizik gerektirmez (düzlemsel). Düzlemsel octa
+yalnız tablo satırı + veri ister, Faz 2'de veri ihtiyacı yok. X8 koaksiyel itki kaybı ve çakışma muafiyeti gibi
+yeni fizik ister (Faz 3 sonrası, ayrı karar). H-frame farklı FRAME_TYPE ve yaw işareti ister; kapsam dışı.
+
+## K19 – Sabit kanat Faz 2'ye alınmaz (2026-12-12)
+**Durum:** Kabul
+**Bağlam:** K11 sabit kanadı "Faz 2 sonrası" demişti; Faz 2 planında yeniden değerlendirildi.
+**Karar:** Faz 2'de yok. Ayrı fizik (C_L/C_D, statik marj, tutunma hızı), ayrı şablon (kanat ve kumanda yüzeyi LiftDrag,
+yüzey eklemleri, ArduPlane servo eşlemesi) ve ayrı güvenlik kapısı gerekir. CLAUDE.md'deki hover gazı kapısı sabit
+kanatta anlamsız; kural değişikliği proje sahibinin onayını ister. `kategori: sabit_kanat` kayıtları Faz 2'de açık
+mesajla reddedilir. Faz 3 sonunda `mimar` ayrı plan taslağı yazar.
+
+## K20 – Veri kaynakları ve lisans kuralları (2026-12-12)
+**Durum:** Kabul
+**Karar:**
+- Birincil: üreticinin yayımladığı itki test tabloları (gerilim başına), şase ve batarya üretici spesifikasyon sayfaları,
+  kit belgeleri. Yardımcı: UIUC Propeller Data Site (akademik, atıfla; yalnız C_P/C_T), APC performans dosyaları
+  (hesaplanmış, yalnız C_P/C_T yedeği). Kendi ölçümümüz "elle ölçüm".
+- Yalnız sayısal ölçüm değerleri atıfla transkript edilir; PDF, görsel ve tablo düzeni depoya girmez.
+- Her meta: `kaynak` (URL), `erisim_tarihi`, `lisans_notu`. İzinli alan adları `veri/KAYNAKLAR.md`'de; test, liste dışı
+  kaynaklı kaydı reddeder.
+- Kullanılmaz: eCalc vb. hesaplayıcı çıktıları, forum/video ölçümleri, kullanım koşulu veri yeniden kullanımını yasaklayan
+  veya koşulu teyit edilmemiş kaynaklar (koşul teyit edilince bu karar yeni kayıtla genişletilir).
+- Faz 2'de transkripsiyon elle veya yarı otomatiktir; site ayrıştırıcıları (adaptörler) Faz 4.
+
+## K21 – lift_drag sürüklemesinin km'ye kalibrasyonu; MMM köprüsü koşullu (2026-12-12)
+**Durum:** Önerildi (F2-24 yaw testiyle teyit)
+**Bağlam:** K13 ile LiftDrag kanat alanı kf'ye kalibre edildi ama `cda = 0.10` sabit; hover'da (α ≈ a0) iki kanadın
+tork/itki oranı τ/F = cp·cda/cla. F450'de cp ≈ 0.084 m ile τ/F ≈ 0.002 m çıkıyor; gerçek km/kf ≈ 0.016 m. Yaw otoritesi
+~8 kat düşük modelleniyor. Faz 2'de ölçülmüş/kaynaklı km geldiği için bu fark artık kapatılabilir.
+**Karar:** `cda = (km/kf)·cla/cp` ile kalibre edilir (F2-23); `PID_CMD_MAX ≥ 1.5·km·ω_max²` statik olarak denetlenir.
+Sim yaw testi (F2-24) ölçülen oranı km/kf'nin ±%30'u içinde bulursa "Kabul" ve MMM köprüsü (Double→Actuators gz-sim
+sistemi, K13) gerekmez; bulamazsa F2-25'te köprü Faz 3 sonrası iş olarak planlanır. F1-20 bu kararla kapanır.
+
+## K22 – Faz 1'den devralınan işler (2026-12-12)
+**Durum:** Kabul
+**Karar:** F1-02 (CI) Faz 2'nin ilk işi F2-01 olur. F1-03 ve F1-24..F1-28 (sim ortamı, uçuş testleri, kapanış)
+Faz 1'de kalır; Faz 2'nin Python kalemleri bunları beklemez, ancak Faz 2'nin sim kalemleri (F2-24, F2-28) ve
+kapanışı F1-27'ye bağlıdır. F1-20 K21 ile kapanır.
+
+## K23 – Birincil otopilot PX4 v1.18, ortam UTM ARM64 (2026-12-12)
+**Durum:** Kabul (K1'in otopilot kısmını değiştirir)
+**Bağlam:** sercan'ın çalışan ortamı: Apple Silicon + UTM Ubuntu 24.04 ARM64, Gazebo Harmonic 8.15, PX4 v1.18 SITL, ROS 2 Jazzy,
+Micro XRCE-DDS. Copilot çalışmaları (SafeMAV-MCP) PX4 Offboard üzerine kurulu.
+**Karar:** `DroneBuild.otopilot` varsayılanı `px4`. PX4 için motor modeli `gz-sim-multicopter-motor-model-system`: PX4 gz_bridge
+`command/motor_speed` (gz.msgs.Actuators) yayınladığı için doküman yaklaşımı (b) doğrudan çalışır, K13 yalnız ArduPilot için geçerli kalır.
+Çıktı: `model.sdf`, `model.config` ve `airframe/<id>_gz_<ad>` (CA_ROTOR* gövde FRD: PX = x, PY = −y; KM = ±km/kf;
+SIM_GZ_EC_MAX = ω_max, EC_MIN = 0.15·ω_max; MPC_THR_HOVER = (ω_hover − ω_min)/(ω_max − ω_min)).
+Airframe id verilmezse model adından kararlı 4900–4999 (PX4 gz örnekleri 4001–4099). Referans: PX4/PX4-gazebo-models x500 (BSD-3).
+IMU sensörü PX4'te döndürülmez (ArduPilot'ta 180° roll).
+
+## K24 – uav-sim'e kurulum: yalnız ekleme (2026-12-12)
+**Durum:** Kabul
+**Karar:** `dronev kur` modeli `Tools/simulation/gz/models/<ad>/`, airframe'i `build/px4_sitl_default/etc/init.d-posix/airframes/`
+altına kopyalar; PX4 kaynakları ve CMakeLists değişmez, yeniden derleme gerekmez. Çalıştırma:
+`PX4_GZ_SIM_RENDER_ENGINE=ogre PX4_SYS_AUTOSTART=<id> PX4_SIM_MODEL=gz_<ad> ./build/px4_sitl_default/bin/px4`.
+Çakışan id, var olan hedef ve dronev dışı model durumunda durur (çıkış kodu 7). `make clean` sonrası tekrar `dronev kur`.
+
+## K25 – Kapsam: model üretici + ajanlar (2026-12-12)
+**Durum:** Kabul (sercan'ın seçimi)
+**Karar:** drone-v, PX4 için Gazebo modeli üreten araç ve onu geliştiren ajanlardır. SafeMAV-MCP copilot, CBF-QP güvenlik
+kalkanı, YOLO algılama ve VLM işleri uav-sim deposunda kalır. drone-v'nin ürettiği modeller copilot'un uçurduğu araç olabilir;
+arayüz yalnızca PX4 model adı (`PX4_SIM_MODEL`) ve airframe id'sidir.
+
+## K26 – Mesh'ten gövde ataleti: şekil mesh'ten, kütle veriden (2026-12-12)
+**Durum:** Kabul (sercan teknik kararları Claude'a bıraktı)
+**Bağlam:** Araştırma 2 (`docs/arastirma/3d-sdf-donusum.md`). Faz 1'de gövde ataleti kutu yaklaşımıyla hesaplanıyor;
+mesh ajanı tanımı "mesh kütle/atalet kaynağı değildir" diyordu.
+**Karar:**
+- Kütle her zaman veritabanından (datasheet veya tartım) gelir; mesh kütle kaynağı değildir.
+- Watertight bir gövde mesh'i varsa boş şasenin atalet tensörü ve ağırlık merkezi, homojen yoğunluk
+  (`yogunluk = bos_kutle_kg / hacim`) ile mesh'ten hesaplanıp `Sase.atalet_3x3` alanına yazılır ve `tahmini_alanlar`
+  listesine `atalet_3x3` eklenir. Motor, batarya ve aviyonik (160 g) fizik modülünde noktasal kütle olarak eklenmeye devam eder.
+- Mesh watertight değilse ve onarılamıyorsa Faz 1 kutu yaklaşımı kullanılır.
+- Gazebo'nun `<inertial auto="true">` özelliği kullanılmaz; sayılar SDF'ye açık yazılır (test edilebilirlik).
+- Giriş yolları: X500 için PX4'ün BSD-3 mesh'i referansla, F450 için parametrik üretilen mesh, kullanıcı CAD'i için tam boru hattı.
+**Uygulama (`dronev/mesh/`):** 3D model yalnız görsel (`meshes/<sase_id>.dae`) ve çarpışma kutusu boyutu için kullanılır. Mesh su geçirmezse
+homojen yoğunlukla (yoğunluk = `bos_kutle_kg` / hacim) boş şase ataleti hesaplanır ve `dronev mesh <sase_id>` bunu
+**öneri** olarak yazar; veri kaydına (`Sase.atalet_3x3`) alınırsa `tahmini_alanlar`'a `atalet_3x3` eklenir. Üretim
+sırasında mesh'ten atalet otomatik alınmaz (veri depoda, sonuç tekrarlanabilir). Lisanslı CAD'i olmayan şaseler
+(F450) için görsel mesh şase ölçülerinden parametrik üretilir. Çarpışma varsayılanı kutu; CoACD isteğe bağlı (sonraki iş).
+Hat: oku (trimesh; STEP için cascadio) → onar → `olcek_carpani` (SDF `<scale>`, ör. PX4 VTOL 0.001) → birim
+(belirtilmezse dingil mesafesine en yakın m/cm/mm/inç) → yukarı ekseni +Z → orijin (yatay merkez, üst yüz = hardpoint
+düzlemi) → ileri yön (belirtilmezse 0/90/180/270° içinden hardpoint'lere en yakın) → sadeleştirme (≤10k) → .dae.
+PyMeshLab (GPL) kullanılmaz.
+
+## K27 – Hover kapısı PX4 x500 referansını reddediyor (2026-12-12)
+**Durum:** Kapandı (K28)
+**Bağlam:** PX4 x500 sabitleriyle (kf 8.54858e-06, ω_max 1000 rad/s, ≈2.06 kg) itki_orani ≈ 0.59, hover_gazi = √0.59 ≈ 0.77.
+K4 kapısı (hover_gazi ≤ 0.70) PX4'ün kendi referans modelini reddeder; itki_orani'na uygulansaydı geçerdi.
+**Seçenekler:** (a) K4 aynen kalsın (x500 sınırda sayılır); (b) kapı itki_orani'na uygulansın (doküman ifadesine daha yakın).
+
+## K28 – Hover kapısı itki oranına uygulanır (2026-12-12)
+**Durum:** Kabul (K4'ü değiştirir; sercan teknik kararları Claude'a bıraktı, K27'deki önerilen seçenek)
+**Karar:** Kapı `itki_orani = (m·g/n) / (kf·ω_max²)` üzerinden: 0.25 ≤ itki_orani ≤ 0.70. `hover_gazi = √itki_orani`
+(rotor hızı oranı) raporlanmaya ve PX4 MPC_THR_HOVER tahmininde kullanılmaya devam eder. Gerekçe: doküman "itki oranı"
+diyor ve PX4'ün test edilmiş x500 modeli (itki_orani ≈ 0.59) geçmeli; testle sabitlendi. F450 3S: 0.294, geçer.
+
+## K29 – Otonom orkestratör: varsayılan "bütün modeller" (2026-12-12)
+**Durum:** Kabul (sercan: "bütün modeller için yapmasını istiyorum")
+**Karar:** Giriş noktası Claude Code'da `/dronev` komutudur (`.claude/commands/dronev.md`). Argümansız çalışınca
+toplu moddadır: seçili kaynaklarda şase ürünlerini keşfeder, `veri/kuyruk.json` kuyruğuna ekler, her ürün için
+kesif → sase_kutlesi → itki → mesh → fizik → paket → kur → ucus_testi adımlarını yürütür. Hangi adımın sırada olduğunu
+LLM değil `dronev durum --json` (deterministik, depodaki dosyalardan) söyler; böylece her çalıştırma kaldığı yerden devam
+eder. Toplu modda insan soruları (tahmini kütle, belirsiz lisans, uçuş testi onayı) bloklamaz: tahminle/parametrik
+görselle devam edilir, `insan_incelemesi` listesine düşer. İki denemede ilerlemeyen veya hata veren ürün
+`atlandi` işaretlenip geçilir. `/dronev <ürün>` tek hedef modu olarak kalır. Alt ajanlar alt ajan çağıramadığı için
+orkestrasyonu ana oturum yapar.
+
+## K30 – Şase keşif ve katalog modülü (2026-12-12)
+**Durum:** Kabul (sercan: "bunu framework yapacak", "bütün modeller için")
+**Karar:** Keşif `dronev/kesif/` modülüdür (`dronev kesfet`, katalog ajanı). Kaynaklar yalnız
+`veri/katalog/kaynaklar.json` izinli listesidir (üretici 3 > doküman/açık depo 2 > bayi 1 önceliği); toplu modda
+adaylar tohum listesi, Shopify `products.json` ve HTML mağaza katalogları ile (anahtar varsa) Brave/SearXNG
+aramasından gelir, durum `veri/kuyruk.json`dadır. Ölçüler kural tabanlı desenlerle, alıntı ve kaynakla çıkarılır;
+LLM sayı üretmez (ağ yoksa ajan yalnız sayfa metnini `--metin` ile verir). 3D model yalnız `uygun`/`kosullu`
+lisansla seçilir, `belirsiz` ve NC/ND/Standard/GrabCAD kullanılmaz. Model yoksa ölçüden parametrik gövde. Ölçülmeyen
+alanlar kurallı tahminle doldurulup `tahmini_alanlar`a yazılır. İnsan kararı `karar_noktalari` ile yapısal döner:
+`engel` (hexa/octo, dingil yok) kataloğa yazdırmaz, `soru` bloklamaz. Mevcut `veri/saseler` kaydı ezilmez, taslak
+`veri/katalog/taslaklar/`a yazılır. Ayrıntı: `docs/plan/katalog.md`.
+
+## K31 – SDF sensörlerine gürültü zorunlu (2026-12-12)
+İlk PX4 SITL uçuşunda gürültüsüz IMU/baro/mag değerleri PX4 sensör doğrulayıcısında `STALE` sayıldı ve EKF2 başlamadı.
+Şablon her otopilot için IMU, barometre ve manyetometreye Gauss gürültüsü ekler; değerler PX4-gazebo-models x500_base
+(BSD-3-Clause) ile aynıdır. PX4 hedefinde IMU 250 Hz (x500 ile aynı), ArduPilot'ta 1000 Hz. Testle sabitlendi.
+
+## K32 – Hexa ve octo düzenleri (2026-12-12)
+**Durum:** Kabul (sercan: "devam et"; F550, Tarot 680PRO/690 işlenebilsin)
+**Karar:** `frame_duzeni` artık quad_x, quad_plus, hexa_x, hexa_plus, octo_x, octo_plus. Motor sırası ve dönüş yönleri
+ArduPilot AP_MotorsMatrix tablosundan (`sabitler.DUZENLER`, açı burundan saat yönünde); motor sırası kontrolü ±15°
+açı toleransıyla bu tabloya bakar. PX4 tarafında CA_ROTOR_COUNT/CA_ROTORn konumdan üretildiği için ek ayar yok,
+airframe `@type` Hexarotor/Octorotor olur; ArduPilot için FRAME_CLASS 1/2/3, FRAME_TYPE X=1, +=0. Keşifte 6/8 motorlu
+ürün varsayılan olarak X düzeniyle alınır ve `frame_duzeni` tahmini işaretlenir (+ düzen sayfada açıkça yazmıyorsa).
+Desteklenmeyen motor sayısı (3, 12 vb.) yine engeldir.
+
+## K33 – Mesh düşey hizalaması montaj yüzeyinden (2026-12-12)
+**Durum:** Kabul (X500 mesh kayması düzeltmesi)
+**Bağlam:** K26 hattı mesh'in en üst noktasını hardpoint düzlemine oturtuyordu. PX4 x500 mesh'inde orta üst plaka/GPS
+bölümü motor montaj yüzeyinden 2.6 cm yüksekte; motorlar 2.7 cm aşağıda kalıyordu.
+**Karar:** Yaw seçildikten sonra her hardpoint'in 2 cm yatay çevresindeki mesh yüzeyinin tepesi bulunur, medyanı
+hardpoint düzlemine oturtulur (bir hardpoint'in yakınında yüzey yoksa eski kural kalır; elle `ofset_m` verilmişse
+dokunulmaz). X500: sapma 2.7 cm → 0.2 cm. Açık kenarlı CAD'de sadeleştirme birkaç geçiş yapar (X500 216k → 14k üçgen;
+10k hedefi açık kenarlar korunduğu için tam tutmuyor, uyarı olarak raporlanır).
+
+## K34 – Katsayı uydurma, itki seçimi ve ilk tam tarama (2026-12-12)
+**Durum:** Kabul
+**Karar:**
+- `dronev katsayi veri/ham/<id>.json` üretici tablosundan kf (F = kf·ω², orijinden en küçük kareler, R² ≥ 0.98),
+  km (≥4 tork noktası varsa tork tablosundan, yoksa K16 oranı) ve ω_max (tablodaki en yüksek rpm) çıkarır. K16'daki
+  CSV + YAML yerine tek JSON (meta + satırlar) kullanılır: ek bağımlılık yok, ajan tek dosya yazar. ω kapsamı eşiği
+  1.5× → 1.4× (üretici tabloları %50 gazdan başlıyor: T-Motor MN4014 1.49×). `tests/test_sema.py` her kaydın ham
+  tablodan bayt bayt yeniden üretildiğini denetler.
+- Otomatik parça seçimi (`dronev olustur`, orkestratör) itki oranı 0.45'e en yakını seçer; yalnız tahmine dayanan
+  (`kaynak` "tahmini" ile başlayan) itki kaydı 0.1 ceza alır, böylece datasheet'li kayıt tercih edilir.
+- İlk tam tarama: bu bulut konteyneri mağaza sitelerine erişemediği için (proxy 403) ürün sayfaları katalog
+  ajanlarınca WebFetch ile okundu, özellik metinleri `veri/katalog/sayfalar/` altına kaynak URL'siyle kondu ve
+  `dronev kesfet --metin` ile işlendi (değerleri ayrıştırıcı çıkarır, ajan yorumlamaz). Ajanların bulduğu ayrıştırıcı
+  hataları (±'lı kütle, "weighing", tireli "all-up-weight", "battery excluded" MTOW değil, "Full Weight" boş kütle değil,
+  `5" Plastic Props`, "10" will not fit") düzeltildi ve testlendi.
+- Kodun bilemeyeceği veri uyarıları (ör. S900 kütlesi yalnız merkez gövde, EDU kütlesi motorlar dahil)
+  `veri/katalog/toplu-rapor-notlari.json`a yazılır; `dronev rapor` bunları `docs/toplu-rapor.md`ye taşır.
+
+## K35 – Aşama 1 araştırması: CAD kaynak kaydı, hardpoint z tanımı, itki ayrıştırıcıları (2026-12-12)
+**Durum:** Kabul (sercan: önce gövde modelleri dokümandaki Aşama 1'e göre araştırılacak)
+**Karar:**
+- Her şasenin bütün 3D model/çizim adayları `veri/katalog/cad/<id>.json`a lisans kararıyla (kullanilabilir / olcu_referansi /
+  uygun_degil) ve erişim durumuyla yazılır; `hardpoint_kaynagi` cad_olcum | cizim | dingilden_turetildi | bulunamadi,
+  `cad_yok` işaretli. Lisanssız/belirsiz CAD yalnız ölçü referansıdır: dosya depoya girmez, ölçülen koordinat girer.
+- Hardpoint z = motor montaj yüzeyi (mesh hattıyla aynı); orijin gövde plaka yığınının orta düzlemi. Motor üstü ayrıca
+  `olcumler.motor_ust_z_m` olarak tutulur.
+- İtki verisi kaynak başına özel ayrıştırıcıyla (`dronev/itki_kaynak/`: tmotor HTML, hobbywing PDF, sunnysky HTML, uiuc, apc)
+  `veri/ham/` biçimine çevrilir; ham sayfalar `veri/ham/kaynak/` altında saklanır.
+- Tork tablosu yoksa km için C_P/C_T çapa bağlı: ≤11" 0.40, 12–16" 0.31, ≥17" 0.30 (UIUC ölçümü + APC; K16'yı günceller).
+**Sonuç:** 22 şase, 171 aday kaynak; 6 şasede CAD ölçümlü hardpoint; 38 datasheet'li motor-pervane ikilisi (15 torklu).
+Rapor: `docs/arastirma/govde-modelleri.md`.
+
+## K36 – v0.3/v0.4 inceleme bulgularından fizik tutarlılık düzeltmeleri (2026-12-19)
+**Durum:** Kabul (sercan: "frameworkü düzenlemeye devam edelim", kurulum ve değişiklik izni)
+**Bağlam:** Codex v0.3 paketi ve Claude v0.4 bağımsız incelemesi (proje dosyaları `INCELEME_v0.4.md`) drone-v'den ayrı bir
+"veri katmanı" çerçevesi tarif ediyordu. Ayrı ikinci bir framework yazmak yerine bulgular drone-v'ye taşınıyor.
+Eşleme ve kalan işler: `docs/arastirma/v03-v04-inceleme.md`.
+**Karar:**
+- Atalet: mevcut köşegen üçgen testine ek olarak `atalet_asal_ucgen` kontrolü. İkinci moment S_C = tr(I)/2·E − I yarı-pozitif
+  tanımlı olmalı (asal momentlerde üçgen eşitsizliği). Köşegen testi döndürülmüş eksenlerde fiziksel olmayan tensörü kaçırıyordu
+  (ör. asal (1,1,3), x etrafında 45° → köşegen (1,2,2)). Kaynak: Wensing, Kim, Slotine 2017.
+- PX4 airframe: `CA_ROTORn_PX/PY/PZ` artık ağırlık merkezine göre FRD (PX4 v1.18 `control_allocator/module.yaml`:
+  "relative to center of gravity"). Önceden base_link orijinine göreydi; simetrik şaselerde PX/PY değişmez, PZ yeni yazılıyor.
+- Katsayı: tork kısmi ölçülmüşse `momentConstant = km/kf` oranı yalnız itki ve torkun birlikte bulunduğu satırlardan
+  (km = kf_tüm · km_ortak / kf_ortak). Mevcut 15 torklu tabloda tork her satırda var; kayıtlar değişmedi (test_sema bayt kontrolü).
+**Sonuç:** 267 test geçiyor (+4), mevcut veri kayıtları bayt bayt aynı. Yeni airframe'lerde PZ satırı var; mevcut kurulu
+modeller `dronev kur --uzerine-yaz` ile yenilenmedikçe değişmez.
+
+## K37 – Katsayı uydurmasında artık denetimi (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Kabul yalnız R² ≥ 0.98 idi. v0.3 denetimi (Tyto rwm) R² yüksekken düşük devirde itkinin ~2.7 kat fazla tahmin
+edildiğini gösterdi; orijinden OLS ω⁴ ağırlıkla yüksek devirleri kayırır.
+**Karar:** `uydur` raporuna `denetim` eklenir: satır artıkları (ölçüm − tahmin), MAE, RMSE, yanlılık, en kötü nokta ve ω'ya göre
+sıralı üç eşit dilimde (alt/orta/üst) yanlılık, RMSE ve ortalama göreli hata. Ortalama göreli hatası %10'u aşan dilim uyarıdır
+(red değil; kayıtlar değişmez). `dronev katsayi-denetim` bütün ham tabloları `docs/itki-fit-denetimi.md`ye yazar.
+**Sonuç:** 38 kayıttan 4'ü alt dilimde −10…−18 % (model fazla itki tahmin ediyor): hobbywing xrotor3110, tmotor F90,
+FPV2810, FPV3110. Bunların hiçbiri şu anki toplu raporda seçili değil. Seçilirse hover ω'nın alt dilime düşüp düşmediği kontrol edilmeli.
+
+## K38 – PX4 itki eğrisi THR_MDL_FAC (2026-12-19)
+**Durum:** Kabul, varsayılan açık (F450 3S ve X500 V2 SITL ile doğrulandı)
+**Bağlam:** gz_bridge normalize çıktı x'i ω = ω_min + x(ω_max − ω_min) ile doğrusal eşler (SIM_GZ_EC_MIN/MAX), MulticopterMotorModel
+itkiyi ω² ile üretir. PX4 THR_MDL_FAC=0 iken itkiyi x ile doğrusal sanar; kontrol kazancı gazla değişir. PX4 v1.18
+`mixer_module/functions/FunctionMotors.hpp`: bağıl itki = f·x² + (1−f)·x. PX4'ün x500 airframe'i bu parametreyi yazmıyor.
+**Karar:** f, r(x) = (c + (1−c)x)², c = ω_min/ω_max için [0,1] aralığında en küçük kareler ile hesaplanır (c=0.15 → 0.666, model
+hatası ≤ c²). Airframe'de öneri her zaman yorum satırıdır. `drone_build.px4_itki_egrisi: true` ise `THR_MDL_FAC` yazılır ve
+`MPC_THR_HOVER` itki uzayına çevrilir (f·u² + (1−f)·u). Varsayılan kapalı, çünkü uçuşla doğrulanmış mevcut davranışı değiştirir.
+**Doğrulama planı:** VM'de F450 için kapalı/açık iki paket: hover tahmini (MPC_THR_HOVER ile PX4 hover estimator farkı), 1 m adım
+cevabı aşımı, düşük ve yüksek gazda roll/pitch salınımı. İyileşme görülürse varsayılan açılır.
+
+## K39 – Paket manifesti ve atomik yazım (2026-12-19)
+**Durum:** Kabul
+**Karar:** `paket_yaz` önce aynı klasörde gizli geçici dizine yazar, SDF'i doğrular, `dronev_manifest.json` ekler (her dosyanın
+sha256 ve boyutu, dronev sürümü, build/şase/itki/batarya kayıtlarının kanonik JSON sha256'sı), sonra tek `os.replace` ile yerine
+koyar. Hata olursa eski paket aynen kalır, geçici dizin silinir. `dronev paket-dogrula <dizin>` değişmiş, eksik ve fazla dosyayı
+bulur. `dronev kur` manifestle uyuşmayan paketi kurmaz (CLAUDE.md "üretilen SDF elle düzenlenmez" kuralının denetimi); manifest
+PX4 ağacına kopyalanmaz.
+
+## K40 – RPM dayanağı (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Üretici tabloları devrin mekanik takometreden mi ESC elektriksel devrinden mi geldiğini söylemiyor. 2 kat hata kf ve
+km'yi 4 kat değiştirir, oranı değiştirmez (v0.3 ADR-037).
+**Karar:** Ham tabloda isteğe bağlı `rpm_dayanagi`: `mekanik_olcum` | `uretici_beyani` | `bilinmiyor` (varsayılan). Geçersiz değer
+reddedilir. Değer denetim raporunda ve tabloda görünür; itki kayıtları değişmez. Teyit kaynağı bulunan tablolar güncellenir.
+
+## K41 – Hover devrinin ölçülen tablo aralığına göre denetimi (2026-12-19)
+**Durum:** Kabul
+**Karar:** `ItkiCifti.omega_min_olculmus_rad_s` (isteğe bağlı) `dronev katsayi` tarafından tablonun en düşük devrinden yazılır;
+38 itki kaydı ham tablolardan yeniden üretildi (yalnız bu alan eklendi). Fizik sonucunda hover ω bu değerin altındaysa
+dışdeğerleme uyarısı verilir (kapı değil). Ham tablosu olmayan tahmini kayıtlarda alan boştur.
+**Sonuç:** Toplu rapordaki 19 seçimin hiçbiri tablonun altında hover etmiyor; hepsi yeni atalet kontrolünden (K36) de geçiyor.
+
+**SITL sonucu (2026-12-19, sercan'ın VM'i: Ubuntu 24.04 ARM64, PX4 v1.18, Gazebo Harmonic, F450 3S, her ayar n=1):**
+- Hover ve 1 m adım: fark yok (hover tahmini/MPC_THR_HOVER farkı −0.05 % / −0.09 %, aşım 0.5 / 0.8 %, aynı fiziksel devir 433.9 rad/s).
+- Dinamik uçuş (8 m tırmanış/iniş, yükseltilmiş hız/ivme sınırları), PX4'ün varsaydığı itki oranı ile gövde ivmesinden ölçülen oran:
+  doğrusal eğim 1.418 → 0.971 (ideal 1), RMS fark 0.054 → 0.007; yüksek gazda kazanç hatası +56…+70 % → ±1 %.
+  z takip RMS/maks 7.6/38 cm → 4.1/18 cm, vz 0.133/0.81 → 0.043/0.24 m/s. Kapalı ayardaki sapma (0.15+0.85x)² modelinin
+  öngörüsüyle örtüşüyor (öngörülen 1.506 ve 0.351, ölçülen 1.532 ve 0.359). Tırmanışta açısal hız RMS'i 2.5 → 3.1 °/s (küçük artış).
+- X500 V2 teyidi (AIR2213 1000KV + 4S 10000 mAh, 1.909 kg, dinamik uçuş, GUI açık): eğim 1.511 → 0.966, RMS fark 0.059 → 0.008;
+  yüksek gazda kazanç hatası +67…+87 % → ±1.5 %; z takip RMS/maks 8.2/45 → 3.9/19 cm; vz 0.147/0.96 → 0.045/0.26 m/s; tırmanışta açısal
+  hız RMS 3.56 → 2.70 °/s; doyum yok (tepe 790/918 rad/s); RTF ort./min. 0.98/0.86.
+- Karar: `px4_itki_egrisi` varsayılanı true. Sınırlar: her ayarda n=1; itki katsayıları tahmini olduğundan test PX4–simülasyon
+  tutarlılığını doğrular, gerçek motor fiziğini değil.
+
+## K42 – Alan bazlı köken, şema 1.1 (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Proje kuralı ölçülen, beyan edilen, hesaplanan, tahmin edilen ve bilinmeyen verinin ayrılmasını istiyor. 1.0'da
+şasede yalnız `tahmini_alanlar` listesi, itki çiftinde kayıt düzeyinde `tahmini: true` vardı (40 kaydın 40'ı true); bir
+değerin üretici beyanı mı, tablodan uydurma mı, varsayım mı olduğu görünmüyordu (v0.3 ilkesi: provenance alan düzeyinde).
+**Karar:**
+- `Koken` = `olculmus` (bu projede ölçüldü) | `beyan` (üretici/kaynak değeri, yalnız birim dönüşümü) | `hesap` (açık bir
+  yöntemle türetildi: eğri uydurma, geometri) | `tahmin` (varsayım, aktarma, mertebe). Bilinmeyen değer None kalır, kökeni yazılmaz.
+- `Sase`, `ItkiCifti`, `BataryaProfili` → `koken: {alan: Koken}`. Her sınıfın `KOKEN_ZORUNLU` listesindeki dolu her fiziksel alan
+  için köken zorunlu; bilinmeyen alan adı reddedilir. Anahtar alt alan olabilir (`hardpointler.z`), en özel eşleşme geçerli.
+  `tahmini_alanlar` (ve itki çiftinde `tahmini`) artık türetilmiş özellik; okuyan kod değişmedi.
+  `ItkiCifti.tahmini` faz-2 §3.1'deki tanımla: kf, km veya ω_max'tan biri tahminse true (40 kaydın 25'i).
+- `SEMA_SURUMU = "1.1"`. 1.0 kayıt okunurken göç eder (eski build/parça dosyaları çalışmaya devam eder), yazılan her kayıt 1.1.
+  Göç kesinlik uydurmaz: şasede `tahmini_alanlar` → tahmin, `payload_mount` → tahmin (hiçbir kaynakta yok), dingilden türeyen
+  `hardpointler`, `govde_yaricap_m`, `carpisma_kutusu_m` → hesap, kalanı beyan (1.0'da "listede değil = kaynaktan" anlamındaydı);
+  kaynağı "tahmini" ile başlayan kayıt ve ayrıntısız `tahmini: true` itki kaydı → bütün alanlar tahmin.
+- `dronev katsayi` kökeni tablodan yazar: devir, pervane ve parça ölçüleri beyan; kf, tork tablosu varsa km hesap, yoksa km
+  tahmin; ESC kütlesi ve zaman sabitleri tahmin; ham tablonun `tahmini_alanlar`ı tahmin. 38 kayıt ham tablolardan yeniden
+  üretildi (fark yalnız `tahmini` → `koken`); `tmotor_mn3508` el kaydının kökeni kaynak metnine göre elle yazıldı.
+- `dronev katalog-goc` (yerinde, tekrar çalıştırmak güvenli) ve `dronev koken-ozeti` → `docs/katalog/koken-ozeti.md`.
+  Fizik sonucu şase, itki ve batarya için tahmin alanlarını ayrı ayrı uyarır.
+**Sonuç:** Kataloğun 766 zorunlu fiziksel alanından 0'ı ölçülmüş, 266'sı (%35) beyan, 93'ü (%12) hesap, 407'si (%53) tahmin.
+Veri toplama önceliği bu tablodan okunur. JSON Schema'da köken tamlığı ifade edilemez; denetim Pydantic doğrulayıcısında.
+**İlişki:** faz-2 §3.1'deki `tahmini_alanlar: list` önerisinin yerini alır; ayrı motor/pervane/ESC kayıtları (şema 2.0) sonraki adım.
+
+## K43 – Motor kataloğu (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** Motor kütlesi ve vida aralığı her itki çiftinde tekrar ediyordu; aynı motorun iki çiftte farklı değerle görünmesini
+hiçbir şey engellemiyordu. faz-2 §3.1 ayrı parça kayıtlarını öngörüyordu.
+**Karar:**
+- `Motor` kaydı (`veri/motorlar`, şema 1.1): `uretici`, `kv` (id'den; yoksa None), `kutle_kg`, `vida_araligi_mm` (liste),
+  `kaynak`, alan bazlı `koken` (K42). `dronev motor-katalogu` kayıtları itki çiftlerinden üretir; aynı motor iki çiftte
+  çelişirse üretim durur, iki çift farklı kökenle aynı değeri veriyorsa daha kesin köken kalır.
+- `Katalog.yukle` her çiftin motorunun katalogda olduğunu ve kütle/vida aralığının motor kaydıyla aynı olduğunu denetler.
+  `Katalog.motor(id)` eklendi. 39 motor üretildi; 40 çift tutarlı.
+- Pervane ve ESC için ayrı kayıt şimdilik açılmadı: 38 çiftin 37'sinde pervane kütlesi, 40'ının 40'ında ESC kütlesi tahmin;
+  ayrı kayıt bilgi eklemez, yalnız tahmini çoğaltır. Ölçülmüş ya da beyan edilmiş pervane/ESC verisi geldiğinde aynı
+  desenle (`veri/pervaneler`, `veri/escler`) eklenir. Pervane aerodinamiği zaten çifte özgüdür (kf/km çiftten ölçülür).
+
+## K44 – 3S/4S itki verisi, köken tabanlı seçim cezası, pervane alt sınırı (2026-12-19)
+**Durum:** Kabul (alt madde "küçük şaseler" açık soru)
+**Bağlam:** Katalogda 40 itki çiftinin yalnız 10'u 3S/4S idi. Kaydedilmiş SunnySky ve T-Motor sayfalarında ayrıştırılmış ama
+seçilmemiş 100'den fazla 4S tablo vardı (yeni sayfa indirilmedi).
+**Karar:**
+- Katalogda olmayan motorlardan, nominal voltajlı, ≥5 noktalı, K37 dilim uyarısı vermeyen ve motor başına en çok noktalı
+  13 çift eklendi (SunnySky 12, T-Motor MN5006 1, ayrıştırıcı `SECILENLER`). 3S/4S: 10 → 23 çift, motor 39 → 52.
+  SunnySky tablolarında tork yok: km K16 oranıyla (tahmin).
+- `secim_puani` cezası alan kökeninden: kf tahminse 0.1 (K34 ile aynı), km ve ω_max'ın her biri tahminse 0.02. Eskiden
+  yalnız kaynağı "tahmini" ile başlayan kayıt cezalanıyordu; tork ölçümü olmayan elle kayıt ölçümlü kayıtla eşit sayılıyordu.
+- Otomatik seçimde pervane çapı ≥ 0.6 × `max_pervane_inc` (`MIN_PERVANE_ORANI`). Yeni 5" FPV çiftleri 10"lik X500'ün üst
+  sınırına uyduğu için seçiliyordu. Açıkça verilen `--itki` bu sınıra tabi değil.
+- Toplu seçimde değişen şaseler: ZD680, ZD550, XS690, S500 (Readytosky), Tarot 690. Hepsi tork ölçümlü T-Motor MN2806
+  çiftlerine geçti (km hesap). F450 ve X500 seçimi aynı.
+**Açık soru (sercan):** F330, QAV250 ve Chimera7 hâlâ seçimsiz. Uyumlu 3S/4S/6S FPV çiftlerinin hepsinde hover itki oranı
+0.11–0.21; K28 alt sınırı %25. Yarış/FPV gövdeleri doğaları gereği bu aralıkta. Ya K28 bu sınıf için gevşetilir, ya bu
+gövdeler kapsam dışı sayılır, ya da F330 için 8" düşük KV (2212 sınıfı, 3S) tablo verisi eklenir (yalnız sonuncusu veri işi).
+
+## K45 – F330/F450 sınıfı 3S veri; küçük FPV gövdeleri kapsam dışı (2026-12-19)
+**Durum:** Kabul (sercan K44 açık sorusunda "F330 verisi ekle, FPV dışı" seçeneğini onayladı)
+**Karar:**
+- K28 hover kapısı değişmedi. QAV250 ve Chimera7 (yarış/FPV) seçimsiz kalır; katalogda veri olarak durur.
+- SunnySky X serisi sayfaları (rcsunnysky.com x-fixedwingseries 38, 44, 53; erişim 2026-12-19) kaydedildi. Bu sayfalar
+  pervaneyi ayraçsız 4 haneli kodla yazar ("APC8038", "EOLO 1038"); ayrıştırıcıya kural eklendi: "1" ile başlayan kod iki
+  haneli çap (10–19"), diğerleri d.d çap, son iki hane d.d adım.
+- 9 çift eklendi: X2212 800/980/1250/1400KV, X2216-III 880/950/1250KV, X2220 980KV; 3S 8" ve 9", 4S 9". Tork yok, km K16 oranı.
+  3S/4S çift 23 → 32, motor 52 → 60.
+- Sonuç: F330 seçim alıyor (X2216-III 1250KV + APC 8×6, 3S 5000 mAh, itki oranı 0.30). S500 V2 ve X500 V2 seçimi
+  X2212 800KV + 9×4.5 4S'ye geçti (oran 0.45–0.46). X500 SITL testleri (K38) AIR2213 ile yapılmıştı; o paket elle `--itki`
+  ile yeniden üretilebilir.
+- APC 8×6 ve 9×6 sabit kanat (E) pervaneleri; itki tabloları gerçek ölçüm ama çok rotorlu kullanımda adım yüksek. Seçim
+  ölçütü bunu bilmez; pervane kaydı geldiğinde (K43) `tur` alanıyla ayrılabilir.
+- Ayrıştırılamayan sayfalar: A serisi 1114 ve X serisi 54 (tablo düzeni farklı), atlandı.
+
+## K46 – F450 gerçek gövde mesh'i ve işlenmiş mesh önbelleği (2026-12-19)
+**Durum:** Kabul
+**Karar:**
+- `dji_f450.mesh` = Open-UAV/sitl_gazebo `f450.dae` (MIT, sha256 53476ff4…; CAD değerlendirmesi 2026-12-12'de
+  "kullanilabilir"). Mesh hattı: 175 117 → 12 851 üçgen, burun +X, hardpoint'ler mesh motor merkezleriyle 3.4 mm içinde
+  (ölçek ve konum doğrulaması), montaj yüzeyi +0.7 cm. Mesh su geçirmez değil: atalet parametrik kalır (K26).
+- Çarpışma kutusu mesh sınır kutusundan: 0.32×0.32×0.08 (tahmin) → 0.360×0.360×0.151 m (hesap).
+- Mesh hattı paket başına ~8 s sürüyordu ve F450 testlerin çoğunda kullanılıyor (test süresi 5 s → 97 s). İşlenmiş mesh
+  önbelleğe alındı: anahtar = kaynak dosya sha256 + şase kaydının tamamı + `dronev/mesh/*.py` kaynak kodu. Kod veya
+  kayıt değişince önbellek kendiliğinden geçersiz. Paket çıktısı bayt bayt aynı (test).
+- Üçgen sayısı 10 000 sınırının üstünde kalıyor (`max_ucgen` 8000 de 12 851 verdi; sadeleştirme bileşen sayısında
+  doyuyor). VirGL RTF etkisi SITL'de ölçülecek.
+- Diğer gövdeler: Tarot 650 Sport için ctu-mrs parçalı DAE (BSD-3) kullanılabilir ama parçaların birleştirilmesi gerekiyor;
+  ayrı iş. Kütlesi tahmini 4 şase için izinli kaynaklarda yeni kütle bulunamadı (S500 V2: Holybro yalnız ARF kit kütlesi
+  782 g veriyor, motor/ESC/pervane dahil; çıplak şase için üst sınır).
+
+## K47 – Yeni katalogla SITL kabul uçuşu (2026-12-19)
+**Durum:** Kabul
+Sercan'ın VM'i (PX4 v1.18, Gazebo Harmonic, GUI açık), `katalog-mesh` dalı, otomatik seçim, THR_MDL_FAC 0.666, her model n=1.
+Profil: 2.5 m kalkış, 30 s hover, +1 m adım, 20 s, iniş.
+
+| Ölçüt | f450_mesh | f330 | x500_x2212 |
+|---|---|---|---|
+| Seçim | MN2212 V2 920KV + 9545, 3S 3300 | X2216-III 1250KV + APC 8×6, 3S 5000 | X2212 800KV + 9×4.5, 4S 5000 |
+| Kütle / itki-ağırlık | 1.092 kg / 2.18 | 1.117 kg / 3.35 | 1.624 kg / 2.21 |
+| MPC_THR_HOVER → PX4 tahmini | 0.4634 → 0.4625 | 0.3004 → 0.2997 | 0.4563 → 0.4563 |
+| Hover z std / yatay maks kayma | 7.9 mm / 4.6 cm | 8.4 mm / 6.3 cm | 7.1 mm / 4.6 cm |
+| Roll / pitch RMS | 0.15° / 0.09° | 0.13° / 0.15° | 0.14° / 0.12° |
+| 1 m adım: aşma / yerleşme (±5 cm) | %2.3 / 5.8 s | %1.4 / 6.2 s | %1.9 / 6.4 s |
+| RTF ort. / min. | 0.97 / 0.87 | 0.99 / 0.89 | 0.97 / 0.84 |
+
+Üretilen hover gazı PX4'ün uçuşta öğrendiği değerle %0.25 içinde: kütle ve itki verisi kendi içinde tutarlı (gerçek motor
+fiziği değil; katsayılar üretici tablosu ve tahmin). F450 mesh'i GUI'de +X hizalı, motorlar kol uçlarında, ayaklar zeminde;
+yandan bakışta mesh parçalı/delikli görünüyor (kapalı hacim değil veya normaller; açık görsel kalite konusu).

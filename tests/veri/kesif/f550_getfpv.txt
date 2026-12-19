@@ -1,0 +1,8 @@
+# https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html
+DJI Flamewheel F550 Basic Kit
+Hexacopter frame with strong arms and integrated power control board.
+Frame Weight: 478g
+Diagonal Wheelbase: 550mm
+Takeoff Weight: 1200g ~ 2400g
+Propeller: 10 x 4.5in; 8 x 4.5in
+Package: 6 x arms (4 white, 2 red), power board

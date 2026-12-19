@@ -1,0 +1,8 @@
+# https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html
+Specs
+Size motor to motor: 650mm
+Weight: 476g
+Height from ground to lower rods: 180mm
+Height from ground to top: 220mm
+Required
+Propeller size: 10~11 inch carbon fiber propeller.

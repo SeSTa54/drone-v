@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_x2220_980kv_apc9047_3s",
+  "motor_id": "sunnysky_x2220_kv980",
+  "pervane_inc": 9,
+  "pervane_adim_inc": 4.7,
+  "hucre": "3S",
+  "kf": 8.329e-06,
+  "km": 1.212e-07,
+  "omega_max_rad_s": 1052.43,
+  "omega_min_olculmus_rad_s": 358.77,
+  "motor_kutle_kg": 0.085,
+  "pervane_kutle_kg": 0.0095,
+  "esc_kutle_kg": 0.018,
+  "motor_vida_araligi_mm": 16,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/53.html (X2220 KV980 + APC9047, 11.1 V; motor 85 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 9 nokta, kf R²=0.997, km oran (C_P/C_T=0.4, K16/K35), ω_max = tablodaki en yüksek rpm (10050). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "hobbywing_m4006highprot_330kv_msc16x5_4_6s",
+  "motor_id": "hobbywing_m4006highprot_kv330",
+  "pervane_inc": 16.0,
+  "pervane_adim_inc": 5.4,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.072,
+  "pervane_kutle_kg": 0.0337,
+  "esc_kutle_kg": 0.016,
+  "motor_vida_araligi_mm": 25.0,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20260728/346a478ea7aa421938ca9eb33830a3cc.pdf (Hobbywing M4006 HighProt 330KV + MSC 16x5.4, 23 V 6S; motor 72 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/m4006highprot.txt). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 33,
+      "rpm": 2163,
+      "itki_g": 300.0,
+      "voltaj_v": 23.0,
+      "akim_a": 0.8,
+      "tork_nm": 0.06
+    },
+    {
+      "gaz": 35,
+      "rpm": 2252,
+      "itki_g": 329.0,
+      "voltaj_v": 23.0,
+      "akim_a": 0.9,
+      "tork_nm": 0.07
+    },
+    {
+      "gaz": 37,
+      "rpm": 2348,
+      "itki_g": 361.0,
+      "voltaj_v": 23.0,
+      "akim_a": 1.0,
+      "tork_nm": 0.07
+    },
+    {
+      "gaz": 39,
+      "rpm": 2452,
+      "itki_g": 398.0,
+      "voltaj_v": 23.0,
+      "akim_a": 1.2,
+      "tork_nm": 0.08
+    },
+    {
+      "gaz": 42,
+      "rpm": 2618,
+      "itki_g": 458.0,
+      "voltaj_v": 23.0,
+      "akim_a": 1.4,
+      "tork_nm": 0.09
+    },
+    {
+      "gaz": 45,
+      "rpm": 2794,
+      "itki_g": 527.0,
+      "voltaj_v": 23.0,
+      "akim_a": 1.7,
+      "tork_nm": 0.1
+    },
+    {
+      "gaz": 48,
+      "rpm": 2976,
+      "itki_g": 601.0,
+      "voltaj_v": 23.0,
+      "akim_a": 2.1,
+      "tork_nm": 0.12
+    },
+    {
+      "gaz": 51,
+      "rpm": 3159,
+      "itki_g": 681.0,
+      "voltaj_v": 23.0,
+      "akim_a": 2.5,
+      "tork_nm": 0.13
+    },
+    {
+      "gaz": 54,
+      "rpm": 3342,
+      "itki_g": 766.0,
+      "voltaj_v": 23.0,
+      "akim_a": 2.9,
+      "tork_nm": 0.15
+    },
+    {
+      "gaz": 57,
+      "rpm": 3521,
+      "itki_g": 853.0,
+      "voltaj_v": 23.0,
+      "akim_a": 3.4,
+      "tork_nm": 0.17
+    },
+    {
+      "gaz": 60,
+      "rpm": 3696,
+      "itki_g": 944.0,
+      "voltaj_v": 23.0,
+      "akim_a": 3.9,
+      "tork_nm": 0.18
+    },
+    {
+      "gaz": 63,
+      "rpm": 3864,
+      "itki_g": 1035.0,
+      "voltaj_v": 23.0,
+      "akim_a": 4.4,
+      "tork_nm": 0.2
+    },
+    {
+      "gaz": 66,
+      "rpm": 4025,
+      "itki_g": 1127.0,
+      "voltaj_v": 23.0,
+      "akim_a": 5.0,
+      "tork_nm": 0.22
+    },
+    {
+      "gaz": 69,
+      "rpm": 4179,
+      "itki_g": 1218.0,
+      "voltaj_v": 23.0,
+      "akim_a": 5.6,
+      "tork_nm": 0.23
+    },
+    {
+      "gaz": 72,
+      "rpm": 4326,
+      "itki_g": 1308.0,
+      "voltaj_v": 23.0,
+      "akim_a": 6.2,
+      "tork_nm": 0.25
+    },
+    {
+      "gaz": 75,
+      "rpm": 4466,
+      "itki_g": 1397.0,
+      "voltaj_v": 23.0,
+      "akim_a": 6.9,
+      "tork_nm": 0.27
+    },
+    {
+      "gaz": 78,
+      "rpm": 4599,
+      "itki_g": 1484.0,
+      "voltaj_v": 23.0,
+      "akim_a": 7.6,
+      "tork_nm": 0.28
+    },
+    {
+      "gaz": 81,
+      "rpm": 4726,
+      "itki_g": 1571.0,
+      "voltaj_v": 23.0,
+      "akim_a": 8.3,
+      "tork_nm": 0.3
+    },
+    {
+      "gaz": 84,
+      "rpm": 4849,
+      "itki_g": 1656.0,
+      "voltaj_v": 23.0,
+      "akim_a": 9.0,
+      "tork_nm": 0.32
+    },
+    {
+      "gaz": 87,
+      "rpm": 4971,
+      "itki_g": 1743.0,
+      "voltaj_v": 23.0,
+      "akim_a": 9.7,
+      "tork_nm": 0.33
+    },
+    {
+      "gaz": 90,
+      "rpm": 5092,
+      "itki_g": 1831.0,
+      "voltaj_v": 23.0,
+      "akim_a": 10.5,
+      "tork_nm": 0.35
+    },
+    {
+      "gaz": 100,
+      "rpm": 5516,
+      "itki_g": 2154.0,
+      "voltaj_v": 23.0,
+      "akim_a": 13.7,
+      "tork_nm": 0.41
+    }
+  ]
+}

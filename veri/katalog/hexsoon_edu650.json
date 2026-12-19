@@ -1,0 +1,247 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "Hexsoon EDU-650",
+  "sase_id": "hexsoon_edu650",
+  "ad": "Hexsoon EDU-650",
+  "tarih": "2026-12-12",
+  "durum": "hazir",
+  "entegrasyon_yolu": "parametrik",
+  "adimlar": [
+    "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur hexsoon_edu650",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 7
+    },
+    {
+      "url": "https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 2
+    },
+    {
+      "url": "https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 3
+    }
+  ],
+  "olculer": {
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html"
+      ],
+      "alinti": "drone frame drone type: quadrotor (4 motors in x) mat",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 15,
+      "kaynaklar": [
+        "https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2"
+      ],
+      "alinti": "batteries Motor: HS4012 370kv ESC: 40A Propeller: 1503 Battery: 6s 12000mah (weight:1545g) Loa",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": 14,
+          "kaynak": "https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html",
+          "alinti": "00 x 500 x 330 mm Scope of delivery: 4x Propellers APC 1455, 4x Motors T-Motor 4010 370KV"
+        }
+      ]
+    },
+    "hucre": {
+      "alan": "hucre",
+      "deger": [
+        6
+      ],
+      "kaynaklar": [
+        "https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html"
+      ],
+      "alinti": "4x ESCs Hexsoon 40A 8000mAh to 12000mAh 6S battery",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "malzeme": {
+      "alan": "malzeme",
+      "deger": "karbon_fiber",
+      "kaynaklar": [
+        "https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html",
+        "https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html"
+      ],
+      "alinti": "DU-650 (formerly known as TD-650) 650mm Carbon Fiber frame 4x Motors HS4012 370KV 4x P",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "boyut_mm": {
+      "alan": "boyut_mm",
+      "deger": [
+        502,
+        706,
+        330
+      ],
+      "kaynaklar": [
+        "https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2"
+      ],
+      "alinti": "oon TD 650 V2 Specifications Dimension: 502*706*330mm Weight: 1595g w/o batteries Motor: HS40",
+      "guven": "orta",
+      "catisma": [
+        {
+          "deger": [
+            500,
+            500,
+            330
+          ],
+          "kaynak": "https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html",
+          "alinti": "Weight (without battery): 1.6 Kg Size: 500 x 500 x 330 mm Scope of delivery: 4x Propellers APC 14"
+        }
+      ]
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "4010 KV370",
+      "kaynaklar": [
+        "https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html"
+      ],
+      "alinti": "of delivery: 4x Propellers APC 1455, 4x Motors T-Motor 4010 370KV",
+      "guven": "orta",
+      "catisma": []
+    },
+    "bos_kutle_g": {
+      "alan": "bos_kutle_g",
+      "deger": 1595.0,
+      "kaynaklar": [
+        "https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2"
+      ],
+      "alinti": "Specifications Dimension: 502*706*330mm Weight: 1595g w/o batteries Motor: HS4012 370kv ESC:",
+      "guven": "orta",
+      "catisma": []
+    }
+  },
+  "modeller": [],
+  "secilen_model": null,
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "hexsoon_edu650",
+    "ad": "Hexsoon EDU-650",
+    "kategori": "multirotor",
+    "frame_duzeni": "quad_x",
+    "bos_kutle_kg": 1.595,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.163,
+      0.163,
+      0.08
+    ],
+    "govde_yaricap_m": 0.069,
+    "carpisma_kutusu_m": [
+      0.48,
+      0.48,
+      0.33
+    ],
+    "mesh_yolu": null,
+    "mesh": null,
+    "max_pervane_inc": 15.0,
+    "motor_vida_araligi_mm": [
+      19.0,
+      25.0
+    ],
+    "mtow_kg": 8.77,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.2298,
+          -0.2298,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          -0.2298,
+          0.2298,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.2298,
+          0.2298,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.2298,
+          -0.2298,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.198
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: https://ardupilot.org/copter/docs/reference-frames-hexsoon-td650.html; https://drones.altigator.com/hexsoon-td650-drone-frame-p-42801.html; https://www.unmannedtechshop.co.uk/products/hexsoon-td-650-teardrop-energy-saving-aerodynamic-drone-development-platform-v2",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
+      "mtow_kg",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/hexsoon_edu650.json",
+  "fizik_denemesi": {
+    "durum": "gecti",
+    "itki": "tmotor_air2216ii_920kv_t1045_4s",
+    "batarya": "lipo_4s_2200",
+    "toplam_kutle_kg": 2.399,
+    "itki_orani": 0.451
+  },
+  "karar_noktalari": [],
+  "hatalar": []
+}

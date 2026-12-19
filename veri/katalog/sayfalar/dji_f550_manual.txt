@@ -1,0 +1,11 @@
+# https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7
+DJI F550 Specifications
+Frame Diagonal Wheelbase: 550 mm
+Frame Weight: 478 g
+Takeoff Weight: 1200g ~ 2400g
+ESC Current: 15A OPTO
+Signal Frequency: 30Hz ~ 450Hz
+Battery: 3S ~ 4S LiPo
+Motor Stator Size: 22×12mm
+Motor KV: 920rpm/V
+Propeller: 10 × 3.8in (@3S); 8 × 4.5in (@4S)

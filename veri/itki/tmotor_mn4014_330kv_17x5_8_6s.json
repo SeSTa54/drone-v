@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_mn4014_330kv_17x5_8_6s",
+  "motor_id": "tmotor_mn4014_kv330",
+  "pervane_inc": 17.0,
+  "pervane_adim_inc": 5.8,
+  "hucre": "6S",
+  "kf": 8.08e-05,
+  "km": 1.666e-06,
+  "omega_max_rad_s": 565.49,
+  "omega_min_olculmus_rad_s": 356.05,
+  "motor_kutle_kg": 0.171,
+  "pervane_kutle_kg": 0.0386,
+  "esc_kutle_kg": 0.019,
+  "motor_vida_araligi_mm": 25.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html (MN4014 Aerial Photograph UAV Motor - Longer Flight Time: MN4014 KV330 + T-MOTOR 17*5.8CF, 22.2 V; motor 171 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4014-kv330-motor-navigator-type.html). Erişim 2026-12-12. | dronev katsayi: 5 nokta, kf R²=0.993, km oran (C_P/C_T=0.3, K16/K35), ω_max = tablodaki en yüksek rpm (5400). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

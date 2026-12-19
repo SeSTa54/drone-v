@@ -1,0 +1,89 @@
+{
+  "id": "sunnysky_v4014_400kv_cn15x5_5_6s",
+  "motor_id": "sunnysky_v4014_kv400",
+  "pervane_inc": 15,
+  "pervane_adim_inc": 5.5,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.166,
+  "pervane_kutle_kg": 0.0293,
+  "esc_kutle_kg": 0.023,
+  "motor_vida_araligi_mm": 25,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/v-multi-rotorefficiencytype/1083.html (V4014 KV400 + EOLO CN15*5.5, 22.2 V; motor 166 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 3074,
+      "itki_g": 500,
+      "voltaj_v": 22.2,
+      "akim_a": 2
+    },
+    {
+      "gaz": null,
+      "rpm": 3660,
+      "itki_g": 750,
+      "voltaj_v": 22.2,
+      "akim_a": 3.4
+    },
+    {
+      "gaz": null,
+      "rpm": 4189,
+      "itki_g": 1000,
+      "voltaj_v": 22.2,
+      "akim_a": 5.1
+    },
+    {
+      "gaz": null,
+      "rpm": 4647,
+      "itki_g": 1250,
+      "voltaj_v": 22.2,
+      "akim_a": 7
+    },
+    {
+      "gaz": null,
+      "rpm": 5109,
+      "itki_g": 1500,
+      "voltaj_v": 22.2,
+      "akim_a": 9.1
+    },
+    {
+      "gaz": null,
+      "rpm": 5451,
+      "itki_g": 1750,
+      "voltaj_v": 22.2,
+      "akim_a": 11.2
+    },
+    {
+      "gaz": null,
+      "rpm": 5801,
+      "itki_g": 2000,
+      "voltaj_v": 22.2,
+      "akim_a": 13.7
+    },
+    {
+      "gaz": null,
+      "rpm": 6111,
+      "itki_g": 2250,
+      "voltaj_v": 22.2,
+      "akim_a": 16.3
+    },
+    {
+      "gaz": null,
+      "rpm": 6400,
+      "itki_g": 2500,
+      "voltaj_v": 22.2,
+      "akim_a": 19.65
+    },
+    {
+      "gaz": null,
+      "rpm": 6773,
+      "itki_g": 2780,
+      "voltaj_v": 22.2,
+      "akim_a": 22.8
+    }
+  ]
+}

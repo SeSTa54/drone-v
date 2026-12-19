@@ -1,0 +1,208 @@
+{
+  "sase_id": "holybro_qav250",
+  "cad_kaynaklari": [
+    {
+      "url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "bicim": "STL ikili (mm, 48 276 üçgen, motorlar dahil, ortalanmamış)",
+      "tam_govde": true,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Motor merkezleri (±77.2, ±98.7) mm (merkez STL'de (-0.88, 119.58)); motor tabanı z 4.84 mm, yığın 0.25–44.85 mm; gövde şeridi 180x65 mm."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/model.sdf",
+      "bicim": "SDF (Gazebo Harmonic, PX4)",
+      "tam_govde": false,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "rotor_0..3 pozları STL ölçümüyle aynı; yorumlar ölçüm yöntemini anlatıyor."
+    },
+    {
+      "url": "https://github.com/Zenrhys/QAV250-Project",
+      "bicim": "dijital ikiz projesi",
+      "tam_govde": null,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız depo araması",
+      "not": ""
+    },
+    {
+      "url": "https://github.com/lrvick/QAV250-Parts",
+      "bicim": "parça listesi/aparatlar",
+      "tam_govde": null,
+      "lisans_ham": "yok",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız depo araması",
+      "not": ""
+    },
+    {
+      "url": "https://github.com/tannewt/Kyles-QAV250",
+      "bicim": "belge/kod",
+      "tam_govde": false,
+      "lisans_ham": "Apache-2.0",
+      "karar": "olcu_referansi",
+      "erisim": "dosya listesi okundu (yalnız README/LICENSE)",
+      "not": "CAD yok."
+    },
+    {
+      "url": "https://holybro.com/products/spare-parts-qav250-kit",
+      "bicim": "Ürün sayfası",
+      "tam_govde": false,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "indirildi (curl)",
+      "not": "Çerçeve kiti 148 g, dingil 250, yükseklik 37 mm, kol 3 mm."
+    },
+    {
+      "url": "https://cdn.shopifycdn.net/s/files/1/0604/5905/7341/files/QAV250_Assembly_Guide_en.pdf?v=1721028700",
+      "bicim": "Montaj kılavuzu PDF",
+      "tam_govde": false,
+      "lisans_ham": "Holybro telifli",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız WebFetch ile okundu",
+      "not": "Yalnız parça listesi; ölçü yok."
+    },
+    {
+      "url": "https://docs.px4.io/v1.14/en/frames_multicopter/lumenier_qav250_pixhawk_mini.html",
+      "bicim": "PX4 montaj sayfası (Lumenier QAV250)",
+      "tam_govde": false,
+      "lisans_ham": "CC BY 4.0 (PX4 docs)",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız arama sonucu",
+      "not": ""
+    },
+    {
+      "url": "https://www.myminifactory.com/object/21898",
+      "bicim": "STL (\"250 drone frame\")",
+      "tam_govde": null,
+      "lisans_ham": "okunmadı",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız arama sonucu",
+      "not": "QAV250 olduğu doğrulanmadı."
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "cad_olcum",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 250.6,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "CAD'den ölçüldü (lisanssız ölçü referansı)"
+    },
+    "dingil_mm_uretici": {
+      "deger": 250,
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/spare-parts-qav250-kit",
+      "yontem": "sayfa metni: \"Wheelbase: 250mm\""
+    },
+    "motor_xy_m": {
+      "deger": "x ±0.0772, y ±0.0987",
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "CAD'den ölçüldü: z>30 mm motor bölgelerinin sınır kutusu merkezleri"
+    },
+    "motor_montaj_z_m": {
+      "deger": -0.0177,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "CAD'den ölçüldü: motor tabanı 4.84 mm, yığın 0.25–44.85 mm, orta düzlem 22.55 mm"
+    },
+    "motor_ust_z_m": {
+      "deger": 0.0141,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "CAD: motor üstü 36.6 mm (bilgi için)"
+    },
+    "motor_yonleri": {
+      "deger": "M1 ön-sağ CCW, M2 arka-sol CCW, M3 ön-sol CW, M4 arka-sağ CW",
+      "birim": "-",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/model.sdf",
+      "yontem": "ArduPilot quad_x; SDF rotor_0..3 ile aynı"
+    },
+    "otopilot_montaj_z_m": {
+      "deger": -0.0074,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "CAD: FC yığını tabanı (15.2 mm seviyesi); FC merkezi tahmini"
+    },
+    "batarya_montaj_z_m": {
+      "deger": 0.0223,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "CAD: üst plaka üstü; pilin üstte durduğu yaygın kullanım, kaynakla doğrulanmadı → tahmini"
+    },
+    "govde_mm": {
+      "deger": "180x65x44.6",
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "CAD'den ölçüldü (merkez şerit); Holybro \"Height: 37mm\" ile 7.6 mm fark (STL'de FC/kamera yığını olabilir)"
+    },
+    "boyut_mm_uretici": {
+      "deger": "198x235x85 (tam kit)",
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/qav250-kit",
+      "yontem": "sayfa metni"
+    },
+    "max_pervane_inc": {
+      "deger": 5,
+      "birim": "inç",
+      "kaynak_url": "https://holybro.com/products/qav250-kit",
+      "yontem": "sayfa metni: \"5” Plastic Props\""
+    },
+    "motor_vida_araligi_mm": {
+      "deger": "bulunamadı",
+      "birim": "mm",
+      "kaynak_url": "https://holybro.com/products/qav250-kit",
+      "yontem": "motor 2207 KV1950; desen yazmıyor; kayıtta [16,19] tahmini"
+    },
+    "mtow_kg": {
+      "deger": "bulunamadı",
+      "birim": "kg",
+      "kaynak_url": "https://holybro.com/products/qav250-kit",
+      "yontem": "kayıtta 0.95 tahmini"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.148,
+      "birim": "kg",
+      "kaynak_url": "https://holybro.com/products/spare-parts-qav250-kit",
+      "yontem": "sayfa metni: \"SKU510073 QAV250 Frame Kit ... Weight:148g\""
+    },
+    "govde_yaricap_m": {
+      "deger": "bulunamadı",
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/Imcab/ros2_px4/main/src/environment_description/models/qav250/meshes/QAV250.STL",
+      "yontem": "gövde 180x65 mm dar ve uzun; tek yarıçap modeli uymuyor (çevreleyen yarıçap ~0.095 m pervane kontrolünü yanlış düşürür) → 0.034 tahmini kaldı"
+    }
+  },
+  "cad_yok": false,
+  "tarih": "2026-12-12"
+}

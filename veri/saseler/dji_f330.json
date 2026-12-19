@@ -1,0 +1,110 @@
+{
+  "sema_surumu": "1.1",
+  "id": "dji_f330",
+  "ad": "DJI Flame Wheel F330",
+  "kategori": "multirotor",
+  "frame_duzeni": "quad_x",
+  "bos_kutle_kg": 0.156,
+  "kol_kutle_orani": 0.45,
+  "govde_kutu_m": [
+    0.083,
+    0.083,
+    0.021
+  ],
+  "govde_yaricap_m": 0.059,
+  "atalet_3x3": null,
+  "carpisma_kutusu_m": [
+    0.253,
+    0.253,
+    0.126
+  ],
+  "mesh_yolu": null,
+  "mesh": null,
+  "max_pervane_inc": 8.0,
+  "motor_vida_araligi_mm": [
+    16.0,
+    19.0
+  ],
+  "mtow_kg": 1.2,
+  "hardpointler": [
+    {
+      "motor_no": 1,
+      "xyz_m": [
+        0.1161,
+        -0.1161,
+        0.0103
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 2,
+      "xyz_m": [
+        -0.1161,
+        0.1161,
+        0.0103
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 3,
+      "xyz_m": [
+        0.1161,
+        0.1161,
+        0.0103
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 4,
+      "xyz_m": [
+        -0.1161,
+        -0.1161,
+        0.0103
+      ],
+      "yon": "CW"
+    }
+  ],
+  "otopilot_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      0.0105
+    ],
+    "boyut_m": [
+      0.06,
+      0.06,
+      0.03
+    ]
+  },
+  "batarya_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.0105
+    ],
+    "boyut_m": null
+  },
+  "payload_mount": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.076
+    ],
+    "boyut_m": null
+  },
+  "kaynak": "DJI F330 kılavuzu (dingil 330 mm, şase 156 g, kalkış 600-1200 g, pervane 8x4.5): https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) f330 kol/plaka mesh ölçümü. CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f330.json, docs/arastirma/govde/dji_f330.md",
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "beyan",
+    "carpisma_kutusu_m": "tahmin",
+    "govde_kutu_m": "beyan",
+    "govde_yaricap_m": "hesap",
+    "hardpointler": "hesap",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "mtow_kg": "beyan",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "aciklama": "dronev keşif kuyruğu: bulunan ürünler; orkestratör sırayla işler",
+  "urunler": [
+    {
+      "hedef": "DJI Flame Wheel F330",
+      "kaynak": "https://www.dji.com/downloads/products/flame-wheel-arf",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase dji_f330"
+    },
+    {
+      "hedef": "DJI Flame Wheel F450",
+      "kaynak": "https://www.dji.com/downloads/products/flame-wheel-arf",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase dji_f450"
+    },
+    {
+      "hedef": "DJI Flame Wheel F550",
+      "kaynak": "https://www.getfpv.com/dji-flamewheel-f550-basic-kit.html",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase dji_f550"
+    },
+    {
+      "hedef": "DJI Spreading Wings S1000",
+      "kaynak": "tohum",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase dji_s1000"
+    },
+    {
+      "hedef": "DJI Spreading Wings S900",
+      "kaynak": "tohum",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase dji_s900"
+    },
+    {
+      "hedef": "Foxtech Hover 1",
+      "kaynak": "tohum",
+      "durum": "kesfedildi",
+      "not": "katalog ajanı ürün sayfasını okudu (veri/katalog/sayfalar)"
+    },
+    {
+      "hedef": "Hexsoon EDU-450",
+      "kaynak": "tohum",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase hexsoon_edu450"
+    },
+    {
+      "hedef": "Hexsoon EDU-650",
+      "kaynak": "tohum",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase hexsoon_edu650"
+    },
+    {
+      "hedef": "HobbyKing Q680 V3 (cam elyaf)",
+      "kaynak": "https://hobbyking.com/en_us/q680-v3-glass-fiber-quadcopter-frame-680mm-integrated-pcb-version.html",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase hobbyking_q680_v3"
+    },
+    {
+      "hedef": "Holybro QAV250",
+      "kaynak": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_qav250_pixhawk4_mini",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase holybro_qav250"
+    },
+    {
+      "hedef": "Holybro S500 V2",
+      "kaynak": "https://docs.px4.io/v1.18/en/frames_multicopter/holybro_s500_v2_pixhawk4",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase holybro_s500_v2"
+    },
+    {
+      "hedef": "Holybro X500 V2",
+      "kaynak": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase holybro_x500_v2"
+    },
+    {
+      "hedef": "iFlight Chimera7 Pro V2",
+      "kaynak": "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
+      "durum": "kesfedildi",
+      "not": "katalog ajanı ürün sayfasını okudu (veri/katalog/sayfalar)"
+    },
+    {
+      "hedef": "Readytosky S500 (cam elyaf)",
+      "kaynak": "tohum",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase readytosky_s500"
+    },
+    {
+      "hedef": "Readytosky ZD550",
+      "kaynak": "https://rcdrone.top/products/zd550-zd680-kit",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase readytosky_zd550"
+    },
+    {
+      "hedef": "Readytosky ZD680",
+      "kaynak": "https://www.rotorama.com/product/readytosky-zd680",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase readytosky_zd680"
+    },
+    {
+      "hedef": "Tarot 650 Sport",
+      "kaynak": "https://www.robotshop.com/products/tarot-650-sport-folding-carbon-fiber-quadcopter-frame",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase tarot_650_sport"
+    },
+    {
+      "hedef": "Tarot 680PRO hexacopter",
+      "kaynak": "https://hobbyking.com/en_us/tarot-680pro-hexacopter-folding-frame-3k-carbon-kit.html",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase tarot_680pro"
+    },
+    {
+      "hedef": "Tarot 690 hexacopter",
+      "kaynak": "https://www.robotshop.com/products/tarot-690-folding-carbon-fiber-hexacopter-frame",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase tarot_690"
+    },
+    {
+      "hedef": "Tarot FY650 Iron Man",
+      "kaynak": "https://hobbyking.com/en_us/tarot-fy650-iron-man-650-quad-copter-carbon-kit-tl65b01.html",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase tarot_fy650_ironman"
+    },
+    {
+      "hedef": "Tarot XS690",
+      "kaynak": "https://robu.in/product/tarot-xs690-frame-tl69a01-multi-copter-frame/",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase tarot_xs690"
+    },
+    {
+      "hedef": "ZD850 katlanır hexacopter",
+      "kaynak": "https://wiki.openelab.io/drone-fpv/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber",
+      "durum": "kesfedildi",
+      "not": "insan_incelemesi; şase zd850_hexa"
+    }
+  ]
+}

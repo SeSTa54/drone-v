@@ -1,0 +1,110 @@
+{
+  "sema_surumu": "1.1",
+  "id": "readytosky_zd680",
+  "ad": "Readytosky ZD680 (680 mm, 3K karbon, katlanır)",
+  "kategori": "multirotor",
+  "frame_duzeni": "quad_x",
+  "bos_kutle_kg": 0.6,
+  "kol_kutle_orani": 0.45,
+  "govde_kutu_m": [
+    0.17,
+    0.17,
+    0.06
+  ],
+  "govde_yaricap_m": 0.1,
+  "carpisma_kutusu_m": [
+    0.5,
+    0.5,
+    0.25
+  ],
+  "mesh_yolu": null,
+  "mesh": null,
+  "max_pervane_inc": 17,
+  "motor_vida_araligi_mm": [
+    19,
+    25
+  ],
+  "mtow_kg": 4.0,
+  "hardpointler": [
+    {
+      "motor_no": 1,
+      "xyz_m": [
+        0.2404,
+        -0.2404,
+        0.03
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 2,
+      "xyz_m": [
+        -0.2404,
+        0.2404,
+        0.03
+      ],
+      "yon": "CCW"
+    },
+    {
+      "motor_no": 3,
+      "xyz_m": [
+        0.2404,
+        0.2404,
+        0.03
+      ],
+      "yon": "CW"
+    },
+    {
+      "motor_no": 4,
+      "xyz_m": [
+        -0.2404,
+        -0.2404,
+        0.03
+      ],
+      "yon": "CW"
+    }
+  ],
+  "otopilot_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      0.035
+    ],
+    "boyut_m": [
+      0.06,
+      0.06,
+      0.03
+    ]
+  },
+  "batarya_montaj": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.05
+    ],
+    "boyut_m": null
+  },
+  "payload_mount": {
+    "xyz_m": [
+      0.0,
+      0.0,
+      -0.12
+    ],
+    "boyut_m": null
+  },
+  "kaynak": "https://www.rotorama.com/product/readytosky-zd680 (680 mm diyagonal, max 17\" pervane, motor delik 19-25 mm M3, 20 mm kol borusu, 3 mm alt / 1.5 mm üst plaka); https://robocraze.com/products/zd680-680mm-carbon-fiber-fpv-quadcopter-frame-kit (önerilen 3508 motor, 15\" pervane, 4-6S). https://www.studiosport.fr/chassis-quadcoptere-zd680-a16798.html (690 g; kayda uygulanmadı, bkz. cad notu). Erişim 2026-12-12. Lisanslı CAD bulunamadı: görsel parametrik. | CAD araştırması 2026-12-12: veri/katalog/cad/readytosky_zd680.json, docs/arastirma/govde/readytosky_zd680.md (lisanslı gövde CAD'i yok; hardpoint dingilden türetildi)",
+  "koken": {
+    "batarya_montaj": "tahmin",
+    "bos_kutle_kg": "tahmin",
+    "carpisma_kutusu_m": "tahmin",
+    "govde_kutu_m": "tahmin",
+    "govde_yaricap_m": "tahmin",
+    "hardpointler": "hesap",
+    "hardpointler.z": "tahmin",
+    "kol_kutle_orani": "tahmin",
+    "max_pervane_inc": "beyan",
+    "motor_vida_araligi_mm": "beyan",
+    "mtow_kg": "tahmin",
+    "otopilot_montaj": "tahmin",
+    "payload_mount": "tahmin"
+  }
+}

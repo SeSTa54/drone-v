@@ -1,0 +1,216 @@
+{
+  "sema_surumu": "1.0",
+  "hedef": "Foxtech Hover 1",
+  "sase_id": "foxtech_hover1",
+  "ad": "Foxtech Hover 1",
+  "tarih": "2026-12-12",
+  "durum": "insan_incelemesi",
+  "entegrasyon_yolu": "parametrik",
+  "adimlar": [
+    "ölçülerden parametrik görsel gövde (dronev/mesh/parametrik.py)",
+    "fizik kapısı (kütle, atalet, itki oranı %25-70)",
+    "dronev olustur foxtech_hover1",
+    "dronev kur (VM, PX4 ağacına yalnız ekleme)",
+    "SITL kalkış-hover testi"
+  ],
+  "sayfalar": [
+    {
+      "url": "https://store.foxtech.com/hover-1-quadcopter",
+      "durum": "metin_verildi",
+      "bulgu_sayisi": 7
+    }
+  ],
+  "olculer": {
+    "onerilen_pervane_inc": {
+      "alan": "onerilen_pervane_inc",
+      "deger": 15,
+      "kaynaklar": [
+        "https://store.foxtech.com/hover-1-quadcopter"
+      ],
+      "alinti": "2 Folding Propeller Foxtech Supreme C/F Propeller (15x5.0) V2",
+      "guven": "orta",
+      "catisma": []
+    },
+    "dingil_mm": {
+      "alan": "dingil_mm",
+      "deger": 610.0,
+      "kaynaklar": [
+        "https://store.foxtech.com/hover-1-quadcopter"
+      ],
+      "alinti": "1-quadcopter Foxtech Hover 1 Quadcopter Wheelbase 610 mm Folding Size 285*285*175 mm Take-off We",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_sayisi": {
+      "alan": "motor_sayisi",
+      "deger": 4,
+      "kaynaklar": [
+        "https://store.foxtech.com/hover-1-quadcopter"
+      ],
+      "alinti": "tore.foxtech.com/hover-1-quadcopter foxtech hover 1 qu",
+      "guven": "yuksek",
+      "catisma": []
+    },
+    "boyut_mm": {
+      "alan": "boyut_mm",
+      "deger": [
+        285,
+        285,
+        175
+      ],
+      "kaynaklar": [
+        "https://store.foxtech.com/hover-1-quadcopter"
+      ],
+      "alinti": "uadcopter Wheelbase 610 mm Folding Size 285*285*175 mm Take-off Weight 1.4 kg (battery exclude",
+      "guven": "orta",
+      "catisma": []
+    },
+    "motor_onerisi": {
+      "alan": "motor_onerisi",
+      "deger": "3508 KV380",
+      "kaynaklar": [
+        "https://store.foxtech.com/hover-1-quadcopter"
+      ],
+      "alinti": "e >50 Minutes Max Fly Speed 10 m/s 4x T-Motor MN 3508 KV380 Motor 4x Hobbywing XRotor 40A ESC (no B",
+      "guven": "orta",
+      "catisma": []
+    },
+    "katlanir": {
+      "alan": "katlanir",
+      "deger": true,
+      "kaynaklar": [
+        "https://store.foxtech.com/hover-1-quadcopter"
+      ],
+      "alinti": "ech Hover 1 Quadcopter Wheelbase 610 mm Folding Size 285*285*175 mm Take-off Weight 1.4",
+      "guven": "orta",
+      "catisma": []
+    }
+  },
+  "modeller": [],
+  "secilen_model": null,
+  "sase_taslagi": {
+    "sema_surumu": "1.0",
+    "id": "foxtech_hover1",
+    "ad": "Foxtech Hover 1",
+    "kategori": "multirotor",
+    "frame_duzeni": "quad_x",
+    "bos_kutle_kg": 0.502,
+    "kol_kutle_orani": 0.45,
+    "govde_kutu_m": [
+      0.152,
+      0.152,
+      0.052
+    ],
+    "govde_yaricap_m": 0.064,
+    "carpisma_kutusu_m": [
+      0.451,
+      0.451,
+      0.175
+    ],
+    "mesh_yolu": null,
+    "mesh": null,
+    "max_pervane_inc": 15.0,
+    "motor_vida_araligi_mm": [
+      19.0,
+      25.0
+    ],
+    "mtow_kg": 2.76,
+    "hardpointler": [
+      {
+        "motor_no": 1,
+        "xyz_m": [
+          0.2157,
+          -0.2157,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 2,
+        "xyz_m": [
+          -0.2157,
+          0.2157,
+          0.03
+        ],
+        "yon": "CCW"
+      },
+      {
+        "motor_no": 3,
+        "xyz_m": [
+          0.2157,
+          0.2157,
+          0.03
+        ],
+        "yon": "CW"
+      },
+      {
+        "motor_no": 4,
+        "xyz_m": [
+          -0.2157,
+          -0.2157,
+          0.03
+        ],
+        "yon": "CW"
+      }
+    ],
+    "otopilot_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "boyut_m": [
+        0.06,
+        0.06,
+        0.03
+      ]
+    },
+    "batarya_montaj": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "boyut_m": null
+    },
+    "payload_mount": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        -0.105
+      ],
+      "boyut_m": null
+    },
+    "kaynak": "dronev kesfet: https://store.foxtech.com/hover-1-quadcopter",
+    "tahmini_alanlar": [
+      "batarya_montaj",
+      "bos_kutle_kg",
+      "govde_kutu_m",
+      "govde_yaricap_m",
+      "hardpointler.z",
+      "kol_kutle_orani",
+      "max_pervane_inc",
+      "motor_vida_araligi_mm",
+      "mtow_kg",
+      "otopilot_montaj"
+    ]
+  },
+  "sase_dosyasi": "veri/saseler/foxtech_hover1.json",
+  "fizik_denemesi": {
+    "durum": "gecti",
+    "itki": "tmotor_mn3508_380kv_15x5_4s",
+    "batarya": "lipo_4s_10000",
+    "toplam_kutle_kg": 2.204,
+    "itki_orani": 0.484
+  },
+  "karar_noktalari": [
+    {
+      "kod": "kutle_tahmini",
+      "ciddiyet": "soru",
+      "alan": "bos_kutle_kg",
+      "mesaj": "boş şase kütlesi bulunamadı, 0.502 kg tahmin edildi",
+      "varsayilan": "tahminle devam; tartım değeri gelince kayıt güncellenir"
+    }
+  ],
+  "hatalar": []
+}

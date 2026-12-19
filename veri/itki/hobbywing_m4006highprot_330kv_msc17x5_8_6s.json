@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "hobbywing_m4006highprot_330kv_msc17x5_8_6s",
+  "motor_id": "hobbywing_m4006highprot_kv330",
+  "pervane_inc": 17.0,
+  "pervane_adim_inc": 5.8,
+  "hucre": "6S",
+  "kf": 7.6e-05,
+  "km": 1.558e-06,
+  "omega_max_rad_s": 542.13,
+  "omega_min_olculmus_rad_s": 220.44,
+  "motor_kutle_kg": 0.072,
+  "pervane_kutle_kg": 0.0386,
+  "esc_kutle_kg": 0.018,
+  "motor_vida_araligi_mm": 25.0,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://www.hobbywing.com/en/uploads/file/20260728/346a478ea7aa421938ca9eb33830a3cc.pdf (Hobbywing M4006 HighProt 330KV + MSC 17x5.8, 23 V 6S; motor 72 g; itki tablosu PDF'ten pdftotext ile, ham metin veri/ham/kaynak/hobbywing/m4006highprot.txt). Erişim 2026-12-12. | dronev katsayi: 22 nokta, kf R²=0.999, km tork tablosu, R²=0.999, ω_max = tablodaki en yüksek rpm (5177). Tahmini: esc_kutle_kg, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "hesap",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "beyan",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

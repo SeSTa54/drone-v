@@ -1,0 +1,16 @@
+{
+  "sema_surumu": "1.1",
+  "id": "tmotor_air2216ii_kv920",
+  "uretici": "tmotor",
+  "kv": 920,
+  "kutle_kg": 0.064,
+  "vida_araligi_mm": [
+    19.0
+  ],
+  "kaynak": "itki çifti tmotor_air2216ii_920kv_t1045_4s: https://store.tmotor.com/goods.php?id=1220 (AIR2216II KV920 + T1045, 16 V, tork ölçümlü; motor 64 g kablolu). Erişim 2026-12-12.",
+  "koken": {
+    "kutle_kg": "beyan",
+    "kv": "beyan",
+    "vida_araligi_mm": "tahmin"
+  }
+}

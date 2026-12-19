@@ -1,0 +1,181 @@
+{
+  "sase_id": "dji_f330",
+  "cad_kaynaklari": [
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_arm.dae",
+      "bicim": "DAE (FBX COLLADA exporter, birim m, Z-up; kol, 2124 üçgen)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Kol mesh'i kendi konumunda (şablon x=y=0, yaw ±45/±135). 4 motor deliği 14x14 mm kare (r≈1.2 mm), desen merkezi 164.2 mm; dış pad çember uydurması 166 mm."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_top_board.dae",
+      "bicim": "DAE (üst plaka 83x83x1.1 mm)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": "Kol kök delikleri üst plaka delikleriyle 46 mm yarıçapta çakışıyor (montaj tutarlı)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_bottom_board.dae",
+      "bicim": "DAE (alt plaka/PDB 89x154 mm)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (yalnız /tmp)",
+      "not": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/sdf/drones/f330.sdf.jinja",
+      "bicim": "Jinja SDF şablonu (montaj pozları)",
+      "tam_govde": false,
+      "lisans_ham": "BSD 3-Clause License, Copyright (c) 2023, Multi-robot Systems (MRS) group at Czech Technical University in Prague (depo LICENSE; mesh için ayrı lisans/yazar notu yok)",
+      "karar": "kullanilabilir",
+      "erisim": "indirildi (git, commit 941ff416)",
+      "not": "arm_length 0.165 m; motor 0 ön-sağ ccw, 2 ön-sol cw (ArduPilot quad_x ile aynı). Kütle/itki değerleri MRS'in kendi aracına ait, kullanılmadı."
+    },
+    {
+      "url": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "bicim": "Kılavuz sayfası (metin, ölçülü çizim yok)",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli kılavuz",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız sayfa okundu (WebFetch; curl ile manualsdir.com engelli). Metin: veri/katalog/sayfalar/dji_f330_manual.txt",
+      "not": "Dingil 330 mm, şase 156 g, kalkış 600–1200 g, pervane 8x4.5."
+    },
+    {
+      "url": "https://www.dji.com/downloads/products/flame-wheel-arf",
+      "bicim": "Kılavuz PDF indirme sayfası",
+      "tam_govde": false,
+      "lisans_ham": "DJI telifli",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (302 → dl.djicdn.com bu oturumda engelli)",
+      "not": "Resmî DJI CAD yok; kılavuzlarda ölçülü montaj çizimi beklenmiyor."
+    },
+    {
+      "url": "https://www.stlfinder.com/model/rosflight-f330-designs-YSnnyJUv/2285149",
+      "bicim": "STL (parça: ROSflight F330 aparatları)",
+      "tam_govde": false,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız arama sonucu (sayfa açılmadı)",
+      "not": "Parça; gövde ölçüsü vermez."
+    },
+    {
+      "url": "https://github.com/prashantgaihre5/Quardcopter",
+      "bicim": "Belge (montaj rehberi)",
+      "tam_govde": false,
+      "lisans_ham": "yok (depo lisanssız)",
+      "karar": "olcu_referansi",
+      "erisim": "yalnız depo araması",
+      "not": "CAD içermiyor."
+    },
+    {
+      "url": "https://grabcad.com/library?query=<ad>",
+      "bicim": "STEP/SLDPRT/STL (kullanıcı modelleri)",
+      "tam_govde": null,
+      "lisans_ham": "GrabCAD (lisans yok; ticari kullanım tasarımcı izni ister)",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (bu oturumda grabcad.com 403)",
+      "not": "Arama sonuçlarında yalnız kullanıcı \"likes\" sayfaları çıktı; model sayfası okunamadı."
+    },
+    {
+      "url": "https://www.thingiverse.com/search?q=<ad>",
+      "bicim": "STL",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403)",
+      "not": ""
+    },
+    {
+      "url": "https://www.printables.com/search/models?q=<ad>",
+      "bicim": "STL/3MF/STEP",
+      "tam_govde": null,
+      "lisans_ham": "okunamadı",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (403; api.printables.com da 403)",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "cad_olcum",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 328.4,
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_arm.dae",
+      "yontem": "CAD'den ölçüldü: kol mesh'inde 4 motor deliğinin merkezi 164.2 mm (x2)"
+    },
+    "dingil_mm_uretici": {
+      "deger": 330,
+      "birim": "mm",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "yontem": "sayfa metni: \"Frame Diagonal Wheelbase: 330mm\" (CAD ile fark %-0.5)"
+    },
+    "motor_xy_m": {
+      "deger": 0.1161,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_arm.dae",
+      "yontem": "CAD'den ölçüldü: 0.1642 m yarıçap, quad_x 45°"
+    },
+    "motor_montaj_z_m": {
+      "deger": 0.0103,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_arm.dae",
+      "yontem": "CAD'den ölçüldü: motor pad üstü 16.1 mm; plaka yığını -4.7..16.3 mm (alt plaka şablonda +1 mm), orta düzlem 5.8 mm"
+    },
+    "motor_yonleri": {
+      "deger": "M1 ön-sağ CCW, M2 arka-sol CCW, M3 ön-sol CW, M4 arka-sağ CW",
+      "birim": "-",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/sdf/drones/f330.sdf.jinja",
+      "yontem": "ArduPilot quad_x (dronev/sabitler.py); MRS şablonundaki motor yönleriyle aynı"
+    },
+    "otopilot_montaj_z_m": {
+      "deger": 0.0105,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_top_board.dae",
+      "yontem": "CAD'den ölçüldü: üst plaka üst yüzeyi (FC merkezi değil; bileşen yeri kullanıcıya bağlı → tahmini kalır)"
+    },
+    "batarya_montaj_z_m": {
+      "deger": -0.0105,
+      "birim": "m",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_bottom_board.dae",
+      "yontem": "CAD'den ölçüldü: alt plaka alt yüzeyi (pil yeri kullanıcıya bağlı → tahmini kalır)"
+    },
+    "govde_plaka_mm": {
+      "deger": "üst 83x83x1.1; alt 89x154x1.1; yığın 21",
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/",
+      "yontem": "CAD'den ölçüldü"
+    },
+    "max_pervane_inc": {
+      "deger": 8,
+      "birim": "inç",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "yontem": "sayfa metni: \"Propeller: 8 × 4.5in\" (önerilen; ayrı üst sınır yazılmamış)"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": "bulunamadı",
+      "birim": "mm",
+      "kaynak_url": "https://raw.githubusercontent.com/ctu-mrs/mrs_uav_gazebo_simulator/master/models/mrs_robots_description/meshes/dji/f330/f330_arm.dae",
+      "yontem": "resmî değer bulunamadı; MRS kol mesh'inde 14x14 mm kare desen görülüyor ama aynı DJI 2212 motoru F450 kolunda 16 mm → çelişkili, kayıtta [16,19] tahmini kaldı"
+    },
+    "mtow_kg": {
+      "deger": 1.2,
+      "birim": "kg",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "yontem": "sayfa metni: \"Takeoff Weight: 600g ~ 1200g\" (üst sınır)"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.156,
+      "birim": "kg",
+      "kaynak_url": "https://www.manualsdir.com/manuals/585912/dji-f330-v15-f330-v16.html?page=7",
+      "yontem": "sayfa metni: \"Frame Weight: 156g\""
+    }
+  },
+  "cad_yok": false,
+  "tarih": "2026-12-12"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "sunnysky_x2220_980kv_apc9047_3s",
+  "motor_id": "sunnysky_x2220_kv980",
+  "pervane_inc": 9,
+  "pervane_adim_inc": 4.7,
+  "pervane_kanat": 2,
+  "hucre": "3S",
+  "motor_kutle_kg": 0.085,
+  "pervane_kutle_kg": 0.0095,
+  "esc_kutle_kg": 0.018,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/53.html (X2220 KV980 + APC9047, 11.1 V; motor 85 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 3426,
+      "itki_g": 100,
+      "voltaj_v": 11.1,
+      "akim_a": 1
+    },
+    {
+      "gaz": null,
+      "rpm": 4217,
+      "itki_g": 200,
+      "voltaj_v": 11.1,
+      "akim_a": 2.2
+    },
+    {
+      "gaz": null,
+      "rpm": 5588,
+      "itki_g": 300,
+      "voltaj_v": 11.1,
+      "akim_a": 3.6
+    },
+    {
+      "gaz": null,
+      "rpm": 6520,
+      "itki_g": 400,
+      "voltaj_v": 11.1,
+      "akim_a": 4.9
+    },
+    {
+      "gaz": null,
+      "rpm": 7280,
+      "itki_g": 500,
+      "voltaj_v": 11.1,
+      "akim_a": 6.5
+    },
+    {
+      "gaz": null,
+      "rpm": 8000,
+      "itki_g": 600,
+      "voltaj_v": 11.1,
+      "akim_a": 8.2
+    },
+    {
+      "gaz": null,
+      "rpm": 8730,
+      "itki_g": 700,
+      "voltaj_v": 11.1,
+      "akim_a": 10.2
+    },
+    {
+      "gaz": null,
+      "rpm": 9350,
+      "itki_g": 800,
+      "voltaj_v": 11.1,
+      "akim_a": 12.3
+    },
+    {
+      "gaz": null,
+      "rpm": 10050,
+      "itki_g": 945,
+      "voltaj_v": 11.1,
+      "akim_a": 16.4
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "sema_surumu": "1.1",
+  "id": "sunnysky_x4110s_680kv_cn13x5_4s",
+  "motor_id": "sunnysky_x4110s_kv680",
+  "pervane_inc": 13,
+  "pervane_adim_inc": 5,
+  "hucre": "4S",
+  "kf": 3.155e-05,
+  "km": 5.141e-07,
+  "omega_max_rad_s": 823.62,
+  "omega_min_olculmus_rad_s": 263.58,
+  "motor_kutle_kg": 0.15,
+  "pervane_kutle_kg": 0.0214,
+  "esc_kutle_kg": 0.029,
+  "motor_vida_araligi_mm": 25,
+  "zaman_sabiti_yukari_s": 0.0125,
+  "zaman_sabiti_asagi_s": 0.025,
+  "kaynak": "https://www.rcsunnysky.com/xs-multi-rotorpowered/1087.html (X4110S KV680 + EOLO CN13*5, 14.8 V; motor 150 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil. | dronev katsayi: 11 nokta, kf R²=0.997, km oran (C_P/C_T=0.31, K16/K35), ω_max = tablodaki en yüksek rpm (7865). Tahmini: esc_kutle_kg, km, motor_vida_araligi_mm, pervane_kutle_kg, zaman_sabitleri",
+  "koken": {
+    "esc_kutle_kg": "tahmin",
+    "kf": "hesap",
+    "km": "tahmin",
+    "motor_kutle_kg": "beyan",
+    "motor_vida_araligi_mm": "tahmin",
+    "omega_max_rad_s": "beyan",
+    "omega_min_olculmus_rad_s": "beyan",
+    "pervane_adim_inc": "beyan",
+    "pervane_inc": "beyan",
+    "pervane_kutle_kg": "tahmin",
+    "zaman_sabiti_asagi_s": "tahmin",
+    "zaman_sabiti_yukari_s": "tahmin"
+  }
+}

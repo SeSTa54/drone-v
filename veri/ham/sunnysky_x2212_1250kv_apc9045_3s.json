@@ -1,0 +1,96 @@
+{
+  "id": "sunnysky_x2212_1250kv_apc9045_3s",
+  "motor_id": "sunnysky_x2212_kv1250",
+  "pervane_inc": 9,
+  "pervane_adim_inc": 4.5,
+  "pervane_kanat": 2,
+  "hucre": "3S",
+  "motor_kutle_kg": 0.059,
+  "pervane_kutle_kg": 0.0095,
+  "esc_kutle_kg": 0.025,
+  "motor_vida_araligi_mm": 16,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/x-fixedwingseries/38.html (X2212 KV1250 + APC9045, 11.1 V; motor 59 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 3451,
+      "itki_g": 100,
+      "voltaj_v": 11.1,
+      "akim_a": 0.9
+    },
+    {
+      "gaz": null,
+      "rpm": 4722,
+      "itki_g": 200,
+      "voltaj_v": 11.1,
+      "akim_a": 2.1
+    },
+    {
+      "gaz": null,
+      "rpm": 5767,
+      "itki_g": 300,
+      "voltaj_v": 11.1,
+      "akim_a": 3.6
+    },
+    {
+      "gaz": null,
+      "rpm": 6665,
+      "itki_g": 400,
+      "voltaj_v": 11.1,
+      "akim_a": 5.1
+    },
+    {
+      "gaz": null,
+      "rpm": 7409,
+      "itki_g": 500,
+      "voltaj_v": 11.1,
+      "akim_a": 6.9
+    },
+    {
+      "gaz": null,
+      "rpm": 8035,
+      "itki_g": 600,
+      "voltaj_v": 11.1,
+      "akim_a": 9
+    },
+    {
+      "gaz": null,
+      "rpm": 8581,
+      "itki_g": 700,
+      "voltaj_v": 11.1,
+      "akim_a": 11
+    },
+    {
+      "gaz": null,
+      "rpm": 9286,
+      "itki_g": 800,
+      "voltaj_v": 11.1,
+      "akim_a": 13.5
+    },
+    {
+      "gaz": null,
+      "rpm": 9690,
+      "itki_g": 900,
+      "voltaj_v": 11.1,
+      "akim_a": 16.2
+    },
+    {
+      "gaz": null,
+      "rpm": 10170,
+      "itki_g": 1000,
+      "voltaj_v": 11.1,
+      "akim_a": 19.2
+    },
+    {
+      "gaz": null,
+      "rpm": 11234,
+      "itki_g": 1210,
+      "voltaj_v": 11.1,
+      "akim_a": 25.5
+    }
+  ]
+}

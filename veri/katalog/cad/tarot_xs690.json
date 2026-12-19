@@ -1,0 +1,96 @@
+{
+  "sase_id": "tarot_xs690",
+  "cad_kaynaklari": [
+    {
+      "url": "https://www.tarotrc.com/",
+      "bicim": "üretici sitesi",
+      "tam_govde": false,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "erişilemedi (ağ politikası 403)",
+      "not": "TL69A01 kılavuzu/çizimi bulunamadı."
+    },
+    {
+      "url": "https://robu.in/product/tarot-xs690-frame-tl69a01-multi-copter-frame/",
+      "bicim": "satıcı sayfası",
+      "tam_govde": false,
+      "lisans_ham": "-",
+      "karar": "olcu_referansi",
+      "erisim": "okundu, teknik ölçü yok",
+      "not": ""
+    }
+  ],
+  "hardpoint_kaynagi": "dingilden_turetildi",
+  "olcumler": {
+    "dingil_mm": {
+      "deger": 690,
+      "birim": "mm",
+      "kaynak_url": "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame ; https://rcdrone.top/products/tarot-xs690-tl69a01-sport-quadcopter-industrial-drone ; https://www.3dxr.co.uk/multirotor-c3/multirotor-frames-c97/tarot-xs690-carbon-fibre-foldable-quadcopter-frame-with-retractable-landing-gear-tl69a01-p3433",
+      "yontem": "sayfa metni: 'Wheelbase: 690mm'"
+    },
+    "motor_xy_m": {
+      "deger": 0.244,
+      "birim": "m",
+      "kaynak_url": "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
+      "yontem": "dingilden türetildi: quad_x 45°"
+    },
+    "bos_kutle_kg": {
+      "deger": 0.675,
+      "birim": "kg",
+      "kaynak_url": "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
+      "yontem": "sayfa metni: 'Weight: 675' (BİRİM YAZMIYOR; g varsayıldı, tartımla teyit gerekir)"
+    },
+    "max_pervane_inc": {
+      "deger": 17,
+      "birim": "inc",
+      "kaynak_url": "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
+      "yontem": "sayfa metni: 'Carbon Fiber 14-17 inch Propellers'"
+    },
+    "faydali_yuk_ray_mm": {
+      "deger": 10,
+      "birim": "mm",
+      "kaynak_url": "https://www.flyingtech.co.uk/product/tarot-xs690-long-endurance-cf-foldable-quadcopter-frame",
+      "yontem": "sayfa metni: 'Payload mount rail: 10mm'"
+    },
+    "mtow_kg": {
+      "deger": null,
+      "birim": "kg",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "motor_vida_araligi_mm": {
+      "deger": null,
+      "birim": "mm",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "motor_ust_z_m": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "otopilot_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    },
+    "batarya_montaj": {
+      "deger": null,
+      "birim": "m",
+      "kaynak_url": null,
+      "yontem": "bulunamadı"
+    }
+  },
+  "cad_yok": true,
+  "aranan_yerler": [
+    "Gazebo Fuel API https://fuel.gazebosim.org/1.0/models?q=<ad> (tarot, hexsoon, 650, 680, 690, edu, hexa): 0 eşleşme; PX4 hesabındaki 24 modelde Tarot/Hexsoon yok",
+    "GitHub kod araması 'tarot extension:sdf|dae|urdf', 'hexsoon extension:sdf', 'tarot650 extension:xacro'",
+    "GitHub depo araması (tarot 650/680/690, xs690, fy690, hexsoon, edu450/edu650, td650)",
+    "ArduPilot/SITL_Models ve PX4 depolarında 'tarot'/'hexsoon' kod araması: 0",
+    "stlfinder.com toplayıcı (tarot-650, tarot-680-pro, tarot+hexacopter)",
+    "AircraftVerse (Zenodo, CC BY 4.0): tasarım-arama üretimi, ticari şase karşılığı yok, uygulanamaz"
+  ],
+  "tarih": "2026-12-12"
+}

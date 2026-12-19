@@ -1,0 +1,136 @@
+import json
+
+import numpy as np
+import pytest
+
+trimesh = pytest.importorskip("trimesh")
+
+from dronev import yollar
+from dronev.fizik import fizik_hesapla
+from dronev.mesh import MeshHatasi, mesh_dosyasi, mesh_isle, parametrik_mesh
+from dronev.mesh.hat import eksen_matrisi, olcek_bul
+from dronev.sdf import paket_yaz
+from dronev.sema import MeshKaynagi
+
+
+def _mk(**k):
+    return MeshKaynagi(**({"yol_veya_url": "x.stl", "lisans": "test", "kaynak": "sentetik"} | k))
+
+
+def _cad_gibi(sase, yaw_derece=0):
+    """Parametrik şaseyi 'kötü CAD' gibi boz: mm birimi, Y-up, keyfi orijin, isteğe bağlı yaw."""
+    m = parametrik_mesh(sase)
+    m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(yaw_derece), (0, 0, 1)))
+    m.apply_transform(np.linalg.inv(eksen_matrisi("+y", "+x")))  # ENU -> Y-up
+    m.apply_scale(1000.0)
+    m.apply_translation((500, -120, 33))
+    return m
+
+
+def test_eksen_matrisi_y_up():
+    T = eksen_matrisi("+y", "+x")
+    assert np.allclose(T[:3, :3] @ [0, 1, 0], [0, 0, 1])
+    assert np.allclose(T[:3, :3] @ [1, 0, 0], [1, 0, 0])
+    with pytest.raises(MeshHatasi):
+        eksen_matrisi("+x", "+x")
+
+
+@pytest.mark.parametrize("aciklik,beklenen", [(450.0, 0.001), (0.45, 1.0), (45.0, 0.01), (17.7, 0.0254)])
+def test_otomatik_birim(aciklik, beklenen):
+    assert olcek_bul(aciklik, 0.45, "otomatik")[0] == beklenen
+
+
+def test_kotu_cad_duzeltilir(f450, tmp_path):
+    yol = tmp_path / "f450.stl"
+    _cad_gibi(f450.sase).export(yol)
+    r = mesh_isle(yol, _mk(birim="otomatik", yukari_eksen="+y", ileri_eksen="+x"), f450.sase, tmp_path / "o")
+    assert r.birim_olcegi == 0.001
+    bx, by, bz = r.boyut_m
+    assert 0.3 <= max(bx, by) <= 0.5 and bz < min(bx, by)  # rapor §10 kabul ölçütü
+    assert r.hardpoint_sapma_m < 0.01
+    assert (tmp_path / "o" / "dji_f450.dae").exists()
+
+
+def test_ileri_yon_otomatik_bulunur(f450, tmp_path):
+    """Hardpoint'ler simetrik olmayan bir şasede 90° döndürülmüş CAD geri çevrilir."""
+    hp = [h.model_copy(update={"xyz_m": (h.xyz_m[0] * 1.4, h.xyz_m[1], h.xyz_m[2])}) for h in f450.sase.hardpointler]
+    sase = f450.sase.model_copy(update={"hardpointler": hp})
+    yol = tmp_path / "uzun.stl"
+    _cad_gibi(sase, yaw_derece=90).export(yol)
+    r = mesh_isle(yol, _mk(birim="mm", yukari_eksen="+y"), sase, tmp_path / "o")
+    assert r.yaw_derece in (90, 270)  # 180° simetrik şase: ikisi de geçerli, uyarı verilir
+    assert any("belirsiz" in u for u in r.uyarilar)
+    assert r.hardpoint_sapma_m < 0.01
+
+
+def test_kutu_ataleti_analitik(f450, tmp_path):
+    """Bilinen kutudan çıkan atalet analitik değerle %1 içinde (rapor §10)."""
+    boyut = (0.45, 0.30, 0.05)
+    yol = tmp_path / "kutu.stl"
+    trimesh.creation.box(extents=boyut).export(yol)
+    hp = [h.model_copy(update={"xyz_m": (np.sign(h.xyz_m[0]) * 0.2, np.sign(h.xyz_m[1]) * 0.13, 0.025)})
+          for h in f450.sase.hardpointler]
+    sase = f450.sase.model_copy(update={"hardpointler": hp})
+    r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), sase, tmp_path / "o")
+    m = sase.bos_kutle_kg
+    x, y, z = boyut
+    beklenen = [m * (y * y + z * z) / 12, m * (x * x + z * z) / 12, m * (x * x + y * y) / 12]
+    assert np.allclose(np.diag(r.atalet_3x3), beklenen, rtol=0.01)
+
+
+def test_sadelestirme(f450, tmp_path):
+    yol = tmp_path / "yogun.stl"
+    m = trimesh.creation.icosphere(subdivisions=6, radius=0.2)  # ~80k üçgen
+    m.export(yol)
+    r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x", max_ucgen=2000), f450.sase, tmp_path / "o")
+    assert r.ucgen_once > 50000 and r.ucgen_sonra <= 2100
+
+
+def test_sdf_olcek_carpani(f450, tmp_path):
+    """PX4 standard_vtol gibi <scale>0.001</scale> kullanan kaynaklar: çarpan uygulanır, birim m kalır."""
+    yol = tmp_path / "olcekli.stl"
+    m = parametrik_mesh(f450.sase)
+    m.apply_scale(1000)
+    m.export(yol)
+    r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x", olcek_carpani=0.001), f450.sase, tmp_path / "o")
+    assert 0.3 <= max(r.boyut_m[:2]) <= 0.5
+
+
+def test_mesh_dosyasi_hatalari(tmp_path):
+    with pytest.raises(MeshHatasi, match="yok"):
+        mesh_dosyasi("yok.stl", None, tmp_path)
+    with pytest.raises(MeshHatasi, match="https"):
+        mesh_dosyasi("http://ornek.com/a.stl", None, tmp_path)
+    (tmp_path / "a.stl").write_bytes(b"x")
+    with pytest.raises(MeshHatasi, match="sha256"):
+        mesh_dosyasi("a.stl", "0" * 64, tmp_path)
+
+
+def test_pakette_mesh_kullanilir(f450, tmp_path):
+    """Şase kaydında mesh varsa paket onu işler, SDF görseli mesh'e bağlanır, rapor yazılır."""
+    (tmp_path / "veri").mkdir()
+    _cad_gibi(f450.sase).export(tmp_path / "veri" / "f450.stl")
+    mk = _mk(yol_veya_url="f450.stl", birim="mm", yukari_eksen="+y", ileri_eksen="+x")
+    cb = f450.model_copy(update={"sase": f450.sase.model_copy(update={"mesh": mk})})
+    hedef = paket_yaz(cb, fizik_hesapla(cb), tmp_path / "c", yollar.SABLONLAR, veri_koku=tmp_path / "veri")
+    assert "model://f450_3s/meshes/dji_f450.dae" in (hedef / "model.sdf").read_text()
+    rapor = json.loads((hedef / "meshes" / "dji_f450_rapor.json").read_text())
+    assert rapor["birim_olcegi"] == 0.001
+
+
+def test_parametrik_gorsel_varsayilan(f450, tmp_path):
+    hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
+    assert (hedef / "meshes" / "dji_f450.dae").exists()
+    assert "kol_1_gorsel" not in (hedef / "model.sdf").read_text()
+
+
+def test_ust_plaka_direk_varken_montaj_yuzeyine_oturur(f450, tmp_path):
+    """X500 durumu: gövde ortasında motor yüzeyinden yüksek bir direk (GPS) mesh üstünü yanıltmamalı."""
+    m = parametrik_mesh(f450.sase)
+    direk = trimesh.creation.box(extents=(0.03, 0.03, 0.08))
+    direk.apply_translation((0, 0, m.bounds[1][2] + 0.04 - 0.005))
+    yol = tmp_path / "direkli.stl"
+    trimesh.util.concatenate([m, direk]).export(yol)
+    r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), f450.sase, tmp_path / "o")
+    assert r.hardpoint_sapma_m < 0.01
+    assert any("hardpoint düzlemine oturtuldu" in u for u in r.uyarilar)

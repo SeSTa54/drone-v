@@ -1,0 +1,42 @@
+{
+  "id": "tmotor_air2216ii_920kv_t1045_4s",
+  "motor_id": "tmotor_air2216ii_kv920",
+  "pervane_inc": 10,
+  "pervane_adim_inc": 4.5,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.064,
+  "pervane_kutle_kg": 0.012,
+  "esc_kutle_kg": 0.025,
+  "motor_vida_araligi_mm": 19,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://store.tmotor.com/goods.php?id=1220 (AIR2216II KV920 + T1045, 16 V, tork ölçümlü; motor 64 g kablolu). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 30,
+      "rpm": 4042,
+      "itki_g": 210,
+      "tork_nm": 0.03
+    },
+    {
+      "gaz": 50,
+      "rpm": 5780,
+      "itki_g": 447,
+      "tork_nm": 0.06
+    },
+    {
+      "gaz": 75,
+      "rpm": 8096,
+      "itki_g": 906,
+      "tork_nm": 0.12
+    },
+    {
+      "gaz": 100,
+      "rpm": 9857,
+      "itki_g": 1332,
+      "tork_nm": 0.18
+    }
+  ]
+}

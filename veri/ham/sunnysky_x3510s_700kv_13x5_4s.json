@@ -1,0 +1,103 @@
+{
+  "id": "sunnysky_x3510s_700kv_13x5_4s",
+  "motor_id": "sunnysky_x3510s_kv700",
+  "pervane_inc": 13,
+  "pervane_adim_inc": 5,
+  "pervane_kanat": 2,
+  "hucre": "4S",
+  "motor_kutle_kg": 0.132,
+  "pervane_kutle_kg": 0.0214,
+  "esc_kutle_kg": 0.022,
+  "motor_vida_araligi_mm": 25,
+  "tahmini_alanlar": [
+    "pervane_kutle_kg",
+    "motor_vida_araligi_mm"
+  ],
+  "kaynak": "https://www.rcsunnysky.com/xs-multi-rotorpowered/2159.html (X3510S KV700 + EOLO13*5, 14.8 V; motor 132 g kablolu; itki tablosu kaynak sayfadaki HTML test tablosundan). Erişim 2026-12-12. Not: son satır tam gaz kabul edildi: önceki itkiler sabit adımın katı, son değer değil.",
+  "satirlar": [
+    {
+      "gaz": null,
+      "rpm": 2466,
+      "itki_g": 200,
+      "voltaj_v": 14.8,
+      "akim_a": 1.1
+    },
+    {
+      "gaz": null,
+      "rpm": 2998,
+      "itki_g": 300,
+      "voltaj_v": 14.8,
+      "akim_a": 1.8
+    },
+    {
+      "gaz": null,
+      "rpm": 3450,
+      "itki_g": 400,
+      "voltaj_v": 14.8,
+      "akim_a": 2.6
+    },
+    {
+      "gaz": null,
+      "rpm": 3805,
+      "itki_g": 500,
+      "voltaj_v": 14.8,
+      "akim_a": 3.5
+    },
+    {
+      "gaz": null,
+      "rpm": 4179,
+      "itki_g": 600,
+      "voltaj_v": 14.8,
+      "akim_a": 4.4
+    },
+    {
+      "gaz": null,
+      "rpm": 4457,
+      "itki_g": 700,
+      "voltaj_v": 14.8,
+      "akim_a": 5.5
+    },
+    {
+      "gaz": null,
+      "rpm": 4796,
+      "itki_g": 800,
+      "voltaj_v": 14.8,
+      "akim_a": 6.6
+    },
+    {
+      "gaz": null,
+      "rpm": 5347,
+      "itki_g": 1000,
+      "voltaj_v": 14.8,
+      "akim_a": 9.3
+    },
+    {
+      "gaz": null,
+      "rpm": 5835,
+      "itki_g": 1200,
+      "voltaj_v": 14.8,
+      "akim_a": 12.1
+    },
+    {
+      "gaz": null,
+      "rpm": 6270,
+      "itki_g": 1400,
+      "voltaj_v": 14.8,
+      "akim_a": 15.4
+    },
+    {
+      "gaz": null,
+      "rpm": 6649,
+      "itki_g": 1600,
+      "voltaj_v": 14.8,
+      "akim_a": 19.1
+    },
+    {
+      "gaz": null,
+      "rpm": 6991,
+      "itki_g": 1770,
+      "voltaj_v": 14.8,
+      "akim_a": 21.7
+    }
+  ]
+}

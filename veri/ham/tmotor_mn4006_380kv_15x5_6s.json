@@ -1,0 +1,75 @@
+{
+  "id": "tmotor_mn4006_380kv_15x5_6s",
+  "motor_id": "tmotor_mn4006_kv380",
+  "pervane_inc": 15.0,
+  "pervane_adim_inc": 5.0,
+  "pervane_kanat": 2,
+  "hucre": "6S",
+  "motor_kutle_kg": 0.068,
+  "pervane_kutle_kg": 0.0293,
+  "esc_kutle_kg": 0.017,
+  "motor_vida_araligi_mm": 25.0,
+  "tahmini_alanlar": [
+    "motor_vida_araligi_mm",
+    "pervane_kutle_kg"
+  ],
+  "kaynak": "https://store.tmotor.com/product/mn4006-kv380-motor-antigravity-type.html (Antigravity MN4006 KV380 UAV Motor - Ultralight & Efficient Cooling: MN4006 KV380 + T-MOTOR 15*5” CF, 24 V; motor 68 g kablolu; itki tablosu sayfadaki HTML test tablosundan, ham kopya veri/ham/kaynak/tmotor/mn4006-kv380-motor-antigravity-type.html). Erişim 2026-12-12.",
+  "satirlar": [
+    {
+      "gaz": 50,
+      "rpm": 3746,
+      "itki_g": 805.0,
+      "voltaj_v": 24.0,
+      "akim_a": 3.1,
+      "tork_nm": 0.15
+    },
+    {
+      "gaz": 55,
+      "rpm": 4089,
+      "itki_g": 959.0,
+      "voltaj_v": 24.0,
+      "akim_a": 4.1,
+      "tork_nm": 0.18
+    },
+    {
+      "gaz": 60,
+      "rpm": 4358,
+      "itki_g": 1093.0,
+      "voltaj_v": 24.0,
+      "akim_a": 4.8,
+      "tork_nm": 0.2
+    },
+    {
+      "gaz": 65,
+      "rpm": 4634,
+      "itki_g": 1236.0,
+      "voltaj_v": 24.0,
+      "akim_a": 5.8,
+      "tork_nm": 0.23
+    },
+    {
+      "gaz": 75,
+      "rpm": 5215,
+      "itki_g": 1561.0,
+      "voltaj_v": 24.0,
+      "akim_a": 8.3,
+      "tork_nm": 0.29
+    },
+    {
+      "gaz": 85,
+      "rpm": 5627,
+      "itki_g": 1823.0,
+      "voltaj_v": 24.0,
+      "akim_a": 10.7,
+      "tork_nm": 0.33
+    },
+    {
+      "gaz": 100,
+      "rpm": 6177,
+      "itki_g": 2228.0,
+      "voltaj_v": 24.0,
+      "akim_a": 15.0,
+      "tork_nm": 0.4
+    }
+  ]
+}

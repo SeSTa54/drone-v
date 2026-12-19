@@ -1,0 +1,9 @@
+# https://speedyfpv.com/products/zd850-850mm-compact-folding-hexacopter-drone-frame-kit-full-carbon-fiber
+ZD850 850mm Compact Folding Hexacopter Drone Frame Kit Full Carbon Fiber
+Frame size: 850mm
+Each frame measures 850mm diagonally motor-to-motor.
+Configuration: Hexacopter
+Prop: 12-16 inch CW CCW
+Motor: 38-42 motor (recommended at least 3508 motor)
+ESC: 40-50A(2-6s) ; 40A (2-4S)
+Battery: 2-6S Lipo
