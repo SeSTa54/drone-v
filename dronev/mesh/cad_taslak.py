@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ..sabitler import INC_M, duzen_hardpointleri
+from ..sabitler import PERVANE_UC_ACIKLIGI_M, duzen_hardpointleri, pervane_ust_siniri_inc
 from ..sema import Sase
 from .hat import (HACIM_KAPALI_MIN, HACIM_OLCEK_ARALIGI, YOGUNLUK, MeshHatasi, _scad_polyhedron, _trimesh,
                   eksen_matrisi, hacim_ataleti, malzeme_sinifi, montaj_yuksekligi_xy)
@@ -114,7 +114,8 @@ def _duzen(acilar: list[float]) -> str:
 
 def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, yukari: str = "+z",
                 ileri: str = "+x", bos_kutle_kg: float | None = None, mtow_kg: float | None = None,
-                vida_mm: list[float] | None = None, yol_kaydi: str | None = None) -> tuple[dict, list[str]]:
+                vida_mm: list[float] | None = None, yol_kaydi: str | None = None,
+                max_pervane_inc: float | None = None) -> tuple[dict, list[str]]:
     """Döner: (Sase sözlüğü, notlar). Kayıt Sase şemasıyla doğrulanır."""
     trimesh = _trimesh()
     yol = Path(yol)
@@ -228,7 +229,12 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     carpisma_m = ((tum[1] + tum[0]) / 2).round(4).tolist()
     n = len(hp)
     komsu = 2 * r * math.sin(math.pi / n)
-    max_p = round(0.8 * komsu / INC_M * 2) / 2
+    if max_pervane_inc is not None:
+        max_p, koken["max_pervane_inc"] = float(max_pervane_inc), "beyan"
+    else:   # K77: ölçülen komşu motor mesafesi − uç açıklığı
+        max_p, koken["max_pervane_inc"] = pervane_ust_siniri_inc(komsu), "tahmin"
+        notlar.append(f"en büyük pervane tahmini {max_p}\" (komşu motor {komsu * 1000:.0f} mm − "
+                      f"{PERVANE_UC_ACIKLIGI_M * 1000:.0f} mm uç açıklığı); üretici beyanı varsa --pervane verin")
     if vida is None:
         vida = [v for v in STANDART_VIDA if (v <= 19 if 2 * r < 0.55 else v >= 19)]
         koken["motor_vida_araligi_mm"] = "tahmin"
@@ -239,7 +245,7 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     else:
         koken["mtow_kg"] = "beyan"
     koken |= {"govde_kutu_m": "hesap", "govde_yaricap_m": "hesap", "carpisma_kutusu_m": "hesap",
-              "carpisma_merkezi_m": "hesap", "hardpointler": "hesap", "max_pervane_inc": "tahmin",
+              "carpisma_merkezi_m": "hesap", "hardpointler": "hesap",
               "otopilot_montaj": "tahmin", "batarya_montaj": "tahmin"}
     sha = hashlib.sha256(yol.read_bytes()).hexdigest()
     sase = {

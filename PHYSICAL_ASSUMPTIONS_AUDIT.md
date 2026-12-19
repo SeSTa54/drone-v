@@ -1,6 +1,6 @@
 # Fiziksel Varsayımlar Denetimi (PHYSICAL_ASSUMPTIONS_AUDIT)
 
-**Tarih:** 2026-12-19 · **Kapsam:** `dronev` paketi, `sablonlar/`, `veri/` (main bfdd4f9: K75 ve K76 dahil) ·
+**Tarih:** 2026-12-19 · **Kapsam:** `dronev` paketi, `sablonlar/`, `veri/` (main 9e43d61: K75–K77 dahil) ·
 **Yeniden üretim:** `python3 araclar/belirsizlik_analizi.py --n 2000 --tohum 7 --cikti docs/arastirma/fiziksel-varsayim-denetimi/belirsizlik-sonuclari.md`
 (≈20 s) · **İlgili karar:** K78 (köken yayılımı, `docs/kararlar.md`).
 
@@ -206,7 +206,7 @@ kısaltmalarıyla daha iyi kaynak; **Etki** = tam araç üzerindeki nicel etki (
 |---|---|---|---|---|---|---|---|
 | T1 | `bos_kutle_kg` | 33–36 | `1.35·D²·√(n/4)` (cam elyaf 1.6) | tahmin | 18 beyanlı gövde: ort. −%19, std %28, en kötü −%69 (EDU450). Regresyon `1.96·D^2.04`, log-std 0.39 (×/÷1.48); n terimi desteklenmiyor | Ö (tartı), Ü, D (yeni regresyon ±%48) | Tahmini gövdelerde itki oranı varyansının %42–73'ü |
 | T2 | `kol_kutle_orani` | 104 | 0.6 plastik, aksi 0.45 | tahmin | §2 | §2.4 | I ±%2–24 |
-| T3 | `max_pervane_inc` | 69–76 | komşu motor mesafesinin %80'i | tahmin | 19 beyanla: −2.5" … +3.5" (FY650 kural 14.5" > beyan 11") | Ü | Seçim; pervane çakışma kontrolü geometriden ayrıca yapılır |
+| T3 | `max_pervane_inc` | 69–76 | K77: komşu motor mesafesi − 15 mm uç açıklığı (`sabitler.pervane_ust_siniri_inc`); bu denetim eski %80 kuralını beyanlarla karşılaştırdı: −2.5" … +3.5" | tahmin | Geometrik çakışma sınırı (üst sınır, önerilen pervane değil) | Ü | Seçim; pervane çakışma kontrolü geometriden ayrıca yapılır |
 | T4 | `motor_vida_araligi_mm` | 16, 80–83 | D<0.55: 16/19, aksi 19/25 | tahmin | – | Ü, Ö | Seçim uyumu (fizik değil) |
 | T5 | `mtow_kg` | 85–89 | `max(5.5·boş, boş+0.8)` | tahmin | 6 beyanla: −%20 … +%53 | Ü | MTOW kontrolü (S500 V2 Monte Carlo %32 kalıyor) |
 | T6 | `carpisma_kutusu_m` yükseklik | 95 | `0.06 + 0.2·D` | tahmin | – | Ü (iniş takımı), C | Zemin teması; uçuş fiziğine etkisi yok |
@@ -226,7 +226,7 @@ kısaltmalarıyla daha iyi kaynak; **Etki** = tam araç üzerindeki nicel etki (
 | C4 | `KOL_KUTLE_ORANI_VARSAYILAN` | 33 | 0.45 | tahmin | §2 | §2.4 | §2 |
 | C5 | Boş kütle beyan yoksa ρ·V | 197–203 | – | hesap←tahmin (K78) | Kapalı ≥%90 | Ö | Bağlantı elemanı eksikliği: F330'da −%33 |
 | C6 | Hacim ataleti beyan kütleye ölçek | 207–214 | – | hesap←tahmin (K78) | K26/K53 | Ö (bifilar) | X500 Ixx varyansının %68'i (±%20 varsayımıyla) |
-| C7 | `max_pervane_inc`, vida, MTOW | 229–240 | T3–T5 ile aynı | tahmin | – | Ü | – |
+| C7 | `max_pervane_inc` (K77, `--pervane` beyanı yoksa), vida, MTOW | 224–242 | T3–T5 ile aynı | tahmin/beyan | – | Ü | – |
 | C8 | `otopilot_montaj.boyut_m` | 254 | 0.06×0.06×0.03 | tahmin | S3 | – | ihmal |
 | C9 | `MOTOR_KUME_M` | 77 | 3 cm | V | – | – | Motor parça kümeleme |
 

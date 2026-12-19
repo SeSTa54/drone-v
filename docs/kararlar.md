@@ -1050,6 +1050,15 @@ elendi. Δz farkları ölçüm hatası değil, orijin tanımı farkı: taslak or
 katalog kayıtlarında (F450, X500, Tarot) orijin farklı seçilmiş; uçuşu etkilemiyor (K75 F450 uçuşu). Açık iş: katalog
 orijinlerini taslak tanımına çekmek (kayıt ve SITL tablosu birlikte değişir).
 
+**SITL (VM, GUI açık) – F550 hexa, CAD montajından taslak:** taslak hexa_x, yönler M1..M6 CW CCW CW CCW CCW CW (katalogla
+aynı; KM toplamı 0), hardpoint z birebir. Taslak olduğu gibi `olustur`'dan geçemedi: (1) pervane sınırı 0.8×komşu
+kuralıyla 8.5" çıktı, bu sınırda fizik kapısından geçen bileşim yok; (2) `--yol-kaydi` verilmeyince göreli mesh yolu
+depo `veri/` altında arandı. İkisi K77'de düzeltildi. Geçici kopyada pervane 10" (beyan) yapılınca seçim katalogla
+aynı (Air2216 II 920KV T1045 + 4S 10000, 2.094 kg) ve kabul uçuşu geçti: hover 0.2631 / PX4 0.2629 (katalog 0.2631 /
+0.2628), z std 9.5 mm, xy maks 4.5 cm, RTF 0.975 / 0.863, yerde ivme std 0.0046, temas kopması 0. Taslakta kol kütle
+oranı malzemeden hesaplandı (0.684, girdisi tipik yoğunluk) ve atalet katalogdan ~%9 büyük çıktı; katalog 0.45
+tahminini kullanıyor (ölçüm olmadan hangisinin doğru olduğu bilinmez).
+
 **Ek – mesh'i olmayan 15 gövde için açık lisanslı CAD araması (2026-12-19):** Aranan kaynaklar ve sonuç:
 Gazebo Fuel (tarot/hexa/octo/s1000/s900/f450 sorguları: yalnız x500 türevleri ve X3/X4 genel modelleri, katalog
 gövdesi yok); GitHub depo araması (Tarot 680/690, ZD550/680, S1000/S900, Hexsoon EDU450/650: bulunan depolarda gövde
@@ -1059,6 +1068,18 @@ için eklenmedi). Printables ve Thingiverse bu ortamdan erişilemiyor (site tara
 yapılmaz). GrabCAD modellerinin lisansı ticari kullanıma açık değil (CLAUDE.md: kullanılmaz). Sonuç: 15 gövde
 parametrik görselle kalır; açık iş: üreticiden (Holybro/Hexsoon/Tarot) resmi STEP veya kullanıcının elle eklediği
 lisanslı dosya gelirse `cad-taslak` + `cad-capraz` zinciri hazır.
+
+## K77 – Pervane üst sınırı ve taslak mesh yolu (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** K76 F550 hexa uçuşunda taslağın pervane sınırı 8.5" çıktı (0.8 × komşu motor mesafesi; hexa'da komşu
+mesafe = r). DJI F550'nin beyanı 10" ve bu sınırda geçerli bileşim yok. 0.8 katsayısının dayanağı yoktu.
+**Karar:** Beyan yoksa sınır = komşu motor mesafesi − 15 mm uç açıklığı, 0.5" aşağı yuvarlanır
+(`sabitler.pervane_ust_siniri_inc`; `cad-taslak` ve keşif taslağı ortak). 15 mm katalog beyanlarından: 17 beyandan
+16'sında uç açıklığı ≥ 14.8 mm (F550 19.4, S1000 18.8, Tarot 680 Pro 17.2, Tarot 690 14.8, ZD850 18.6 mm; istisna ZD550
+8 mm). Sonuç üst sınırdır (F450 11.5", beyan 10"), köken `tahmin`; `cad-taslak --pervane` beyanı alır (köken `beyan`).
+Uyarı: CAD'den ölçülen F550 yarıçapı 5 mm kısa olduğundan (K76) taslakta sınır 9.5" çıkar; üretici beyanı verilmeli.
+`cad-taslak` mesh yolunu `--veri` köküne göre göreli yazar; dosya kök dışındaysa mutlak yol yazar ve depoya eklemeden
+önce taşınması için uyarır (depo herkese açık).
 
 ## K78 – Köken yayılımı (dayanak) ve fiziksel varsayım denetimi (2026-12-19)
 **Durum:** Kabul (dayanak); denetim önerileri onay bekliyor
