@@ -1000,6 +1000,14 @@ gizlilik ve "SDF elle düzenlenmez" kurallarının yazılı kural olmaktan çık
 Matris `ubuntu-24.04-arm` (sercan'ın UTM ARM64 VM'ine en yakın) ve `ubuntu-24.04`; Python 3.12; NumPy 1.26.4 kısıt
 dosyasıyla sabit (CLAUDE.md VM kuralı) ve sürüm doğrulanır. Ekstralar mesh, step, dev; OCP (B-rep, K71) kurulamazsa ilgili
 testler atlanır. Gazebo/PX4 SITL testleri kurulum olmadığı için CI'da atlanır; SITL kabulü VM'de kalır.
+## K74 – Atalet zarfı kontrolü ve CAD-to-SIM T08/T18/T19/T25 sınamaları (2026-12-19)
+**Durum:** Kabul
+**Bağlam:** CAD-to-SIM TESTLER'de drone-v'de karşılığı olmayan kurallar: T25 (PSD olsa bile aracın boyutuyla uyumsuz
+atalet, "zarf ihlali"), T08 (kutu, döndürme, taşıma kesin örneği), T18/T19 (itki raporu tek hız, hız dayanağı).
+**Karar:** Fizik kapısına `atalet_zarfi`: tr(I) ≤ 2·m·R², R = CoG'den çarpışma kutusu köşeleri, rotor diski kenarı
+(hardpoint + pervane yarıçapı) ve bileşen konumlarının en uzağı (bütün kütle bu kürede olduğundan sınır kesin). Katalogdaki
+20 seçimli gövdenin hepsi geçiyor (sınırın %10–19'u). T08 ve T25 `tests/test_fizik.py`'de; T18, T19 `test_itki_rapor.py`'de.
+İtki raporu profil alanlarını 0.2.0 sayımlarına göre denetler (şema dışı yazım dosya hatası).
 
 ## K75 – Tek parça mesh'ten CAD taslağı (2026-12-19)
 **Durum:** Kabul (birim test; F450 DAE ile VM uçuşu aşağıda)
