@@ -1,0 +1,60 @@
+# Katalog SITL kabul tablosu (2026-12-19)
+
+Kapsamdaki 20 gövde otomatik seçimle (`dronev olustur`) üretildi, `dronev kur` ile PX4 v1.18'e eklendi ve
+Gazebo Harmonic 8.15 (ogre, GUI açık) altında Ubuntu 24.04 ARM64 VM'de uçuruldu. Senaryo: arming, 2.5 m'ye
+kalkış, 20 s hover, iniş, disarm. F330, F550 ve S500 V2 gerçek 3D modelli sürümleriyle (K54, K55) ayrıca uçtu.
+Yeni uçuş verisi değil, VM'deki özet dosyalarından (`kabul_20/ozet.json`, `kabul_20/mesh/ozet.json`) aktarıldı.
+
+Sütunlar: kütle = model.sdf'teki linklerin toplamı; hover (üretim) = airframe'e yazılan `MPC_THR_HOVER`;
+hover (PX4) = PX4 hover gazı tahmini, hover'ın son 10 s ortalaması; z std ve xy maks = 20 s hover penceresinde
+dikey standart sapma ve en büyük yatay sapma; RTF = simülasyon hızı (1 = gerçek zaman).
+
+| Model | Sürüm | Airframe | Rotor | Kütle (kg) | Hover (üretim) | Hover (PX4) | İrtifa (m) | z std (m) | xy maks (m) | RTF ort | RTF min | Sonuç |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dji_f330_lipo_3s_5000 | parametrik | 4925 | 4 | 1.117 | 0.3004 | 0.2997 | 2.496 | 0.0061 | 0.063 | 0.973 | 0.753 | geçti |
+| dji_f450_lipo_3s_3300 | mesh | 4903 | 4 | 1.092 | 0.4634 | 0.4625 | 2.526 | 0.0064 | 0.057 | 0.913 | 0.412 | geçti |
+| dji_f550_lipo_4s_10000 | parametrik | 4928 | 6 | 2.094 | 0.2631 | 0.2628 | 2.581 | 0.0088 | 0.042 | 0.929 | 0.742 | geçti |
+| dji_s1000_lipo_4s_5000 | parametrik | 4988 | 8 | 4.171 | 0.4647 | 0.4642 | 2.503 | 0.0073 | 0.046 | 1.013 | 0.803 | geçti |
+| dji_s900_lipo_4s_5000 | parametrik | 4930* | 6 | 3.560 | 0.4504 | 0.4501 | 2.543 | 0.0095 | 0.050 | 0.953 | 0.787 | geçti |
+| foxtech_hover1_lipo_6s_5000 | parametrik | 4950 | 4 | 1.708 | 0.4497 | 0.4492 | 2.580 | 0.0062 | 0.051 | 0.963 | 0.782 | geçti |
+| hexsoon_edu450_lipo_4s_10000 | parametrik | 4967 | 4 | 2.169 | 0.4476 | 0.4472 | 2.499 | 0.0073 | 0.051 | 1.026 | 0.747 | geçti |
+| hexsoon_edu650_lipo_4s_2200 | parametrik | 4910 | 4 | 2.399 | 0.4553 | 0.4550 | 2.470 | 0.0063 | 0.042 | 0.942 | 0.735 | geçti |
+| hobbyking_q680_v3_lipo_6s_5000 | parametrik | 4905 | 4 | 1.766 | 0.4650 | 0.4645 | 2.476 | 0.0070 | 0.045 | 0.932 | 0.726 | geçti |
+| holybro_s500_v2_lipo_4s_10000 | parametrik | 4932 | 4 | 1.655 | 0.4650 | 0.4650 | 2.459 | 0.0073 | 0.057 | 0.883 | 0.721 | geçti |
+| holybro_x500_v2_lipo_4s_5000 | mesh | 4977 | 4 | 1.624 | 0.4563 | 0.4563 | 2.488 | 0.0067 | 0.052 | 0.861 | 0.801 | geçti |
+| readytosky_s500_lipo_6s_5000 | parametrik | 4970 | 4 | 1.611 | 0.4242 | 0.4237 | 2.597 | 0.0130 | 0.038 | 0.934 | 0.721 | geçti |
+| readytosky_zd550_lipo_4s_10000 | parametrik | 4931* | 4 | 1.970 | 0.4389 | 0.4384 | 2.513 | 0.0100 | 0.045 | 0.941 | 0.757 | geçti |
+| readytosky_zd680_lipo_6s_5000 | parametrik | 4933* | 4 | 1.806 | 0.4755 | 0.4750 | 2.468 | 0.0061 | 0.062 | 0.965 | 0.715 | geçti |
+| tarot_650_sport_lipo_4s_10000 | mesh | 4912 | 4 | 2.090 | 0.4656 | 0.4650 | 2.556 | 0.0076 | 0.055 | 0.925 | 0.780 | geçti |
+| tarot_680pro_lipo_6s_10000 | parametrik | 4953 | 6 | 2.763 | 0.4851 | 0.4846 | 2.498 | 0.0063 | 0.066 | 0.932 | 0.756 | geçti |
+| tarot_690_lipo_6s_10000 | parametrik | 4956 | 6 | 2.553 | 0.4483 | 0.4479 | 2.491 | 0.0047 | 0.049 | 0.937 | 0.815 | geçti |
+| tarot_fy650_ironman_lipo_4s_10000 | parametrik | 4901 | 4 | 1.890 | 0.3583 | 0.3581 | 2.459 | 0.0060 | 0.048 | 0.964 | 0.753 | geçti |
+| tarot_xs690_lipo_4s_10000 | parametrik | 4957 | 4 | 2.015 | 0.4490 | 0.4484 | 2.526 | 0.0113 | 0.055 | 1.002 | 0.783 | geçti |
+| zd850_hexa_lipo_6s_5000 | parametrik | 4934* | 6 | 2.563 | 0.4501 | 0.4496 | 2.420 | 0.0050 | 0.052 | 0.912 | 0.782 | geçti |
+| dji_f330_lipo_3s_5000 | mesh (K54) | 4925 | 4 | 1.117 | 0.3004 | 0.2998 | 2.551 | 0.0126 | 0.060 | 0.981 | 0.777 | geçti |
+| dji_f550_lipo_4s_10000 | mesh (K54) | 4928 | 6 | 2.094 | 0.2631 | 0.2628 | 2.544 | 0.0083 | 0.080 | 0.968 | 0.793 | geçti |
+| holybro_s500_v2_lipo_4s_10000 | mesh (K55) | 4932 | 4 | 1.655 | 0.4650 | 0.4650 | 2.489 | 0.0076 | 0.057 | 0.967 | 0.801 | geçti |
+
+\* Otomatik airframe id'si dolu bir id'ye denk geldiği için o uçuşta elle verildi; K56'dan sonra `dronev kur`
+boş id'yi kendisi seçer.
+
+"Sürüm" sütununda mesh, o tarihte gövdenin gerçek 3D modelle üretildiğini (F450 K46, X500 K33, Tarot K49), parametrik
+ise ölçülerden kurulan basit gövdeyi gösterir. F330, F550 ve S500 V2'nin parametrik satırları K54/K55 öncesi `main`
+ile, mesh satırları `mesh-f330-f550` dalıyla üretildi.
+
+## Özet
+- 20/20 gövde ve 3 mesh sürümü geçti; ULog'da uyarı yok.
+- Üretilen hover gazı ile PX4'ün uçuşta bulduğu arasındaki fark en çok %0.24: kütle, itki katsayısı ve K38 itki
+  eğrisi zinciri kendi içinde tutarlı. Bu, gerçek araçla uyum anlamına gelmez; itki verisinin çoğu beyan/tahmin
+  (`docs/katalog/koken-ozeti.md`) ve fiziksel test düzeneği yok.
+- `CA_ROTOR_COUNT`, SDF rotorları ve dönüş yönleri tutarlı: 13 quad, 6 hexa, 1 octo (S1000).
+- Hover'da yatay sapma en çok 8 cm, dikey standart sapma en çok 1.3 cm; irtifa 2.42–2.60 m (hedef 2.5).
+- RTF ortalaması 0.86–1.03. En düşük anlık değer F450'de 0.41; büyük olasılıkla önceki koşulardan asılı kalan
+  Gazebo arayüz süreçleri, tekrar ölçülmedi.
+
+## Açık bulgular
+1. Airframe id çakışması (4 model) → K56 ile düzeltildi.
+2. dji_s1000 seçimi 4.17 kg ve MN2806 13" motorlarla; gerçek S1000 6–11 kg sınıfı. Katalogda o sınıfa uygun itki
+   verisi yok, seçim kapıdan geçen en iyi aday. Büyük gövde verisi eklenince yeniden değerlendirilecek.
+3. F550'de tek aday var (itki oranı 0.26, T/W 3.8), F330'da itki oranı 0.30: alt sınıra yakın, kapıdan geçiyor.
+4. Görünüm kontrolü yapılamadı: VM ekranı kilitliyken alınan ekran görüntüleri siyah. Kilit açılınca tekrarlanacak.

@@ -57,12 +57,48 @@ def test_dronev_disi_model_ezilmez(px4, paket):
         kur(paket, px4, uzerine_yaz=True)
 
 
-def test_airframe_id_cakismasi(px4, paket):
+def test_otomatik_airframe_id_cakisirsa_bos_id_secilir(px4, paket):
+    """K56: otomatik id dolu bir id'ye denk gelirse kurulum durmaz, aralıktaki sonraki boş id kullanılır."""
     (af,) = (paket / "airframe").iterdir()
-    no = af.name.split("_")[0]
+    no = int(af.name.split("_")[0])
     (px4 / AIRFRAME_DIZINI / f"{no}_gz_baska").write_text("x")
+    (px4 / AIRFRAME_DIZINI / f"{no + 1 if no < 4999 else 4900}_gz_baska2").write_text("x")
+    once = _anlik(px4)
+    s = kur(paket, px4)
+    beklenen = no + 2 if no < 4998 else (4900 + (no + 2 - 5000))
+    assert s.airframe_id == beklenen and s.notlar
+    assert s.airframe_dosyasi.name == f"{beklenen}_gz_{paket.name}"
+    assert s.airframe_dosyasi.read_bytes() == af.read_bytes()
+    assert f"PX4_SYS_AUTOSTART={beklenen}" in s.calistir
+    assert all(_anlik(px4)[k] == v for k, v in once.items())
+    # yeniden kurulum aynı id'yi korur
+    s2 = kur(paket, px4, uzerine_yaz=True)
+    assert s2.airframe_id == beklenen
+    assert len(list((px4 / AIRFRAME_DIZINI).glob(f"*_gz_{paket.name}"))) == 1
+
+
+def test_elle_verilen_airframe_id_cakisirsa_durur(px4, f450, tmp_path):
+    cb = f450.model_copy(update={"build": f450.build.model_copy(update={"airframe_id": 4001})})
+    paket = paket_yaz(cb, fizik_hesapla(cb), tmp_path / "elle", yollar.SABLONLAR)
     with pytest.raises(KurulumHatasi, match="zaten kullanılıyor"):
         kur(paket, px4)
+
+
+def test_bos_otomatik_id_kalmazsa_durur(px4, paket):
+    for i in range(4900, 5000):
+        (px4 / AIRFRAME_DIZINI / f"{i}_gz_dolu{i}").write_text("x")
+    with pytest.raises(KurulumHatasi, match="boş airframe id kalmadı"):
+        kur(paket, px4)
+
+
+def test_katalog_otomatik_idleri_kurulumda_cakismaz(px4, tmp_path):
+    """Katalogdaki iki farklı model aynı otomatik id'ye düşse bile ikisi de kurulur."""
+    from dronev.kurulum import airframe_id_sec
+    d = px4 / AIRFRAME_DIZINI
+    a, _ = airframe_id_sec(d, "model_a", 4957, True)
+    (d / f"{a}_gz_model_a").write_text("a")
+    b, notlar = airframe_id_sec(d, "model_b", 4957, True)
+    assert (a, b) == (4957, 4958) and notlar
 
 
 def test_derlenmemis_px4(tmp_path, paket):

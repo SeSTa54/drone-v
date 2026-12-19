@@ -55,11 +55,16 @@ def _base_link(fs: FizikSonucu, rotorlar: list[dict]) -> dict:
     return {"kutle": m_b, "cog": tuple(cog_b), "I": ((I + I.T) / 2).tolist()}
 
 
+OTOMATIK_ID_ARALIGI = range(4900, 5000)  # PX4 gz örnekleri 4001-4099; dronev otomatik id'leri burada
+
+
 def airframe_id(build) -> int:
-    """PX4 SYS_AUTOSTART. Verilmemişse model adından kararlı bir 4900-4999 değeri (PX4 gz örnekleri 4001-4099)."""
+    """PX4 SYS_AUTOSTART. Verilmemişse model adından kararlı bir 4900-4999 değeri. 100 yuvaya özet düştüğü için
+    katalog içinde bile çakışabilir; çakışmayı `dronev kur` kurulum anında çözer (K56)."""
     if build.airframe_id is not None:
         return build.airframe_id
-    return 4900 + zlib.crc32(build.model_adi.encode()) % 100
+    a = OTOMATIK_ID_ARALIGI
+    return a.start + zlib.crc32(build.model_adi.encode()) % len(a)
 
 
 def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
