@@ -62,7 +62,7 @@ Yorum:
   - drone-v'de motorlar ±0.178 m'de nokta kütle, şase ataleti CAD hacminden geliyor.
   - Farkın yönü bu iki modelin farkıyla tutarlı. İkisi de ölçüm değil.
 - PX4'ün 2.06 kg'ı, 0.59 hover oranı ve 13" mesh'i Holybro kitine uymuyor. Kitin kalkış kütlesi beyan edilmemiş.
-  - Kit parçalarının beyanları toplanırsa (şase 610 g, 4S 5000 batarya, aviyonik) 1.5–1.7 kg çıkıyor.
+  - drone-v'nin kite yakın hesabı (şase 610 g beyan, Air2216 II + T1045, 4S 5200, 160 g aviyonik) 1.60 kg.
 - Zaman sabitleri iki tarafta da aynı kaynaktan geliyor (Firefly). drone-v bunu "tahmin" olarak işaretli tutuyor
   (`dogruluk.strict_uyarilari`).
 
@@ -98,9 +98,9 @@ Seçilen yapılandırma (X2216III 880KV + 9045 + AIR 20A, 1.249 kg) aynı merteb
 
 - kf uyuşması iki bağımsız yoldan gelen bir doğrulama: DJI'nin 1045 tablosu ve 9.4×5 pervanede kaldıraçlı ölçüm. Adım
   farkı (4.5 / 5) ve D⁴ ölçeklemesi (aynı C_T varsayımı) birkaç yüzdelik belirsizlik taşır.
-- km/kf farkı büyük. UIUC'nin 9–10" pervaneler için statik C_P/C_T oranı drone-v'nin kullandığı mertebede.
-  - Kaynak: drone-v `cp_ct_varsayilan` (K16/K35); UIUC tabloları veri/ham/kaynak/uiuc ve apc altında.
-  - Salunkhe'nin değeri bu orandan ~1.7 kat büyük.
+- km/kf farkı büyük. km/kf = (C_P/C_T)·D/(2π) ilişkisiyle Salunkhe'nin değeri 9.4"te C_P/C_T ≈ 0.70 demek.
+  - drone-v ≤11" için 0.40 kullanıyor: UIUC statik ölçümleri 0.36–0.42 (K35, `katsayi.cp_ct_varsayilan`,
+    docs/arastirma/itki/uiuc.md). Salunkhe'nin değeri bu aralığın ~1.7 katı.
   - Makale tork ölçümünün belirsizliğini ve uydurma kalitesini vermiyor. Bu tek ölçümle drone-v'nin km'si değiştirilmez.
   - km yalnız yaw tepkisini etkiler, hover ve kütleyi etkilemez. Ölçüm gerektiren listede kalıyor (§5).
 
