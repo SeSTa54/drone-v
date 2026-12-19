@@ -13,6 +13,16 @@ from ..sema import CozulmusBuild, FizikSonucu
 from .motor_modeli import LiftDragStratejisi, strateji_sec
 
 RENK_CCW = "0 0.3 1 1"
+MOTOR_VARSAYILAN_M = (0.028, 0.020)  # stator çapı, boyu: kodu okunamayan motor için (yalnız görsel)
+
+
+def motor_gorsel_boyutu(motor_id: str) -> tuple[float, float]:
+    """K51: görsel motor çan yarıçapı ve boyu (m). Stator kodu adda dört hane olarak geçer (mn2806 → 28×6 mm,
+    x2212 → 22×12 mm); çan dış çapı ≈ stator + 6 mm, boyu ≈ stator + 12 mm (tipik dış rotorlu motor). Fiziğe girmez."""
+    import re
+    m = re.search(r"(?<!\d)(\d{2})(\d{2})(?!\d)", motor_id)
+    d, h = (int(m.group(1)) / 1000, int(m.group(2)) / 1000) if m else MOTOR_VARSAYILAN_M
+    return (d + 0.006) / 2, h + 0.012
 RENK_CW = "1 0.3 0 1"
 
 
@@ -58,6 +68,7 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
     r_p = cb.itki.pervane_inc * INC_M / 2
     m_p = cb.itki.pervane_kutle_kg
     I_p = np.diag(silindir_ataleti(m_p, r_p, 0.005, "z"))
+    motor_r, motor_h = motor_gorsel_boyutu(cb.itki.motor_id)
     rotorlar = []
     cx, cy, cz = fs.cog_m
     for h in sorted(cb.sase.hardpointler, key=lambda h: h.motor_no):
@@ -68,6 +79,10 @@ def baglam(cb: CozulmusBuild, fs: FizikSonucu) -> dict:
             "no": h.motor_no, "kanal": h.motor_no - 1, "yon": yon, "xyz": (x, y, z),
             "kutle": m_p, "I": tuple(float(v) for v in I_p), "yaricap": r_p,
             "renk": RENK_CCW if yon == "CCW" else RENK_CW,
+            # K51: motor çanı hardpoint düzleminin üstünde; pervane görseli çanın üstünde (rotor link'i ve itki
+            # noktası fizikte hardpoint'te kalır, yalnız görüntü kayar)
+            "motor_r": motor_r, "motor_h": motor_h, "motor_pose": f"{x:.6g} {y:.6g} {z + motor_h / 2:.6g} 0 0 0",
+            "pervane_z": motor_h + 0.006,
             "carpan": cb.itki.omega_max_rad_s * (1 if yon == "CCW" else -1),
             "kanatlar": LiftDragStratejisi.kanatlar(yon, sb["ld"]["cp_m"]) if "ld" in sb else [],
             # K36: PX4 CA_ROTOR*_P[XYZ] gövde FRD'de ve ağırlık merkezine göre (control_allocator module.yaml)

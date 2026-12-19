@@ -275,6 +275,13 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path) -> Mesh
     if boyut[2] > max(boyut[0], boyut[1]):
         uyarilar.append("Z en uzun kenar: yukarı ekseni yanlış olabilir")
     sapma = hardpoint_sapmasi(mesh, sase)
+    # K51: kayıttaki çarpışma kutusu mesh'i kapsamıyorsa ayaklar zemine gömülür (kutu base_link'e göre konur)
+    km = np.asarray(sase.carpisma_merkezi_m or (0.0, 0.0, 0.0))
+    kk = np.asarray(sase.carpisma_kutusu_m) / 2
+    tasma = float(np.max(np.r_[(km - kk) - mesh.bounds[0], mesh.bounds[1] - (km + kk)]))
+    if tasma > 0.01:
+        uyarilar.append(f"çarpışma kutusu mesh'i {tasma * 100:.1f} cm kapsamıyor: kayda raporun "
+                        "carpisma_kutusu_m ve carpisma_merkezi_m değerleri yazılmalı (yoksa model zemine gömülür)")
     if sapma > 0.01:
         uyarilar.append(f"hardpoint–mesh sapması {sapma * 100:.1f} cm > 1 cm")
 

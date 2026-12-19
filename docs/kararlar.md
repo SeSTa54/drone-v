@@ -598,3 +598,31 @@ tahmin) kaldı. Voksel doldurma denendi: 2 mm plakalar voksel boyutunda kalın s
 - Yan bulgu: kayıtta `atalet_3x3` verilince şase tek kütle olarak orijinde sayılır; parametrik modelde kol kütleleri
   hardpoint düzlemindedir. Bu yüzden CoG z 5.4 mm değişti (−4.9 → −10.3 mm). Hata değil, model farkı; ama atalet
   kayda yazılacaksa şase CoG'si de (`cog_kabuk_m` gibi) birlikte yazılmalı. Şimdilik kayda yazılmadığı için etkisi yok.
+
+## K51 – Mesh sadeleştirme yalnız çok büyük mesh'te; motor çanı ve pervane görseli (2026-12-19)
+**Durum:** Kabul (SITL ve GUI teyitli)
+**Bağlam:** sercan GUI'de görüntü bozulması ve X500 V2'de eksik parçalar gördü. Gölgeli çizimle karşılaştırma: K48
+toleransına (%1 köşegen, p99) rağmen sadeleştirme Tarot üst plakasının oyuklarını yıldız biçimli artefakta, X500 iniş
+takımı kızaklarını ve batarya tablasını buruşuk yüzeye çeviriyordu (p99.9 sapma Tarot 8.7 mm, X500 5.7 mm; p99
+yerel bozulmayı gizliyor). Eksik parçalar: PX4'ün kendi x500'ünde ayrı görseller olan motor gövdeleri ve pervaneler;
+dronev yalnız gövde mesh'i ve yarı saydam pervane diski çiziyordu.
+**Karar:**
+- `MeshKaynagi.max_ucgen` varsayılanı 250 000 (kayıtlarda da). Gerekçe: sercan'ın VM'inde PX4 x500 aynı 178k üçgenli
+  NXP-HGD-CF.dae'yi sadeleştirmeden zaten sorunsuz çiziyor. Katalogdaki mesh'ler (F450 175k, X500 178k, Tarot 19k)
+  artık hiç sadeleştirilmez; K48 yolu yalnız çok büyük CAD için kalır.
+- Motor çanı: her hardpoint'te gövde link'inde silindir. Boyut stator kodundan (mn2806 → 28×6 mm; çap +6 mm, boy +12 mm),
+  kod yoksa 28×20 mm. Yalnız görsel; motor kütlesi fizikte nokta kütle olarak kalır.
+- Pervane: itki kaydındaki çapta iki kanatlı parametrik mesh (kökten uca daralan, yerel hatve açısı atan(p/2πr), p=0.45·D);
+  CW, CCW'nin aynası. Rotor link'inde çanın üstüne görsel ofsetle konur; rotor link'i, itki noktası ve çarpışma diski
+  hardpoint'te kalır. Pervane mesh'leri çap + kod özetiyle önbellekten kopyalanır (COLLADA zaman damgası, K46 bayt eşitliği).
+- trimesh yoksa eski yarı saydam disk kullanılır.
+- Çarpışma kutusu: X500 V2 (kutu z 0.215, merkez yok) ve F450 (merkez yok) kayıtlarında kutu base_link'e ortalıydı; mesh
+  aşağı taştığı için ayaklar zemine X500'de ~13.5 cm, F450'de ~4.9 cm gömülüyordu (VM'de görüldü). Kayıtlara mesh
+  raporunun kutusu ve merkezi yazıldı (X500 0.396×0.396×0.279 m, z −0.102; F450 z −0.049; köken hesap). Mesh hattı artık
+  kayıttaki kutu mesh'i 1 cm'den fazla kapsamıyorsa uyarır.
+- Bilinen eksik: şablon gövdeye tek tip gri malzeme basıyor; PX4 x500'deki karbon dokusu ve beyaz kızak rengi yok.
+- SITL teyidi (GUI açık, n=1, 2.5 m kalkış + 30 s hover + 1 m adım + iniş): Tarot 19k üçgen RTF 0.98/0.88, X500 178k
+  0.99/0.90 (K48 30k'da 0.99/0.87), F450 175k 0.99/0.87 (K48 26k'da 0.97/0.85): sadeleştirmesiz mesh VirGL'de
+  yavaşlatmadı. Hover gazı PX4 tahminiyle %0.2 içinde, ULog uyarısı yok. GUI: Tarot plakası temiz, X500 kızakları ve
+  F450 ayakları zeminde, motorlar ve iki kanatlı pervaneler yerinde, renkler çapraz eşleşiyor. Kalan: pervane kenarları
+  12 kesitli yapı yüzünden basamaklı görünüyor; gövde dokusu yok.

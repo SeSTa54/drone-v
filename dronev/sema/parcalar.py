@@ -129,7 +129,8 @@ class MeshKaynagi(BaseModel):
     ileri_eksen: EksenAdi | Literal["otomatik"] = "otomatik"  # otomatik: hardpoint'lere en iyi uyan 90° adımı
     olcek_carpani: float = Field(default=1.0, gt=0)  # SDF <scale> karşılığı (ör. PX4 standard_vtol 0.001)
     ofset_m: Vec3 = (0.0, 0.0, 0.0)
-    max_ucgen: int = Field(default=10000, ge=100)
+    # K51: sadeleştirme yalnız bu sınırın üstünde; PX4 x500 kendi 178k üçgenli mesh'iyle VirGL'de sorunsuz
+    max_ucgen: int = Field(default=250000, ge=100)
     lisans: str = Field(min_length=1)
     kaynak: str = Field(min_length=1)
     parcalar: list[MeshParcasi] = []

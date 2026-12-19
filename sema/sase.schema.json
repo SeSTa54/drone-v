@@ -117,7 +117,7 @@
           "type": "string"
         },
         "max_ucgen": {
-          "default": 10000,
+          "default": 250000,
           "minimum": 100,
           "title": "Max Ucgen",
           "type": "integer"

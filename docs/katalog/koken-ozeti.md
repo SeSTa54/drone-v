@@ -9,7 +9,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | Kayıt | olculmus | beyan | hesap | tahmin | Tahmin alanları |
 |---|---:|---:|---:|---:|---|
 | dji_f330 | 0 | 4 | 2 | 6 | batarya_montaj, carpisma_kutusu_m, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
-| dji_f450 | 0 | 4 | 3 | 5 | batarya_montaj, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
+| dji_f450 | 0 | 4 | 4 | 5 | batarya_montaj, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_f550 | 0 | 4 | 2 | 6 | batarya_montaj, carpisma_kutusu_m, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_s1000 | 0 | 4 | 2 | 6 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_s900 | 0 | 4 | 3 | 5 | batarya_montaj, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
@@ -19,7 +19,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | hobbyking_q680_v3 | 0 | 2 | 1 | 9 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler, hardpointler.z, kol_kutle_orani, max_pervane_inc, mtow_kg, otopilot_montaj, payload_mount |
 | holybro_qav250 | 0 | 3 | 2 | 7 | batarya_montaj, govde_yaricap_m, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | holybro_s500_v2 | 0 | 3 | 3 | 6 | batarya_montaj, bos_kutle_kg, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
-| holybro_x500_v2 | 0 | 4 | 3 | 5 | batarya_montaj, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
+| holybro_x500_v2 | 0 | 4 | 4 | 5 | batarya_montaj, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
 | iflight_chimera7 | 0 | 3 | 0 | 9 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, govde_yaricap_m, hardpointler, hardpointler.z, kol_kutle_orani, mtow_kg, otopilot_montaj, payload_mount |
 | readytosky_s500 | 0 | 2 | 1 | 9 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
 | readytosky_zd550 | 0 | 2 | 2 | 8 | batarya_montaj, govde_kutu_m, govde_yaricap_m, hardpointler.z, kol_kutle_orani, motor_vida_araligi_mm, mtow_kg, otopilot_montaj, payload_mount |
@@ -182,5 +182,5 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 |---|---:|---:|
 | olculmus | 0 | %0 |
 | beyan | 506 | %42 |
-| hesap | 119 | %10 |
+| hesap | 121 | %10 |
 | tahmin | 586 | %48 |
