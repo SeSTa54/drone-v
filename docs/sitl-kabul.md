@@ -134,3 +134,30 @@ Senaryo `kabul_20` ile aynı (kalkış, 2.5 m, 20 s hover, iniş), GUI açık. K
   sonrası ikisi de uçtu ve geçti (z std 0.0087 / 0.0095 m, xy maks 0.054 / 0.046 m, RTF 0.99/0.78 ve 1.01/0.84).
   **Sonuç: 20/20 gövde geçti.**
 
+## K83: ESC ürün kaydıyla kabul (2026-12-19, main 8cbdf68)
+Çift ve batarya K81 ile aynı; ESC ayrı ürün kaydından (K83). ESC'si değişen 15 gövde GUI açık uçtu, senaryo aynı.
+Kalan 5 gövde (F550, S1000, S900, Tarot 650 Sport, FY650) çiftin ESC değerini kullanıyor, model değişmedi.
+
+| Gövde | ESC | Kütle kg (K81→K83) | İtki oranı (K81→K83) | Hover üretim / PX4 | z std m | xy maks m | RTF ort/min | Sonuç |
+|---|---|---|---|---|---|---|---|---|
+| dji_f330 | hobbywing_xrotor_40a | 1.132→1.110 | 0.302→0.297 | 0.2985 / 0.2978 | 0.0070 | 0.036 | 0.96/0.77 | geçti |
+| dji_f450 | tmotor_air_20a | 1.217→1.249 | 0.426→0.437 | 0.4412 / 0.4410 | 0.0068 | 0.045 | 0.97/0.76 | geçti |
+| foxtech_hover1 | hobbywing_xrotor_40a | 2.385→2.415 | 0.460→0.466 | 0.4710 / 0.4712 | 0.0102 | 0.042 | 1.00/0.82 | geçti |
+| hexsoon_edu450 | tmotor_air_20a | 1.445→1.445 | 0.460→0.460 | 0.4649 / 0.4645 | 0.0082 | 0.047 | 0.97/0.75 | geçti |
+| hexsoon_edu650 | tmotor_air_20a | 2.116→2.116 | 0.467→0.467 | 0.4715 / 0.4709 | 0.0067 | 0.074 | 0.97/0.81 | geçti |
+| hobbyking_q680_v3 | tmotor_air_20a | 1.990→2.014 | 0.439→0.444 | 0.4487 / 0.4482 | 0.0076 | 0.041 | 0.98/0.70 | geçti |
+| holybro_s500_v2 | tmotor_air_20a | 1.357→1.357 | 0.432→0.432 | 0.4367 / 0.4362 | 0.0096 | 0.056 | 0.97/0.75 | geçti |
+| holybro_x500_v2 | tmotor_air_20a | 1.635→1.647 | 0.435→0.438 | 0.4422 / 0.4421 | 0.0070 | 0.047 | 0.98/0.81 | geçti |
+| readytosky_s500 | tmotor_alpha_40a_6s | 1.746→1.924 | 0.455→0.501 | 0.5064 / 0.5059 | 0.0090 | 0.045 | 0.97/0.84 | geçti |
+| readytosky_zd550 | tmotor_air_20a | 2.060→2.084 | 0.454→0.460 | 0.4643 / 0.4637 | 0.0059 | 0.042 | 0.97/0.79 | geçti |
+| readytosky_zd680 | tmotor_air_20a | 2.030→2.054 | 0.448→0.453 | 0.4576 / 0.4571 | 0.0065 | 0.054 | 0.94/0.77 | geçti |
+| tarot_680pro | tmotor_alpha_40a_6s | 2.763→3.030 | 0.480→0.527 | 0.5317 / 0.5311 | 0.0066 | 0.049 | 1.00/0.83 | geçti |
+| tarot_690 | tmotor_alpha_40a_6s | 2.553→2.820 | 0.444→0.490 | 0.4951 / 0.4946 | 0.0083 | 0.047 | 0.96/0.79 | geçti |
+| tarot_xs690 | tmotor_air_20a | 2.105→2.129 | 0.464→0.470 | 0.4743 / 0.4737 | 0.0069 | 0.054 | 0.97/0.73 | geçti |
+| zd850_hexa | tmotor_alpha_40a_6s | 2.698→2.965 | 0.469→0.515 | 0.5204 / 0.5199 | 0.0082 | 0.054 | 0.97/0.71 | geçti |
+
+- Hover gazı üretim/PX4 farkı en fazla %0.23; ULog'da hata/uyarı yok. Airframe id'leri K81'deki değerinde kaldı.
+- 6S gövdelerde ALPHA 40A 6S (54.5 g) kütleyi 0.18–0.27 kg artırdı, itki oranı 0.49–0.53 (kapı %25–70 içinde).
+- EDU450, EDU650, S500 V2: kit kütlesi ESC'yi içerdiği için (K80) toplam kütle değişmedi; şase payı değişti.
+- **Sonuç: 20/20 gövde K83 ile kabul uçuşunu geçiyor.**
+

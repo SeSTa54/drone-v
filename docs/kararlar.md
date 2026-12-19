@@ -1175,7 +1175,7 @@ geçilir. Eşik (%25) değişmedi.
 çift (1.357 kg, 0.432).
 
 ## K83 – ESC ayrı ürün kaydı (strict raporu Ö4) (2026-12-19)
-**Durum:** Kabul (birim test); ESC'si değişen gövdelerin VM SITL kabulü açık
+**Durum:** Kabul; ESC'si değişen 15 gövde VM'de GUI açık uçtu ve geçti (docs/sitl-kabul.md)
 **Bağlam:** ESC kütlesi itki çiftinin alanıydı ve 61 çiftin 60'ında `5 g + 0.8 g/A × en yüksek akım` tahminiydi
 (strict'te 17/20 gövdede kalan alan). ESC motor+pervane çiftinin parçası değil, ayrı bir üründür. Koordinatör kararı
 (sercan kararı ona bıraktı): Ö4 uygulanır, Ö8 (montaj ölçümü) kullanıcı ölçümüne bağlı olduğu için açık kalır.
