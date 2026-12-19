@@ -288,11 +288,14 @@ def test_motor_gorsel_boyutu(motor_id, beklenen):
 
 
 def test_pakette_motor_ve_pervane_gorseli(f450, tmp_path):
-    """K51: her rotor için gövdede motor çanı, rotor link'inde çanın üstünde yöne göre pervane mesh'i."""
+    """K51: her rotor için gövdede motor çanı, rotor link'inde çanın üstünde yöne göre pervane mesh'i. K80: F450
+    mesh'i motorları içerdiği için (motor_dahil) çan yalnız mesh'siz kayıtta çizilir."""
     pytest.importorskip("trimesh")
-    hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
-    kok = ET.parse(hedef / "model.sdf").getroot()
-    assert len([v for v in kok.findall(".//link[@name='base_link']/visual") if v.find("geometry/cylinder") is not None]) == 4
+    for cb, can in ((f450, 0), (f450.model_copy(update={"sase": f450.sase.model_copy(update={"mesh": None})}), 4)):
+        hedef = paket_yaz(cb, fizik_hesapla(cb), tmp_path / str(can), yollar.SABLONLAR)
+        kok = ET.parse(hedef / "model.sdf").getroot()
+        assert len([v for v in kok.findall(".//link[@name='base_link']/visual")
+                    if v.find("geometry/cylinder") is not None]) == can
     for r in sorted(f450.sase.hardpointler, key=lambda h: h.motor_no):
         uri = kok.find(f".//link[@name='rotor_{r.motor_no}']/visual/geometry/mesh/uri").text
         assert uri.endswith(f"pervane_{r.yon.value.lower()}.dae") and (hedef / "meshes" / uri.rsplit("/", 1)[1]).exists()
@@ -331,7 +334,8 @@ def test_mesh_motorlu_temsili_motor_yok(f450):
     from dronev.sdf.paket import baglam, ortam
     pm = {"CW": "p_cw.dae", "CCW": "p_ccw.dae"}
     bag = baglam(f450, fizik_hesapla(f450))
-    bag["m"] |= {"gorsel_mesh": "g.dae", "pervane_mesh": pm, "mesh_uyarilari": [], "gorsel_renkli": True}
+    bag["m"] |= {"gorsel_mesh": "g.dae", "pervane_mesh": pm, "mesh_uyarilari": [], "gorsel_renkli": True,
+                 "motor_meshte": False}
     sablon = ortam(yollar.SABLONLAR).get_template("model.sdf.j2")
     kok = ET.fromstring(sablon.render(**bag))
     assert kok.find(".//visual[@name='motor_1_gorsel']") is not None

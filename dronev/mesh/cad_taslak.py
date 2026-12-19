@@ -162,8 +162,11 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     else:
         z0 = float(np.mean(P[:, 2]))
         notlar.append("gövde plakası bulunamadı: orijin motor yuvası düzleminde")
-    tepe = montaj_yuksekligi_xy(hepsi, P[:, :2])
-    tepe = float(hepsi.bounds[1][2]) if tepe is None else tepe
+    if motorlar is not None:   # K65: motorlu montajda hardpoint z = motor tepesi
+        tepe = montaj_yuksekligi_xy(hepsi, P[:, :2])
+        tepe = float(hepsi.bounds[1][2]) if tepe is None else tepe
+    else:                      # K80: motor yuvası yüzeyi (K61 yuva katmanı; mesh hattının hizalamasıyla aynı tanım)
+        tepe = float(np.median(P[:, 2]))
     for g, *_ in govdeler:
         g.apply_translation([0.0, 0.0, -z0])
     P[:, 2] = tepe - z0

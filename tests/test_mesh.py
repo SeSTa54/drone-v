@@ -681,3 +681,27 @@ def test_pervane_ust_siniri_ve_beyan(tmp_path):
     (tmp_path / "veri" / "cad").mkdir(parents=True)
     assert _veriye_gore(tmp_path / "veri" / "cad" / "q.glb", tmp_path / "veri") == "cad/q.glb"
     assert _veriye_gore(tmp_path / "q.glb", tmp_path / "veri") == str((tmp_path / "q.glb").resolve())
+
+
+def test_hizalama_motor_yuvasi_yuzeyine(f450, tmp_path):
+    """K80: hardpoint yanındaki küçük çıkıntı (vida başı) hizalamayı bozmaz; yuva yüzeyi hardpoint z'sine oturur."""
+    from dronev.mesh.hat import yuva_yuksekligi
+    parcalar = [trimesh.creation.box((0.14, 0.14, 0.002)).apply_translation((0, 0, z)) for z in (0.0, 0.03)]
+    for i in range(4):
+        a = math.radians(45 + 90 * i)
+        c, s_ = math.cos(a), math.sin(a)
+        kol = trimesh.creation.box((0.22, 0.016, 0.016))
+        kol.apply_transform(trimesh.transformations.rotation_matrix(a, (0, 0, 1)))
+        kol.apply_translation((0.15 * c, 0.15 * s_, 0.015))
+        yuva = trimesh.creation.cylinder(0.02, 0.006).apply_translation((0.256 * c, 0.256 * s_, 0.026))
+        vida = trimesh.creation.cylinder(0.0025, 0.006).apply_translation((0.243 * c, 0.243 * s_, 0.032))
+        parcalar += [kol, yuva, vida]
+    yol = tmp_path / "vidali.stl"
+    trimesh.util.concatenate(parcalar).export(yol)
+    hp = [h.model_copy(update={"xyz_m": (np.sign(h.xyz_m[0]) * 0.181, np.sign(h.xyz_m[1]) * 0.181, 0.028)})
+          for h in f450.sase.hardpointler]
+    sase = f450.sase.model_copy(update={"hardpointler": hp, "mesh": None})
+    r = mesh_isle(yol, _mk(birim="m", ileri_eksen="+x"), sase, tmp_path / "o")
+    cikti = trimesh.load(tmp_path / "o" / r.gorsel_dosya, force="mesh")
+    assert yuva_yuksekligi(cikti, sase) == pytest.approx(0.028, abs=1e-3)
+    assert cikti.bounds[1][2] == pytest.approx(0.034, abs=1e-3)      # vida başı yuvanın 6 mm üstünde kalır

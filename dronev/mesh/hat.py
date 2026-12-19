@@ -550,6 +550,24 @@ def montaj_yuksekligi(mesh, sase: Sase, yaricap_m: float = 0.02, ornek: int = 40
     return montaj_yuksekligi_xy(mesh, [h.xyz_m[:2] for h in sase.hardpointler], yaricap_m, ornek)
 
 
+def yuva_yuksekligi(mesh, sase: Sase, en_cok_m: float = 0.02) -> float | None:
+    """K80: hardpoint'lerin yakınında (≤ 2 cm) K61 ile bulunan yüksek güvenli motor yuvalarının z medyanı. Her
+    hardpoint için bir yuva bulunamazsa None."""
+    from .motor_tespit import motor_noktalari
+    vida = max(sase.motor_vida_araligi_mm) / 1000 if sase.motor_vida_araligi_mm else 0.019
+    tespit = [t for t in motor_noktalari(mesh, vida + 0.006) if t.guven == "yuksek"]
+    if not tespit:
+        return None
+    P = np.array([t.xyz_m for t in tespit])
+    z = []
+    for h in sase.hardpointler:
+        d = np.hypot(*(P[:, :2] - np.asarray(h.xyz_m[:2])).T)
+        if d.min() > en_cok_m:
+            return None
+        z.append(P[int(np.argmin(d)), 2])
+    return float(np.median(z))
+
+
 def montaj_yuksekligi_xy(mesh, noktalar_xy, yaricap_m: float = 0.02, ornek: int = 40000) -> float | None:
     """montaj_yuksekligi'nin Sase'siz biçimi (K64 ek: CAD taslağı aynı tanımla hizalanır)."""
     trimesh = _trimesh()
@@ -659,11 +677,20 @@ def mesh_isle(yol: Path, mk: MeshKaynagi, sase: Sase, hedef_dizin: Path, veri_ko
         if ikinci - en_iyi < 1e-3:
             uyarilar.append("ileri yön simetri nedeniyle belirsiz (X şasede normal); burun +X kabul edildi")
 
-    # 5) Düşey ince ayar: mesh üstü yerine hardpoint çevresindeki montaj yüzeyi hardpoint düzlemine oturur
-    if not any(mk.ofset_m) and (tepe := montaj_yuksekligi(mesh, sase)) is not None and abs(z_hp - tepe) > 5e-4:
-        tasi(_oteleme([0.0, 0.0, z_hp - tepe]))
-        uyarilar.append(f"montaj yüzeyi (hardpoint çevresindeki en üst nokta) mesh tepesinin {(z_hp - tepe) * 100:.1f} cm "
-                        "altında: hizalama mesh tepesine değil montaj yüzeyine göre yapıldı (bilgi)")
+    # 5) Düşey ince ayar: mesh üstü yerine hardpoint düzlemine oturacak yüzey. K80: hardpoint z kayıtta motor yuvası
+    # yüzeyidir (K45); mesh motorları içeriyorsa (motor_dahil, K65) motor tepesidir. Yuva yüzeyi K61 tespitinden (yuva
+    # katmanının alan merkezi; vida başı/çıkıntı gibi küçük tepeler elenir), bulunamazsa çevredeki en üst nokta.
+    if not any(mk.ofset_m):
+        tepe, tanim = None, "hardpoint çevresindeki en üst nokta"
+        if not mk.motor_dahil:
+            tepe = yuva_yuksekligi(mesh, sase)
+            tanim = "motor yuvası yüzeyi" if tepe is not None else tanim
+        if tepe is None:
+            tepe = montaj_yuksekligi(mesh, sase)
+        if tepe is not None and abs(z_hp - tepe) > 5e-4:
+            tasi(_oteleme([0.0, 0.0, z_hp - tepe]))
+            uyarilar.append(f"montaj yüzeyi ({tanim}) mesh tepesinin {(z_hp - tepe) * 100:.1f} cm altında: hizalama "
+                            "mesh tepesine değil montaj yüzeyine göre yapıldı (bilgi)")
 
     boyut = mesh.bounds[1] - mesh.bounds[0]
     merkez = mesh.bounds.mean(axis=0)
