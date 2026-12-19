@@ -1,0 +1,18 @@
+{
+  "sema_surumu": "1.1",
+  "id": "dji_e310_esc",
+  "uretici": "dji",
+  "model": "DJI E310 ESC (E310 tuned propulsion system)",
+  "hucre_min": 2,
+  "hucre_max": 4,
+  "surekli_akim_a": 20.0,
+  "kutle_kg": 0.043,
+  "kablo_dahil": true,
+  "kaynak": "https://www.dji.com/e310/spec (www-v1.dji.com/e310/spec.html): ESC 'Max Allowable Current (Persistent) 20 A; Battery 2S ~ 4S LiPo; Weight (with Cable) 43 g; Weight (without Cable) 30 g'; erişim 2026-12-19 (K83)",
+  "koken": {
+    "hucre_min": "beyan",
+    "hucre_max": "beyan",
+    "surekli_akim_a": "beyan",
+    "kutle_kg": "beyan"
+  }
+}

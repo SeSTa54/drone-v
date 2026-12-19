@@ -7,19 +7,21 @@ from pydantic import ValidationError
 
 from ..hatalar import KatalogHatasi, SemaHatasi
 from .build import CozulmusBuild, DroneBuild
-from .parcalar import BataryaProfili, ItkiCifti, Motor, Sase
+from .parcalar import BataryaProfili, Esc, ItkiCifti, Motor, Sase
 
 MIN_PERVANE_ORANI = 0.6  # K44
 
-_KLASORLER = {"saseler": Sase, "itki": ItkiCifti, "bataryalar": BataryaProfili, "motorlar": Motor}
+_KLASORLER = {"saseler": Sase, "itki": ItkiCifti, "bataryalar": BataryaProfili, "motorlar": Motor, "escler": Esc}
 
 
 class Katalog:
-    def __init__(self, saseler, itkiler, bataryalar, motorlar=None):
+    def __init__(self, saseler, itkiler, bataryalar, motorlar=None, escler=None):
         self._sase = saseler
         self._itki = itkiler
         self._batarya = bataryalar
         self._motor = motorlar or {}
+        self._esc = escler or {}
+        self._oneri_esc: dict[str, str] = {}
 
     @classmethod
     def yukle(cls, kok: Path, motor_denetimi: bool = True) -> "Katalog":
@@ -36,7 +38,9 @@ class Katalog:
                     raise KatalogHatasi(f"{klasor}: '{kayit.id}' id'si iki kez tanımlı ({yol.name})")
                 tablo[kayit.id] = kayit
             tablolar[klasor] = tablo
-        k = cls(tablolar["saseler"], tablolar["itki"], tablolar["bataryalar"], tablolar["motorlar"])
+        k = cls(tablolar["saseler"], tablolar["itki"], tablolar["bataryalar"], tablolar["motorlar"],
+                tablolar["escler"])
+        k._oneri_esc = _oneri_esc_yukle(kok / "oneri_bilesen")
         if motor_denetimi:
             k.motor_denetimi()
         return k
@@ -77,6 +81,17 @@ class Katalog:
     def batarya(self, id_: str) -> BataryaProfili:
         return self._al(self._batarya, id_, "batarya")
 
+    def esc(self, id_: str) -> Esc:
+        return self._al(self._esc, id_, "ESC")
+
+    def onerilen_esc(self, sase_id: str) -> str | None:
+        """K83: gövde üreticisinin önerdiği/kitle gelen ESC'nin katalog kaydı (oneri_bilesen esc.katalog_esc_id)."""
+        return self._oneri_esc.get(sase_id)
+
+    def uyumlu_escler(self, itki: ItkiCifti) -> list[Esc]:
+        """K83: hücre aralığı ve akımı itki çiftine uyan ESC kayıtları (id sırasıyla)."""
+        return [e for _, e in sorted(self._esc.items()) if e.uyumlu_mu(itki) is None]
+
     def uyumlu_itki_ciftleri(self, sase: Sase) -> list[ItkiCifti]:
         """Şasenin pervane ve motor vida aralığı kısıtına uyan itki çiftleri (doküman 2B).
 
@@ -101,4 +116,28 @@ class Katalog:
         if not any(abs(itki.motor_vida_araligi_mm - v) < 0.5 for v in sase.motor_vida_araligi_mm):
             raise KatalogHatasi(
                 f"motor vida aralığı {itki.motor_vida_araligi_mm} mm şasede yok ({sase.motor_vida_araligi_mm} mm)")
-        return CozulmusBuild(build=build, sase=sase, itki=itki, batarya=bat)
+        esc = None
+        if build.esc_id is not None:
+            esc = self.esc(build.esc_id)
+            if (neden := esc.uyumlu_mu(itki)) is not None:
+                raise KatalogHatasi(neden)
+            itki = esc_ile(itki, esc)
+        return CozulmusBuild(build=build, sase=sase, itki=itki, batarya=bat, esc=esc)
+
+
+def _oneri_esc_yukle(dizin: Path) -> dict[str, str]:
+    sonuc = {}
+    for yol in sorted(dizin.glob("*.json")):
+        d = json.loads(yol.read_text(encoding="utf-8"))
+        if (e := d.get("esc")) and e.get("katalog_esc_id"):
+            sonuc[d["sase_id"]] = e["katalog_esc_id"]
+    return sonuc
+
+
+def esc_ile(itki: ItkiCifti, esc: Esc) -> ItkiCifti:
+    """K83: etkin itki çifti: ESC kütlesi ve kökeni ESC ürün kaydından. Fizik, Monte Carlo ve strict kapısı
+    `itki.esc_kutle_kg` okumaya devam eder; çift kaydı diskte değişmez."""
+    koken = dict(itki.koken)
+    koken["esc_kutle_kg"] = esc.koken_of("kutle_kg")
+    dayanak = {k: v for k, v in itki.dayanak.items() if k != "esc_kutle_kg"}
+    return itki.model_copy(update={"esc_kutle_kg": esc.kutle_kg, "koken": koken, "dayanak": dayanak})
