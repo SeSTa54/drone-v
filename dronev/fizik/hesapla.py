@@ -52,6 +52,9 @@ def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
     for tur, kayit in (("şase", cb.sase), ("itki çifti", cb.itki), ("batarya", cb.batarya)):
         if kayit.tahmini_alanlar:  # K42: alan bazlı köken
             uyarilar.append(f"{tur} '{kayit.id}' tahmini alanlar: {', '.join(kayit.tahmini_alanlar)}")
+        if tg := kayit.tahmin_girdili_alanlar:  # K78: "hesap" ama girdisi tahmin
+            uyarilar.append(f"{tur} '{kayit.id}' tahmin girdili hesap alanları: "
+                            + "; ".join(f"{a} ← {', '.join(k)}" for a, k in tg.items()))
     w_min = cb.itki.omega_min_olculmus_rad_s
     if w_min is not None and h["omega_hover_rad_s"] < w_min:  # K41
         uyarilar.append(f"hover ω={h['omega_hover_rad_s']:.0f} rad/s itki tablosunun ölçülen en düşük devrinin "

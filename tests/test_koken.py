@@ -98,6 +98,16 @@ def test_katalog_goc_yerinde_ve_tekrarlanabilir(tmp_path):
     assert {p.name: y for p, y in yapilan}[hp.name].startswith("katsayi")
     for klasor in ("saseler", "bataryalar", "itki"):  # göç depodaki 1.1 dosyalarını aynen üretir
         for y in (veri / klasor).glob("*.json"):
+            depo = json.loads((yollar.VERI / klasor / y.name).read_text())
+            hesap_1_1 = {a for a, v in depo.get("koken", {}).items()
+                         if v == "hesap" and klasor == "saseler" and a not in Sase._HESAP_1_0}
+            if hesap_1_1:  # 1.0 bu alanları "hesap" ifade edemez (ör. S1000 beyanlardan türetilmiş kütle, K76)
+                goc = json.loads(y.read_text())
+                assert {a: v for a, v in goc["koken"].items() if a not in hesap_1_1} == \
+                    {a: v for a, v in depo["koken"].items() if a not in hesap_1_1}, y.name
+                assert {k: v for k, v in goc.items() if k != "koken"} == \
+                    {k: v for k, v in depo.items() if k != "koken"}, y.name
+                continue
             assert y.read_text() == (yollar.VERI / klasor / y.name).read_text(), y.name
     assert katalog_goc(veri) == []
 

@@ -23,6 +23,17 @@
   },
   "additionalProperties": false,
   "properties": {
+    "dayanak": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "default": {},
+      "title": "Dayanak",
+      "type": "object"
+    },
     "esc_kutle_kg": {
       "minimum": 0,
       "title": "Esc Kutle Kg",

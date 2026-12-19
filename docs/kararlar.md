@@ -1059,3 +1059,22 @@ için eklenmedi). Printables ve Thingiverse bu ortamdan erişilemiyor (site tara
 yapılmaz). GrabCAD modellerinin lisansı ticari kullanıma açık değil (CLAUDE.md: kullanılmaz). Sonuç: 15 gövde
 parametrik görselle kalır; açık iş: üreticiden (Holybro/Hexsoon/Tarot) resmi STEP veya kullanıcının elle eklediği
 lisanslı dosya gelirse `cad-taslak` + `cad-capraz` zinciri hazır.
+
+## K78 – Köken yayılımı (dayanak) ve fiziksel varsayım denetimi (2026-12-19)
+**Durum:** Kabul (dayanak); denetim önerileri onay bekliyor
+**Bağlam:** sercan bütün fiziksel tahminlerin ve sabitlerin denetlenmesini, özellikle K75'teki 0.45 kol kütle oranının
+dayanağının araştırılmasını ve tahmini girdiden hesaplanan bir değerin yalnız "hesap" etiketiyle belirsizliğini
+kaybetmesinin önlenmesini istedi. Rapor: `PHYSICAL_ASSUMPTIONS_AUDIT.md`; analiz: `araclar/belirsizlik_analizi.py`.
+**Karar:**
+- `Sase` ve `ItkiCifti`'ye isteğe bağlı `dayanak: {alan: [alan:<ad> | sabit:<AD> | varsayim:<ad>]}`. Etkin köken:
+  `hesap` alanında girdilerin en zayıfı; tahmin girdili hesap alanları fizik uyarısında ve `koken-ozeti`'nde
+  (`hesap←tahmin`) ayrıca görünür. Etiket dosyada değişmez; sabitlerin kökeni `dronev/sema/dayanak.py` SABITLER'de.
+- `cad_taslak` yoğunluktan hesaplanan boş kütle, kol oranı ve atalet için dayanağı yazar; 0.45 adlandırıldı
+  (`KOL_KUTLE_ORANI_VARSAYILAN`, değer aynı). X500 V2 ve F550 atalet/CoG dayanağı eklendi. S1000/S900 türetilmiş boş
+  kütle ve kol oranı `beyan` → `hesap` (K42 tanımı).
+- 0.45 değiştirilmedi. Veri: karbon boru 0.36–0.44 (X500 STEP, S900, S1000), kalıp plastik 0.61–0.74 (F550, F330).
+- Devir dayanağı: 60/60 ham tabloda rpm_max/(KV·V) 0.53–0.92; elektriksel devir dışlandı. kf'ye "devir bilinmiyor"
+  dayanağı eklenmedi (her build'e anlamsız uyarı olurdu).
+**Açık (onay gerekir):** kol oranı malzeme sınıfı değerleri; boş kütle regresyonu `1.96·D^2.04`; ESC konumu ve
+S1000/S900 ESC çift sayımı; pervane ataleti m·r²/3; Strict/Engineering/Prototype doğruluk modları; `rpm_dayanagi:
+kv_tutarli`.

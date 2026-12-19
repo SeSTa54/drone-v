@@ -570,6 +570,17 @@
       "default": null,
       "title": "Carpisma Merkezi M"
     },
+    "dayanak": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "default": {},
+      "title": "Dayanak",
+      "type": "object"
+    },
     "frame_duzeni": {
       "$ref": "#/$defs/FrameDuzeni"
     },
