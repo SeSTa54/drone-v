@@ -1046,9 +1046,13 @@ düzen aynı ve |Δr| ≤ max(%3, 6 mm); 6 mm K61 geometrik tespitin gerçek mes
 dingilinden (F330 0.165, F550 0.275, T650 0.300 m), taslak motor yuvası yüzeyinin alan merkezinden. F330/F550/X500'de
 taslak 5 mm içeride: yuva plakası kol tarafına uzadığı için alan merkezi içe kayıyor. Delik merkezlerinden (vida
 deliği çiftleri) eksen bulma denendi: kol üzerindeki kablo/hafifletme delikleri karıştığı için daha kötü sonuç verdi,
-elendi. Δz farkları ölçüm hatası değil, orijin tanımı farkı: taslak orijini gövde plakalarının orta düzlemi, eski
-katalog kayıtlarında (F450, X500, Tarot) orijin farklı seçilmiş; uçuşu etkilemiyor (K75 F450 uçuşu). Açık iş: katalog
-orijinlerini taslak tanımına çekmek (kayıt ve SITL tablosu birlikte değişir).
+elendi. Δz farkları orijinden değil hardpoint z tanımından (inceleme, 2026-12-19): orijin her iki tarafta plaka
+yığınının orta düzlemi (K45 kuralı). Katalogda F450 (0.019) ve X500 (0.011) hardpoint z'si motor yuvası üst yüzü,
+Tarot (0.032) motor üstü (`veri/katalog/cad/*.json` olcumler); taslak ise `montaj_yuksekligi` ile hardpoint çevresinde
+2 cm içindeki en üst noktayı alır: motorları adsız içeren tek parça mesh'lerde (F450, X500 DAE) bu motor üstüdür
+(+25 mm), motorsuz Tarot parçalarında yuva yüzüdür (−31 mm). Hat mesh'i hardpoint'e göre hizaladığından görsel ve uçuş
+değişmez (K75/K76 uçuşları). Açık iş: hardpoint z tanımını kayıtlarda tekleştirmek (yuva yüzü önerilir; motor üstü
+ayrı alan) ve taslakta adsız motor gövdesini ayırt etmek; kayıt + SITL tablosu birlikte değişeceği için ayrı iş.
 
 **SITL (VM, GUI açık) – F550 hexa, CAD montajından taslak:** taslak hexa_x, yönler M1..M6 CW CCW CW CCW CCW CW (katalogla
 aynı; KM toplamı 0), hardpoint z birebir. Taslak olduğu gibi `olustur`'dan geçemedi: (1) pervane sınırı 0.8×komşu
