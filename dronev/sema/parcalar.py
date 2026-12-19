@@ -104,6 +104,8 @@ class ItkiCifti(BaseModel):
     kf: float = Pozitif
     km: float = Pozitif
     omega_max_rad_s: float = Pozitif
+    # K41: tablodaki en düşük ölçülmüş devir; None = tablo yok (tahmini kayıt). Hover bunun altındaysa dışdeğerleme
+    omega_min_olculmus_rad_s: float | None = Field(default=None, gt=0)
     motor_kutle_kg: float = Pozitif
     pervane_kutle_kg: float = Pozitif
     esc_kutle_kg: float = Field(ge=0)

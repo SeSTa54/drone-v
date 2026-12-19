@@ -59,6 +59,19 @@
       "title": "Omega Max Rad S",
       "type": "number"
     },
+    "omega_min_olculmus_rad_s": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Omega Min Olculmus Rad S"
+    },
     "pervane_adim_inc": {
       "exclusiveMinimum": 0,
       "title": "Pervane Adim Inc",

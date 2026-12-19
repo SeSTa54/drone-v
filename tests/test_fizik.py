@@ -115,3 +115,14 @@ def test_asal_ucgen_kutu_ve_duzlemsel_sinir():
     assert {k.ad: k.gecti for k in atalet_kontrol(kutu_ataleti(12, (1, 2, 3)))}["atalet_asal_ucgen"]
     # ince düz levha: Izz = Ixx + Iyy (eşitlik sınırı) geçer
     assert {k.ad: k.gecti for k in atalet_kontrol(kutu_ataleti(1, (1, 2, 1e-9)))}["atalet_asal_ucgen"]
+
+
+def test_hover_tablo_altinda_disdegerleme_uyarisi(f450):
+    """K41: hover ω ölçülen en düşük devrin altındaysa uyarı; içindeyse uyarı yok."""
+    fs = fizik_hesapla(f450)
+    altta = f450.model_copy(update={"itki": f450.itki.model_copy(
+        update={"omega_min_olculmus_rad_s": fs.omega_hover_rad_s * 1.1})})
+    icinde = f450.model_copy(update={"itki": f450.itki.model_copy(
+        update={"omega_min_olculmus_rad_s": fs.omega_hover_rad_s * 0.9})})
+    assert any("K37" in u and "dışdeğerleme" in u for u in fizik_hesapla(altta).uyarilar)
+    assert not any("dışdeğerleme" in u for u in fizik_hesapla(icinde).uyarilar)

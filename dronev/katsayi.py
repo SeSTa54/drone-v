@@ -96,6 +96,7 @@ def uydur(ham: dict) -> tuple[dict, dict]:
         "sema_surumu": "1.0", "id": ham["id"], "motor_id": ham["motor_id"], "pervane_inc": ham["pervane_inc"],
         "pervane_adim_inc": ham["pervane_adim_inc"], "hucre": ham["hucre"],
         "kf": float(f"{kf:.4g}"), "km": float(f"{km:.4g}"), "omega_max_rad_s": round(float(w.max()), 2),
+        "omega_min_olculmus_rad_s": round(float(w.min()), 2),
         "motor_kutle_kg": ham["motor_kutle_kg"], "pervane_kutle_kg": ham["pervane_kutle_kg"],
         "esc_kutle_kg": ham["esc_kutle_kg"], "motor_vida_araligi_mm": ham["motor_vida_araligi_mm"],
         "zaman_sabiti_yukari_s": ham.get("zaman_sabiti_yukari_s", 0.0125),

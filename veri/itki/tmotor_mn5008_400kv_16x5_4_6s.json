@@ -8,6 +8,7 @@
   "kf": 6.194e-05,
   "km": 1.183e-06,
   "omega_max_rad_s": 750.32,
+  "omega_min_olculmus_rad_s": 359.08,
   "motor_kutle_kg": 0.132,
   "pervane_kutle_kg": 0.0337,
   "esc_kutle_kg": 0.028,

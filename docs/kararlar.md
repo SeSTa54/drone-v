@@ -398,3 +398,10 @@ PX4 ağacına kopyalanmaz.
 km'yi 4 kat değiştirir, oranı değiştirmez (v0.3 ADR-037).
 **Karar:** Ham tabloda isteğe bağlı `rpm_dayanagi`: `mekanik_olcum` | `uretici_beyani` | `bilinmiyor` (varsayılan). Geçersiz değer
 reddedilir. Değer denetim raporunda ve tabloda görünür; itki kayıtları değişmez. Teyit kaynağı bulunan tablolar güncellenir.
+
+## K41 – Hover devrinin ölçülen tablo aralığına göre denetimi (2026-12-19)
+**Durum:** Kabul
+**Karar:** `ItkiCifti.omega_min_olculmus_rad_s` (isteğe bağlı) `dronev katsayi` tarafından tablonun en düşük devrinden yazılır;
+38 itki kaydı ham tablolardan yeniden üretildi (yalnız bu alan eklendi). Fizik sonucunda hover ω bu değerin altındaysa
+dışdeğerleme uyarısı verilir (kapı değil). Ham tablosu olmayan tahmini kayıtlarda alan boştur.
+**Sonuç:** Toplu rapordaki 19 seçimin hiçbiri tablonun altında hover etmiyor; hepsi yeni atalet kontrolünden (K36) de geçiyor.
