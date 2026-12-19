@@ -628,7 +628,7 @@ dronev yalnız gövde mesh'i ve yarı saydam pervane diski çiziyordu.
   12 kesitli yapı yüzünden basamaklı görünüyor; gövde dokusu yok.
 
 ## K52 – Parça renkleri ve düzgün pervane kanadı (2026-12-19)
-**Durum:** Kabul (GUI teyidi bekliyor)
+**Durum:** Kabul (SITL ve GUI teyitli)
 **Bağlam:** K51 sonrası iki görsel eksik kaldı: şablon gövdeye tek tip gri malzeme basıyordu (PX4 x500'ün parça
 renkleri kayboluyordu), pervane kanadı 12 kutu kesitten oluştuğu için kenarları basamaklıydı.
 **Karar:**
@@ -642,3 +642,7 @@ renkleri kayboluyordu), pervane kanadı 12 kutu kesitten oluştuğu için kenarl
 - Renksiz kaynak (F450 Open-UAV tek geometri) eskisi gibi gri kalır; renk uydurulmaz.
 - Pervane: kanat, 28 istasyon × 16 noktalı mercek kesitlerinden örülmüş kapalı yüzey (veter kökten %35R'ye genişler,
   uçta yuvarlanır; kalınlık veterin %8'i; hatve atan(p/2πr)). 1 920 üçgen, su geçirmez. Yalnız görüntü.
+- SITL/GUI teyidi (n=1, ogre): RTF Tarot 0.99/0.85, X500 0.98/0.85, F450 0.97/0.86; hover gazı tahminle %0.2 içinde,
+  ULog uyarısı yok. X500 karbon gövde, gri kızak, sarı anten tutucu, FMU kartı görünüyor; Tarot turuncu arka ayaklar;
+  pervane kenarı düzgün ve dönüyor; siyah/görünmez malzeme yok. Kalan fark: kızak ve FMU kartı PX4 x500'e göre daha
+  koyu (DAE'de yalnız diffuse yazılıyor, ambient/specular yok); görsel önem düşük.
