@@ -8,7 +8,9 @@ olduğundan hata azalır (T06c deseni).
 Deney: yerde N s boyunca (1) Gazebo yer gerçeği yaw'ı, (2) PX4 manyetometresi (MAVLink HIGHRES_IMU/SCALED_IMU,
 PX4 gövde FRD), (3) EKF yaw'ı (ATTITUDE) ve (4) PX4'ün kullandığı sapma (EKF2_MAG_DECL) kaydedilir.
 Simülasyonun 'gördüğü' sapma D_sim = ψ_gerçek − ψ_manyetik; beklenen EKF hatası = D_px4 − D_sim.
-İkinci koşuda `--decl <derece>` ile EKF2_DECL_TYPE=0 ve EKF2_MAG_DECL=D_sim verilir: hipotez doğruysa hata ~0'a iner.
+İkinci koşuda `--decl <derece>` ile EKF2_DECL_TYPE=2 ve EKF2_MAG_DECL=D_sim verilir: hipotez doğruysa hata ~0'a iner.
+Not (PX4 v1.18 mag_control.cpp getMagDeclination): EKF2_MAG_DECL yalnız bit 1 (SAVE_GEO_DECL) açıkken
+kullanılır; DECL_TYPE=0 sapmayı 0 yapar (parametre açıklaması aksini söylese de).
 Parametreler yalnız çalışma zamanında (PX4_PARAM_*) verilir; PX4 kaynakları ve dünya dosyası değişmez.
 """
 
@@ -78,12 +80,13 @@ def main(argv=None) -> int:
     ap.add_argument("--airframe", type=int, default=4001)
     ap.add_argument("--out", required=True)
     ap.add_argument("--sure", type=float, default=30.0, help="yerde ölçüm süresi (s)")
-    ap.add_argument("--decl", type=float, default=None, help="EKF2_DECL_TYPE=0 ve EKF2_MAG_DECL=<derece>")
+    ap.add_argument("--decl", type=float, default=None, help="EKF2_DECL_TYPE=<--decl-type> ve EKF2_MAG_DECL=<derece>")
+    ap.add_argument("--decl-type", type=int, default=2, help="bit0 geo kullan, bit1 EKF2_MAG_DECL kullan/kaydet")
     ap.add_argument("--no-gui", action="store_true")
     a = ap.parse_args(argv)
     params = {"NAV_DLL_ACT": 0}
     if a.decl is not None:
-        params.update({"EKF2_DECL_TYPE": 0, "EKF2_MAG_DECL": a.decl})
+        params.update({"EKF2_DECL_TYPE": a.decl_type, "EKF2_MAG_DECL": a.decl})
     out = Path(a.out).expanduser()
     cfg = SitlConfig(px4_dir=Path(a.px4).expanduser(), sim_model=a.model, airframe=a.airframe, run_dir=out / "logs",
                      gui=not a.no_gui, px4_params=params)
