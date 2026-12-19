@@ -965,7 +965,6 @@ kararı, FR-07) ve `itki_raporu` (ham tablo varsa K69 raporunun input_sha256'sı
 Üretim, itki raporu durumuna göre durdurulmaz: bugün 60/60 tablo SPEED_UNKNOWN; durdurmak bütün katalogu kapatırdı.
 Durum pakette görünür, karar kullanıcıda.
 
-
 ## K71 – ros2-agent-kit'ten proje düzeyi ajan kapıları ve kanıt defteri (2026-12-19)
 **Durum:** Kabul (sercan isteği: "uygun olanları proje seviyesinde entegre et")
 **Karar:** `docs/arastirma/ros2-agent-kit-degerlendirme.md`. Eklenti kurulmaz (global ayar, ROS'a özgü); fikirler
