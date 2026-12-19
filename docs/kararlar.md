@@ -910,7 +910,7 @@ Görsel mesh kullanılan ve `motor_dahil` olan modelde `motor_N_gorsel` çizilme
 olduğu için yeniden yazıldı: montaj yüzeyi mesh tepesinin N cm altında, hizalama montaj yüzeyine göre.
 
 ## K66 – Zemine değen konveks parçada yalnız alt dilim kutu (2026-12-19)
-**Durum:** Öneri (birim test; VM'de yer/uçuş teyidi bekleniyor)
+**Durum:** Kabul (VM: 6 gövde GUI açık uçuş geçti; yerde ivme std 0.0042–0.0046 m/s², temas kopması 0; S500 ayakları eğriyi izleyen konveks parçalar + tabanda 2 cm kutu)
 **Bağlam:** K62 ek'te zemine değen konveks parçanın tamamı eksen hizalı kutuya çevrilmişti. S500 V2'nin eğri ayaklarında
 bu kutu ayak ile gövde arasındaki boşluğu da dolduruyordu (açık bulgu).
 **Karar:** Zemine değen parça z = zemin + 2 cm düzleminde ikiye ayrılır. Alt dilim, parçanın o dilimdeki kesitinin xy
