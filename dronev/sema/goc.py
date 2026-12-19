@@ -49,19 +49,25 @@ def koken_ozeti(katalog) -> str:
     satirlar = ["# Katalog köken özeti", "", "`dronev koken-ozeti` tarafından üretildi. Elle düzenlemeyin.", "",
                 ("Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip olduğunu gösterir (K42). "
                  "olculmus: bu projede ölçüldü; beyan: üretici/kaynak değeri; hesap: açık bir yöntemle türetildi; "
-                 "tahmin: varsayım veya mertebe. Alt alan etiketleri (ör. hardpointler.z) ayrıca listelenir."), ""]
+                 "tahmin: varsayım veya mertebe. Alt alan etiketleri (ör. hardpointler.z) ayrıca listelenir. "
+                 "K78: `hesap←tahmin` sütunu, etiketi hesap olup dayanağındaki girdilerden biri tahmin olan alanları "
+                 "sayar (bunlar `hesap` sütununda da sayılır; etkin belirsizlikleri tahmin düzeyindedir)."), ""]
     toplam = Counter()
     for baslik, kayitlar in (("Şaseler", katalog._sase), ("İtki çiftleri", katalog._itki),
                              ("Motorlar", katalog._motor), ("Bataryalar", katalog._batarya)):
-        satirlar += [f"## {baslik}", "", "| Kayıt | " + " | ".join(k.value for k in sira) + " | Tahmin alanları |",
-                     "|---|" + "---:|" * len(sira) + "---|"]
+        satirlar += [f"## {baslik}", "", "| Kayıt | " + " | ".join(k.value for k in sira)
+                     + " | hesap←tahmin | Tahmin alanları |", "|---|" + "---:|" * (len(sira) + 1) + "---|"]
         for id_, k in sorted(kayitlar.items()):
             c = Counter(k.koken[a] for a in k.KOKEN_ZORUNLU if a in k.koken)
+            tg = [a for a in k.tahmin_girdili_alanlar if a in k.KOKEN_ZORUNLU]
             toplam.update(c)
-            satirlar.append(f"| {id_} | " + " | ".join(str(c[s]) for s in sira) + " | "
-                            + (", ".join(k.tahmini_alanlar) or "–") + " |")
+            toplam["hesap←tahmin"] += len(tg)
+            satirlar.append(f"| {id_} | " + " | ".join(str(c[s]) for s in sira) + f" | {len(tg)} | "
+                            + (", ".join(k.tahmini_alanlar + [f"{a} (hesap←tahmin)" for a in tg]) or "–") + " |")
         satirlar.append("")
-    n = sum(toplam.values()) or 1
+    n = sum(toplam[s] for s in sira) or 1
     satirlar += ["## Toplam", "", "| Köken | Alan | Oran |", "|---|---:|---:|"]
     satirlar += [f"| {s.value} | {toplam[s]} | %{100 * toplam[s] / n:.0f} |" for s in sira]
+    satirlar.append(f"| hesap←tahmin (hesabın alt kümesi, K78) | {toplam['hesap←tahmin']} | "
+                    f"%{100 * toplam['hesap←tahmin'] / n:.0f} |")
     return "\n".join(satirlar) + "\n"

@@ -57,6 +57,15 @@ class KokenliKayit(BaseModel):
         if eksik:
             raise ValueError(f"koken eksik (K42): {eksik}. Her dolu fiziksel alanın kökeni "
                              f"{[k.value for k in Koken]} değerlerinden biri olmalı")
+        dayanak = getattr(self, "dayanak", None)
+        if dayanak:  # K78
+            from .dayanak import belirtec_dogrula, etkin_koken
+            belirtec_dogrula(alanlar, dayanak)
+            etiketsiz = sorted(a for a in dayanak if self.koken_of(a) is None)
+            if etiketsiz:
+                raise ValueError(f"dayanak kökeni olmayan alan(lar) için yazılmış: {etiketsiz}")
+            for a in dayanak:
+                etkin_koken(self, a)  # döngü denetimi
         return self
 
     def koken_of(self, alan: str) -> Koken | None:
@@ -71,6 +80,17 @@ class KokenliKayit(BaseModel):
     @property
     def tahmini_alanlar(self) -> list[str]:
         return sorted(k for k, v in self.koken.items() if v is Koken.TAHMIN)
+
+    def etkin_koken_of(self, alan: str) -> Koken | None:
+        """K78: `hesap` alan için girdilerinin en zayıf kökeni (dayanak yoksa etiketin kendisi)."""
+        from .dayanak import etkin_koken
+        return etkin_koken(self, alan)[0]
+
+    @property
+    def tahmin_girdili_alanlar(self) -> dict[str, list[str]]:
+        """K78: etiketi `hesap` ama girdilerinden biri tahmin olan alanlar → tahmin kaynakları."""
+        from .dayanak import tahmin_girdili_alanlar
+        return tahmin_girdili_alanlar(self)
 
     @classmethod
     def _koken_uret(cls, d: dict, tahmin: set[str], hesap: frozenset[str] = frozenset(),
@@ -190,7 +210,15 @@ class Sase(KokenliKayit):
     otopilot_montaj: MontajNoktasi
     batarya_montaj: MontajNoktasi
     payload_mount: MontajNoktasi | None = None
+    # K79: ESC kütlesi beyan boş kütlenin içinde mi (ör. DJI S1000/S900 "ESC dahil" toplam kütle). True ise itki
+    # çiftinin esc_kutle_kg'si fiziğe ikinci kez eklenmez (çift sayım).
+    esc_bos_kutlede: bool = False
+    # K79: ESC'nin konumu. Varsayılan hardpoint (bugünkü model: motorla aynı nokta). Ölçüm/fotoğrafla kol_ortasi
+    # (hardpoint'in yarısı) veya govde (orijin) yazılabilir; atalet farkı F450'de %13 (denetim §3.2 F4).
+    esc_konumu: Literal["hardpoint", "kol_ortasi", "govde"] = "hardpoint"
     kaynak: str = Field(min_length=1)
+    # K78: hesap alanlarının girdileri (alan:<ad>, sabit:<AD>, varsayim:<ad>); dronev/sema/dayanak.py
+    dayanak: dict[str, list[str]] = {}
     koken: dict[str, Koken] = {}
 
     @classmethod
@@ -242,6 +270,8 @@ class ItkiCifti(KokenliKayit):
     zaman_sabiti_yukari_s: float = Pozitif
     zaman_sabiti_asagi_s: float = Pozitif
     kaynak: str = Field(min_length=1)
+    # K78: hesap alanlarının girdileri (alan:<ad>, sabit:<AD>, varsayim:<ad>); dronev/sema/dayanak.py
+    dayanak: dict[str, list[str]] = {}
     koken: dict[str, Koken] = {}
 
     @classmethod

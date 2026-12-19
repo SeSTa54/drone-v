@@ -324,6 +324,16 @@
     "boyut_m": null
   },
   "kaynak": "DJI F550 kılavuzu (dingil 550 mm, şase 478 g, kalkış 1200-2400 g, pervane 10x3.8/8x4.5): https://www.manualsdir.com/manuals/585908/dji-f550-v19.html?page=7; motor konumu ve z: ctu-mrs/mrs_uav_gazebo_simulator (BSD-3) F550 plaka + kol mesh montaj ölçümü (dingil 547.1 mm, spec -%0.5). CAD araştırması ve değer kaynakları: veri/katalog/cad/dji_f550.json, docs/arastirma/govde/dji_f550.md",
+  "dayanak": {
+    "atalet_3x3": [
+      "alan:bos_kutle_kg",
+      "sabit:YOGUNLUK"
+    ],
+    "atalet_cog_m": [
+      "alan:bos_kutle_kg",
+      "sabit:YOGUNLUK"
+    ]
+  },
   "koken": {
     "atalet_3x3": "hesap",
     "atalet_cog_m": "hesap",

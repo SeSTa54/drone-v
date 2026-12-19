@@ -1,5 +1,15 @@
 {
   "$defs": {
+    "DogrulukModu": {
+      "description": "K79: fizik sonucunun hangi kanıt düzeyini istediği (PHYSICAL_ASSUMPTIONS_AUDIT.md §7). None = prototype.",
+      "enum": [
+        "strict",
+        "engineering",
+        "prototype"
+      ],
+      "title": "DogrulukModu",
+      "type": "string"
+    },
     "MotorModeli": {
       "enum": [
         "lift_drag",
@@ -36,6 +46,17 @@
     "batarya_id": {
       "title": "Batarya Id",
       "type": "string"
+    },
+    "dogruluk_modu": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DogrulukModu"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "itki_cifti_id": {
       "title": "Itki Cifti Id",

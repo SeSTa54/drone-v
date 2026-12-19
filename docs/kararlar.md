@@ -1089,3 +1089,40 @@ Uyarı: CAD'den ölçülen F550 yarıçapı 5 mm kısa olduğundan (K76) taslakt
 (F550 taslak, `--pervane 10`, göreli yol): hover 0.2631 / PX4 0.2628, z std 6.8 mm, xy maks 3.7 cm, geçti.
 `--pervane` verilmezse sınır 9.5" (CAD yarıçapı 5 mm kısa) ve katalogda bu sınırda kapıdan geçen çift yok: 9 uyumlu
 çiftin hepsi 7–9.5" FPV motoru, hover itki oranı 0.10–0.20 (< %25). Eksik veri: 2216 sınıfı 9–9.5" itki tablosu.
+
+
+## K78 – Köken yayılımı (dayanak) ve fiziksel varsayım denetimi (2026-12-19)
+**Durum:** Kabul (dayanak); denetim önerileri onay bekliyor
+**Bağlam:** sercan bütün fiziksel tahminlerin ve sabitlerin denetlenmesini, özellikle K75'teki 0.45 kol kütle oranının
+dayanağının araştırılmasını ve tahmini girdiden hesaplanan bir değerin yalnız "hesap" etiketiyle belirsizliğini
+kaybetmesinin önlenmesini istedi. Rapor: `PHYSICAL_ASSUMPTIONS_AUDIT.md`; analiz: `araclar/belirsizlik_analizi.py`.
+**Karar:**
+- `Sase` ve `ItkiCifti`'ye isteğe bağlı `dayanak: {alan: [alan:<ad> | sabit:<AD> | varsayim:<ad>]}`. Etkin köken:
+  `hesap` alanında girdilerin en zayıfı; tahmin girdili hesap alanları fizik uyarısında ve `koken-ozeti`'nde
+  (`hesap←tahmin`) ayrıca görünür. Etiket dosyada değişmez; sabitlerin kökeni `dronev/sema/dayanak.py` SABITLER'de.
+- `cad_taslak` yoğunluktan hesaplanan boş kütle, kol oranı ve atalet için dayanağı yazar; 0.45 adlandırıldı
+  (`KOL_KUTLE_ORANI_VARSAYILAN`, değer aynı). X500 V2 ve F550 atalet/CoG dayanağı eklendi. S1000/S900 türetilmiş boş
+  kütle ve kol oranı `beyan` → `hesap` (K42 tanımı).
+- 0.45 değiştirilmedi. Veri: karbon boru 0.36–0.44 (X500 STEP, S900, S1000), kalıp plastik 0.61–0.74 (F550, F330).
+- Devir dayanağı: 60/60 ham tabloda rpm_max/(KV·V) 0.53–0.92; elektriksel devir dışlandı. kf'ye "devir bilinmiyor"
+  dayanağı eklenmedi (her build'e anlamsız uyarı olurdu).
+**Açık (onay gerekir):** kol oranı malzeme sınıfı değerleri; boş kütle regresyonu `1.96·D^2.04`; ESC konumu ve
+S1000/S900 ESC çift sayımı; pervane ataleti m·r²/3; Strict/Engineering/Prototype doğruluk modları; `rpm_dayanagi:
+kv_tutarli`.
+
+## K79 – Doğruluk modları ve ESC kütle kapsamı/konumu (2026-12-19)
+**Durum:** Kabul (birim test); S1000/S900 VM SITL tekrarı açık
+**Bağlam:** K78 denetiminin önerileri. Koordinatör kararı: ESC çift sayımı düzeltilir; Strict/Engineering/Prototype
+modları varsayılanı değiştirmeden eklenir; kol oranı, boş kütle formülü ve ESC konumu varsayılanları ölçüm gelene
+kadar değişmez.
+**Karar:**
+- `DroneBuild.dogruluk_modu` (yoksa prototype) ve `--dogruluk` (`fizik`, `uret`, `olustur`). strict: kritik
+  alanların etkin kökeni (K78) tahminse `dogruluk_strict` kalır. engineering: Monte Carlo (n=400, tohum 79) ile
+  bütün kapıları geçme olasılığı ≥ 0.95 (`dogruluk_engineering`). prototype: ek kontrol yok, sonuç birebir eski.
+  Monte Carlo `dronev/fizik/belirsizlik.py`'ye taşındı.
+- `Sase.esc_bos_kutlede` (varsayılan false): true ise itki çiftinin ESC kütlesi eklenmez. DJI S1000 ve S900 kayıtları
+  true (boş kütle üreticinin "ESC dahil" toplamından türetilmişti): S1000 5.100 → 4.908 kg (itki oranı 0.328 → 0.313),
+  S900 4.638 → 4.542 kg (0.440 → 0.431); seçilen itki/batarya aynı.
+- `Sase.esc_konumu` (hardpoint | kol_ortasi | govde, varsayılan hardpoint = önceki model).
+**Bugünkü katalog:** strict hiçbir gövdede geçmez (batarya, ESC, pervane kütlesi tahmin); engineering F450, X500,
+S900, S1000'de P = 1.00, F550'de 0.83 (hover alt sınırı).

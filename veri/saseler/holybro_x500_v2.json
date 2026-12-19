@@ -136,6 +136,16 @@
     "boyut_m": null
   },
   "kaynak": "https://holybro.com/products/x500-v2-kits ve https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2 (dingil 500 mm, motor deseni 16x16 & 19x19 mm, gövde 144x144 mm 2 mm, plaka arası 28 mm, iniş takımı 215 mm, 610 g, 1045 pervane); z: ctu-mrs/mrs_uav_gazebo_simulator x500v2 mesh (BSD-3); PX4 x500 rotorları 0.174/0.174 m ile çapraz kontrol. CAD araştırması ve değer kaynakları: veri/katalog/cad/holybro_x500_v2.json, docs/arastirma/govde/holybro_x500_v2.md; hardpoint xy ±0.1784 m ve montaj z 0.011 m üreticinin X500 V2 STEP montajından ölçüldü (lisans belirsiz, yalnız ölçü; 2026-12-12)",
+  "dayanak": {
+    "atalet_3x3": [
+      "alan:bos_kutle_kg",
+      "sabit:YOGUNLUK"
+    ],
+    "atalet_cog_m": [
+      "alan:bos_kutle_kg",
+      "sabit:YOGUNLUK"
+    ]
+  },
   "koken": {
     "atalet_3x3": "hesap",
     "atalet_cog_m": "hesap",

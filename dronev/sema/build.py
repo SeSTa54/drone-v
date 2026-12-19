@@ -6,7 +6,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from ..hatalar import SemaHatasi
-from .ortak import MODEL_AYAR, MotorModeli, Otopilot, SemaSurumu
+from .ortak import MODEL_AYAR, DogrulukModu, MotorModeli, Otopilot, SemaSurumu
 from .parcalar import ID_DESENI, BataryaProfili, ItkiCifti, Sase
 
 VARSAYILAN_MOTOR = {
@@ -27,6 +27,8 @@ class DroneBuild(BaseModel):
     airframe_id: int | None = Field(default=None, ge=1000, le=99999)  # PX4 SYS_AUTOSTART; None: otomatik
     # K38: True ise airframe'e THR_MDL_FAC yazılır ve MPC_THR_HOVER itki uzayında verilir (F450 SITL ile doğrulandı)
     px4_itki_egrisi: bool = True
+    # K79: None = prototype (bugünkü davranış); strict/engineering ek doğruluk kapısı ekler
+    dogruluk_modu: DogrulukModu | None = None
 
     @model_validator(mode="after")
     def _motor_otopilot_uyumu(self):

@@ -28,6 +28,9 @@ MERKEZ_ORANI = 0.35     # kol ucu yarıçapının bu oranı içinde ağırlık m
 PLAKA_INCELIK = 0.25    # z kalınlığı / yatay en büyük boyut bu oranın altındaysa parça plaka
 PLAKA_ALAN_ORANI = 0.5  # gövde plakaları: en büyük plakanın yatay alanının bu oranından büyük plakalar
 GOVDE_PAYI_M = 0.005    # gövde kutusuna plaka aralığının bu kadar dışına taşan parçalar da girer (vida başı vb.)
+# K75: kapalı yüzey azken kol kütle oranı. Deneysel dayanağı yok; karbon borulu gövdelerde ölçü/türetme 0.36–0.44,
+# kalıp plastik kollu DJI F serisinde 0.6–0.74 (PHYSICAL_ASSUMPTIONS_AUDIT.md §4). Köken tahmin.
+KOL_KUTLE_ORANI_VARSAYILAN = 0.45
 
 
 def _govde_plakalari(merkez):
@@ -191,10 +194,12 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     toplam = hacim_ataleti(govdeler, 1.0)
     M = toplam["kutle_hesap_kg"]
     koken = {}
+    dayanak = {}   # K78: hesap alanlarının tahmini girdileri (yoğunluk tablosu, merkez gövde eşiği)
     if bos_kutle_kg is not None:
         bos, koken["bos_kutle_kg"] = float(bos_kutle_kg), "beyan"
     elif M > 0 and toplam["kapali_oran"] >= HACIM_KAPALI_MIN:
         bos, koken["bos_kutle_kg"] = round(M, 4), "hesap"
+        dayanak["bos_kutle_kg"] = ["sabit:YOGUNLUK"]
         notlar.append("boş kütle beyanı verilmedi: malzeme yoğunluklarından (tipik değerler) hesaplandı")
     else:
         raise MeshHatasi("boş kütle beyanı yok ve montaj kapalı değil: kütle hesaplanamaz (--kutle verin)")
@@ -207,14 +212,17 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
         atalet = [[float(f"{v:.6g}") for v in row] for row in np.asarray(h["atalet"])]
         cog = [round(float(v), 5) for v in h["cog"]]
         koken["atalet_3x3"] = koken["atalet_cog_m"] = "hesap"
+        dayanak["atalet_3x3"] = dayanak["atalet_cog_m"] = ["alan:bos_kutle_kg", "sabit:YOGUNLUK"]
     else:
         notlar.append(f"hacim ataleti kapı dışı (kapalı %{100 * h['kapali_oran']:.0f}, ölçek "
                       f"{h['olcek'] if h['olcek'] is None else round(h['olcek'], 3)}): parametrik atalet kullanılır")
     if M > 0 and toplam["kapali_oran"] >= HACIM_KAPALI_MIN:
         kol_orani, koken["kol_kutle_orani"] = round(float(kol / M), 3), "hesap"
+        dayanak["kol_kutle_orani"] = ["sabit:MERKEZ_ORANI", "sabit:YOGUNLUK"]
     else:   # K75: kapalı olmayan yüzeylerin kütlesi bilinmez; kapalı parçaların oranı temsili değil
-        kol_orani, koken["kol_kutle_orani"] = 0.45, "tahmin"
-        notlar.append(f"kol kütle oranı tahmin 0.45 (kapalı yüzey %{100 * toplam['kapali_oran']:.0f})")
+        kol_orani, koken["kol_kutle_orani"] = KOL_KUTLE_ORANI_VARSAYILAN, "tahmin"
+        notlar.append(f"kol kütle oranı tahmin {KOL_KUTLE_ORANI_VARSAYILAN} (kapalı yüzey "
+                      f"%{100 * toplam['kapali_oran']:.0f})")
 
     tum = trimesh.util.concatenate([g for g, m in govdeler]).bounds
     carpisma = (tum[1] - tum[0]).round(4).tolist()
@@ -251,9 +259,12 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
         "hardpointler": hp,
         "otopilot_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[1][2]), 4)], "boyut_m": [0.06, 0.06, 0.03]},
         "batarya_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[0][2]), 4)], "boyut_m": None},
-        "kaynak": f"dronev cad-taslak: {kaynak}", "koken": dict(sorted(koken.items())),
+        "kaynak": f"dronev cad-taslak: {kaynak}", "dayanak": dict(sorted(dayanak.items())),
+        "koken": dict(sorted(koken.items())),
     }
     if atalet is None:
         sase.pop("atalet_3x3"), sase.pop("atalet_cog_m")
+    if not dayanak:
+        sase.pop("dayanak")
     Sase.model_validate(sase)
     return sase, notlar

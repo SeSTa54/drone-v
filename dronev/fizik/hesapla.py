@@ -33,7 +33,8 @@ def zarf_yaricapi(cb: CozulmusBuild, cog, bilesenler) -> float:
     return float(max(koseler + rotor + bil))
 
 
-def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
+def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True, mod=None) -> FizikSonucu:
+    """mod: K79 doğruluk modu (None: build'deki dogruluk_modu, o da yoksa prototype)."""
     bilesenler = bilesenleri_olustur(cb)
     m, cog = kutle_ve_cog(bilesenler)
     I = ataletleri_topla(bilesenler, cog)
@@ -52,12 +53,23 @@ def fizik_hesapla(cb: CozulmusBuild, *, kati: bool = True) -> FizikSonucu:
     for tur, kayit in (("şase", cb.sase), ("itki çifti", cb.itki), ("batarya", cb.batarya)):
         if kayit.tahmini_alanlar:  # K42: alan bazlı köken
             uyarilar.append(f"{tur} '{kayit.id}' tahmini alanlar: {', '.join(kayit.tahmini_alanlar)}")
+        if tg := kayit.tahmin_girdili_alanlar:  # K78: "hesap" ama girdisi tahmin
+            uyarilar.append(f"{tur} '{kayit.id}' tahmin girdili hesap alanları: "
+                            + "; ".join(f"{a} ← {', '.join(k)}" for a, k in tg.items()))
     w_min = cb.itki.omega_min_olculmus_rad_s
     if w_min is not None and h["omega_hover_rad_s"] < w_min:  # K41
         uyarilar.append(f"hover ω={h['omega_hover_rad_s']:.0f} rad/s itki tablosunun ölçülen en düşük devrinin "
                         f"({w_min:.0f} rad/s) altında: kf dışdeğerleme, düşük devirde itki fazla tahmin edilebilir (K37)")
     if h["itki_agirlik_orani"] < 2:
         uyarilar.append(f"itki/ağırlık oranı {h['itki_agirlik_orani']:.2f} < 2: manevra payı düşük")
+    from ..sema.ortak import DogrulukModu
+    from .dogruluk import engineering_kontrol, etkin_mod, strict_kontrol, strict_uyarilari
+    dmod = etkin_mod(cb, mod)
+    if dmod is DogrulukModu.STRICT:
+        kontroller.append(strict_kontrol(cb))
+        uyarilar += strict_uyarilari(cb)
+    elif dmod is DogrulukModu.ENGINEERING:
+        kontroller.append(engineering_kontrol(cb))
     sonuc = FizikSonucu(
         sema_surumu=SEMA_SURUMU, model_adi=cb.build.model_adi, toplam_kutle_kg=float(m),
         cog_m=tuple(float(x) for x in cog), atalet_3x3=tuple(tuple(float(v) for v in r) for r in I),

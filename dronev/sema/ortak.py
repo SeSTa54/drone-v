@@ -75,3 +75,10 @@ class Otopilot(str, Enum):
 class MotorModeli(str, Enum):
     LIFT_DRAG = "lift_drag"
     MMM = "multicopter_motor_model"
+
+
+class DogrulukModu(str, Enum):
+    """K79: fizik sonucunun hangi kanıt düzeyini istediği (PHYSICAL_ASSUMPTIONS_AUDIT.md §7). None = prototype."""
+    STRICT = "strict"            # kritik alanlarda etkin köken tahmin olamaz
+    ENGINEERING = "engineering"  # tahmin aralıklarla taşınır; kapılar Monte Carlo ile ≥ %95 olasılıkla geçmeli
+    PROTOTYPE = "prototype"      # bugünkü davranış: tek değerli kapılar, tahmin uyarısı
