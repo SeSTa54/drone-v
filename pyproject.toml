@@ -15,6 +15,7 @@ dev = ["pytest>=7", "ruff"]
 sim = ["pymavlink", "matplotlib"]
 mesh = ["trimesh>=4", "fast-simplification", "pycollada", "scipy", "networkx", "coacd"]
 step = ["cascadio"]
+brep = ["cadquery-ocp-novtk"]   # K71: STEP B-rep kesin hacim kontrolü (isteğe bağlı)
 
 [project.scripts]
 dronev = "dronev.cli:main"

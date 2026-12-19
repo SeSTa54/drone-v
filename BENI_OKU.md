@@ -44,7 +44,7 @@ dronev koken-ozeti                                           # kataloğun alan k
 dronev katalog-goc                                           # 1.0 katalog kayıtlarını kökenli 1.1'e çevir (K42)
 dronev motor-katalogu                                        # itki çiftlerinden veri/motorlar kayıtlarını üret (K43)
 dronev itki-rapor --hepsi --cikti /tmp/rapor                 # CAD-to-SIM static_run raporları ve durum özeti (K69)
-pytest                                                       # 382 test; Gazebo/SITL testleri kurulum yoksa atlanır
+pytest                                                       # 383 test; Gazebo/SITL testleri kurulum yoksa atlanır
 ```
 `dronev kur` yalnızca `Tools/simulation/gz/models/<ad>/` ve derleme klasöründeki airframe dosyasını ekler; PX4 kaynaklarına,
 x500 modellerine ve dünyalara dokunmaz. Aynı ad varsa `--uzerine-yaz` olmadan durur. `make clean` sonrası tekrar çalıştırın.
@@ -157,3 +157,4 @@ PX4 airframe parametreleri FRD. Gazebo `ogre` motoru (VirGL'de ogre2 çöküyor)
 - 2026-12-19: CAD-to-SIM şartnamesi ile drone-v karşılaştırıldı (K68, `docs/arastirma/cad-to-sim-entegrasyon.md`): veri dönüşümü, fizik, mesh, JSON sözleşmeleri; çakışmalar, yeniden kullanım, eksikler. 367 test geçiyor, 2 atlandı.
 - 2026-12-19: İtki tablolarına CAD-to-SIM biçiminde rapor eklendi (K69, `itki-raporu` dalı). `dronev itki-rapor` her tablo için satır kimliklerini, kaynak dosya özetini, hesap artıklarını ve her kullanım için hazır/inceleme/eksik/reddedildi durumunu yazıyor. CAD-to-SIM'in örnek dosyası birebir aynı sonucu veriyor. Bulgu: elimizdeki 60 üretici tablosunun hiçbirinde devrin nasıl ölçüldüğü belgelenmemiş, bu yüzden hepsi CAD-to-SIM kurallarına göre "eksik" çıkıyor. 381 test geçiyor, 2 atlandı.
 - 2026-12-19: Üretilen her paketin manifestine içerik revizyonu, yayın durumu ve itki verisinin CAD-to-SIM durumu eklendi (K70, `manifest-revizyon` dalı). Aynı girdiler her zaman aynı revizyonu verir; manifest elle değiştirilirse `paket-dogrula` yakalar. 382 test geçiyor, 2 atlandı.
+- 2026-12-19: CAD dosyasından kesin hacim kontrolü eklendi (K71, `step-kesin-hacim` dalı). `dronev kutle-ozellikleri <dosya.step> --brep` parçaların hacmini CAD'in gerçek yüzey geometrisinden de hesaplayıp mevcut (üçgenlenmiş) hesapla karşılaştırıyor. Örnek dosyada fark %0,03. Ayrıca kütle hesabı dosyasında kalmış ölü bir kod parçası temizlendi. 383 test geçiyor, 2 atlandı.
