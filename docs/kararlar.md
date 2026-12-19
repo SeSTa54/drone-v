@@ -541,3 +541,7 @@ kenarlarda köşeyi her normal için ayrı yazmış, `merge_vertices()` normali 
   artık mesh ile karşılaştırılabiliyor: 4.4 mm (önceden mesh bozuk olduğu için hesaplanamıyordu).
 - Üçgen sayısı `max_ucgen` hedefinin 2.5–3 katı. Görsel doğruluk sayıdan önce gelir; VirGL'de RTF düşerse çözüm hedefi
   düşürmek değil, toleransı mesh başına (`MeshKaynagi`) ayarlanabilir yapmaktır.
+- SITL teyidi (sercan'ın VM'i, GUI açık, n=1): RTF ort./min. F450 0.97/0.85 (eski 0.97/0.87), X500 0.99/0.87 (eski
+  0.97/0.84): üçgen artışı VirGL'de yavaşlatmadı. Yakın planda F450 ve X500 kolları, plakaları ve iniş takımı tam; uçuş
+  metrikleri tek uçuşluk dağılım içinde (mesh yalnız görsel). Kalan: F450 kolu üstten kafes gibi görünüyor (ince açılı
+  yüzler veya sadeleştirme, belirsiz).
