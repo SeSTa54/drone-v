@@ -735,3 +735,17 @@ görünüyordu. Çarpışma kutusu iniş takımı yüksekliğini içeriyor (fizi
 kütle/atalet/çarpışma değişmez. Gerçek iniş takımı şekli bilinmiyor, temsilidir (uydurulmuş ölçü yok: yükseklik
 çarpışma kutusundan). Katalogda 15 parametrik gövdede kızak çiziliyor, QAV250'de boşluk yok.
 
+## K58 – Seçimde beyan MTOW'u taşıma ölçütü (2026-12-19)
+**Durum:** Kabul (birim test; S1000/S900 SITL teyidi VM'de)
+**Bağlam:** Kabul turunda dji_s1000 4.17 kg ve MN2806 650KV 13" ile seçilmişti: hover oranı 0.46 kapı içinde ama
+toplam itki ~9 kg, DJI'nin beyan ettiği MTOW 11 kg'da oran 1.21 (araç kalkamaz). S900 de MTOW 8.2 kg'da 1.03.
+Seçim yalnız boş araçta 0.45'e en yakın oranı arıyordu, gövde sınıfını bilmiyordu. Katalogda uygun büyük itki
+verisi zaten var (V4008/V4014/MN4014 15"); sorun veri değil seçim ölçütüydü.
+**Karar:** `secim_puani`'na yumuşak ceza: beyan (veya ölçülmüş) MTOW'da itki oranı `oran·MTOW/kütle` 0.70'i (K28
+üst sınırı) aşarsa aşım kadar puan eklenir. MTOW kökeni tahminse ceza yok (tahmin seçimi yönlendirmez). Sert kapı
+değil: aday yoksa eski davranış sürer.
+**Etki (beyan MTOW'lu 6 şase):** yalnız iki seçim değişti. S1000: SunnySky V4008 600KV 15x5.5 4S + 10 Ah, 5.10 kg,
+oran 0.33 (MTOW'da 0.70). S900: SunnySky V3508 380KV 15x5.5 6S + 10 Ah, 4.64 kg, oran 0.44 (MTOW'da 0.78).
+F330, F450, F550, Tarot 650 Sport aynı kaldı (MTOW'da 0.32–0.67). Gerçek S1000/S900 4114 400KV 15" 6S kullanır;
+katalogda 4114 kaydı yok, en yakın sınıf seçildi.
+

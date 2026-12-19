@@ -69,13 +69,30 @@ def sase_bul(katalog: Katalog, hedef: str):
     return adaylar[0] if len(adaylar) == 1 else None
 
 
-def secim_puani(itki_orani: float, itki) -> float:
+MTOW_ITKI_ORANI_MAX = 0.70  # K28 üst sınırı, üretici MTOW'unda (K58)
+
+
+def mtow_itki_orani(itki_orani: float, toplam_kutle_kg: float, sase) -> float | None:
+    """Üreticinin beyan ettiği MTOW'da hover itki oranı (toplam itki kütleden bağımsız). MTOW yoksa veya kökeni
+    tahminse None: tahmini MTOW seçimi yönlendirmez."""
+    from .sema.ortak import Koken
+
+    if sase is None or sase.mtow_kg is None or sase.koken_of("mtow_kg") is Koken.TAHMIN:
+        return None
+    return itki_orani * sase.mtow_kg / toplam_kutle_kg
+
+
+def secim_puani(itki_orani: float, itki, sase=None, toplam_kutle_kg: float | None = None) -> float:
     """Küçük daha iyi. Hedef itki oranı 0.45. Ceza alan bazlı kökenden (K34, K44): kf tahminse 0.1 (datasheet'e
-    dayanmayan kayıt), km ve ω_max'ın her biri tahminse 0.02 (tork ölçümü yok / tam gaz satırı yok)."""
+    dayanmayan kayıt), km ve ω_max'ın her biri tahminse 0.02 (tork ölçümü yok / tam gaz satırı yok).
+    K58: şasenin beyan MTOW'unda itki oranı 0.70'i aşıyorsa aşım kadar ceza (gövde sınıfının taşıyamayacağı
+    kadar zayıf itki seçilmesin; S1000 4.2 kg/MN2806 seçimi MTOW 11 kg'da 1.21 oranındaydı)."""
     from .sema.ortak import Koken
 
     ceza = 0.1 if itki.koken_of("kf") is Koken.TAHMIN else 0.0
     ceza += sum(0.02 for a in ("km", "omega_max_rad_s") if itki.koken_of(a) is Koken.TAHMIN)
+    if toplam_kutle_kg and (mr := mtow_itki_orani(itki_orani, toplam_kutle_kg, sase)) is not None:
+        ceza += max(0.0, mr - MTOW_ITKI_ORANI_MAX)
     return abs(itki_orani - 0.45) + ceza
 
 
@@ -91,7 +108,7 @@ def en_iyi_build(katalog: Katalog, sase, otopilot: str = "px4"):
             except DronevHatasi:
                 continue
             if fs.gecti:
-                adaylar.append((secim_puani(fs.itki_orani, it), b, fs))
+                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg), b, fs))
     return min(adaylar, key=lambda x: x[0]) if adaylar else None
 
 

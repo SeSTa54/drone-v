@@ -84,7 +84,7 @@ def _olustur(a):
                 continue
             fs = fizik_hesapla(cb, kati=False)
             if fs.gecti:
-                adaylar.append((secim_puani(fs.itki_orani, it), build, cb, fs))
+                adaylar.append((secim_puani(fs.itki_orani, it, sase, fs.toplam_kutle_kg), build, cb, fs))
     if not adaylar:
         raise KatalogHatasi(f"'{sase.id}' için fizik kapısından geçen motor/pervane/batarya bileşimi yok")
     _, build, cb, fs = min(adaylar, key=lambda x: x[0])
