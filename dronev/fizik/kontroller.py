@@ -18,11 +18,21 @@ def atalet_kontrol(I) -> list[KontrolSonucu]:
     tol = UCGEN_TOLERANS * max(ixx, iyy, izz)
     ihlaller = [ad for ad, sol, sag in [("Ixx+Iyy≥Izz", ixx + iyy, izz), ("Ixx+Izz≥Iyy", ixx + izz, iyy),
                                         ("Iyy+Izz≥Ixx", iyy + izz, ixx)] if sol < sag - tol]
+    # K36: asal momentlerde üçgen eşitsizliği ⇔ ikinci moment S_C = tr(I)/2·E − I yarı-pozitif tanımlı.
+    # Köşegen üçgen testi döndürülmüş eksenlerde fiziksel olmayan tensörü kaçırabilir (Wensing ve ark. 2017).
+    S = np.trace(I) / 2 * np.eye(3) - (I + I.T) / 2
+    s_min = float(np.linalg.eigvalsh(S).min())
+    asal = sorted(float(v) for v in oz)
+    asal_tol = UCGEN_TOLERANS * max(abs(asal[-1]), 1e-30)
     return [
         KontrolSonucu(ad="atalet_pozitif", gecti=pozitif, deger=en_kucuk, sinir=f"> {ATALET_MIN}",
                       mesaj=f"Ixx={ixx:.3e}, Iyy={iyy:.3e}, Izz={izz:.3e}, en küçük özdeğer={oz.min():.3e}"),
         KontrolSonucu(ad="atalet_ucgen", gecti=not ihlaller, deger=None, sinir="üçgen eşitsizliği",
                       mesaj="sağlanıyor" if not ihlaller else "ihlal: " + ", ".join(ihlaller)),
+        KontrolSonucu(ad="atalet_asal_ucgen", gecti=s_min >= -asal_tol, deger=s_min,
+                      sinir="λmin(tr(I)/2·E − I) ≥ 0",
+                      mesaj=f"asal momentler {asal[0]:.3e}, {asal[1]:.3e}, {asal[2]:.3e}; "
+                            + ("fiziksel" if s_min >= -asal_tol else "asal üçgen eşitsizliği ihlal")),
     ]
 
 

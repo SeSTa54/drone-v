@@ -346,3 +346,19 @@ dokunulmaz). X500: sapma 2.7 cm → 0.2 cm. Açık kenarlı CAD'de sadeleştirme
 - Tork tablosu yoksa km için C_P/C_T çapa bağlı: ≤11" 0.40, 12–16" 0.31, ≥17" 0.30 (UIUC ölçümü + APC; K16'yı günceller).
 **Sonuç:** 22 şase, 171 aday kaynak; 6 şasede CAD ölçümlü hardpoint; 38 datasheet'li motor-pervane ikilisi (15 torklu).
 Rapor: `docs/arastirma/govde-modelleri.md`.
+
+## K36 – v0.3/v0.4 inceleme bulgularından fizik tutarlılık düzeltmeleri (2026-12-19)
+**Durum:** Kabul (sercan: "frameworkü düzenlemeye devam edelim", kurulum ve değişiklik izni)
+**Bağlam:** Codex v0.3 paketi ve Claude v0.4 bağımsız incelemesi (proje dosyaları `INCELEME_v0.4.md`) drone-v'den ayrı bir
+"veri katmanı" çerçevesi tarif ediyordu. Ayrı ikinci bir framework yazmak yerine bulgular drone-v'ye taşınıyor.
+Eşleme ve kalan işler: `docs/arastirma/v03-v04-inceleme.md`.
+**Karar:**
+- Atalet: mevcut köşegen üçgen testine ek olarak `atalet_asal_ucgen` kontrolü. İkinci moment S_C = tr(I)/2·E − I yarı-pozitif
+  tanımlı olmalı (asal momentlerde üçgen eşitsizliği). Köşegen testi döndürülmüş eksenlerde fiziksel olmayan tensörü kaçırıyordu
+  (ör. asal (1,1,3), x etrafında 45° → köşegen (1,2,2)). Kaynak: Wensing, Kim, Slotine 2017.
+- PX4 airframe: `CA_ROTORn_PX/PY/PZ` artık ağırlık merkezine göre FRD (PX4 v1.18 `control_allocator/module.yaml`:
+  "relative to center of gravity"). Önceden base_link orijinine göreydi; simetrik şaselerde PX/PY değişmez, PZ yeni yazılıyor.
+- Katsayı: tork kısmi ölçülmüşse `momentConstant = km/kf` oranı yalnız itki ve torkun birlikte bulunduğu satırlardan
+  (km = kf_tüm · km_ortak / kf_ortak). Mevcut 15 torklu tabloda tork her satırda var; kayıtlar değişmedi (test_sema bayt kontrolü).
+**Sonuç:** 267 test geçiyor (+4), mevcut veri kayıtları bayt bayt aynı. Yeni airframe'lerde PZ satırı var; mevcut kurulu
+modeller `dronev kur --uzerine-yaz` ile yenilenmedikçe değişmez.

@@ -55,8 +55,12 @@ def uydur(ham: dict) -> tuple[dict, dict]:
     tahmini = list(ham.get("tahmini_alanlar", []))
     if sum(t is not None for t in torklar) >= 4:
         sec = [i for i, t in enumerate(torklar) if t is not None]
-        km, r2_km = _orijinden_uydur(w[sec] ** 2, np.array([torklar[i] for i in sec], float))
-        km_yontemi = f"tork tablosu, R²={r2_km:.3f}"
+        km_ortak, r2_km = _orijinden_uydur(w[sec] ** 2, np.array([torklar[i] for i in sec], float))
+        kf_ortak, _ = _orijinden_uydur(w[sec] ** 2, itki[sec])
+        # K36: oran (momentConstant = km/kf) yalnız itki ve torkun birlikte ölçüldüğü satırlardan; kf tüm satırlardan
+        km = kf * km_ortak / kf_ortak
+        km_yontemi = f"tork tablosu, R²={r2_km:.3f}" + ("" if len(sec) == len(satirlar)
+                                                        else f", oran {len(sec)} ortak satırdan")
     else:
         cp_ct = ham.get("cp_ct", cp_ct_varsayilan(ham["pervane_inc"]))
         km = kf * cp_ct * D / (2 * math.pi)

@@ -91,3 +91,27 @@ def test_kati_olmayan_mod_hata_atmaz(f450):
     agir = f450.batarya.model_copy(update={"kutle_kg": 1.6})
     s = fizik_hesapla(f450.model_copy(update={"batarya": agir}), kati=False)
     assert not s.gecti
+
+
+def test_asal_ucgen_dondurulmus_fiziksel_olmayan_tensor():
+    """K36: asal (1,1,3) fiziksel değil; x etrafında 45° döndürülünce köşegen (1,2,2) üçgeni sağlar ama yakalanmalı."""
+    import numpy as np
+
+    from dronev.fizik.kontroller import atalet_kontrol
+
+    c = np.cos(np.pi / 4)
+    R = np.array([[1, 0, 0], [0, c, -c], [0, c, c]])
+    I = R @ np.diag([1.0, 1.0, 3.0]) @ R.T
+    sonuc = {k.ad: k for k in atalet_kontrol(I)}
+    assert sonuc["atalet_pozitif"].gecti and sonuc["atalet_ucgen"].gecti
+    assert not sonuc["atalet_asal_ucgen"].gecti
+    assert sonuc["atalet_asal_ucgen"].deger == pytest.approx(-0.5)
+
+
+def test_asal_ucgen_kutu_ve_duzlemsel_sinir():
+    from dronev.fizik.atalet import kutu_ataleti
+    from dronev.fizik.kontroller import atalet_kontrol
+
+    assert {k.ad: k.gecti for k in atalet_kontrol(kutu_ataleti(12, (1, 2, 3)))}["atalet_asal_ucgen"]
+    # ince düz levha: Izz = Ixx + Iyy (eşitlik sınırı) geçer
+    assert {k.ad: k.gecti for k in atalet_kontrol(kutu_ataleti(1, (1, 2, 1e-9)))}["atalet_asal_ucgen"]

@@ -58,17 +58,20 @@ def test_px4_motor_eklentileri(f450, sdf):
 
 
 def test_px4_airframe(f450, tmp_path):
-    hedef = paket_yaz(f450, fizik_hesapla(f450), tmp_path, yollar.SABLONLAR)
+    fs = fizik_hesapla(f450)
+    cog = fs.cog_m
+    hedef = paket_yaz(f450, fs, tmp_path, yollar.SABLONLAR)
     (af,) = (hedef / "airframe").iterdir()
     no, ad = af.name.split("_gz_")
     assert ad == "f450_3s" and 4900 <= int(no) <= 4999
     metin = af.read_text()
     params = dict(l.split()[2:4] for l in metin.splitlines() if l.startswith("param set-default"))
     assert params["CA_ROTOR_COUNT"] == "4"
-    for h in f450.sase.hardpointler:  # ENU -> FRD: PX = x, PY = -y
+    for h in f450.sase.hardpointler:  # ENU -> FRD, CoG'ye göre (K36)
         i = h.motor_no - 1
-        assert float(params[f"CA_ROTOR{i}_PX"]) == pytest.approx(h.xyz_m[0])
-        assert float(params[f"CA_ROTOR{i}_PY"]) == pytest.approx(-h.xyz_m[1])
+        assert float(params[f"CA_ROTOR{i}_PX"]) == pytest.approx(h.xyz_m[0] - cog[0], abs=1e-8)
+        assert float(params[f"CA_ROTOR{i}_PY"]) == pytest.approx(-(h.xyz_m[1] - cog[1]), abs=1e-8)
+        assert float(params[f"CA_ROTOR{i}_PZ"]) == pytest.approx(-(h.xyz_m[2] - cog[2]), abs=1e-8)
         isaret = 1 if h.yon.value == "CCW" else -1
         assert float(params[f"CA_ROTOR{i}_KM"]) == pytest.approx(isaret * f450.itki.km / f450.itki.kf)
         assert params[f"SIM_GZ_EC_FUNC{h.motor_no}"] == str(100 + h.motor_no)
