@@ -2,11 +2,12 @@
 
 Girdi yalnız montaj dosyası ve (varsa) üreticinin beyanları (boş kütle, MTOW, motor vida aralığı). Geometriden çıkan her
 alan köken `hesap`, kurala dayalı olanlar `tahmin`, beyanlar `beyan` yazılır (K42). Çerçeve, mesh hattıyla (mesh_isle)
-aynı tanımlanır: yatayda tüm montajın sınır kutusu merkezi, düşeyde motor yuvası yüzeyi hardpoint z'si; böylece
-taslaktan paket üretilirken hat mesh'i kaydırmaz.
+aynı tanımlanır: yatayda tüm montajın sınır kutusu merkezi; düşeyde orijin gövde plakalarının orta düzlemi (katalog
+kuralı), hardpoint z'si hattın montaj yüzeyi (montaj_yuksekligi); böylece taslaktan paket üretilirken hat mesh'i
+taslak çerçevesine oturtur (K64 ek).
 
-Adımlar: eksen çevirme (yukari/ileri) → parça gövdeleri ve malzeme (K53/K60) → motor yuvaları (K61, motor/aviyonik
-parçaları hariç tutularak) → düzen (kol açılarından X/+) ve ArduPilot sırası/yönü (en yakın kanonik konuma eşleme) →
+Adımlar: eksen çevirme (yukari/ileri) → parça gövdeleri ve malzeme (K53/K60) → motor eksenleri (adlandırılmış motor parçaları, yoksa K61
+geometrik tespit) → düzen (kol açılarından X/+) ve ArduPilot sırası/yönü (en yakın kanonik konuma eşleme) →
 merkez gövde (kol uçlarının %35'i içindeki parçalar) → kütle, atalet, CoG (K53 kapısı), çarpışma kutusu.
 """
 
@@ -19,11 +20,28 @@ import numpy as np
 from ..sabitler import INC_M, duzen_hardpointleri
 from ..sema import Sase
 from .hat import (HACIM_KAPALI_MIN, HACIM_OLCEK_ARALIGI, YOGUNLUK, MeshHatasi, _scad_polyhedron, _trimesh,
-                  eksen_matrisi, hacim_ataleti, malzeme_sinifi)
+                  eksen_matrisi, hacim_ataleti, malzeme_sinifi, montaj_yuksekligi_xy)
 from .motor_tespit import motor_noktalari
 
 STANDART_VIDA = (16.0, 19.0, 25.0)
 MERKEZ_ORANI = 0.35     # kol ucu yarıçapının bu oranı içinde ağırlık merkezi olan parçalar "merkez gövde"
+PLAKA_INCELIK = 0.25    # z kalınlığı / yatay en büyük boyut bu oranın altındaysa parça plaka
+PLAKA_ALAN_ORANI = 0.5  # gövde plakaları: en büyük plakanın yatay alanının bu oranından büyük plakalar
+GOVDE_PAYI_M = 0.005    # gövde kutusuna plaka aralığının bu kadar dışına taşan parçalar da girer (vida başı vb.)
+
+
+def _govde_plakalari(merkez):
+    """K64 ek: merkez gövdenin ana plakaları (ince ve yatayda büyük parçalar). İniş takımı, GPS direği, kamera tutucu
+    plaka değildir; gövde kutusu ve orijin bunlardan bağımsız kalır. Plaka yoksa None."""
+    ince = []
+    for g, m in merkez:
+        e = g.bounds[1] - g.bounds[0]
+        if max(e[0], e[1]) > 0 and e[2] < PLAKA_INCELIK * max(e[0], e[1]):
+            ince.append((g, float(e[0] * e[1])))
+    if not ince:
+        return None
+    amax = max(a for _, a in ince)
+    return [g for g, a in ince if a >= PLAKA_ALAN_ORANI * amax]
 
 
 def _sahne_govdeleri(yol: Path, yukari: str, ileri: str):
@@ -103,7 +121,7 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     if motorlar is not None:
         P = np.array([m[0] for m in motorlar]) - merkez_xy
         acilar = [m[1] for m in motorlar]
-        notlar.append(f"motor eksenleri montajdaki {len(motorlar)} motor parçasından; yuva = motor alt yüzü")
+        notlar.append(f"motor eksenleri (xy) montajdaki {len(motorlar)} motor parçasından")
         if geo:
             G = np.array([t.xyz_m for t in geo])
             fark = max(float(np.min(np.hypot(*(G[:, :2] - p[:2]).T))) for p in P)
@@ -117,12 +135,27 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
         P = np.array([t.xyz_m for t in geo])
         acilar = [t.aci_derece for t in geo]
     duzen = _duzen(acilar)
-    z_hp = float(np.mean(P[:, 2]))
-    kayma = -merkez_xy - np.array([0.0, 0.0, z_hp])       # kaynak → model: xy merkez, z motor yuvası = 0
-    for g, *_ in govdeler:
-        g.apply_translation(kayma)
-    P[:, 2] -= z_hp
     r = float(np.mean(np.hypot(P[:, 0], P[:, 1])))
+    # K64 ek: düşey çerçeve. Orijin = gövde plakalarının orta düzlemi (katalog kuralı); hardpoint z = mesh hattının
+    # montaj yüzeyi tanımı (hardpoint çevresinde 2 cm içindeki en üst nokta, montaj_yuksekligi). Böylece `olustur`
+    # mesh'i aynı yere oturtur; taslaktaki CoG, gövde ve çarpışma kutusu görselle tutarlı kalır.
+    for g, *_ in govdeler:
+        g.apply_translation(-merkez_xy)
+    merkez = [(g, m) for g, m, _ in govdeler if m != "haric" and np.hypot(*g.centroid[:2]) < MERKEZ_ORANI * r]
+    if not merkez:
+        raise MeshHatasi("merkez gövde parçası bulunamadı")
+    plakalar = _govde_plakalari(merkez)
+    if plakalar:
+        z0 = (min(g.bounds[0][2] for g in plakalar) + max(g.bounds[1][2] for g in plakalar)) / 2
+        notlar.append(f"orijin {len(plakalar)} gövde plakasının orta düzleminde")
+    else:
+        z0 = float(np.mean(P[:, 2]))
+        notlar.append("gövde plakası bulunamadı: orijin motor yuvası düzleminde")
+    tepe = montaj_yuksekligi_xy(hepsi, P[:, :2])
+    tepe = float(hepsi.bounds[1][2]) if tepe is None else tepe
+    for g, *_ in govdeler:
+        g.apply_translation([0.0, 0.0, -z0])
+    P[:, 2] = tepe - z0
     kanonik = duzen_hardpointleri(duzen, r, 0.0)
     hp, kullanilan = [], set()
     for k in kanonik:
@@ -135,13 +168,16 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
     if sapma > 0.1 * r:
         notlar.append(f"motor konumları kanonik {duzen} düzeninden {sapma * 1000:.0f} mm sapıyor (asimetrik gövde?)")
 
-    # merkez gövde ve kollar
-    merkez = [(g, m) for g, m, _ in govdeler if m != "haric" and np.hypot(*g.centroid[:2]) < MERKEZ_ORANI * r]
-    if not merkez:
-        raise MeshHatasi("merkez gövde parçası bulunamadı")
-    mb = trimesh.util.concatenate([g for g, _ in merkez]).bounds
+    # merkez gövde: plaka aralığı içindeki merkez parçaları (iniş takımı, direk, tutucu dışarıda)
+    if plakalar:
+        zlo = min(g.bounds[0][2] for g in plakalar) - GOVDE_PAYI_M
+        zhi = max(g.bounds[1][2] for g in plakalar) + GOVDE_PAYI_M
+        icerik = [(g, m) for g, m in merkez if g.bounds[0][2] >= zlo and g.bounds[1][2] <= zhi] or merkez
+    else:
+        icerik = merkez
+    mb = trimesh.util.concatenate([g for g, _ in icerik]).bounds
     govde_kutu = (mb[1] - mb[0]).round(4).tolist()
-    govde_yaricap = round(float(max(np.hypot(*(np.vstack([g.vertices for g, _ in merkez])[:, :2]).T))), 4)
+    govde_yaricap = round(float(max(np.hypot(*(np.vstack([g.vertices for g, _ in icerik])[:, :2]).T))), 4)
 
     govdeler = [(g, m) for g, m, _ in govdeler]
     toplam = hacim_ataleti(govdeler, 1.0)
@@ -196,8 +232,8 @@ def cad_taslagi(yol: Path, sase_id: str, ad: str, *, lisans: str, kaynak: str, y
                  "ileri_eksen": ileri, "lisans": lisans, "kaynak": kaynak, "carpisma": "konveks"},
         "max_pervane_inc": max_p, "motor_vida_araligi_mm": [float(v) for v in vida], "mtow_kg": float(mtow_kg),
         "hardpointler": hp,
-        "otopilot_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[1][2]) + 0.015, 4)], "boyut_m": [0.06, 0.06, 0.03]},
-        "batarya_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[0][2]) - 0.02, 4)], "boyut_m": None},
+        "otopilot_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[1][2]), 4)], "boyut_m": [0.06, 0.06, 0.03]},
+        "batarya_montaj": {"xyz_m": [0.0, 0.0, round(float(mb[0][2]), 4)], "boyut_m": None},
         "kaynak": f"dronev cad-taslak: {kaynak}", "koken": dict(sorted(koken.items())),
     }
     if atalet is None:

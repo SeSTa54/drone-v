@@ -887,3 +887,14 @@ deseni (motor, KV/stator kodu) taşıyan parçalar XY'de 3 cm ile kümelenir; 4/
 merkezi, yuva z = motor alt yüzü (koken hesap). (2) Geometrik tespit artık bütün montajda (haric dahil) yapılır ve
 çapraz kontrol olarak çalışır; iki yöntem 1 cm'den fazla ayrışırsa uyarı yazılır. (3) Motor parçası yoksa geometrik
 tespit esas, notta "düşük güven". Sentetik STEP testinde eksen r = 0.256 m ve z = 0 doğrulanır.
+
+**K64 ek 2 (2026-12-19, VM bulgusu):** Düzeltilmiş taslakla X500 STEP ±0.1774 m verdi (katalog ±0.1784) ve GUI açık
+uçuş geçti (hover gazı PX4 tahmininin %0.06 içinde). Kalan üç tutarsızlık giderildi: (1) `govde_kutu_m` iniş takımını
+içeriyordu (0.25×0.25×0.23 m): merkez gövde artık ana plakalardan (z kalınlığı < yatay boyutun %25'i, yatay alanı en
+büyük plakanın ≥%50'si) tanımlanır; plaka aralığının 5 mm dışına taşan merkez parçaları (iniş takımı, GPS direği, kamera
+tutucu) gövde kutusuna girmez, çarpışma kutusuna girer. (2) Orijin plaka orta düzlemi (katalog kuralı); otopilot ve
+batarya montajı gövde kutusunun üst/alt yüzü (eskiden en alt parça → batarya iniş takımı tabanındaydı). (3) Hardpoint z
+artık mesh hattının montaj yüzeyi tanımıyla (`montaj_yuksekligi`: hardpoint çevresinde 2 cm içindeki en üst nokta)
+hesaplanır. Önceden taslak "motor alt yüzü"nü, hat ise motor tepesini hardpoint düzlemine oturtuyordu; mesh 4.3 cm
+kayıyor ve çarpışma kutusu mesh'i 5.1 cm kapsamıyordu. Montajda motor varsa hardpoint z motor tepesidir (itki noktası
+pervane düzlemine daha yakın; katalogdaki yuva yüzeyinden ~3 cm farkın uçuşa etkisi ihmal edilebilir).
