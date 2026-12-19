@@ -57,7 +57,7 @@ T-Motor Air2216 II 920KV + T1045, Tattu 4S 5200. Kitteki Holybro 2216 KV920 kata
 | Zaman sabiti yukarı / aşağı (s) | 0.0125 / 0.025 | aynı | 0.0125 / 0.025 | **PX4'ten alındı (tahmin)** | Firefly |
 
 Yorum:
-- Dönme yarıçapları drone-v'de %4–11 büyük. Kütleler farklı olduğundan karşılaştırma dönme yarıçapıyla yapıldı.
+- Dönme yarıçapları drone-v'de %3–11 büyük. Kütleler farklı olduğundan karşılaştırma dönme yarıçapıyla yapıldı.
   - PX4'ün kutu ataleti kütleyi kutunun içine düzgün yayar.
   - drone-v'de motorlar ±0.178 m'de nokta kütle, şase ataleti CAD hacminden geliyor.
   - Farkın yönü bu iki modelin farkıyla tutarlı. İkisi de ölçüm değil.
