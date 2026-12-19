@@ -1049,3 +1049,13 @@ deliği çiftleri) eksen bulma denendi: kol üzerindeki kablo/hafifletme delikle
 elendi. Δz farkları ölçüm hatası değil, orijin tanımı farkı: taslak orijini gövde plakalarının orta düzlemi, eski
 katalog kayıtlarında (F450, X500, Tarot) orijin farklı seçilmiş; uçuşu etkilemiyor (K75 F450 uçuşu). Açık iş: katalog
 orijinlerini taslak tanımına çekmek (kayıt ve SITL tablosu birlikte değişir).
+
+**Ek – mesh'i olmayan 15 gövde için açık lisanslı CAD araması (2026-12-19):** Aranan kaynaklar ve sonuç:
+Gazebo Fuel (tarot/hexa/octo/s1000/s900/f450 sorguları: yalnız x500 türevleri ve X3/X4 genel modelleri, katalog
+gövdesi yok); GitHub depo araması (Tarot 680/690, ZD550/680, S1000/S900, Hexsoon EDU450/650: bulunan depolarda gövde
+CAD'i yok ya da lisans yok — lisanssız depo kullanılamaz); ctu-mrs (yalnız katalogda olan F330/F450/F550/T650/X500 ve
+katalogda olmayan T-Drones M690B; M690B'nin rotor ofsetleri 0.245×0.26 m asimetrik, beyan dingille doğrulanamadığı
+için eklenmedi). Printables ve Thingiverse bu ortamdan erişilemiyor (site tarayıcı olmayan istemciye 403; UA taklidi
+yapılmaz). GrabCAD modellerinin lisansı ticari kullanıma açık değil (CLAUDE.md: kullanılmaz). Sonuç: 15 gövde
+parametrik görselle kalır; açık iş: üreticiden (Holybro/Hexsoon/Tarot) resmi STEP veya kullanıcının elle eklediği
+lisanslı dosya gelirse `cad-taslak` + `cad-capraz` zinciri hazır.
