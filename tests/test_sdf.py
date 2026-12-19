@@ -236,3 +236,14 @@ def test_px4_itki_egrisi_secimli(f450, tmp_path):
     f, u = p["THR_MDL_FAC"], q["MPC_THR_HOVER"]
     assert p["MPC_THR_HOVER"] == pytest.approx(f * u * u + (1 - f) * u, rel=1e-6)
     assert p["MPC_THR_HOVER"] < u  # itki uzayında hover daha düşük
+
+
+def test_islenmis_mesh_onbellekten_gelir(f450, tmp_path, monkeypatch):
+    """K46: aynı girdiyle ikinci üretim mesh hattını çalıştırmaz; sonuç bayt bayt aynı."""
+    from dronev.sdf import paket as pk
+
+    a = pk.paket_yaz(f450, fizik_hesapla(f450), tmp_path / "a", yollar.SABLONLAR)
+    monkeypatch.setattr("dronev.mesh.mesh_isle", lambda *a, **k: (_ for _ in ()).throw(AssertionError("hat çalıştı")))
+    b = pk.paket_yaz(f450, fizik_hesapla(f450), tmp_path / "b", yollar.SABLONLAR)
+    for f in (a / "meshes").iterdir():
+        assert (b / "meshes" / f.name).read_bytes() == f.read_bytes()

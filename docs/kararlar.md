@@ -490,3 +490,38 @@ gövdeler kapsam dışı sayılır, ya da F330 için 8" düşük KV (2212 sını
 - APC 8×6 ve 9×6 sabit kanat (E) pervaneleri; itki tabloları gerçek ölçüm ama çok rotorlu kullanımda adım yüksek. Seçim
   ölçütü bunu bilmez; pervane kaydı geldiğinde (K43) `tur` alanıyla ayrılabilir.
 - Ayrıştırılamayan sayfalar: A serisi 1114 ve X serisi 54 (tablo düzeni farklı), atlandı.
+
+## K46 – F450 gerçek gövde mesh'i ve işlenmiş mesh önbelleği (2026-12-19)
+**Durum:** Kabul
+**Karar:**
+- `dji_f450.mesh` = Open-UAV/sitl_gazebo `f450.dae` (MIT, sha256 53476ff4…; CAD değerlendirmesi 2026-12-12'de
+  "kullanilabilir"). Mesh hattı: 175 117 → 12 851 üçgen, burun +X, hardpoint'ler mesh motor merkezleriyle 3.4 mm içinde
+  (ölçek ve konum doğrulaması), montaj yüzeyi +0.7 cm. Mesh su geçirmez değil: atalet parametrik kalır (K26).
+- Çarpışma kutusu mesh sınır kutusundan: 0.32×0.32×0.08 (tahmin) → 0.360×0.360×0.151 m (hesap).
+- Mesh hattı paket başına ~8 s sürüyordu ve F450 testlerin çoğunda kullanılıyor (test süresi 5 s → 97 s). İşlenmiş mesh
+  önbelleğe alındı: anahtar = kaynak dosya sha256 + şase kaydının tamamı + `dronev/mesh/*.py` kaynak kodu. Kod veya
+  kayıt değişince önbellek kendiliğinden geçersiz. Paket çıktısı bayt bayt aynı (test).
+- Üçgen sayısı 10 000 sınırının üstünde kalıyor (`max_ucgen` 8000 de 12 851 verdi; sadeleştirme bileşen sayısında
+  doyuyor). VirGL RTF etkisi SITL'de ölçülecek.
+- Diğer gövdeler: Tarot 650 Sport için ctu-mrs parçalı DAE (BSD-3) kullanılabilir ama parçaların birleştirilmesi gerekiyor;
+  ayrı iş. Kütlesi tahmini 4 şase için izinli kaynaklarda yeni kütle bulunamadı (S500 V2: Holybro yalnız ARF kit kütlesi
+  782 g veriyor, motor/ESC/pervane dahil; çıplak şase için üst sınır).
+
+## K47 – Yeni katalogla SITL kabul uçuşu (2026-12-19)
+**Durum:** Kabul
+Sercan'ın VM'i (PX4 v1.18, Gazebo Harmonic, GUI açık), `katalog-mesh` dalı, otomatik seçim, THR_MDL_FAC 0.666, her model n=1.
+Profil: 2.5 m kalkış, 30 s hover, +1 m adım, 20 s, iniş.
+
+| Ölçüt | f450_mesh | f330 | x500_x2212 |
+|---|---|---|---|
+| Seçim | MN2212 V2 920KV + 9545, 3S 3300 | X2216-III 1250KV + APC 8×6, 3S 5000 | X2212 800KV + 9×4.5, 4S 5000 |
+| Kütle / itki-ağırlık | 1.092 kg / 2.18 | 1.117 kg / 3.35 | 1.624 kg / 2.21 |
+| MPC_THR_HOVER → PX4 tahmini | 0.4634 → 0.4625 | 0.3004 → 0.2997 | 0.4563 → 0.4563 |
+| Hover z std / yatay maks kayma | 7.9 mm / 4.6 cm | 8.4 mm / 6.3 cm | 7.1 mm / 4.6 cm |
+| Roll / pitch RMS | 0.15° / 0.09° | 0.13° / 0.15° | 0.14° / 0.12° |
+| 1 m adım: aşma / yerleşme (±5 cm) | %2.3 / 5.8 s | %1.4 / 6.2 s | %1.9 / 6.4 s |
+| RTF ort. / min. | 0.97 / 0.87 | 0.99 / 0.89 | 0.97 / 0.84 |
+
+Üretilen hover gazı PX4'ün uçuşta öğrendiği değerle %0.25 içinde: kütle ve itki verisi kendi içinde tutarlı (gerçek motor
+fiziği değil; katsayılar üretici tablosu ve tahmin). F450 mesh'i GUI'de +X hizalı, motorlar kol uçlarında, ayaklar zeminde;
+yandan bakışta mesh parçalı/delikli görünüyor (kapalı hacim değil veya normaller; açık görsel kalite konusu).

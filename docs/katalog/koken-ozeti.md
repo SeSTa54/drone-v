@@ -9,7 +9,7 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 | Kayıt | olculmus | beyan | hesap | tahmin | Tahmin alanları |
 |---|---:|---:|---:|---:|---|
 | dji_f330 | 0 | 4 | 2 | 6 | batarya_montaj, carpisma_kutusu_m, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
-| dji_f450 | 0 | 4 | 2 | 6 | batarya_montaj, carpisma_kutusu_m, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
+| dji_f450 | 0 | 4 | 3 | 5 | batarya_montaj, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_f550 | 0 | 4 | 2 | 6 | batarya_montaj, carpisma_kutusu_m, kol_kutle_orani, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_s1000 | 0 | 4 | 2 | 6 | batarya_montaj, carpisma_kutusu_m, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
 | dji_s900 | 0 | 4 | 3 | 5 | batarya_montaj, govde_kutu_m, hardpointler.z, motor_vida_araligi_mm, otopilot_montaj, payload_mount |
@@ -182,5 +182,5 @@ Her sayı, kaydın zorunlu fiziksel alanlarından kaçının o kökene sahip old
 |---|---:|---:|
 | olculmus | 0 | %0 |
 | beyan | 506 | %42 |
-| hesap | 116 | %10 |
-| tahmin | 588 | %49 |
+| hesap | 117 | %10 |
+| tahmin | 587 | %49 |
